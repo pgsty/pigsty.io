@@ -11,12 +11,7 @@ categories: [Tutorial]
 Pigsty requires Linux.
 You can use Vagrant to create local Linux virtual machines for testing.
 
-The recommended and validated versions are:
-
-- Rocky Linux 9.8 / 10.2.
-- Debian 12.15 / 13.7.
-- Ubuntu 22.04.5 / 24.04.5 / 26.04.1.
-Major-version aliases select pinned box versions.
+Major-version aliases such as `el9` and `d13` select pinned box builds. See the box list for exact versions and the Linux reference for recommended production hosts. [Supported images](#supported-images) · [Supported Linux](/docs/ref/linux/)
 
 ## Quick Start
 

@@ -46,8 +46,8 @@ Pigsty offers the [**Open Source Edition**](#pigsty-open-source-edition-oss) and
 <p><b>Architecture Support: x86_64, Arm64</b></p>
 <p><b>OS Support: Latest minor versions of three families</b><p>
 <ul>
-<li>EL 9.8 / 10.2</li>
-<li>Debian 12.15 / 13.7</li>
+<li>EL 10.3 / 9.9</li>
+<li>Debian 13.8 / 12.15</li>
 <li>Ubuntu 22.04.5 / 24.04.5 / 26.04.1</li>
 </ul>
 <p><b>Features: <a href="/docs/ref/module#core-modules">Core Modules</a></b></p>
@@ -148,7 +148,7 @@ Pigsty offers the [**Open Source Edition**](#pigsty-open-source-edition-oss) and
 
 Pigsty Open Source Edition uses the [**Apache-2.0**](/docs/about/license) license. It includes all core features at no cost and provides no warranty. To report a defect, submit an [Issue](https://github.com/pgsty/pigsty/issues/) on GitHub.
 
-Pigsty Open Source currently supports seven online validation baselines on both `x86_64` and `aarch64`. These are EL 9.8 / 10.2, Debian 12.15 / 13.7, and Ubuntu 22.04.5 / 24.04.5 / 26.04.1.
+Pigsty Open Source supports online deployments on `x86_64` and `aarch64`. The recommended host releases are EL 10.3 / 9.9, Debian 13.8 / 12.15, and Ubuntu 22.04.5 / 24.04.5 / 26.04.1.
 `{{< param stable_version >}}` publishes offline packages on GitHub for seven platforms and two architectures, totaling **14 artifacts**. Each archive targets the OS minor version used at release time; see [**offline installation**](/docs/setup/offline/) for the exact baselines. Source archives, offline packages, and checksum files all have GPG signatures.
 
 The open-source edition gives junior development and operations engineers **70%+** of professional DBA capabilities. They can build highly available, high-performance PostgreSQL clusters without database experts. These clusters are secure, reliable, and easy to maintain.

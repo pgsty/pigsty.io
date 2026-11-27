@@ -130,10 +130,10 @@ For local access, add this entry to `/etc/hosts` on each computer that accesses 
 Pigsty runs on **Linux**. Source platform definitions cover eight distribution major versions and two architectures, or **16** platforms. EL8 is in the compatibility transition range; the recommended baseline comprises the other seven major versions and 14 platforms.
 See the [Compatible OS List](/docs/ref/linux/).
 
-The recommended operating system versions are:
+We recommend the following host OS versions for new deployments.
 
-- **Rocky Linux 9.8 / 10.2**.
-- **Debian 12.15 / 13.7**.
+- **Rocky Linux 10.3 / 9.9**.
+- **Debian 13.8 / 12.15**.
 - **Ubuntu 22.04.5 / 24.04.5 / 26.04.1**.
 
 On macOS or Windows, use a virtual machine or a Docker image with systemd.

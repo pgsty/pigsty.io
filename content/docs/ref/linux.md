@@ -13,7 +13,7 @@ Pigsty runs directly on the host without containers. It supports actively mainta
 
 ## Overview
 
-**Recommended OS versions:** Rocky Linux 9.8 / 10.2, Debian 12.15 / 13.7, Ubuntu 22.04.5 / 24.04.5 / 26.04.1.
+Pigsty recommends **Rocky Linux 10.3 / 9.9**, **Debian 13.8 / 12.15**, and **Ubuntu 22.04.5 / 24.04.5 / 26.04.1** for new hosts.
 
 | Distro                    |                Arch                |                                             OS Code                                             |                       PG18                       |                       PG17                       |                       PG16                       |                       PG15                       |                       PG14                       |
 |:--------------------------|:----------------------------------:|:-----------------------------------------------------------------------------------------------:|:------------------------------------------------:|:------------------------------------------------:|:------------------------------------------------:|:------------------------------------------------:|:------------------------------------------------:|
@@ -33,7 +33,7 @@ Pigsty runs directly on the host without containers. It supports actively mainta
 | Debian 12 (`bookworm`)    | <b class="text-danger">aarch64</b> |  [`d12.aarch64`](https://github.com/pgsty/pigsty/blob/main/roles/node_id/vars/d12.aarch64.yml)  | <i class="fas fa-circle-check text-primary"></i> | <i class="fas fa-circle-check text-primary"></i> | <i class="fas fa-circle-check text-primary"></i> | <i class="fas fa-circle-check text-primary"></i> | <i class="fas fa-circle-check text-primary"></i> |
 {.wide .expand}
 
-These seven minor releases are the current validation baselines. The extension repository retains EL8 compatibility on both architectures. Thus, the complete package matrix covers 16 Linux platforms. EL8 is in its retirement transition and is no longer a recommended deployment baseline.
+These seven minor releases are the recommended targets for online deployments. The extension repository retains EL8 compatibility on both architectures. Thus, the complete package matrix covers 16 Linux platforms. EL8 is in its retirement transition and is no longer a recommended deployment baseline.
 
 
 ----------------
@@ -54,8 +54,8 @@ Pigsty supports RHEL / Rocky / Alma / Anolis / CentOS 8, 9, 10.
 | RHEL7 / CentOS7           | <b class="text-danger">aarch64</b> |                                                -                                                |                                                    |                                                    |                                                    |                                                         |                                                         |
 {.wide .expand}
 
-> [!TIP] Rocky Linux 9.8 / 10.2 Recommended
-> Rocky Linux 9.8 / 10.2 balances stability and recent software. We recommend these versions for EL users.
+> [!TIP] Use Rocky Linux 10.3 or 9.9
+> PGDG builds RPMs separately for EL9 and EL10 minor releases. Match offline packages and local repositories to the host's EL minor version. Differences in system libraries such as OpenSSL can prevent installation. [PGDG RPM repository policy](https://www.postgresql.org/about/news/postgresql-rpm-repository-now-supports-multiple-rhel-minor-versions-3202/)
 
 > [!WARNING] EL8 EOL Soon
 > EL8 reaches end of life in 2029. Plan an upgrade as soon as possible. EL10 support is ready. The next release will remove EL8 support.
@@ -89,7 +89,7 @@ Pigsty supports Ubuntu 26.04 / 24.04 / 22.04:
 
 ## Debian
 
-Pigsty supports Debian 12 / 13. We recommend the latest Debian 13.7:
+Pigsty supports Debian 12 and 13. We recommend Debian 13.8 (Trixie) for new deployments.
 
 | Debian Distro          |                Arch                |                                            OS Code                                            |                       PG18                       |                       PG17                       |                          PG16                           |                          PG15                           |                          PG14                           |
 |:-----------------------|:----------------------------------:|:---------------------------------------------------------------------------------------------:|:------------------------------------------------:|:------------------------------------------------:|:-------------------------------------------------------:|:-------------------------------------------------------:|:-------------------------------------------------------:|
@@ -101,7 +101,7 @@ Pigsty supports Debian 12 / 13. We recommend the latest Debian 13.7:
 | Debian 11 (`bullseye`) | <b class="text-danger">aarch64</b> |                                               -                                               |                                                  |                                                  |                                                         |                                                         |                                                         |
 {.wide .expand}
 
-> [!TIP] Debian 12.15 / 13.7 Recommended
+> [!TIP] Use Debian 13.8 or 12.15
 
 > [!CAUTION] Debian 11 LTS Has Ended
 > Debian 11 regular support ended on 2024-08-14, and LTS ended on **2026-08-31**. See the [official Debian lifecycle](https://www.debian.org/releases/bullseye/). Pigsty's current baseline is Debian 12 / 13. Contact [Professional Support](/docs/about/service) for legacy-system support scope.
@@ -111,7 +111,7 @@ Pigsty supports Debian 12 / 13. We recommend the latest Debian 13.7:
 
 ## Vagrant
 
-For local VM deployment, use these Vagrant base images. Pigsty development uses the same images:
+These are the OS versions included in the Vagrant boxes for local development and testing. The Vagrant guide lists the exact builds. [Supported Vagrant images](/docs/deploy/vagrant/#supported-images)
 
 - [`cloud-image/rocky-8`](https://portal.cloud.hashicorp.com/vagrant/discover/cloud-image/rocky-8): Rocky 8.10
 - [`cloud-image/rocky-9`](https://portal.cloud.hashicorp.com/vagrant/discover/cloud-image/rocky-9): Rocky 9.8
@@ -127,16 +127,16 @@ For local VM deployment, use these Vagrant base images. Pigsty development uses 
 
 ## OpenTofu
 
-For cloud deployment, consider these OS image prefixes in [OpenTofu](/docs/deploy/terraform/) templates (Aliyun example):
+The tables list the public image prefixes used by the OpenTofu templates in Alibaba Cloud's Shanghai region (`cn-shanghai`). On 2026-11-27, both architectures offered Rocky Linux 9.8 / 10.2 and Debian 13.7. [OpenTofu image selection](/docs/deploy/terraform/#supported-images)
 
 | **x86_64**     | Aliyun Image Prefix       |
 |:---------------|:--------------------------|
 | Rocky 8.10     | `rockylinux_8_10_x64`     |
 | Rocky 9.8      | `rockylinux_9_8_x64`      |
 | Rocky 10.2     | `rockylinux_10_2_x64`     |
-| Ubuntu 22.04.5 | `ubuntu_22_04_x64_20G`    |
-| Ubuntu 24.04.5 | `ubuntu_24_04_x64_20G`    |
-| Ubuntu 26.04.1 | `ubuntu_26_04_x64_20G`    |
+| Ubuntu 22.04   | `ubuntu_22_04_x64_20G`    |
+| Ubuntu 24.04   | `ubuntu_24_04_x64_20G`    |
+| Ubuntu 26.04   | `ubuntu_26_04_x64_20G`    |
 | Debian 12.15   | `debian_12_15_x64`        |
 | Debian 13.7    | `debian_13_7_x64`         |
 {.full-width}
@@ -146,11 +146,11 @@ For cloud deployment, consider these OS image prefixes in [OpenTofu](/docs/deplo
 | Rocky 8.10     | `rockylinux_8_10_arm64`     |
 | Rocky 9.8      | `rockylinux_9_8_arm64`      |
 | Rocky 10.2     | `rockylinux_10_2_arm64`     |
-| Ubuntu 22.04.5 | `ubuntu_22_04_arm64_20G`    |
-| Ubuntu 24.04.5 | `ubuntu_24_04_arm64_20G`    |
-| Ubuntu 26.04.1 | `ubuntu_26_04_arm64_20G`    |
+| Ubuntu 22.04   | `ubuntu_22_04_arm64_20G`    |
+| Ubuntu 24.04   | `ubuntu_24_04_arm64_20G`    |
+| Ubuntu 26.04   | `ubuntu_26_04_arm64_20G`    |
 | Debian 12.15   | `debian_12_15_arm64`        |
 | Debian 13.7    | `debian_13_7_arm64`         |
 {.full-width}
 
-> Alibaba Cloud's public image selector matches the latest baseline build by prefix. For example, Debian 13.7 matches `debian_13_7_x64_20G_alibase_20261019.vhd` and `debian_13_7_arm64_20G_alibase_20261019.vhd`.
+> The templates select the latest build matching each prefix. For example, `d13` matched `debian_13_7_x64_20G_alibase_20261019.vhd` on x86_64 and `debian_13_7_arm64_20G_alibase_20261019.vhd` on aarch64.

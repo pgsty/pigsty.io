@@ -37,7 +37,7 @@ It also avoids online installation failures caused by upstream changes:
 
 Stable [**v4.6.0**](https://github.com/pgsty/pigsty/releases/tag/v4.6.0) provides **14 offline packages**, covering seven OS baselines on `x86_64` and `aarch64`. The table lists release-time validated baselines. Match the Pigsty version, OS minor version, and CPU architecture.
 
-| Linux Distribution | System Code | Baseline Minor Version | x86_64 | aarch64 |
+| Linux Distribution | System Code | v4.6.0 Package OS Version | x86_64 | aarch64 |
 |:------------|:---------|:-----------|:-------|:--------|
 | Rocky Linux 9 | `el9` | `9.8` | [**x86_64**](https://github.com/pgsty/pigsty/releases/download/v4.6.0/pigsty-pkg-v4.6.0.el9.x86_64.tgz) | [**aarch64**](https://github.com/pgsty/pigsty/releases/download/v4.6.0/pigsty-pkg-v4.6.0.el9.aarch64.tgz) |
 | Rocky Linux 10 | `el10` | `10.2` | [**x86_64**](https://github.com/pgsty/pigsty/releases/download/v4.6.0/pigsty-pkg-v4.6.0.el10.x86_64.tgz) | [**aarch64**](https://github.com/pgsty/pigsty/releases/download/v4.6.0/pigsty-pkg-v4.6.0.el10.aarch64.tgz) |
@@ -59,7 +59,7 @@ bin/get-pkg -c -o el9.x86_64 -p /var/tmp/pkg.tgz  # select an OS and architectur
 The release also includes sources, `checksums`, and corresponding `.asc` GPG signatures. Each asset has a SHA-256 digest on the [**GitHub release page**](https://github.com/pgsty/pigsty/releases/tag/v4.6.0). See [**GPG Verification**](/docs/repo/gpg/#github-release-asset-verification). Older packages remain under [**historical releases**](https://github.com/pgsty/pigsty/releases).
 
 > [!WARNING] Offline packages target specific OS minor versions
-> Different OpenSSL or system library versions can cause installation failures across minor versions. If the baseline does not match, [build an offline package](#making-offline-packages) on the same OS minor version and architecture, or contact [support](/docs/about/service/).
+> For Rocky Linux 10.3, Rocky Linux 9.9, or Debian 13.8, build an offline package on the target OS minor version and architecture. Differences in OpenSSL or other system libraries can prevent installation across minor releases. [Build an offline package](#making-offline-packages) · [Recommended Linux releases](/docs/ref/linux/) · [Support for custom packages](/docs/about/service/)
 
 ## Using Offline Packages
 

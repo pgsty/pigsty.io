@@ -185,10 +185,9 @@ export ALICLOUD_REGION="cn-shanghai"
 
 ### Supported Images
 
-The table lists common Alibaba Cloud [ECS Public OS Image](https://help.aliyun.com/zh/ecs/user-guide/public-mirroring-overview) prefixes.
-The recommended and validated versions are:
+Pigsty recommends Rocky Linux 10.3 / 9.9 and Debian 13.8 / 12.15 for new hosts. The Linux reference lists all recommended releases. [Supported Linux](/docs/ref/linux/)
 
-Verified baselines are Rocky Linux 9.8 / 10.2, Debian 12.15 / 13.7, and Ubuntu 22.04.5 / 24.04.5 / 26.04.1. Alibaba Cloud public images now match, such as `debian_13_7_x64_20G_alibase_20261019.vhd` and its `arm64` counterpart.
+The table lists the public image prefixes used by the Alibaba Cloud templates. On 2026-11-27 in Shanghai (`cn-shanghai`), `el9`, `el10`, and `d13` selected Rocky Linux 9.8, Rocky Linux 10.2, and Debian 13.7 respectively on both architectures. `al3` selected build `20261119` (ECS image version `v2026.11.23`) on both. [Alibaba Cloud public images](https://www.alibabacloud.com/help/en/ecs/user-guide/public-mirroring-overview)
 
 | Distribution | Code | x86_64 Image Prefix | aarch64 Image Prefix |
 |-----------------------|--------|-----------------------------------|-------------------------------------|
@@ -199,9 +198,9 @@ Verified baselines are Rocky Linux 9.8 / 10.2, Debian 12.15 / 13.7, and Ubuntu 2
 | Debian 11.11          | `d11`  | `debian_11_11_x64`                | -                                   |
 | Debian 12.15          | `d12`  | `debian_12_15_x64`                | `debian_12_15_arm64`                |
 | Debian 13.7           | `d13`  | `debian_13_7_x64`                 | `debian_13_7_arm64`                 |
-| Ubuntu 22.04.5 LTS    | `u22`  | `ubuntu_22_04_x64_20G`            | `ubuntu_22_04_arm64_20G`            |
-| Ubuntu 24.04.5 LTS    | `u24`  | `ubuntu_24_04_x64_20G`            | `ubuntu_24_04_arm64_20G`            |
-| Ubuntu 26.04.1 LTS    | `u26`  | `ubuntu_26_04_x64_20G`            | `ubuntu_26_04_arm64_20G`            |
+| Ubuntu 22.04 LTS      | `u22`  | `ubuntu_22_04_x64_20G`            | `ubuntu_22_04_arm64_20G`            |
+| Ubuntu 24.04 LTS      | `u24`  | `ubuntu_24_04_x64_20G`            | `ubuntu_24_04_arm64_20G`            |
+| Ubuntu 26.04 LTS      | `u26`  | `ubuntu_26_04_x64_20G`            | `ubuntu_26_04_arm64_20G`            |
 | Anolis 8.10           | `an8`  | `anolisos_8_10_x64`               | `anolisos_8_10_arm64`               |
 | Alibaba Cloud Linux 3 | `al3`  | `aliyun_3_x64_20G_alibase_[0-9]+` | `aliyun_3_arm64_20G_alibase_[0-9]+` |
 {.full-width .wide .expand}
@@ -244,7 +243,7 @@ The legacy `aws-cn.tf` template reads this dedicated public key instead:
 ```
 
 > [!WARNING] Verify AWS template settings
-> The `aws.tf` template looks up current official Debian AMIs.
+> The `aws.tf` template selects the latest official Debian AMI for each release and architecture. On 2026-11-27, the `us-west-2` builds were `20261117-2665` for Debian 12 and `20261123-2671` for Debian 13.
 > The `aws-cn.tf` template uses a hard-coded China-region AMI and `~/.aws/pigsty-key.pub`.
 > Verify the region, AMI, and key before deployment.
 
