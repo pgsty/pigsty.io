@@ -304,7 +304,7 @@ pig repo add pgsql -u          # Add repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install pg_stat_monitor;          # Install for current active PG version
+pig install pg_stat_monitor
 ```
 
 ```bash {tab="pig" value="pig"}
@@ -334,7 +334,7 @@ apt install -y postgresql-15-pg-stat-monitor   # PG 15
 
 **Preload**:
 
-```bash
+```ini
 shared_preload_libraries = 'pg_stat_monitor';
 ```
 

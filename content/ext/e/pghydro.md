@@ -11,10 +11,10 @@ weight: 1600
     <div class="ext-card__title">pghydro/pghydro</div>
     <div class="ext-card__desc">https://github.com/pghydro/pghydro</div>
   </a>
-  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pghydro-6.6.tar.gz">
+  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pghydro-v.7.1.tar.gz">
     <div class="ext-card__kicker">Source</div>
-    <div class="ext-card__title">pghydro-6.6.tar.gz</div>
-    <div class="ext-card__desc">pghydro-6.6.tar.gz</div>
+    <div class="ext-card__title">pghydro-v.7.1.tar.gz</div>
+    <div class="ext-card__desc">pghydro-v.7.1.tar.gz</div>
   </a>
 </div>
 
@@ -76,84 +76,84 @@ weight: 1600
 | u24.aarch64 | AVAIL PIGSTY 6.6 1 | AVAIL PIGSTY 6.6 1 | AVAIL PIGSTY 6.6 1 | AVAIL PIGSTY 6.6 1 | AVAIL PIGSTY 6.6 1 |
 | u26.x86_64 | AVAIL PIGSTY 6.6 1 | AVAIL PIGSTY 6.6 1 | AVAIL PIGSTY 6.6 1 | AVAIL PIGSTY 6.6 1 | AVAIL PIGSTY 6.6 1 |
 | u26.aarch64 | AVAIL PIGSTY 6.6 1 | AVAIL PIGSTY 6.6 1 | AVAIL PIGSTY 6.6 1 | AVAIL PIGSTY 6.6 1 | AVAIL PIGSTY 6.6 1 |
-@ el9.x86_64 19 pghydro_19 pghydro_19-6.6-2PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pghydro_19-6.6-2PGSTY.el9.noarch.rpm
-@ el9.aarch64 19 pghydro_19 pghydro_19-6.6-2PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pghydro_19-6.6-2PGSTY.el9.noarch.rpm
-@ el10.x86_64 19 pghydro_19 pghydro_19-6.6-2PGSTY.el10.noarch.rpm pigsty 6.6 138.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pghydro_19-6.6-2PGSTY.el10.noarch.rpm
-@ el10.aarch64 19 pghydro_19 pghydro_19-6.6-2PGSTY.el10.noarch.rpm pigsty 6.6 138.4KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pghydro_19-6.6-2PGSTY.el10.noarch.rpm
-@ d12.x86_64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-1PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-19-pghydro_6.6-1PGSTY~bookworm_all.deb
-@ d12.aarch64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-1PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-19-pghydro_6.6-1PGSTY~bookworm_all.deb
-@ d13.x86_64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-1PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-19-pghydro_6.6-1PGSTY~trixie_all.deb
-@ d13.aarch64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-1PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-19-pghydro_6.6-1PGSTY~trixie_all.deb
-@ u22.x86_64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-1PGSTY~jammy_all.deb pigsty 6.6 135.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-19-pghydro_6.6-1PGSTY~jammy_all.deb
-@ u22.aarch64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-1PGSTY~jammy_all.deb pigsty 6.6 135.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-19-pghydro_6.6-1PGSTY~jammy_all.deb
-@ u24.x86_64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-1PGSTY~noble_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-19-pghydro_6.6-1PGSTY~noble_all.deb
-@ u24.aarch64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-1PGSTY~noble_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-19-pghydro_6.6-1PGSTY~noble_all.deb
-@ u26.x86_64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-1PGSTY~resolute_all.deb pigsty 6.6 136.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-19-pghydro_6.6-1PGSTY~resolute_all.deb
-@ u26.aarch64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-1PGSTY~resolute_all.deb pigsty 6.6 136.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-19-pghydro_6.6-1PGSTY~resolute_all.deb
+@ el9.x86_64 19 pghydro_19 pghydro_19-6.6-3PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pghydro_19-6.6-3PGSTY.el9.noarch.rpm
+@ el9.aarch64 19 pghydro_19 pghydro_19-6.6-3PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pghydro_19-6.6-3PGSTY.el9.noarch.rpm
+@ el10.x86_64 19 pghydro_19 pghydro_19-6.6-3PGSTY.el10.noarch.rpm pigsty 6.6 138.5KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pghydro_19-6.6-3PGSTY.el10.noarch.rpm
+@ el10.aarch64 19 pghydro_19 pghydro_19-6.6-3PGSTY.el10.noarch.rpm pigsty 6.6 138.5KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pghydro_19-6.6-3PGSTY.el10.noarch.rpm
+@ d12.x86_64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-2PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-19-pghydro_6.6-2PGSTY~bookworm_all.deb
+@ d12.aarch64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-2PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-19-pghydro_6.6-2PGSTY~bookworm_all.deb
+@ d13.x86_64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-2PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-19-pghydro_6.6-2PGSTY~trixie_all.deb
+@ d13.aarch64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-2PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-19-pghydro_6.6-2PGSTY~trixie_all.deb
+@ u22.x86_64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-2PGSTY~jammy_all.deb pigsty 6.6 135.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-19-pghydro_6.6-2PGSTY~jammy_all.deb
+@ u22.aarch64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-2PGSTY~jammy_all.deb pigsty 6.6 135.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-19-pghydro_6.6-2PGSTY~jammy_all.deb
+@ u24.x86_64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-2PGSTY~noble_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-19-pghydro_6.6-2PGSTY~noble_all.deb
+@ u24.aarch64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-2PGSTY~noble_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-19-pghydro_6.6-2PGSTY~noble_all.deb
+@ u26.x86_64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-2PGSTY~resolute_all.deb pigsty 6.6 136.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-19-pghydro_6.6-2PGSTY~resolute_all.deb
+@ u26.aarch64 19 postgresql-19-pghydro postgresql-19-pghydro_6.6-2PGSTY~resolute_all.deb pigsty 6.6 136.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-19-pghydro_6.6-2PGSTY~resolute_all.deb
 @ el8.x86_64 18 pghydro_18 pghydro_18-6.6-2PGSTY.el8.noarch.rpm pigsty 6.6 145.0KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pghydro_18-6.6-2PGSTY.el8.noarch.rpm
 @ el8.aarch64 18 pghydro_18 pghydro_18-6.6-2PGSTY.el8.noarch.rpm pigsty 6.6 145.0KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pghydro_18-6.6-2PGSTY.el8.noarch.rpm
-@ el9.x86_64 18 pghydro_18 pghydro_18-6.6-2PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pghydro_18-6.6-2PGSTY.el9.noarch.rpm
-@ el9.aarch64 18 pghydro_18 pghydro_18-6.6-2PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pghydro_18-6.6-2PGSTY.el9.noarch.rpm
-@ el10.x86_64 18 pghydro_18 pghydro_18-6.6-2PGSTY.el10.noarch.rpm pigsty 6.6 138.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pghydro_18-6.6-2PGSTY.el10.noarch.rpm
-@ el10.aarch64 18 pghydro_18 pghydro_18-6.6-2PGSTY.el10.noarch.rpm pigsty 6.6 138.4KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pghydro_18-6.6-2PGSTY.el10.noarch.rpm
-@ d12.x86_64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-1PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-18-pghydro_6.6-1PGSTY~bookworm_all.deb
-@ d12.aarch64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-1PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-18-pghydro_6.6-1PGSTY~bookworm_all.deb
-@ d13.x86_64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-1PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-18-pghydro_6.6-1PGSTY~trixie_all.deb
-@ d13.aarch64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-1PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-18-pghydro_6.6-1PGSTY~trixie_all.deb
-@ u22.x86_64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-1PGSTY~jammy_all.deb pigsty 6.6 135.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-18-pghydro_6.6-1PGSTY~jammy_all.deb
-@ u22.aarch64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-1PGSTY~jammy_all.deb pigsty 6.6 135.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-18-pghydro_6.6-1PGSTY~jammy_all.deb
-@ u24.x86_64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-1PGSTY~noble_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-18-pghydro_6.6-1PGSTY~noble_all.deb
-@ u24.aarch64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-1PGSTY~noble_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-18-pghydro_6.6-1PGSTY~noble_all.deb
-@ u26.x86_64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-1PGSTY~resolute_all.deb pigsty 6.6 136.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-18-pghydro_6.6-1PGSTY~resolute_all.deb
-@ u26.aarch64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-1PGSTY~resolute_all.deb pigsty 6.6 136.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-18-pghydro_6.6-1PGSTY~resolute_all.deb
+@ el9.x86_64 18 pghydro_18 pghydro_18-6.6-3PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pghydro_18-6.6-3PGSTY.el9.noarch.rpm
+@ el9.aarch64 18 pghydro_18 pghydro_18-6.6-3PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pghydro_18-6.6-3PGSTY.el9.noarch.rpm
+@ el10.x86_64 18 pghydro_18 pghydro_18-6.6-3PGSTY.el10.noarch.rpm pigsty 6.6 138.5KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pghydro_18-6.6-3PGSTY.el10.noarch.rpm
+@ el10.aarch64 18 pghydro_18 pghydro_18-6.6-3PGSTY.el10.noarch.rpm pigsty 6.6 138.5KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pghydro_18-6.6-3PGSTY.el10.noarch.rpm
+@ d12.x86_64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-2PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-18-pghydro_6.6-2PGSTY~bookworm_all.deb
+@ d12.aarch64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-2PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-18-pghydro_6.6-2PGSTY~bookworm_all.deb
+@ d13.x86_64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-2PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-18-pghydro_6.6-2PGSTY~trixie_all.deb
+@ d13.aarch64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-2PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-18-pghydro_6.6-2PGSTY~trixie_all.deb
+@ u22.x86_64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-2PGSTY~jammy_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-18-pghydro_6.6-2PGSTY~jammy_all.deb
+@ u22.aarch64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-2PGSTY~jammy_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-18-pghydro_6.6-2PGSTY~jammy_all.deb
+@ u24.x86_64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-2PGSTY~noble_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-18-pghydro_6.6-2PGSTY~noble_all.deb
+@ u24.aarch64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-2PGSTY~noble_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-18-pghydro_6.6-2PGSTY~noble_all.deb
+@ u26.x86_64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-2PGSTY~resolute_all.deb pigsty 6.6 136.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-18-pghydro_6.6-2PGSTY~resolute_all.deb
+@ u26.aarch64 18 postgresql-18-pghydro postgresql-18-pghydro_6.6-2PGSTY~resolute_all.deb pigsty 6.6 136.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-18-pghydro_6.6-2PGSTY~resolute_all.deb
 @ el8.x86_64 17 pghydro_17 pghydro_17-6.6-2PGSTY.el8.noarch.rpm pigsty 6.6 145.0KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pghydro_17-6.6-2PGSTY.el8.noarch.rpm
 @ el8.aarch64 17 pghydro_17 pghydro_17-6.6-2PGSTY.el8.noarch.rpm pigsty 6.6 145.0KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pghydro_17-6.6-2PGSTY.el8.noarch.rpm
-@ el9.x86_64 17 pghydro_17 pghydro_17-6.6-2PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pghydro_17-6.6-2PGSTY.el9.noarch.rpm
-@ el9.aarch64 17 pghydro_17 pghydro_17-6.6-2PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pghydro_17-6.6-2PGSTY.el9.noarch.rpm
-@ el10.x86_64 17 pghydro_17 pghydro_17-6.6-2PGSTY.el10.noarch.rpm pigsty 6.6 138.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pghydro_17-6.6-2PGSTY.el10.noarch.rpm
-@ el10.aarch64 17 pghydro_17 pghydro_17-6.6-2PGSTY.el10.noarch.rpm pigsty 6.6 138.4KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pghydro_17-6.6-2PGSTY.el10.noarch.rpm
-@ d12.x86_64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-1PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-17-pghydro_6.6-1PGSTY~bookworm_all.deb
-@ d12.aarch64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-1PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-17-pghydro_6.6-1PGSTY~bookworm_all.deb
-@ d13.x86_64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-1PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-17-pghydro_6.6-1PGSTY~trixie_all.deb
-@ d13.aarch64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-1PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-17-pghydro_6.6-1PGSTY~trixie_all.deb
-@ u22.x86_64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-1PGSTY~jammy_all.deb pigsty 6.6 135.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-17-pghydro_6.6-1PGSTY~jammy_all.deb
-@ u22.aarch64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-1PGSTY~jammy_all.deb pigsty 6.6 135.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-17-pghydro_6.6-1PGSTY~jammy_all.deb
-@ u24.x86_64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-1PGSTY~noble_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-17-pghydro_6.6-1PGSTY~noble_all.deb
-@ u24.aarch64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-1PGSTY~noble_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-17-pghydro_6.6-1PGSTY~noble_all.deb
-@ u26.x86_64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-1PGSTY~resolute_all.deb pigsty 6.6 136.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-17-pghydro_6.6-1PGSTY~resolute_all.deb
-@ u26.aarch64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-1PGSTY~resolute_all.deb pigsty 6.6 136.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-17-pghydro_6.6-1PGSTY~resolute_all.deb
+@ el9.x86_64 17 pghydro_17 pghydro_17-6.6-3PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pghydro_17-6.6-3PGSTY.el9.noarch.rpm
+@ el9.aarch64 17 pghydro_17 pghydro_17-6.6-3PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pghydro_17-6.6-3PGSTY.el9.noarch.rpm
+@ el10.x86_64 17 pghydro_17 pghydro_17-6.6-3PGSTY.el10.noarch.rpm pigsty 6.6 138.5KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pghydro_17-6.6-3PGSTY.el10.noarch.rpm
+@ el10.aarch64 17 pghydro_17 pghydro_17-6.6-3PGSTY.el10.noarch.rpm pigsty 6.6 138.5KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pghydro_17-6.6-3PGSTY.el10.noarch.rpm
+@ d12.x86_64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-2PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-17-pghydro_6.6-2PGSTY~bookworm_all.deb
+@ d12.aarch64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-2PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-17-pghydro_6.6-2PGSTY~bookworm_all.deb
+@ d13.x86_64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-2PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-17-pghydro_6.6-2PGSTY~trixie_all.deb
+@ d13.aarch64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-2PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-17-pghydro_6.6-2PGSTY~trixie_all.deb
+@ u22.x86_64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-2PGSTY~jammy_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-17-pghydro_6.6-2PGSTY~jammy_all.deb
+@ u22.aarch64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-2PGSTY~jammy_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-17-pghydro_6.6-2PGSTY~jammy_all.deb
+@ u24.x86_64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-2PGSTY~noble_all.deb pigsty 6.6 135.6KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-17-pghydro_6.6-2PGSTY~noble_all.deb
+@ u24.aarch64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-2PGSTY~noble_all.deb pigsty 6.6 135.6KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-17-pghydro_6.6-2PGSTY~noble_all.deb
+@ u26.x86_64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-2PGSTY~resolute_all.deb pigsty 6.6 136.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-17-pghydro_6.6-2PGSTY~resolute_all.deb
+@ u26.aarch64 17 postgresql-17-pghydro postgresql-17-pghydro_6.6-2PGSTY~resolute_all.deb pigsty 6.6 136.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-17-pghydro_6.6-2PGSTY~resolute_all.deb
 @ el8.x86_64 16 pghydro_16 pghydro_16-6.6-2PGSTY.el8.noarch.rpm pigsty 6.6 145.0KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pghydro_16-6.6-2PGSTY.el8.noarch.rpm
 @ el8.aarch64 16 pghydro_16 pghydro_16-6.6-2PGSTY.el8.noarch.rpm pigsty 6.6 145.0KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pghydro_16-6.6-2PGSTY.el8.noarch.rpm
-@ el9.x86_64 16 pghydro_16 pghydro_16-6.6-2PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pghydro_16-6.6-2PGSTY.el9.noarch.rpm
-@ el9.aarch64 16 pghydro_16 pghydro_16-6.6-2PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pghydro_16-6.6-2PGSTY.el9.noarch.rpm
-@ el10.x86_64 16 pghydro_16 pghydro_16-6.6-2PGSTY.el10.noarch.rpm pigsty 6.6 138.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pghydro_16-6.6-2PGSTY.el10.noarch.rpm
-@ el10.aarch64 16 pghydro_16 pghydro_16-6.6-2PGSTY.el10.noarch.rpm pigsty 6.6 138.4KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pghydro_16-6.6-2PGSTY.el10.noarch.rpm
-@ d12.x86_64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-1PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-16-pghydro_6.6-1PGSTY~bookworm_all.deb
-@ d12.aarch64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-1PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-16-pghydro_6.6-1PGSTY~bookworm_all.deb
-@ d13.x86_64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-1PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-16-pghydro_6.6-1PGSTY~trixie_all.deb
-@ d13.aarch64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-1PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-16-pghydro_6.6-1PGSTY~trixie_all.deb
-@ u22.x86_64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-1PGSTY~jammy_all.deb pigsty 6.6 135.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-16-pghydro_6.6-1PGSTY~jammy_all.deb
-@ u22.aarch64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-1PGSTY~jammy_all.deb pigsty 6.6 135.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-16-pghydro_6.6-1PGSTY~jammy_all.deb
-@ u24.x86_64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-1PGSTY~noble_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-16-pghydro_6.6-1PGSTY~noble_all.deb
-@ u24.aarch64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-1PGSTY~noble_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-16-pghydro_6.6-1PGSTY~noble_all.deb
-@ u26.x86_64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-1PGSTY~resolute_all.deb pigsty 6.6 136.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-16-pghydro_6.6-1PGSTY~resolute_all.deb
-@ u26.aarch64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-1PGSTY~resolute_all.deb pigsty 6.6 136.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-16-pghydro_6.6-1PGSTY~resolute_all.deb
+@ el9.x86_64 16 pghydro_16 pghydro_16-6.6-3PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pghydro_16-6.6-3PGSTY.el9.noarch.rpm
+@ el9.aarch64 16 pghydro_16 pghydro_16-6.6-3PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pghydro_16-6.6-3PGSTY.el9.noarch.rpm
+@ el10.x86_64 16 pghydro_16 pghydro_16-6.6-3PGSTY.el10.noarch.rpm pigsty 6.6 138.5KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pghydro_16-6.6-3PGSTY.el10.noarch.rpm
+@ el10.aarch64 16 pghydro_16 pghydro_16-6.6-3PGSTY.el10.noarch.rpm pigsty 6.6 138.5KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pghydro_16-6.6-3PGSTY.el10.noarch.rpm
+@ d12.x86_64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-2PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-16-pghydro_6.6-2PGSTY~bookworm_all.deb
+@ d12.aarch64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-2PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-16-pghydro_6.6-2PGSTY~bookworm_all.deb
+@ d13.x86_64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-2PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-16-pghydro_6.6-2PGSTY~trixie_all.deb
+@ d13.aarch64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-2PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-16-pghydro_6.6-2PGSTY~trixie_all.deb
+@ u22.x86_64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-2PGSTY~jammy_all.deb pigsty 6.6 135.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-16-pghydro_6.6-2PGSTY~jammy_all.deb
+@ u22.aarch64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-2PGSTY~jammy_all.deb pigsty 6.6 135.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-16-pghydro_6.6-2PGSTY~jammy_all.deb
+@ u24.x86_64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-2PGSTY~noble_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-16-pghydro_6.6-2PGSTY~noble_all.deb
+@ u24.aarch64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-2PGSTY~noble_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-16-pghydro_6.6-2PGSTY~noble_all.deb
+@ u26.x86_64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-2PGSTY~resolute_all.deb pigsty 6.6 135.9KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-16-pghydro_6.6-2PGSTY~resolute_all.deb
+@ u26.aarch64 16 postgresql-16-pghydro postgresql-16-pghydro_6.6-2PGSTY~resolute_all.deb pigsty 6.6 135.9KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-16-pghydro_6.6-2PGSTY~resolute_all.deb
 @ el8.x86_64 15 pghydro_15 pghydro_15-6.6-2PGSTY.el8.noarch.rpm pigsty 6.6 145.0KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pghydro_15-6.6-2PGSTY.el8.noarch.rpm
 @ el8.aarch64 15 pghydro_15 pghydro_15-6.6-2PGSTY.el8.noarch.rpm pigsty 6.6 145.0KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pghydro_15-6.6-2PGSTY.el8.noarch.rpm
-@ el9.x86_64 15 pghydro_15 pghydro_15-6.6-2PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pghydro_15-6.6-2PGSTY.el9.noarch.rpm
-@ el9.aarch64 15 pghydro_15 pghydro_15-6.6-2PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pghydro_15-6.6-2PGSTY.el9.noarch.rpm
-@ el10.x86_64 15 pghydro_15 pghydro_15-6.6-2PGSTY.el10.noarch.rpm pigsty 6.6 138.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pghydro_15-6.6-2PGSTY.el10.noarch.rpm
-@ el10.aarch64 15 pghydro_15 pghydro_15-6.6-2PGSTY.el10.noarch.rpm pigsty 6.6 138.4KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pghydro_15-6.6-2PGSTY.el10.noarch.rpm
-@ d12.x86_64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-1PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-15-pghydro_6.6-1PGSTY~bookworm_all.deb
-@ d12.aarch64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-1PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-15-pghydro_6.6-1PGSTY~bookworm_all.deb
-@ d13.x86_64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-1PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-15-pghydro_6.6-1PGSTY~trixie_all.deb
-@ d13.aarch64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-1PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-15-pghydro_6.6-1PGSTY~trixie_all.deb
-@ u22.x86_64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-1PGSTY~jammy_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-15-pghydro_6.6-1PGSTY~jammy_all.deb
-@ u22.aarch64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-1PGSTY~jammy_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-15-pghydro_6.6-1PGSTY~jammy_all.deb
-@ u24.x86_64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-1PGSTY~noble_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-15-pghydro_6.6-1PGSTY~noble_all.deb
-@ u24.aarch64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-1PGSTY~noble_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-15-pghydro_6.6-1PGSTY~noble_all.deb
-@ u26.x86_64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-1PGSTY~resolute_all.deb pigsty 6.6 136.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-15-pghydro_6.6-1PGSTY~resolute_all.deb
-@ u26.aarch64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-1PGSTY~resolute_all.deb pigsty 6.6 136.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-15-pghydro_6.6-1PGSTY~resolute_all.deb
+@ el9.x86_64 15 pghydro_15 pghydro_15-6.6-3PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pghydro_15-6.6-3PGSTY.el9.noarch.rpm
+@ el9.aarch64 15 pghydro_15 pghydro_15-6.6-3PGSTY.el9.noarch.rpm pigsty 6.6 138.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pghydro_15-6.6-3PGSTY.el9.noarch.rpm
+@ el10.x86_64 15 pghydro_15 pghydro_15-6.6-3PGSTY.el10.noarch.rpm pigsty 6.6 138.5KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pghydro_15-6.6-3PGSTY.el10.noarch.rpm
+@ el10.aarch64 15 pghydro_15 pghydro_15-6.6-3PGSTY.el10.noarch.rpm pigsty 6.6 138.5KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pghydro_15-6.6-3PGSTY.el10.noarch.rpm
+@ d12.x86_64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-2PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-15-pghydro_6.6-2PGSTY~bookworm_all.deb
+@ d12.aarch64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-2PGSTY~bookworm_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pghydro/postgresql-15-pghydro_6.6-2PGSTY~bookworm_all.deb
+@ d13.x86_64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-2PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-15-pghydro_6.6-2PGSTY~trixie_all.deb
+@ d13.aarch64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-2PGSTY~trixie_all.deb pigsty 6.6 135.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pghydro/postgresql-15-pghydro_6.6-2PGSTY~trixie_all.deb
+@ u22.x86_64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-2PGSTY~jammy_all.deb pigsty 6.6 135.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-15-pghydro_6.6-2PGSTY~jammy_all.deb
+@ u22.aarch64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-2PGSTY~jammy_all.deb pigsty 6.6 135.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pghydro/postgresql-15-pghydro_6.6-2PGSTY~jammy_all.deb
+@ u24.x86_64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-2PGSTY~noble_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-15-pghydro_6.6-2PGSTY~noble_all.deb
+@ u24.aarch64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-2PGSTY~noble_all.deb pigsty 6.6 135.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pghydro/postgresql-15-pghydro_6.6-2PGSTY~noble_all.deb
+@ u26.x86_64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-2PGSTY~resolute_all.deb pigsty 6.6 136.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-15-pghydro_6.6-2PGSTY~resolute_all.deb
+@ u26.aarch64 15 postgresql-15-pghydro postgresql-15-pghydro_6.6-2PGSTY~resolute_all.deb pigsty 6.6 136.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pghydro/postgresql-15-pghydro_6.6-2PGSTY~resolute_all.deb
 {{< /pgext_matrix >}}
 
 ## Build
@@ -176,7 +176,7 @@ pig repo add pgsql -u          # Add repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install pghydro;          # Install for current active PG version
+pig install pghydro
 ```
 
 ```bash {tab="pig" value="pig"}

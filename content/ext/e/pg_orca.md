@@ -38,7 +38,7 @@ weight: 2540
 {.ext-table .ext-table--rel}
 
 
-> PG18 only; use session_preload_libraries=pg_orca for automatic planner hook loading.
+> Set session_preload_libraries=pg_orca for automatic planner hooks.
 
 
 ## Version
@@ -121,7 +121,7 @@ pig repo add pgsql -u          # Add repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install pg_orca;          # Install for current active PG version
+pig install pg_orca
 ```
 
 ```bash {tab="pig" value="pig"}
@@ -142,7 +142,7 @@ apt install -y postgresql-18-pg-orca   # PG 18
 
 **Preload**:
 
-```bash
+```ini
 shared_preload_libraries = 'pg_orca';
 ```
 

@@ -54,9 +54,9 @@ weight: 2530
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | el8.x86_64 | N/A PGDG - 0 | AVAIL PGDG 6.1 1 | AVAIL PGDG 6.1 3 | AVAIL PGDG 6.1 9 | AVAIL PGDG 6.1 11 |
 | el8.aarch64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
-| el9.x86_64 | N/A PGDG - 0 | MISS PGDG - 0 | MISS PGDG - 0 | MISS PGDG - 0 | MISS PGDG - 0 |
+| el9.x86_64 | N/A PGDG - 0 | AVAIL PIGSTY 6.1 1 | AVAIL PIGSTY 6.1 1 | AVAIL PIGSTY 6.1 1 | AVAIL PIGSTY 6.1 1 |
 | el9.aarch64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
-| el10.x86_64 | N/A PGDG - 0 | MISS PGDG - 0 | MISS PGDG - 0 | MISS PGDG - 0 | MISS PGDG - 0 |
+| el10.x86_64 | N/A PGDG - 0 | AVAIL PIGSTY 6.1 1 | AVAIL PIGSTY 6.1 1 | AVAIL PIGSTY 6.1 1 | AVAIL PIGSTY 6.1 1 |
 | el10.aarch64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
 | d12.x86_64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
 | d12.aarch64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
@@ -69,9 +69,13 @@ weight: 2530
 | u26.x86_64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
 | u26.aarch64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
 @ el8.x86_64 18 pg_strom_18 pg_strom_18-6.1-2PGDG.rhel8.10.x86_64.rpm pgdg 6.1 725.8KiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-8-x86_64/pg_strom_18-6.1-2PGDG.rhel8.10.x86_64.rpm
+@ el9.x86_64 18 pg_strom_18 pg_strom_18-6.1-1PGSTY.el9.x86_64.rpm pigsty 6.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_strom_18-6.1-1PGSTY.el9.x86_64.rpm
+@ el10.x86_64 18 pg_strom_18 pg_strom_18-6.1-1PGSTY.el10.x86_64.rpm pigsty 6.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_strom_18-6.1-1PGSTY.el10.x86_64.rpm
 @ el8.x86_64 17 pg_strom_17 pg_strom_17-6.1-2PGDG.rhel8.10.x86_64.rpm pgdg 6.1 725.4KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-8-x86_64/pg_strom_17-6.1-2PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 17 pg_strom_17 pg_strom_17-6.0-1PGDG.rhel8.x86_64.rpm pgdg 6.0 565.1KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-8-x86_64/pg_strom_17-6.0-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 17 pg_strom_17 pg_strom_17-5.2.2-1PGDG.rhel8.x86_64.rpm pgdg 5.2.2 472.4KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-8-x86_64/pg_strom_17-5.2.2-1PGDG.rhel8.x86_64.rpm
+@ el9.x86_64 17 pg_strom_17 pg_strom_17-6.1-1PGSTY.el9.x86_64.rpm pigsty 6.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_strom_17-6.1-1PGSTY.el9.x86_64.rpm
+@ el10.x86_64 17 pg_strom_17 pg_strom_17-6.1-1PGSTY.el10.x86_64.rpm pigsty 6.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_strom_17-6.1-1PGSTY.el10.x86_64.rpm
 @ el8.x86_64 16 pg_strom_16 pg_strom_16-6.1-2PGDG.rhel8.10.x86_64.rpm pgdg 6.1 725.7KiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/pg_strom_16-6.1-2PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 16 pg_strom_16 pg_strom_16-6.0-1PGDG.rhel8.x86_64.rpm pgdg 6.0 565.4KiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/pg_strom_16-6.0-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 16 pg_strom_16 pg_strom_16-5.2.2-1PGDG.rhel8.x86_64.rpm pgdg 5.2.2 472.8KiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/pg_strom_16-5.2.2-1PGDG.rhel8.x86_64.rpm
@@ -81,6 +85,8 @@ weight: 2530
 @ el8.x86_64 16 pg_strom_16 pg_strom_16-5.0.3-1PGDG.rhel8.x86_64.rpm pgdg 5.0.3 19.2MiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/pg_strom_16-5.0.3-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 16 pg_strom_16 pg_strom_16-5.0.2-1PGDG.rhel8.x86_64.rpm pgdg 5.0.2 19.2MiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/pg_strom_16-5.0.2-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 16 pg_strom_16 pg_strom_16-5.0-1PGDG.rhel8.x86_64.rpm pgdg 5.0 19.2MiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/pg_strom_16-5.0-1PGDG.rhel8.x86_64.rpm
+@ el9.x86_64 16 pg_strom_16 pg_strom_16-6.1-1PGSTY.el9.x86_64.rpm pigsty 6.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_strom_16-6.1-1PGSTY.el9.x86_64.rpm
+@ el10.x86_64 16 pg_strom_16 pg_strom_16-6.1-1PGSTY.el10.x86_64.rpm pigsty 6.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_strom_16-6.1-1PGSTY.el10.x86_64.rpm
 @ el8.x86_64 15 pg_strom_15 pg_strom_15-6.1-2PGDG.rhel8.10.x86_64.rpm pgdg 6.1 730.8KiB https://download.postgresql.org/pub/repos/yum/non-free/15/redhat/rhel-8-x86_64/pg_strom_15-6.1-2PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 15 pg_strom_15 pg_strom_15-6.0-1PGDG.rhel8.x86_64.rpm pgdg 6.0 569.4KiB https://download.postgresql.org/pub/repos/yum/non-free/15/redhat/rhel-8-x86_64/pg_strom_15-6.0-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 15 pg_strom_15 pg_strom_15-5.2.2-1PGDG.rhel8.x86_64.rpm pgdg 5.2.2 475.6KiB https://download.postgresql.org/pub/repos/yum/non-free/15/redhat/rhel-8-x86_64/pg_strom_15-5.2.2-1PGDG.rhel8.x86_64.rpm
@@ -92,7 +98,17 @@ weight: 2530
 @ el8.x86_64 15 pg_strom_15 pg_strom_15-5.0-1PGDG.rhel8.x86_64.rpm pgdg 5.0 19.2MiB https://download.postgresql.org/pub/repos/yum/non-free/15/redhat/rhel-8-x86_64/pg_strom_15-5.0-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 15 pg_strom_15 pg_strom_15-3.5-1.rhel8.x86_64.rpm pgdg 3.5 28.6MiB https://download.postgresql.org/pub/repos/yum/non-free/15/redhat/rhel-8-x86_64/pg_strom_15-3.5-1.rhel8.x86_64.rpm
 @ el8.x86_64 15 pg_strom_15 pg_strom_15-3.4-1.rhel8.x86_64.rpm pgdg 3.4 28.4MiB https://download.postgresql.org/pub/repos/yum/non-free/15/redhat/rhel-8-x86_64/pg_strom_15-3.4-1.rhel8.x86_64.rpm
+@ el9.x86_64 15 pg_strom_15 pg_strom_15-6.1-1PGSTY.el9.x86_64.rpm pigsty 6.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_strom_15-6.1-1PGSTY.el9.x86_64.rpm
+@ el10.x86_64 15 pg_strom_15 pg_strom_15-6.1-1PGSTY.el10.x86_64.rpm pigsty 6.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_strom_15-6.1-1PGSTY.el10.x86_64.rpm
 {{< /pgext_matrix >}}
+
+## Build
+
+You can build the RPM packages for `pg_strom` using `pig build`:
+
+```bash
+pig build pkg pg_strom         # build RPM packages
+```
 
 
 ## Install
@@ -106,7 +122,7 @@ pig repo add pgdg -u          # Add PGDG repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install pg_strom;          # Install for current active PG version
+pig install pg_strom
 ```
 
 ```bash {tab="pig" value="pig"}
@@ -126,7 +142,7 @@ dnf install -y pg_strom_15       # PG 15
 
 **Preload**:
 
-```bash
+```ini
 shared_preload_libraries = 'pg_strom';
 ```
 

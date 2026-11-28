@@ -46,7 +46,7 @@ weight: 1520
 |:----:|:----:|:----:|:------:|:--------:|:----:|
 | [**EXT**](/ext/list#gis) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `1.2.5` | {{< pgvers "19,18,17,16,15" >}} | `pointcloud` | - |
 | [**RPM**](/ext/rpm#gis) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `1.2.5` | {{< pgvers "19,18,17,16,15" >}} | `pointcloud_$v` | - |
-| [**DEB**](/ext/deb#gis) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `1.2.5` | {{< pgvers "18,17,16,15" >}} | `postgresql-$v-pointcloud` | - |
+| [**DEB**](/ext/deb#gis) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `1.2.5` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-pointcloud` | - |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
@@ -58,20 +58,30 @@ weight: 1520
 | el9.aarch64 | AVAIL PIGSTY 1.2.5 1 | AVAIL PGDG 1.2.5 1 | AVAIL PGDG 1.2.5 1 | AVAIL PGDG 1.2.5 1 | AVAIL PGDG 1.2.5 1 |
 | el10.x86_64 | AVAIL PIGSTY 1.2.5 1 | AVAIL PGDG 1.2.5 1 | AVAIL PGDG 1.2.5 1 | AVAIL PGDG 1.2.5 1 | AVAIL PGDG 1.2.5 1 |
 | el10.aarch64 | AVAIL PIGSTY 1.2.5 1 | AVAIL PGDG 1.2.5 5 | AVAIL PGDG 1.2.5 5 | AVAIL PGDG 1.2.5 5 | AVAIL PGDG 1.2.5 5 |
-| d12.x86_64 | MISS PGDG - 0 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
-| d12.aarch64 | MISS PGDG - 0 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
-| d13.x86_64 | MISS PGDG - 0 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
-| d13.aarch64 | MISS PGDG - 0 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
-| u22.x86_64 | MISS PGDG - 0 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
-| u22.aarch64 | MISS PGDG - 0 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
-| u24.x86_64 | MISS PGDG - 0 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
-| u24.aarch64 | MISS PGDG - 0 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
-| u26.x86_64 | MISS PGDG - 0 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
-| u26.aarch64 | MISS PGDG - 0 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
+| d12.x86_64 | AVAIL PIGSTY 1.2.5 1 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
+| d12.aarch64 | AVAIL PIGSTY 1.2.5 1 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
+| d13.x86_64 | AVAIL PIGSTY 1.2.5 1 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
+| d13.aarch64 | AVAIL PIGSTY 1.2.5 1 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
+| u22.x86_64 | AVAIL PIGSTY 1.2.5 1 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
+| u22.aarch64 | AVAIL PIGSTY 1.2.5 1 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
+| u24.x86_64 | AVAIL PIGSTY 1.2.5 1 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
+| u24.aarch64 | AVAIL PIGSTY 1.2.5 1 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
+| u26.x86_64 | AVAIL PIGSTY 1.2.5 1 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
+| u26.aarch64 | AVAIL PIGSTY 1.2.5 1 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 | AVAIL PGDG 1.2.5 3 |
 @ el9.x86_64 19 pointcloud_19 pointcloud_19-1.2.5-1PGSTY.el9.x86_64.rpm pigsty 1.2.5 112.8KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pointcloud_19-1.2.5-1PGSTY.el9.x86_64.rpm
 @ el9.aarch64 19 pointcloud_19 pointcloud_19-1.2.5-1PGSTY.el9.aarch64.rpm pigsty 1.2.5 111.9KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pointcloud_19-1.2.5-1PGSTY.el9.aarch64.rpm
 @ el10.x86_64 19 pointcloud_19 pointcloud_19-1.2.5-1PGSTY.el10.x86_64.rpm pigsty 1.2.5 113.1KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pointcloud_19-1.2.5-1PGSTY.el10.x86_64.rpm
 @ el10.aarch64 19 pointcloud_19 pointcloud_19-1.2.5-1PGSTY.el10.aarch64.rpm pigsty 1.2.5 112.7KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pointcloud_19-1.2.5-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 19 postgresql-19-pointcloud postgresql-19-pointcloud_1.2.5-1PGSTY~bookworm_amd64.deb pigsty 1.2.5 97.8KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pgpointcloud/postgresql-19-pointcloud_1.2.5-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 19 postgresql-19-pointcloud postgresql-19-pointcloud_1.2.5-1PGSTY~bookworm_arm64.deb pigsty 1.2.5 95.0KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pgpointcloud/postgresql-19-pointcloud_1.2.5-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 19 postgresql-19-pointcloud postgresql-19-pointcloud_1.2.5-1PGSTY~trixie_amd64.deb pigsty 1.2.5 98.3KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pgpointcloud/postgresql-19-pointcloud_1.2.5-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 19 postgresql-19-pointcloud postgresql-19-pointcloud_1.2.5-1PGSTY~trixie_arm64.deb pigsty 1.2.5 95.1KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pgpointcloud/postgresql-19-pointcloud_1.2.5-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 19 postgresql-19-pointcloud postgresql-19-pointcloud_1.2.5-1PGSTY~jammy_amd64.deb pigsty 1.2.5 105.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pgpointcloud/postgresql-19-pointcloud_1.2.5-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 19 postgresql-19-pointcloud postgresql-19-pointcloud_1.2.5-1PGSTY~jammy_arm64.deb pigsty 1.2.5 104.7KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pgpointcloud/postgresql-19-pointcloud_1.2.5-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 19 postgresql-19-pointcloud postgresql-19-pointcloud_1.2.5-1PGSTY~noble_amd64.deb pigsty 1.2.5 102.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pgpointcloud/postgresql-19-pointcloud_1.2.5-1PGSTY~noble_amd64.deb
+@ u24.aarch64 19 postgresql-19-pointcloud postgresql-19-pointcloud_1.2.5-1PGSTY~noble_arm64.deb pigsty 1.2.5 102.9KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pgpointcloud/postgresql-19-pointcloud_1.2.5-1PGSTY~noble_arm64.deb
+@ u26.x86_64 19 postgresql-19-pointcloud postgresql-19-pointcloud_1.2.5-1PGSTY~resolute_amd64.deb pigsty 1.2.5 101.4KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pgpointcloud/postgresql-19-pointcloud_1.2.5-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 19 postgresql-19-pointcloud postgresql-19-pointcloud_1.2.5-1PGSTY~resolute_arm64.deb pigsty 1.2.5 101.5KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pgpointcloud/postgresql-19-pointcloud_1.2.5-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 18 pointcloud_18 pointcloud_18-1.2.5-10PGDG.rhel8.10.x86_64.rpm pgdg 1.2.5 69.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/pointcloud_18-1.2.5-10PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 pointcloud_18 pointcloud_18-1.2.5-9PGDG.rhel8.10.x86_64.rpm pgdg 1.2.5 68.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/pointcloud_18-1.2.5-9PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 pointcloud_18 pointcloud_18-1.2.5-3PGDG.rhel8.x86_64.rpm pgdg 1.2.5 67.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/pointcloud_18-1.2.5-3PGDG.rhel8.x86_64.rpm
@@ -252,10 +262,10 @@ weight: 1520
 
 ## Build
 
-You can build the RPM packages for `pointcloud` using `pig build`:
+You can build the RPM / DEB packages for `pointcloud` using `pig build`:
 
 ```bash
-pig build pkg pointcloud         # build RPM packages
+pig build pkg pointcloud         # build RPM / DEB packages
 ```
 
 
@@ -270,7 +280,7 @@ pig repo add pgdg -u          # Add PGDG repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install pointcloud;          # Install for current active PG version
+pig install pointcloud
 ```
 
 ```bash {tab="pig" value="pig"}

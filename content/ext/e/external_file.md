@@ -169,7 +169,7 @@ pig repo add pgsql -u          # Add repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install external_file;          # Install for current active PG version
+pig install external_file
 ```
 
 ```bash {tab="pig" value="pig"}

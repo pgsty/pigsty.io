@@ -11,10 +11,10 @@ weight: 5170
     <div class="ext-card__title">dimitri/preprepare</div>
     <div class="ext-card__desc">https://github.com/dimitri/preprepare</div>
   </a>
-  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/preprepare-0.9.tar.gz">
+  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/preprepare-0.10.tar.gz">
     <div class="ext-card__kicker">Source</div>
-    <div class="ext-card__title">preprepare-0.9.tar.gz</div>
-    <div class="ext-card__desc">preprepare-0.9.tar.gz</div>
+    <div class="ext-card__title">preprepare-0.10.tar.gz</div>
+    <div class="ext-card__desc">preprepare-0.10.tar.gz</div>
   </a>
 </div>
 
@@ -25,7 +25,7 @@ weight: 5170
 
 | **Package** | **Version** | **Category** | **License** | **Language** |
 |:---------------------------------------------------:|:-------:|:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| [**`preprepare`**](/ext/e/pre_prepare) | `0.9` | <a class="ext-badge ext-badge--cate admin" href="/ext/cate/admin">ADMIN</a> | <a class="ext-badge ext-badge--license postgresql" href="/ext/license#postgresql">PostgreSQL</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
+| [**`preprepare`**](/ext/e/pre_prepare) | `0.10` | <a class="ext-badge ext-badge--cate admin" href="/ext/cate/admin">ADMIN</a> | <a class="ext-badge ext-badge--license postgresql" href="/ext/license#postgresql">PostgreSQL</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
 {.ext-table .wide .expand}
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
@@ -42,8 +42,8 @@ weight: 5170
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#admin) | <a class="ext-badge ext-badge--repo mixed" href="/ext/repo#mixed">MIXED</a> | `0.9` | {{< pgvers "19,18,17,16,15" >}} | `preprepare` | - |
-| [**RPM**](/ext/rpm#admin) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.9` | {{< pgvers "19,18,17,16,15" >}} | `preprepare_$v` | - |
+| [**EXT**](/ext/list#admin) | <a class="ext-badge ext-badge--repo mixed" href="/ext/repo#mixed">MIXED</a> | `0.10` | {{< pgvers "19,18,17,16,15" >}} | `preprepare` | - |
+| [**RPM**](/ext/rpm#admin) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.10` | {{< pgvers "19,18,17,16,15" >}} | `preprepare_$v` | - |
 | [**DEB**](/ext/deb#admin) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `0.9` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-preprepare` | - |
 {.ext-table .wide .expand}
 
@@ -52,146 +52,196 @@ weight: 5170
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 |
 | el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 |
-| el9.x86_64 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 |
-| el9.aarch64 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 |
-| el10.x86_64 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 |
-| el10.aarch64 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 | AVAIL PIGSTY 0.9 1 |
-| d12.x86_64 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 |
-| d12.aarch64 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 |
-| d13.x86_64 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 |
-| d13.aarch64 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 |
-| u22.x86_64 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 |
-| u22.aarch64 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 |
-| u24.x86_64 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 |
-| u24.aarch64 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 |
-| u26.x86_64 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 |
-| u26.aarch64 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 | AVAIL PGDG 0.9 2 |
-@ el9.x86_64 19 preprepare_19 preprepare_19-0.9-3PGSTY.el9.x86_64.rpm pigsty 0.9 22.3KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/preprepare_19-0.9-3PGSTY.el9.x86_64.rpm
-@ el9.aarch64 19 preprepare_19 preprepare_19-0.9-3PGSTY.el9.aarch64.rpm pigsty 0.9 22.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/preprepare_19-0.9-3PGSTY.el9.aarch64.rpm
-@ el10.x86_64 19 preprepare_19 preprepare_19-0.9-3PGSTY.el10.x86_64.rpm pigsty 0.9 22.1KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/preprepare_19-0.9-3PGSTY.el10.x86_64.rpm
-@ el10.aarch64 19 preprepare_19 preprepare_19-0.9-3PGSTY.el10.aarch64.rpm pigsty 0.9 22.2KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/preprepare_19-0.9-3PGSTY.el10.aarch64.rpm
+| el9.x86_64 | AVAIL PIGSTY 0.10 1 | AVAIL PIGSTY 0.10 1 | AVAIL PIGSTY 0.10 1 | AVAIL PIGSTY 0.10 1 | AVAIL PIGSTY 0.10 1 |
+| el9.aarch64 | AVAIL PIGSTY 0.10 1 | AVAIL PIGSTY 0.10 1 | AVAIL PIGSTY 0.10 1 | AVAIL PIGSTY 0.10 1 | AVAIL PIGSTY 0.10 1 |
+| el10.x86_64 | AVAIL PIGSTY 0.10 1 | AVAIL PIGSTY 0.10 1 | AVAIL PIGSTY 0.10 1 | AVAIL PIGSTY 0.10 1 | AVAIL PIGSTY 0.10 1 |
+| el10.aarch64 | AVAIL PIGSTY 0.10 1 | AVAIL PIGSTY 0.10 1 | AVAIL PIGSTY 0.10 1 | AVAIL PIGSTY 0.10 1 | AVAIL PIGSTY 0.10 1 |
+| d12.x86_64 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 |
+| d12.aarch64 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 |
+| d13.x86_64 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 |
+| d13.aarch64 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 |
+| u22.x86_64 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 |
+| u22.aarch64 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 |
+| u24.x86_64 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 |
+| u24.aarch64 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 |
+| u26.x86_64 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 |
+| u26.aarch64 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 | AVAIL PGDG 0.10 3 |
+@ el9.x86_64 19 preprepare_19 preprepare_19-0.10-1PGSTY.el9.x86_64.rpm pigsty 0.10 22.1KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/preprepare_19-0.10-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 19 preprepare_19 preprepare_19-0.10-1PGSTY.el9.aarch64.rpm pigsty 0.10 22.1KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/preprepare_19-0.10-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 19 preprepare_19 preprepare_19-0.10-1PGSTY.el10.x86_64.rpm pigsty 0.10 22.2KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/preprepare_19-0.10-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 19 preprepare_19 preprepare_19-0.10-1PGSTY.el10.aarch64.rpm pigsty 0.10 22.3KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/preprepare_19-0.10-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 19 postgresql-19-preprepare postgresql-19-preprepare_0.10-1.pgdg12+1_amd64.deb pgdg 0.10 16.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.10-1.pgdg12+1_amd64.deb
 @ d12.x86_64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg12+2_amd64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg12+2_amd64.deb
 @ d12.x86_64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg12+1_amd64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg12+1_amd64.deb
+@ d12.aarch64 19 postgresql-19-preprepare postgresql-19-preprepare_0.10-1.pgdg12+1_arm64.deb pgdg 0.10 16.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.10-1.pgdg12+1_arm64.deb
 @ d12.aarch64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg12+2_arm64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg12+2_arm64.deb
 @ d12.aarch64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg12+1_arm64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg12+1_arm64.deb
+@ d13.x86_64 19 postgresql-19-preprepare postgresql-19-preprepare_0.10-1.pgdg13+1_amd64.deb pgdg 0.10 16.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.10-1.pgdg13+1_amd64.deb
 @ d13.x86_64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg13+2_amd64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg13+2_amd64.deb
 @ d13.x86_64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg13+1_amd64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg13+1_amd64.deb
+@ d13.aarch64 19 postgresql-19-preprepare postgresql-19-preprepare_0.10-1.pgdg13+1_arm64.deb pgdg 0.10 16.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.10-1.pgdg13+1_arm64.deb
 @ d13.aarch64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg13+2_arm64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg13+2_arm64.deb
 @ d13.aarch64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg13+1_arm64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg13+1_arm64.deb
+@ u22.x86_64 19 postgresql-19-preprepare postgresql-19-preprepare_0.10-1.pgdg22.04+1_amd64.deb pgdg 0.10 17.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.10-1.pgdg22.04+1_amd64.deb
 @ u22.x86_64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg22.04+2_amd64.deb pgdg 0.9 17.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg22.04+2_amd64.deb
 @ u22.x86_64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg22.04+1_amd64.deb pgdg 0.9 17.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg22.04+1_amd64.deb
+@ u22.aarch64 19 postgresql-19-preprepare postgresql-19-preprepare_0.10-1.pgdg22.04+1_arm64.deb pgdg 0.10 17.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.10-1.pgdg22.04+1_arm64.deb
 @ u22.aarch64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg22.04+2_arm64.deb pgdg 0.9 17.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg22.04+2_arm64.deb
 @ u22.aarch64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg22.04+1_arm64.deb pgdg 0.9 17.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg22.04+1_arm64.deb
+@ u24.x86_64 19 postgresql-19-preprepare postgresql-19-preprepare_0.10-1.pgdg24.04+1_amd64.deb pgdg 0.10 16.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.10-1.pgdg24.04+1_amd64.deb
 @ u24.x86_64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg24.04+2_amd64.deb pgdg 0.9 16.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg24.04+2_amd64.deb
 @ u24.x86_64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg24.04+1_amd64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg24.04+1_amd64.deb
+@ u24.aarch64 19 postgresql-19-preprepare postgresql-19-preprepare_0.10-1.pgdg24.04+1_arm64.deb pgdg 0.10 16.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.10-1.pgdg24.04+1_arm64.deb
 @ u24.aarch64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg24.04+2_arm64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg24.04+2_arm64.deb
 @ u24.aarch64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg24.04+1_arm64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg24.04+1_arm64.deb
+@ u26.x86_64 19 postgresql-19-preprepare postgresql-19-preprepare_0.10-1.pgdg26.04+1_amd64.deb pgdg 0.10 16.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.10-1.pgdg26.04+1_amd64.deb
 @ u26.x86_64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg26.04+2_amd64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg26.04+2_amd64.deb
 @ u26.x86_64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg26.04+1_amd64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg26.04+1_amd64.deb
+@ u26.aarch64 19 postgresql-19-preprepare postgresql-19-preprepare_0.10-1.pgdg26.04+1_arm64.deb pgdg 0.10 16.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.10-1.pgdg26.04+1_arm64.deb
 @ u26.aarch64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg26.04+2_arm64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg26.04+2_arm64.deb
 @ u26.aarch64 19 postgresql-19-preprepare postgresql-19-preprepare_0.9-10.pgdg26.04+1_arm64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-19-preprepare_0.9-10.pgdg26.04+1_arm64.deb
 @ el8.x86_64 18 preprepare_18 preprepare_18-0.9-3PGSTY.el8.x86_64.rpm pigsty 0.9 21.8KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/preprepare_18-0.9-3PGSTY.el8.x86_64.rpm
 @ el8.aarch64 18 preprepare_18 preprepare_18-0.9-3PGSTY.el8.aarch64.rpm pigsty 0.9 22.1KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/preprepare_18-0.9-3PGSTY.el8.aarch64.rpm
-@ el9.x86_64 18 preprepare_18 preprepare_18-0.9-3PGSTY.el9.x86_64.rpm pigsty 0.9 22.3KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/preprepare_18-0.9-3PGSTY.el9.x86_64.rpm
-@ el9.aarch64 18 preprepare_18 preprepare_18-0.9-3PGSTY.el9.aarch64.rpm pigsty 0.9 22.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/preprepare_18-0.9-3PGSTY.el9.aarch64.rpm
-@ el10.x86_64 18 preprepare_18 preprepare_18-0.9-3PGSTY.el10.x86_64.rpm pigsty 0.9 22.1KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/preprepare_18-0.9-3PGSTY.el10.x86_64.rpm
-@ el10.aarch64 18 preprepare_18 preprepare_18-0.9-3PGSTY.el10.aarch64.rpm pigsty 0.9 22.1KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/preprepare_18-0.9-3PGSTY.el10.aarch64.rpm
+@ el9.x86_64 18 preprepare_18 preprepare_18-0.10-1PGSTY.el9.x86_64.rpm pigsty 0.10 22.1KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/preprepare_18-0.10-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 18 preprepare_18 preprepare_18-0.10-1PGSTY.el9.aarch64.rpm pigsty 0.10 22.0KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/preprepare_18-0.10-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 18 preprepare_18 preprepare_18-0.10-1PGSTY.el10.x86_64.rpm pigsty 0.10 22.2KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/preprepare_18-0.10-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 18 preprepare_18 preprepare_18-0.10-1PGSTY.el10.aarch64.rpm pigsty 0.10 22.3KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/preprepare_18-0.10-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 18 postgresql-18-preprepare postgresql-18-preprepare_0.10-1.pgdg12+1_amd64.deb pgdg 0.10 16.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.10-1.pgdg12+1_amd64.deb
 @ d12.x86_64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg12+2_amd64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg12+2_amd64.deb
 @ d12.x86_64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg12+1_amd64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg12+1_amd64.deb
+@ d12.aarch64 18 postgresql-18-preprepare postgresql-18-preprepare_0.10-1.pgdg12+1_arm64.deb pgdg 0.10 16.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.10-1.pgdg12+1_arm64.deb
 @ d12.aarch64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg12+2_arm64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg12+2_arm64.deb
 @ d12.aarch64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg12+1_arm64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg12+1_arm64.deb
+@ d13.x86_64 18 postgresql-18-preprepare postgresql-18-preprepare_0.10-1.pgdg13+1_amd64.deb pgdg 0.10 16.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.10-1.pgdg13+1_amd64.deb
 @ d13.x86_64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg13+2_amd64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg13+2_amd64.deb
 @ d13.x86_64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg13+1_amd64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg13+1_amd64.deb
+@ d13.aarch64 18 postgresql-18-preprepare postgresql-18-preprepare_0.10-1.pgdg13+1_arm64.deb pgdg 0.10 16.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.10-1.pgdg13+1_arm64.deb
 @ d13.aarch64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg13+2_arm64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg13+2_arm64.deb
 @ d13.aarch64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg13+1_arm64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg13+1_arm64.deb
+@ u22.x86_64 18 postgresql-18-preprepare postgresql-18-preprepare_0.10-1.pgdg22.04+1_amd64.deb pgdg 0.10 17.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.10-1.pgdg22.04+1_amd64.deb
 @ u22.x86_64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg22.04+2_amd64.deb pgdg 0.9 17.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg22.04+2_amd64.deb
 @ u22.x86_64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg22.04+1_amd64.deb pgdg 0.9 17.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg22.04+1_amd64.deb
+@ u22.aarch64 18 postgresql-18-preprepare postgresql-18-preprepare_0.10-1.pgdg22.04+1_arm64.deb pgdg 0.10 17.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.10-1.pgdg22.04+1_arm64.deb
 @ u22.aarch64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg22.04+2_arm64.deb pgdg 0.9 17.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg22.04+2_arm64.deb
 @ u22.aarch64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg22.04+1_arm64.deb pgdg 0.9 17.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg22.04+1_arm64.deb
+@ u24.x86_64 18 postgresql-18-preprepare postgresql-18-preprepare_0.10-1.pgdg24.04+1_amd64.deb pgdg 0.10 16.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.10-1.pgdg24.04+1_amd64.deb
 @ u24.x86_64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg24.04+2_amd64.deb pgdg 0.9 16.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg24.04+2_amd64.deb
 @ u24.x86_64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg24.04+1_amd64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg24.04+1_amd64.deb
+@ u24.aarch64 18 postgresql-18-preprepare postgresql-18-preprepare_0.10-1.pgdg24.04+1_arm64.deb pgdg 0.10 16.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.10-1.pgdg24.04+1_arm64.deb
 @ u24.aarch64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg24.04+2_arm64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg24.04+2_arm64.deb
 @ u24.aarch64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg24.04+1_arm64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg24.04+1_arm64.deb
+@ u26.x86_64 18 postgresql-18-preprepare postgresql-18-preprepare_0.10-1.pgdg26.04+1_amd64.deb pgdg 0.10 16.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.10-1.pgdg26.04+1_amd64.deb
 @ u26.x86_64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg26.04+2_amd64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg26.04+2_amd64.deb
 @ u26.x86_64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg26.04+1_amd64.deb pgdg 0.9 16.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg26.04+1_amd64.deb
+@ u26.aarch64 18 postgresql-18-preprepare postgresql-18-preprepare_0.10-1.pgdg26.04+1_arm64.deb pgdg 0.10 16.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.10-1.pgdg26.04+1_arm64.deb
 @ u26.aarch64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg26.04+2_arm64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg26.04+2_arm64.deb
 @ u26.aarch64 18 postgresql-18-preprepare postgresql-18-preprepare_0.9-10.pgdg26.04+1_arm64.deb pgdg 0.9 16.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-18-preprepare_0.9-10.pgdg26.04+1_arm64.deb
 @ el8.x86_64 17 preprepare_17 preprepare_17-0.9-3PGSTY.el8.x86_64.rpm pigsty 0.9 21.8KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/preprepare_17-0.9-3PGSTY.el8.x86_64.rpm
 @ el8.aarch64 17 preprepare_17 preprepare_17-0.9-3PGSTY.el8.aarch64.rpm pigsty 0.9 22.1KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/preprepare_17-0.9-3PGSTY.el8.aarch64.rpm
-@ el9.x86_64 17 preprepare_17 preprepare_17-0.9-3PGSTY.el9.x86_64.rpm pigsty 0.9 22.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/preprepare_17-0.9-3PGSTY.el9.x86_64.rpm
-@ el9.aarch64 17 preprepare_17 preprepare_17-0.9-3PGSTY.el9.aarch64.rpm pigsty 0.9 22.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/preprepare_17-0.9-3PGSTY.el9.aarch64.rpm
-@ el10.x86_64 17 preprepare_17 preprepare_17-0.9-3PGSTY.el10.x86_64.rpm pigsty 0.9 22.1KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/preprepare_17-0.9-3PGSTY.el10.x86_64.rpm
-@ el10.aarch64 17 preprepare_17 preprepare_17-0.9-3PGSTY.el10.aarch64.rpm pigsty 0.9 22.1KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/preprepare_17-0.9-3PGSTY.el10.aarch64.rpm
+@ el9.x86_64 17 preprepare_17 preprepare_17-0.10-1PGSTY.el9.x86_64.rpm pigsty 0.10 22.1KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/preprepare_17-0.10-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 17 preprepare_17 preprepare_17-0.10-1PGSTY.el9.aarch64.rpm pigsty 0.10 22.1KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/preprepare_17-0.10-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 17 preprepare_17 preprepare_17-0.10-1PGSTY.el10.x86_64.rpm pigsty 0.10 22.2KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/preprepare_17-0.10-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 17 preprepare_17 preprepare_17-0.10-1PGSTY.el10.aarch64.rpm pigsty 0.10 22.3KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/preprepare_17-0.10-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 17 postgresql-17-preprepare postgresql-17-preprepare_0.10-1.pgdg12+1_amd64.deb pgdg 0.10 16.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.10-1.pgdg12+1_amd64.deb
 @ d12.x86_64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg12+2_amd64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg12+2_amd64.deb
 @ d12.x86_64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg12+1_amd64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg12+1_amd64.deb
+@ d12.aarch64 17 postgresql-17-preprepare postgresql-17-preprepare_0.10-1.pgdg12+1_arm64.deb pgdg 0.10 16.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.10-1.pgdg12+1_arm64.deb
 @ d12.aarch64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg12+2_arm64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg12+2_arm64.deb
 @ d12.aarch64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg12+1_arm64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg12+1_arm64.deb
+@ d13.x86_64 17 postgresql-17-preprepare postgresql-17-preprepare_0.10-1.pgdg13+1_amd64.deb pgdg 0.10 16.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.10-1.pgdg13+1_amd64.deb
 @ d13.x86_64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg13+2_amd64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg13+2_amd64.deb
 @ d13.x86_64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg13+1_amd64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg13+1_amd64.deb
+@ d13.aarch64 17 postgresql-17-preprepare postgresql-17-preprepare_0.10-1.pgdg13+1_arm64.deb pgdg 0.10 16.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.10-1.pgdg13+1_arm64.deb
 @ d13.aarch64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg13+2_arm64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg13+2_arm64.deb
 @ d13.aarch64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg13+1_arm64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg13+1_arm64.deb
+@ u22.x86_64 17 postgresql-17-preprepare postgresql-17-preprepare_0.10-1.pgdg22.04+1_amd64.deb pgdg 0.10 17.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.10-1.pgdg22.04+1_amd64.deb
 @ u22.x86_64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg22.04+2_amd64.deb pgdg 0.9 18.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg22.04+2_amd64.deb
 @ u22.x86_64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg22.04+1_amd64.deb pgdg 0.9 18.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg22.04+1_amd64.deb
+@ u22.aarch64 17 postgresql-17-preprepare postgresql-17-preprepare_0.10-1.pgdg22.04+1_arm64.deb pgdg 0.10 17.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.10-1.pgdg22.04+1_arm64.deb
 @ u22.aarch64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg22.04+2_arm64.deb pgdg 0.9 18.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg22.04+2_arm64.deb
 @ u22.aarch64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg22.04+1_arm64.deb pgdg 0.9 18.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg22.04+1_arm64.deb
+@ u24.x86_64 17 postgresql-17-preprepare postgresql-17-preprepare_0.10-1.pgdg24.04+1_amd64.deb pgdg 0.10 16.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.10-1.pgdg24.04+1_amd64.deb
 @ u24.x86_64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg24.04+2_amd64.deb pgdg 0.9 16.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg24.04+2_amd64.deb
 @ u24.x86_64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg24.04+1_amd64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg24.04+1_amd64.deb
+@ u24.aarch64 17 postgresql-17-preprepare postgresql-17-preprepare_0.10-1.pgdg24.04+1_arm64.deb pgdg 0.10 16.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.10-1.pgdg24.04+1_arm64.deb
 @ u24.aarch64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg24.04+2_arm64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg24.04+2_arm64.deb
 @ u24.aarch64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg24.04+1_arm64.deb pgdg 0.9 16.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg24.04+1_arm64.deb
+@ u26.x86_64 17 postgresql-17-preprepare postgresql-17-preprepare_0.10-1.pgdg26.04+1_amd64.deb pgdg 0.10 15.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.10-1.pgdg26.04+1_amd64.deb
 @ u26.x86_64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg26.04+2_amd64.deb pgdg 0.9 16.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg26.04+2_amd64.deb
 @ u26.x86_64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg26.04+1_amd64.deb pgdg 0.9 16.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg26.04+1_amd64.deb
+@ u26.aarch64 17 postgresql-17-preprepare postgresql-17-preprepare_0.10-1.pgdg26.04+1_arm64.deb pgdg 0.10 16.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.10-1.pgdg26.04+1_arm64.deb
 @ u26.aarch64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg26.04+2_arm64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg26.04+2_arm64.deb
 @ u26.aarch64 17 postgresql-17-preprepare postgresql-17-preprepare_0.9-10.pgdg26.04+1_arm64.deb pgdg 0.9 16.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-17-preprepare_0.9-10.pgdg26.04+1_arm64.deb
 @ el8.x86_64 16 preprepare_16 preprepare_16-0.9-3PGSTY.el8.x86_64.rpm pigsty 0.9 21.8KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/preprepare_16-0.9-3PGSTY.el8.x86_64.rpm
 @ el8.aarch64 16 preprepare_16 preprepare_16-0.9-3PGSTY.el8.aarch64.rpm pigsty 0.9 22.1KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/preprepare_16-0.9-3PGSTY.el8.aarch64.rpm
-@ el9.x86_64 16 preprepare_16 preprepare_16-0.9-3PGSTY.el9.x86_64.rpm pigsty 0.9 22.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/preprepare_16-0.9-3PGSTY.el9.x86_64.rpm
-@ el9.aarch64 16 preprepare_16 preprepare_16-0.9-3PGSTY.el9.aarch64.rpm pigsty 0.9 22.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/preprepare_16-0.9-3PGSTY.el9.aarch64.rpm
-@ el10.x86_64 16 preprepare_16 preprepare_16-0.9-3PGSTY.el10.x86_64.rpm pigsty 0.9 22.1KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/preprepare_16-0.9-3PGSTY.el10.x86_64.rpm
-@ el10.aarch64 16 preprepare_16 preprepare_16-0.9-3PGSTY.el10.aarch64.rpm pigsty 0.9 22.1KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/preprepare_16-0.9-3PGSTY.el10.aarch64.rpm
+@ el9.x86_64 16 preprepare_16 preprepare_16-0.10-1PGSTY.el9.x86_64.rpm pigsty 0.10 22.1KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/preprepare_16-0.10-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 16 preprepare_16 preprepare_16-0.10-1PGSTY.el9.aarch64.rpm pigsty 0.10 22.1KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/preprepare_16-0.10-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 16 preprepare_16 preprepare_16-0.10-1PGSTY.el10.x86_64.rpm pigsty 0.10 22.2KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/preprepare_16-0.10-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 16 preprepare_16 preprepare_16-0.10-1PGSTY.el10.aarch64.rpm pigsty 0.10 22.3KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/preprepare_16-0.10-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 16 postgresql-16-preprepare postgresql-16-preprepare_0.10-1.pgdg12+1_amd64.deb pgdg 0.10 16.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.10-1.pgdg12+1_amd64.deb
 @ d12.x86_64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg12+2_amd64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg12+2_amd64.deb
 @ d12.x86_64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg12+1_amd64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg12+1_amd64.deb
+@ d12.aarch64 16 postgresql-16-preprepare postgresql-16-preprepare_0.10-1.pgdg12+1_arm64.deb pgdg 0.10 16.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.10-1.pgdg12+1_arm64.deb
 @ d12.aarch64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg12+2_arm64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg12+2_arm64.deb
 @ d12.aarch64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg12+1_arm64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg12+1_arm64.deb
+@ d13.x86_64 16 postgresql-16-preprepare postgresql-16-preprepare_0.10-1.pgdg13+1_amd64.deb pgdg 0.10 16.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.10-1.pgdg13+1_amd64.deb
 @ d13.x86_64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg13+2_amd64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg13+2_amd64.deb
 @ d13.x86_64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg13+1_amd64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg13+1_amd64.deb
+@ d13.aarch64 16 postgresql-16-preprepare postgresql-16-preprepare_0.10-1.pgdg13+1_arm64.deb pgdg 0.10 16.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.10-1.pgdg13+1_arm64.deb
 @ d13.aarch64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg13+2_arm64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg13+2_arm64.deb
 @ d13.aarch64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg13+1_arm64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg13+1_arm64.deb
+@ u22.x86_64 16 postgresql-16-preprepare postgresql-16-preprepare_0.10-1.pgdg22.04+1_amd64.deb pgdg 0.10 17.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.10-1.pgdg22.04+1_amd64.deb
 @ u22.x86_64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg22.04+2_amd64.deb pgdg 0.9 18.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg22.04+2_amd64.deb
 @ u22.x86_64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg22.04+1_amd64.deb pgdg 0.9 18.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg22.04+1_amd64.deb
+@ u22.aarch64 16 postgresql-16-preprepare postgresql-16-preprepare_0.10-1.pgdg22.04+1_arm64.deb pgdg 0.10 17.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.10-1.pgdg22.04+1_arm64.deb
 @ u22.aarch64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg22.04+2_arm64.deb pgdg 0.9 18.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg22.04+2_arm64.deb
 @ u22.aarch64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg22.04+1_arm64.deb pgdg 0.9 18.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg22.04+1_arm64.deb
+@ u24.x86_64 16 postgresql-16-preprepare postgresql-16-preprepare_0.10-1.pgdg24.04+1_amd64.deb pgdg 0.10 16.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.10-1.pgdg24.04+1_amd64.deb
 @ u24.x86_64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg24.04+2_amd64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg24.04+2_amd64.deb
 @ u24.x86_64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg24.04+1_amd64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg24.04+1_amd64.deb
+@ u24.aarch64 16 postgresql-16-preprepare postgresql-16-preprepare_0.10-1.pgdg24.04+1_arm64.deb pgdg 0.10 16.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.10-1.pgdg24.04+1_arm64.deb
 @ u24.aarch64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg24.04+2_arm64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg24.04+2_arm64.deb
 @ u24.aarch64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg24.04+1_arm64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg24.04+1_arm64.deb
+@ u26.x86_64 16 postgresql-16-preprepare postgresql-16-preprepare_0.10-1.pgdg26.04+1_amd64.deb pgdg 0.10 15.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.10-1.pgdg26.04+1_amd64.deb
 @ u26.x86_64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg26.04+2_amd64.deb pgdg 0.9 16.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg26.04+2_amd64.deb
 @ u26.x86_64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg26.04+1_amd64.deb pgdg 0.9 16.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg26.04+1_amd64.deb
+@ u26.aarch64 16 postgresql-16-preprepare postgresql-16-preprepare_0.10-1.pgdg26.04+1_arm64.deb pgdg 0.10 16.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.10-1.pgdg26.04+1_arm64.deb
 @ u26.aarch64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg26.04+2_arm64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg26.04+2_arm64.deb
 @ u26.aarch64 16 postgresql-16-preprepare postgresql-16-preprepare_0.9-10.pgdg26.04+1_arm64.deb pgdg 0.9 16.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-16-preprepare_0.9-10.pgdg26.04+1_arm64.deb
 @ el8.x86_64 15 preprepare_15 preprepare_15-0.9-3PGSTY.el8.x86_64.rpm pigsty 0.9 21.8KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/preprepare_15-0.9-3PGSTY.el8.x86_64.rpm
 @ el8.aarch64 15 preprepare_15 preprepare_15-0.9-3PGSTY.el8.aarch64.rpm pigsty 0.9 22.1KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/preprepare_15-0.9-3PGSTY.el8.aarch64.rpm
-@ el9.x86_64 15 preprepare_15 preprepare_15-0.9-3PGSTY.el9.x86_64.rpm pigsty 0.9 22.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/preprepare_15-0.9-3PGSTY.el9.x86_64.rpm
-@ el9.aarch64 15 preprepare_15 preprepare_15-0.9-3PGSTY.el9.aarch64.rpm pigsty 0.9 22.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/preprepare_15-0.9-3PGSTY.el9.aarch64.rpm
-@ el10.x86_64 15 preprepare_15 preprepare_15-0.9-3PGSTY.el10.x86_64.rpm pigsty 0.9 22.1KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/preprepare_15-0.9-3PGSTY.el10.x86_64.rpm
-@ el10.aarch64 15 preprepare_15 preprepare_15-0.9-3PGSTY.el10.aarch64.rpm pigsty 0.9 22.1KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/preprepare_15-0.9-3PGSTY.el10.aarch64.rpm
+@ el9.x86_64 15 preprepare_15 preprepare_15-0.10-1PGSTY.el9.x86_64.rpm pigsty 0.10 22.1KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/preprepare_15-0.10-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 15 preprepare_15 preprepare_15-0.10-1PGSTY.el9.aarch64.rpm pigsty 0.10 22.0KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/preprepare_15-0.10-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 15 preprepare_15 preprepare_15-0.10-1PGSTY.el10.x86_64.rpm pigsty 0.10 22.2KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/preprepare_15-0.10-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 15 preprepare_15 preprepare_15-0.10-1PGSTY.el10.aarch64.rpm pigsty 0.10 22.3KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/preprepare_15-0.10-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 15 postgresql-15-preprepare postgresql-15-preprepare_0.10-1.pgdg12+1_amd64.deb pgdg 0.10 16.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.10-1.pgdg12+1_amd64.deb
 @ d12.x86_64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg12+2_amd64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg12+2_amd64.deb
 @ d12.x86_64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg12+1_amd64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg12+1_amd64.deb
+@ d12.aarch64 15 postgresql-15-preprepare postgresql-15-preprepare_0.10-1.pgdg12+1_arm64.deb pgdg 0.10 16.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.10-1.pgdg12+1_arm64.deb
 @ d12.aarch64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg12+2_arm64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg12+2_arm64.deb
 @ d12.aarch64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg12+1_arm64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg12+1_arm64.deb
+@ d13.x86_64 15 postgresql-15-preprepare postgresql-15-preprepare_0.10-1.pgdg13+1_amd64.deb pgdg 0.10 16.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.10-1.pgdg13+1_amd64.deb
 @ d13.x86_64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg13+2_amd64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg13+2_amd64.deb
 @ d13.x86_64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg13+1_amd64.deb pgdg 0.9 16.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg13+1_amd64.deb
+@ d13.aarch64 15 postgresql-15-preprepare postgresql-15-preprepare_0.10-1.pgdg13+1_arm64.deb pgdg 0.10 16.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.10-1.pgdg13+1_arm64.deb
 @ d13.aarch64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg13+2_arm64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg13+2_arm64.deb
 @ d13.aarch64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg13+1_arm64.deb pgdg 0.9 16.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg13+1_arm64.deb
+@ u22.x86_64 15 postgresql-15-preprepare postgresql-15-preprepare_0.10-1.pgdg22.04+1_amd64.deb pgdg 0.10 17.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.10-1.pgdg22.04+1_amd64.deb
 @ u22.x86_64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg22.04+2_amd64.deb pgdg 0.9 18.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg22.04+2_amd64.deb
 @ u22.x86_64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg22.04+1_amd64.deb pgdg 0.9 18.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg22.04+1_amd64.deb
+@ u22.aarch64 15 postgresql-15-preprepare postgresql-15-preprepare_0.10-1.pgdg22.04+1_arm64.deb pgdg 0.10 17.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.10-1.pgdg22.04+1_arm64.deb
 @ u22.aarch64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg22.04+2_arm64.deb pgdg 0.9 18.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg22.04+2_arm64.deb
 @ u22.aarch64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg22.04+1_arm64.deb pgdg 0.9 18.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg22.04+1_arm64.deb
+@ u24.x86_64 15 postgresql-15-preprepare postgresql-15-preprepare_0.10-1.pgdg24.04+1_amd64.deb pgdg 0.10 16.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.10-1.pgdg24.04+1_amd64.deb
 @ u24.x86_64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg24.04+2_amd64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg24.04+2_amd64.deb
 @ u24.x86_64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg24.04+1_amd64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg24.04+1_amd64.deb
+@ u24.aarch64 15 postgresql-15-preprepare postgresql-15-preprepare_0.10-1.pgdg24.04+1_arm64.deb pgdg 0.10 16.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.10-1.pgdg24.04+1_arm64.deb
 @ u24.aarch64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg24.04+2_arm64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg24.04+2_arm64.deb
 @ u24.aarch64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg24.04+1_arm64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg24.04+1_arm64.deb
+@ u26.x86_64 15 postgresql-15-preprepare postgresql-15-preprepare_0.10-1.pgdg26.04+1_amd64.deb pgdg 0.10 15.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.10-1.pgdg26.04+1_amd64.deb
 @ u26.x86_64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg26.04+2_amd64.deb pgdg 0.9 16.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg26.04+2_amd64.deb
 @ u26.x86_64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg26.04+1_amd64.deb pgdg 0.9 16.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg26.04+1_amd64.deb
+@ u26.aarch64 15 postgresql-15-preprepare postgresql-15-preprepare_0.10-1.pgdg26.04+1_arm64.deb pgdg 0.10 16.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.10-1.pgdg26.04+1_arm64.deb
 @ u26.aarch64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg26.04+2_arm64.deb pgdg 0.9 16.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg26.04+2_arm64.deb
 @ u26.aarch64 15 postgresql-15-preprepare postgresql-15-preprepare_0.9-10.pgdg26.04+1_arm64.deb pgdg 0.9 16.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/preprepare/postgresql-15-preprepare_0.9-10.pgdg26.04+1_arm64.deb
 {{< /pgext_matrix >}}
@@ -216,7 +266,7 @@ pig repo add pgsql -u          # Add repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install preprepare;          # Install for current active PG version
+pig install preprepare
 ```
 
 ```bash {tab="pig" value="pig"}
@@ -250,34 +300,31 @@ apt install -y postgresql-15-preprepare   # PG 15
 CREATE EXTENSION pre_prepare;
 ```
 
-
-
-
 ## Usage
 
-> [pre_prepare: Pre Prepare your Statement server side](https://github.com/dimitri/preprepare)
+Sources:
 
-pre_prepare automatically prepares SQL statements at connection time so clients can directly use `EXECUTE` without calling `PREPARE` first.
+- [README](https://github.com/dimitri/preprepare/blob/v0.10/README.asciidoc)
+- [Control](https://github.com/dimitri/preprepare/blob/v0.10/pre_prepare.control)
+- [SQL](https://github.com/dimitri/preprepare/blob/v0.10/pre_prepare.sql)
+- [C source](https://github.com/dimitri/preprepare/blob/v0.10/pre_prepare.c)
+- [Makefile](https://github.com/dimitri/preprepare/blob/v0.10/Makefile)
+- [v0.10 release](https://github.com/dimitri/preprepare/releases/tag/v0.10)
+
+`pre_prepare` prepares server-side SQL statements so clients can reuse them with `EXECUTE`. Upstream release 0.10 retains SQL extension version 0.4 and removes support for PostgreSQL older than 9.2. Prepared statements belong to each backend session.
 
 ### Setup
 
-Configure in `postgresql.conf`:
-
-```ini
-preprepare.relation = 'preprepare.statements'
-preprepare.at_init = on    -- auto-prepare on connection (requires local_preload_libraries)
-```
-
-Create a table to store statements:
+Create the extension as a superuser. Ordinary explicit calls need no preload or restart. Create the statement table and grant each intended caller permission to read it; its rows contain complete `PREPARE` statements.
 
 ```sql
+CREATE EXTENSION pre_prepare;
+CREATE SCHEMA preprepare;
 CREATE TABLE preprepare.statements (name text PRIMARY KEY, statement text);
-```
-
-Insert statements (include the full `PREPARE` syntax):
-
-```sql
 INSERT INTO preprepare.statements VALUES ('test', 'prepare test as select 1');
+SET preprepare.relation = 'preprepare.statements';
+SELECT prepare_all();
+EXECUTE test;
 ```
 
 ### Functions
@@ -310,3 +357,9 @@ foo = port=5432 connect_query='SELECT prepare_all();'
 ```
 
 Avoid using `DISCARD ALL` as your `reset_query` (it would deallocate the prepared statements).
+
+### Optional Connection Initialization
+
+To prepare statements when a backend connects, configure `local_preload_libraries` with `pre_prepare`, set `preprepare.relation`, and enable `preprepare.at_init`. Preserve existing library entries. Reload configuration; the behavior applies to new sessions. This is optional and is not a requirement for explicit `prepare_all` calls.
+
+An invalid stored statement during initialization can cause a FATAL connection error. Disable `preprepare.at_init` and reload before retrying. Limit writes to the statement table to trusted maintainers: preparation runs with the connecting role, and SQL is taken directly from that table. `discard` preserves prepared statements but still resets other session state; verify pooler behavior before using it as a reset command.

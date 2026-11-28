@@ -89,7 +89,7 @@ pig repo add pgdg -u          # Add PGDG repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install informix_fdw;          # Install for current active PG version
+pig install informix_fdw
 ```
 
 ```bash {tab="pig" value="pig"}

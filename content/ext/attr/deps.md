@@ -58,7 +58,7 @@ The following **136** extensions require other extensions to be installed first:
 | [`pg_lake_table`](/ext/e/pg_lake_table) | [`btree_gist`](/ext/e/btree_gist) [`pg_lake_engine`](/ext/e/pg_lake_engine) [`pg_lake_iceberg`](/ext/e/pg_lake_iceberg) | Data lake tables and Iceberg tables |
 | [`pg_lake_copy`](/ext/e/pg_lake_copy) | [`pg_lake_engine`](/ext/e/pg_lake_engine) [`pg_lake_iceberg`](/ext/e/pg_lake_iceberg) [`pg_lake_table`](/ext/e/pg_lake_table) | Copy to/from data lake files |
 | [`pgmb`](/ext/e/pgmb) | [`pg_cron`](/ext/e/pg_cron) [`http`](/ext/e/http) | A simple PostgreSQL Message Broker system |
-| [`fsm_core`](/ext/e/fsm_core) | [`ltree`](/ext/e/ltree) [`pgmq`](/ext/e/pgmq) | Finite state machine toolkit for PostgreSQL |
+| [`fsm_core`](/ext/e/fsm_core) | [`ltree`](/ext/e/ltree) [`pgmq`](/ext/e/pgmq) [`pg_cron`](/ext/e/pg_cron) | Finite state machine toolkit for PostgreSQL |
 | [`pg_statecharts`](/ext/e/pg_statecharts) | [`ltree`](/ext/e/ltree) | Hierarchical state machines and transactional event handling |
 | [`pg_statecharts_dev`](/ext/e/pg_statecharts_dev) | [`pg_statecharts`](/ext/e/pg_statecharts) | SCXML import and migration tooling for pg_statecharts |
 | [`pg_lion_citext`](/ext/e/pg_lion_citext) | [`pg_lion`](/ext/e/pg_lion) [`citext`](/ext/e/citext) | Case-insensitive citext operator class for lion indexes |
@@ -157,7 +157,7 @@ The following **80** extensions are depended upon by other extensions:
 
 | **Extension** | **Required By** | **Description** |
 |:-----------|:-------------|:---------|
-| [`pg_cron`](/ext/e/pg_cron) | [`documentdb`](/ext/e/documentdb) [`pg_dispatch`](/ext/e/pg_dispatch) [`pgfr_record`](/ext/e/pgfr_record) [`pglock`](/ext/e/pglock) [`pgmb`](/ext/e/pgmb) [`timeseries`](/ext/e/timeseries) [`vectorize`](/ext/e/vectorize) | Job scheduler for PostgreSQL |
+| [`pg_cron`](/ext/e/pg_cron) | [`documentdb`](/ext/e/documentdb) [`fsm_core`](/ext/e/fsm_core) [`pg_dispatch`](/ext/e/pg_dispatch) [`pgfr_record`](/ext/e/pgfr_record) [`pglock`](/ext/e/pglock) [`pgmb`](/ext/e/pgmb) [`timeseries`](/ext/e/timeseries) [`vectorize`](/ext/e/vectorize) | Job scheduler for PostgreSQL |
 | [`pg_background`](/ext/e/pg_background) | [`pg_dbms_lock`](/ext/e/pg_dbms_lock) | Run SQL queries in the background |
 | [`postgis`](/ext/e/postgis) | [`documentdb`](/ext/e/documentdb) [`h3_postgis`](/ext/e/h3_postgis) [`mobilitydb`](/ext/e/mobilitydb) [`pg_eviltransform`](/ext/e/pg_eviltransform) [`pgh_consistency`](/ext/e/pgh_consistency) [`pgh_hgm`](/ext/e/pgh_hgm) [`pgh_output`](/ext/e/pgh_output) [`pgh_output_en_au`](/ext/e/pgh_output_en_au) [`pgh_output_pt_br`](/ext/e/pgh_output_pt_br) [`pgh_raster`](/ext/e/pgh_raster) [`pghydro`](/ext/e/pghydro) [`pgrouting`](/ext/e/pgrouting) [`pointcloud_postgis`](/ext/e/pointcloud_postgis) [`postgis_raster`](/ext/e/postgis_raster) [`postgis_sfcgal`](/ext/e/postgis_sfcgal) [`postgis_tiger_geocoder`](/ext/e/postgis_tiger_geocoder) [`postgis_topology`](/ext/e/postgis_topology) [`qdgc_postgis`](/ext/e/qdgc_postgis) | PostGIS geometry and geography spatial types and functions |
 | [`postgis_raster`](/ext/e/postgis_raster) | [`h3_postgis`](/ext/e/h3_postgis) [`pgh_hgm`](/ext/e/pgh_hgm) [`pgh_raster`](/ext/e/pgh_raster) | PostGIS raster types and functions |

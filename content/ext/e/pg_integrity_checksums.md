@@ -11,10 +11,10 @@ weight: 5115
     <div class="ext-card__title">VictorNagibator/pg_integrity_checksums</div>
     <div class="ext-card__desc">https://github.com/VictorNagibator/pg_integrity_checksums</div>
   </a>
-  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pg_integrity_checksums-2.9.1.tar.gz">
+  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pg_integrity_checksums-2.9.2.tar.gz">
     <div class="ext-card__kicker">Source</div>
-    <div class="ext-card__title">pg_integrity_checksums-2.9.1.tar.gz</div>
-    <div class="ext-card__desc">pg_integrity_checksums-2.9.1.tar.gz</div>
+    <div class="ext-card__title">pg_integrity_checksums-2.9.2.tar.gz</div>
+    <div class="ext-card__desc">pg_integrity_checksums-2.9.2.tar.gz</div>
   </a>
 </div>
 
@@ -25,7 +25,7 @@ weight: 5115
 
 | **Package** | **Version** | **Category** | **License** | **Language** |
 |:---------------------------------------------------:|:-------:|:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| [**`pg_integrity_checksums`**](/ext/e/pg_integrity_checksums) | `2.9.1` | <a class="ext-badge ext-badge--cate admin" href="/ext/cate/admin">ADMIN</a> | <a class="ext-badge ext-badge--license mit" href="/ext/license#mit">MIT</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
+| [**`pg_integrity_checksums`**](/ext/e/pg_integrity_checksums) | `2.9.2` | <a class="ext-badge ext-badge--cate admin" href="/ext/cate/admin">ADMIN</a> | <a class="ext-badge ext-badge--license postgresql" href="/ext/license#postgresql">PostgreSQL</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
 {.ext-table .wide .expand}
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
@@ -38,16 +38,16 @@ weight: 5115
 {.ext-table .ext-table--rel}
 
 
-> 2.2.0 adds FNV-1a 64-bit overloads; superuser; recompute affected baselines.
+> Recapture pre-2.9 non-system DB baselines and affected pre-2.9.2 XML, BRIN and legacy-index baselines.
 
 
 ## Version
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#admin) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.9.1` | {{< pgvers "19,18,17,16,15" >}} | `pg_integrity_checksums` | - |
-| [**RPM**](/ext/rpm#admin) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.9.1` | {{< pgvers "19,18,17,16,15" >}} | `pg_integrity_checksums_$v` | - |
-| [**DEB**](/ext/deb#admin) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.9.1` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-pg-integrity-checksums` | - |
+| [**EXT**](/ext/list#admin) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.9.2` | {{< pgvers "19,18,17,16,15" >}} | `pg_integrity_checksums` | - |
+| [**RPM**](/ext/rpm#admin) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.9.2` | {{< pgvers "19,18,17,16,15" >}} | `pg_integrity_checksums_$v` | - |
+| [**DEB**](/ext/deb#admin) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.9.2` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-pg-integrity-checksums` | - |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
@@ -55,98 +55,98 @@ weight: 5115
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 |
 | el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 |
-| el9.x86_64 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 |
-| el9.aarch64 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 |
-| el10.x86_64 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 |
-| el10.aarch64 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 |
-| d12.x86_64 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 |
-| d12.aarch64 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 |
-| d13.x86_64 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 |
-| d13.aarch64 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 |
-| u22.x86_64 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 |
-| u22.aarch64 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 |
-| u24.x86_64 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 |
-| u24.aarch64 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 |
-| u26.x86_64 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 |
-| u26.aarch64 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 | AVAIL PIGSTY 2.9.1 1 |
-@ el9.x86_64 19 pg_integrity_checksums_19 pg_integrity_checksums_19-2.9.1-1PGSTY.el9.x86_64.rpm pigsty 2.9.1 212.5KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_integrity_checksums_19-2.9.1-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 19 pg_integrity_checksums_19 pg_integrity_checksums_19-2.9.1-1PGSTY.el9.aarch64.rpm pigsty 2.9.1 208.6KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_integrity_checksums_19-2.9.1-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 19 pg_integrity_checksums_19 pg_integrity_checksums_19-2.9.1-1PGSTY.el10.x86_64.rpm pigsty 2.9.1 214.5KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_integrity_checksums_19-2.9.1-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 19 pg_integrity_checksums_19 pg_integrity_checksums_19-2.9.1-1PGSTY.el10.aarch64.rpm pigsty 2.9.1 213.0KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_integrity_checksums_19-2.9.1-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_amd64.deb pigsty 2.9.1 192.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_arm64.deb pigsty 2.9.1 188.3KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~trixie_amd64.deb pigsty 2.9.1 192.7KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~trixie_arm64.deb pigsty 2.9.1 188.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~jammy_amd64.deb pigsty 2.9.1 207.4KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~jammy_arm64.deb pigsty 2.9.1 205.9KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~noble_amd64.deb pigsty 2.9.1 198.9KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~noble_amd64.deb
-@ u24.aarch64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~noble_arm64.deb pigsty 2.9.1 198.3KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~noble_arm64.deb
-@ u26.x86_64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~resolute_amd64.deb pigsty 2.9.1 201.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~resolute_arm64.deb pigsty 2.9.1 200.5KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.1-1PGSTY~resolute_arm64.deb
+| el9.x86_64 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 |
+| el9.aarch64 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 |
+| el10.x86_64 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 |
+| el10.aarch64 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 |
+| d12.x86_64 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 |
+| d12.aarch64 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 |
+| d13.x86_64 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 |
+| d13.aarch64 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 |
+| u22.x86_64 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 |
+| u22.aarch64 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 |
+| u24.x86_64 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 |
+| u24.aarch64 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 |
+| u26.x86_64 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 |
+| u26.aarch64 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 | AVAIL PIGSTY 2.9.2 1 |
+@ el9.x86_64 19 pg_integrity_checksums_19 pg_integrity_checksums_19-2.9.2-1PGSTY.el9.x86_64.rpm pigsty 2.9.2 216.0KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_integrity_checksums_19-2.9.2-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 19 pg_integrity_checksums_19 pg_integrity_checksums_19-2.9.2-1PGSTY.el9.aarch64.rpm pigsty 2.9.2 211.8KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_integrity_checksums_19-2.9.2-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 19 pg_integrity_checksums_19 pg_integrity_checksums_19-2.9.2-1PGSTY.el10.x86_64.rpm pigsty 2.9.2 217.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_integrity_checksums_19-2.9.2-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 19 pg_integrity_checksums_19 pg_integrity_checksums_19-2.9.2-1PGSTY.el10.aarch64.rpm pigsty 2.9.2 216.5KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_integrity_checksums_19-2.9.2-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_amd64.deb pigsty 2.9.2 195.7KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_arm64.deb pigsty 2.9.2 191.4KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~trixie_amd64.deb pigsty 2.9.2 195.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~trixie_arm64.deb pigsty 2.9.2 191.7KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~jammy_amd64.deb pigsty 2.9.2 210.6KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~jammy_arm64.deb pigsty 2.9.2 209.1KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~noble_amd64.deb pigsty 2.9.2 201.9KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~noble_amd64.deb
+@ u24.aarch64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~noble_arm64.deb pigsty 2.9.2 201.6KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~noble_arm64.deb
+@ u26.x86_64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~resolute_amd64.deb pigsty 2.9.2 204.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 19 postgresql-19-pg-integrity-checksums postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~resolute_arm64.deb pigsty 2.9.2 203.9KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-19-pg-integrity-checksums_2.9.2-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 18 pg_integrity_checksums_18 pg_integrity_checksums_18-2.9.1-1PGSTY.el8.x86_64.rpm pigsty 2.9.1 211.6KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_integrity_checksums_18-2.9.1-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 18 pg_integrity_checksums_18 pg_integrity_checksums_18-2.9.1-1PGSTY.el8.aarch64.rpm pigsty 2.9.1 205.7KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_integrity_checksums_18-2.9.1-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 18 pg_integrity_checksums_18 pg_integrity_checksums_18-2.9.1-1PGSTY.el9.x86_64.rpm pigsty 2.9.1 212.5KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_integrity_checksums_18-2.9.1-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 18 pg_integrity_checksums_18 pg_integrity_checksums_18-2.9.1-1PGSTY.el9.aarch64.rpm pigsty 2.9.1 208.5KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_integrity_checksums_18-2.9.1-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 18 pg_integrity_checksums_18 pg_integrity_checksums_18-2.9.1-1PGSTY.el10.x86_64.rpm pigsty 2.9.1 214.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_integrity_checksums_18-2.9.1-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 18 pg_integrity_checksums_18 pg_integrity_checksums_18-2.9.1-1PGSTY.el10.aarch64.rpm pigsty 2.9.1 212.9KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_integrity_checksums_18-2.9.1-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_amd64.deb pigsty 2.9.1 192.4KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_arm64.deb pigsty 2.9.1 188.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~trixie_amd64.deb pigsty 2.9.1 192.4KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~trixie_arm64.deb pigsty 2.9.1 188.7KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~jammy_amd64.deb pigsty 2.9.1 207.4KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~jammy_arm64.deb pigsty 2.9.1 205.9KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~noble_amd64.deb pigsty 2.9.1 198.5KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~noble_amd64.deb
-@ u24.aarch64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~noble_arm64.deb pigsty 2.9.1 198.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~noble_arm64.deb
-@ u26.x86_64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~resolute_amd64.deb pigsty 2.9.1 200.9KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~resolute_arm64.deb pigsty 2.9.1 200.5KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.1-1PGSTY~resolute_arm64.deb
+@ el9.x86_64 18 pg_integrity_checksums_18 pg_integrity_checksums_18-2.9.2-1PGSTY.el9.x86_64.rpm pigsty 2.9.2 215.9KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_integrity_checksums_18-2.9.2-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 18 pg_integrity_checksums_18 pg_integrity_checksums_18-2.9.2-1PGSTY.el9.aarch64.rpm pigsty 2.9.2 211.8KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_integrity_checksums_18-2.9.2-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 18 pg_integrity_checksums_18 pg_integrity_checksums_18-2.9.2-1PGSTY.el10.x86_64.rpm pigsty 2.9.2 217.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_integrity_checksums_18-2.9.2-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 18 pg_integrity_checksums_18 pg_integrity_checksums_18-2.9.2-1PGSTY.el10.aarch64.rpm pigsty 2.9.2 216.5KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_integrity_checksums_18-2.9.2-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_amd64.deb pigsty 2.9.2 195.7KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_arm64.deb pigsty 2.9.2 191.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~trixie_amd64.deb pigsty 2.9.2 195.7KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~trixie_arm64.deb pigsty 2.9.2 191.8KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~jammy_amd64.deb pigsty 2.9.2 210.6KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~jammy_arm64.deb pigsty 2.9.2 209.2KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~noble_amd64.deb pigsty 2.9.2 201.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~noble_amd64.deb
+@ u24.aarch64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~noble_arm64.deb pigsty 2.9.2 201.3KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~noble_arm64.deb
+@ u26.x86_64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~resolute_amd64.deb pigsty 2.9.2 204.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 18 postgresql-18-pg-integrity-checksums postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~resolute_arm64.deb pigsty 2.9.2 203.8KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-18-pg-integrity-checksums_2.9.2-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 17 pg_integrity_checksums_17 pg_integrity_checksums_17-2.9.1-1PGSTY.el8.x86_64.rpm pigsty 2.9.1 211.2KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_integrity_checksums_17-2.9.1-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 17 pg_integrity_checksums_17 pg_integrity_checksums_17-2.9.1-1PGSTY.el8.aarch64.rpm pigsty 2.9.1 205.4KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_integrity_checksums_17-2.9.1-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 17 pg_integrity_checksums_17 pg_integrity_checksums_17-2.9.1-1PGSTY.el9.x86_64.rpm pigsty 2.9.1 209.6KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_integrity_checksums_17-2.9.1-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 17 pg_integrity_checksums_17 pg_integrity_checksums_17-2.9.1-1PGSTY.el9.aarch64.rpm pigsty 2.9.1 208.0KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_integrity_checksums_17-2.9.1-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 17 pg_integrity_checksums_17 pg_integrity_checksums_17-2.9.1-1PGSTY.el10.x86_64.rpm pigsty 2.9.1 214.0KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_integrity_checksums_17-2.9.1-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 17 pg_integrity_checksums_17 pg_integrity_checksums_17-2.9.1-1PGSTY.el10.aarch64.rpm pigsty 2.9.1 212.4KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_integrity_checksums_17-2.9.1-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_amd64.deb pigsty 2.9.1 191.8KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_arm64.deb pigsty 2.9.1 187.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~trixie_amd64.deb pigsty 2.9.1 192.1KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~trixie_arm64.deb pigsty 2.9.1 188.4KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~jammy_amd64.deb pigsty 2.9.1 244.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~jammy_arm64.deb pigsty 2.9.1 243.4KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~noble_amd64.deb pigsty 2.9.1 198.1KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~noble_amd64.deb
-@ u24.aarch64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~noble_arm64.deb pigsty 2.9.1 197.9KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~noble_arm64.deb
-@ u26.x86_64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~resolute_amd64.deb pigsty 2.9.1 200.8KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~resolute_arm64.deb pigsty 2.9.1 200.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.1-1PGSTY~resolute_arm64.deb
+@ el9.x86_64 17 pg_integrity_checksums_17 pg_integrity_checksums_17-2.9.2-1PGSTY.el9.x86_64.rpm pigsty 2.9.2 213.0KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_integrity_checksums_17-2.9.2-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 17 pg_integrity_checksums_17 pg_integrity_checksums_17-2.9.2-1PGSTY.el9.aarch64.rpm pigsty 2.9.2 211.4KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_integrity_checksums_17-2.9.2-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 17 pg_integrity_checksums_17 pg_integrity_checksums_17-2.9.2-1PGSTY.el10.x86_64.rpm pigsty 2.9.2 217.6KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_integrity_checksums_17-2.9.2-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 17 pg_integrity_checksums_17 pg_integrity_checksums_17-2.9.2-1PGSTY.el10.aarch64.rpm pigsty 2.9.2 216.1KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_integrity_checksums_17-2.9.2-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_amd64.deb pigsty 2.9.2 195.1KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_arm64.deb pigsty 2.9.2 191.1KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~trixie_amd64.deb pigsty 2.9.2 195.3KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~trixie_arm64.deb pigsty 2.9.2 191.3KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~jammy_amd64.deb pigsty 2.9.2 247.9KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~jammy_arm64.deb pigsty 2.9.2 246.5KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~noble_amd64.deb pigsty 2.9.2 201.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~noble_amd64.deb
+@ u24.aarch64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~noble_arm64.deb pigsty 2.9.2 201.0KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~noble_arm64.deb
+@ u26.x86_64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~resolute_amd64.deb pigsty 2.9.2 204.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 17 postgresql-17-pg-integrity-checksums postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~resolute_arm64.deb pigsty 2.9.2 203.5KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-17-pg-integrity-checksums_2.9.2-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 16 pg_integrity_checksums_16 pg_integrity_checksums_16-2.9.1-1PGSTY.el8.x86_64.rpm pigsty 2.9.1 211.6KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_integrity_checksums_16-2.9.1-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 16 pg_integrity_checksums_16 pg_integrity_checksums_16-2.9.1-1PGSTY.el8.aarch64.rpm pigsty 2.9.1 206.1KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_integrity_checksums_16-2.9.1-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 16 pg_integrity_checksums_16 pg_integrity_checksums_16-2.9.1-1PGSTY.el9.x86_64.rpm pigsty 2.9.1 210.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_integrity_checksums_16-2.9.1-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 16 pg_integrity_checksums_16 pg_integrity_checksums_16-2.9.1-1PGSTY.el9.aarch64.rpm pigsty 2.9.1 208.6KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_integrity_checksums_16-2.9.1-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 16 pg_integrity_checksums_16 pg_integrity_checksums_16-2.9.1-1PGSTY.el10.x86_64.rpm pigsty 2.9.1 214.2KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_integrity_checksums_16-2.9.1-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 16 pg_integrity_checksums_16 pg_integrity_checksums_16-2.9.1-1PGSTY.el10.aarch64.rpm pigsty 2.9.1 213.1KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_integrity_checksums_16-2.9.1-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_amd64.deb pigsty 2.9.1 192.4KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_arm64.deb pigsty 2.9.1 188.7KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~trixie_amd64.deb pigsty 2.9.1 192.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~trixie_arm64.deb pigsty 2.9.1 188.8KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~jammy_amd64.deb pigsty 2.9.1 240.7KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~jammy_arm64.deb pigsty 2.9.1 239.6KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~noble_amd64.deb pigsty 2.9.1 198.4KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~noble_amd64.deb
-@ u24.aarch64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~noble_arm64.deb pigsty 2.9.1 198.5KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~noble_arm64.deb
-@ u26.x86_64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~resolute_amd64.deb pigsty 2.9.1 201.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~resolute_arm64.deb pigsty 2.9.1 201.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.1-1PGSTY~resolute_arm64.deb
+@ el9.x86_64 16 pg_integrity_checksums_16 pg_integrity_checksums_16-2.9.2-1PGSTY.el9.x86_64.rpm pigsty 2.9.2 213.7KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_integrity_checksums_16-2.9.2-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 16 pg_integrity_checksums_16 pg_integrity_checksums_16-2.9.2-1PGSTY.el9.aarch64.rpm pigsty 2.9.2 212.0KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_integrity_checksums_16-2.9.2-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 16 pg_integrity_checksums_16 pg_integrity_checksums_16-2.9.2-1PGSTY.el10.x86_64.rpm pigsty 2.9.2 218.0KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_integrity_checksums_16-2.9.2-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 16 pg_integrity_checksums_16 pg_integrity_checksums_16-2.9.2-1PGSTY.el10.aarch64.rpm pigsty 2.9.2 216.7KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_integrity_checksums_16-2.9.2-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_amd64.deb pigsty 2.9.2 195.7KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_arm64.deb pigsty 2.9.2 191.7KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~trixie_amd64.deb pigsty 2.9.2 195.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~trixie_arm64.deb pigsty 2.9.2 191.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~jammy_amd64.deb pigsty 2.9.2 244.5KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~jammy_arm64.deb pigsty 2.9.2 243.5KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~noble_amd64.deb pigsty 2.9.2 201.8KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~noble_amd64.deb
+@ u24.aarch64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~noble_arm64.deb pigsty 2.9.2 201.9KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~noble_arm64.deb
+@ u26.x86_64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~resolute_amd64.deb pigsty 2.9.2 204.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 16 postgresql-16-pg-integrity-checksums postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~resolute_arm64.deb pigsty 2.9.2 204.3KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-16-pg-integrity-checksums_2.9.2-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 15 pg_integrity_checksums_15 pg_integrity_checksums_15-2.9.1-1PGSTY.el8.x86_64.rpm pigsty 2.9.1 211.3KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_integrity_checksums_15-2.9.1-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 15 pg_integrity_checksums_15 pg_integrity_checksums_15-2.9.1-1PGSTY.el8.aarch64.rpm pigsty 2.9.1 205.4KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_integrity_checksums_15-2.9.1-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 15 pg_integrity_checksums_15 pg_integrity_checksums_15-2.9.1-1PGSTY.el9.x86_64.rpm pigsty 2.9.1 211.6KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_integrity_checksums_15-2.9.1-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 15 pg_integrity_checksums_15 pg_integrity_checksums_15-2.9.1-1PGSTY.el9.aarch64.rpm pigsty 2.9.1 210.4KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_integrity_checksums_15-2.9.1-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 15 pg_integrity_checksums_15 pg_integrity_checksums_15-2.9.1-1PGSTY.el10.x86_64.rpm pigsty 2.9.1 214.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_integrity_checksums_15-2.9.1-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 15 pg_integrity_checksums_15 pg_integrity_checksums_15-2.9.1-1PGSTY.el10.aarch64.rpm pigsty 2.9.1 212.3KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_integrity_checksums_15-2.9.1-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_amd64.deb pigsty 2.9.1 193.4KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_arm64.deb pigsty 2.9.1 189.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~trixie_amd64.deb pigsty 2.9.1 193.3KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~trixie_arm64.deb pigsty 2.9.1 189.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~jammy_amd64.deb pigsty 2.9.1 243.0KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~jammy_arm64.deb pigsty 2.9.1 242.4KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~noble_amd64.deb pigsty 2.9.1 200.8KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~noble_amd64.deb
-@ u24.aarch64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~noble_arm64.deb pigsty 2.9.1 200.4KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~noble_arm64.deb
-@ u26.x86_64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~resolute_amd64.deb pigsty 2.9.1 201.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~resolute_arm64.deb pigsty 2.9.1 201.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.1-1PGSTY~resolute_arm64.deb
+@ el9.x86_64 15 pg_integrity_checksums_15 pg_integrity_checksums_15-2.9.2-1PGSTY.el9.x86_64.rpm pigsty 2.9.2 214.9KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_integrity_checksums_15-2.9.2-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 15 pg_integrity_checksums_15 pg_integrity_checksums_15-2.9.2-1PGSTY.el9.aarch64.rpm pigsty 2.9.2 213.8KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_integrity_checksums_15-2.9.2-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 15 pg_integrity_checksums_15 pg_integrity_checksums_15-2.9.2-1PGSTY.el10.x86_64.rpm pigsty 2.9.2 217.8KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_integrity_checksums_15-2.9.2-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 15 pg_integrity_checksums_15 pg_integrity_checksums_15-2.9.2-1PGSTY.el10.aarch64.rpm pigsty 2.9.2 215.7KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_integrity_checksums_15-2.9.2-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_amd64.deb pigsty 2.9.2 196.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_arm64.deb pigsty 2.9.2 192.3KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~trixie_amd64.deb pigsty 2.9.2 196.4KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~trixie_arm64.deb pigsty 2.9.2 192.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~jammy_amd64.deb pigsty 2.9.2 246.9KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~jammy_arm64.deb pigsty 2.9.2 246.3KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~noble_amd64.deb pigsty 2.9.2 204.3KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~noble_amd64.deb
+@ u24.aarch64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~noble_arm64.deb pigsty 2.9.2 203.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~noble_arm64.deb
+@ u26.x86_64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~resolute_amd64.deb pigsty 2.9.2 204.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 15 postgresql-15-pg-integrity-checksums postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~resolute_arm64.deb pigsty 2.9.2 204.4KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-integrity-checksums/postgresql-15-pg-integrity-checksums_2.9.2-1PGSTY~resolute_arm64.deb
 {{< /pgext_matrix >}}
 
 ## Build
@@ -169,7 +169,7 @@ pig repo add pgsql -u          # Add repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install pg_integrity_checksums;          # Install for current active PG version
+pig install pg_integrity_checksums
 ```
 
 ```bash {tab="pig" value="pig"}
@@ -207,6 +207,10 @@ CREATE EXTENSION pg_integrity_checksums;
 
 Sources:
 
+- [Official source](https://api.pgxn.org/src/pg_integrity_checksums/pg_integrity_checksums-2.9.2/Changes)
+- [Official source](https://api.pgxn.org/src/pg_integrity_checksums/pg_integrity_checksums-2.9.2/LICENSE)
+- [Official source](https://api.pgxn.org/src/pg_integrity_checksums/pg_integrity_checksums-2.9.2/pg_integrity_checksums.control)
+
 - [Current version source](https://api.pgxn.org/src/pg_integrity_checksums/pg_integrity_checksums-2.9.1/README.md)
 - [Current version source](https://api.pgxn.org/src/pg_integrity_checksums/pg_integrity_checksums-2.9.1/pg_integrity_checksums.control)
 - [Current version source](https://api.pgxn.org/src/pg_integrity_checksums/pg_integrity_checksums-2.9.1/Changes)
@@ -230,7 +234,7 @@ Sources:
 - [Migration guide](https://api.pgxn.org/src/pg_integrity_checksums/pg_integrity_checksums-2.7.0/MIGRATION.md)
 - [Upgrade and baseline guide](https://api.pgxn.org/src/pg_integrity_checksums/pg_integrity_checksums-2.7.0/docs/installation.md)
 
-`pg_integrity_checksums` computes physical and logical checksums for PostgreSQL pages, cells, tuples, tables, indexes and databases. This C extension supports PostgreSQL 12–19 upstream; the catalog's Pigsty packages target PostgreSQL 14–18. Installation and database-wide checks require a superuser.
+`pg_integrity_checksums` computes physical and logical checksums for PostgreSQL pages, cells, tuples, tables, indexes and databases. This C extension supports PostgreSQL 12–19 upstream. Pigsty packages target PostgreSQL 15–19. Installation and database-wide checks require a superuser.
 
 ### Install and migrate
 
@@ -309,3 +313,9 @@ When `include_system = false`, database logical and physical checksums now exclu
 ### 2.9.1 Scan Changes
 
 On PostgreSQL 17+, table, index, bucket and database scans use read streams; PostgreSQL 18 can use asynchronous I/O. Parallel workers process larger ranges. Version 2.9.1 does not change checksum values. Install the matching library and apply `ALTER EXTENSION pg_integrity_checksums UPDATE TO '2.9.1'`; the older 2.9.0 information_schema exclusion still requires replacing affected non-system database baselines.
+
+### Version 2.9.2 and Checksum Baselines
+
+In databases using neither UTF8 nor SQL_ASCII, logical checksums involving XML can change when the old baseline was computed with client encoding equal to server encoding. Version 2.9.2 removes that session-dependent XML serialization. UTF8 and SQL_ASCII databases are unaffected by this fix.
+
+Physical checksums now include BRIN range-map contents and relevant legacy index-page data previously treated as unused space. Recapture physical baselines for BRIN indexes and indexes upgraded from PostgreSQL 10 or earlier, including database-level physical baselines containing them. This physical fix does not change logical checksums. Install matching files, update the extension and replace sessions loading the old library. PostgreSQL 19 is supported. Version 2.9.2 is distributed under the PostgreSQL License; earlier releases retain their original license.

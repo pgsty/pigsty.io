@@ -1,7 +1,7 @@
 ---
 title: "pg_trickle"
 linkTitle: "pg_trickle"
-description: "Streaming tables and differential view maintenance for PostgreSQL 18"
+description: "Streaming tables and differential view maintenance for PostgreSQL"
 weight: 2860
 ---
 
@@ -38,7 +38,7 @@ weight: 2860
 {.ext-table .ext-table--rel}
 
 
-> PG18; preload.
+> Preload pg_trickle.
 
 
 ## Version
@@ -46,8 +46,8 @@ weight: 2860
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
 | [**EXT**](/ext/list#feat) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.108.3` | {{< pgvers "19,18" >}} | `pg_trickle` | - |
-| [**RPM**](/ext/rpm#feat) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.108.3` | {{< pgvers "18" >}} | `pg_trickle_$v` | - |
-| [**DEB**](/ext/deb#feat) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.108.3` | {{< pgvers "18" >}} | `postgresql-$v-pg-trickle` | - |
+| [**RPM**](/ext/rpm#feat) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.108.3` | {{< pgvers "19,18" >}} | `pg_trickle_$v` | - |
+| [**DEB**](/ext/deb#feat) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.108.3` | {{< pgvers "19,18" >}} | `postgresql-$v-pg-trickle` | - |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
@@ -55,36 +55,50 @@ weight: 2860
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
 | el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el9.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el9.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el10.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el10.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d12.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d12.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d13.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d13.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u22.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u22.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u24.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u24.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u26.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u26.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| el9.x86_64 | AVAIL PIGSTY 0.108.3 1 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| el9.aarch64 | AVAIL PIGSTY 0.108.3 1 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| el10.x86_64 | AVAIL PIGSTY 0.108.3 1 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| el10.aarch64 | AVAIL PIGSTY 0.108.3 1 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| d12.x86_64 | AVAIL PIGSTY 0.108.3 1 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| d12.aarch64 | AVAIL PIGSTY 0.108.3 1 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| d13.x86_64 | AVAIL PIGSTY 0.108.3 1 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| d13.aarch64 | AVAIL PIGSTY 0.108.3 1 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u22.x86_64 | AVAIL PIGSTY 0.108.3 1 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u22.aarch64 | AVAIL PIGSTY 0.108.3 1 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u24.x86_64 | AVAIL PIGSTY 0.108.3 1 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u24.aarch64 | AVAIL PIGSTY 0.108.3 1 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u26.x86_64 | AVAIL PIGSTY 0.108.3 1 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u26.aarch64 | AVAIL PIGSTY 0.108.3 1 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+@ el9.x86_64 19 pg_trickle_19 pg_trickle_19-0.108.3-2PGSTY.el9.x86_64.rpm pigsty 0.108.3 6.2MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_trickle_19-0.108.3-2PGSTY.el9.x86_64.rpm
+@ el9.aarch64 19 pg_trickle_19 pg_trickle_19-0.108.3-2PGSTY.el9.aarch64.rpm pigsty 0.108.3 5.8MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_trickle_19-0.108.3-2PGSTY.el9.aarch64.rpm
+@ el10.x86_64 19 pg_trickle_19 pg_trickle_19-0.108.3-2PGSTY.el10.x86_64.rpm pigsty 0.108.3 6.2MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_trickle_19-0.108.3-2PGSTY.el10.x86_64.rpm
+@ el10.aarch64 19 pg_trickle_19 pg_trickle_19-0.108.3-2PGSTY.el10.aarch64.rpm pigsty 0.108.3 5.8MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_trickle_19-0.108.3-2PGSTY.el10.aarch64.rpm
+@ d12.x86_64 19 postgresql-19-pg-trickle postgresql-19-pg-trickle_0.108.3-2PGSTY~bookworm_amd64.deb pigsty 0.108.3 4.5MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-trickle/postgresql-19-pg-trickle_0.108.3-2PGSTY~bookworm_amd64.deb
+@ d12.aarch64 19 postgresql-19-pg-trickle postgresql-19-pg-trickle_0.108.3-2PGSTY~bookworm_arm64.deb pigsty 0.108.3 3.8MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-trickle/postgresql-19-pg-trickle_0.108.3-2PGSTY~bookworm_arm64.deb
+@ d13.x86_64 19 postgresql-19-pg-trickle postgresql-19-pg-trickle_0.108.3-2PGSTY~trixie_amd64.deb pigsty 0.108.3 4.5MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-trickle/postgresql-19-pg-trickle_0.108.3-2PGSTY~trixie_amd64.deb
+@ d13.aarch64 19 postgresql-19-pg-trickle postgresql-19-pg-trickle_0.108.3-2PGSTY~trixie_arm64.deb pigsty 0.108.3 3.8MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-trickle/postgresql-19-pg-trickle_0.108.3-2PGSTY~trixie_arm64.deb
+@ u22.x86_64 19 postgresql-19-pg-trickle postgresql-19-pg-trickle_0.108.3-2PGSTY~jammy_amd64.deb pigsty 0.108.3 4.8MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-trickle/postgresql-19-pg-trickle_0.108.3-2PGSTY~jammy_amd64.deb
+@ u22.aarch64 19 postgresql-19-pg-trickle postgresql-19-pg-trickle_0.108.3-2PGSTY~jammy_arm64.deb pigsty 0.108.3 4.4MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-trickle/postgresql-19-pg-trickle_0.108.3-2PGSTY~jammy_arm64.deb
+@ u24.x86_64 19 postgresql-19-pg-trickle postgresql-19-pg-trickle_0.108.3-2PGSTY~noble_amd64.deb pigsty 0.108.3 4.8MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-trickle/postgresql-19-pg-trickle_0.108.3-2PGSTY~noble_amd64.deb
+@ u24.aarch64 19 postgresql-19-pg-trickle postgresql-19-pg-trickle_0.108.3-2PGSTY~noble_arm64.deb pigsty 0.108.3 4.4MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-trickle/postgresql-19-pg-trickle_0.108.3-2PGSTY~noble_arm64.deb
+@ u26.x86_64 19 postgresql-19-pg-trickle postgresql-19-pg-trickle_0.108.3-2PGSTY~resolute_amd64.deb pigsty 0.108.3 4.8MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-trickle/postgresql-19-pg-trickle_0.108.3-2PGSTY~resolute_amd64.deb
+@ u26.aarch64 19 postgresql-19-pg-trickle postgresql-19-pg-trickle_0.108.3-2PGSTY~resolute_arm64.deb pigsty 0.108.3 4.4MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-trickle/postgresql-19-pg-trickle_0.108.3-2PGSTY~resolute_arm64.deb
 @ el8.x86_64 18 pg_trickle_18 pg_trickle_18-0.108.3-1PGSTY.el8.x86_64.rpm pigsty 0.108.3 6.6MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_trickle_18-0.108.3-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 18 pg_trickle_18 pg_trickle_18-0.108.3-1PGSTY.el8.aarch64.rpm pigsty 0.108.3 5.4MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_trickle_18-0.108.3-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 18 pg_trickle_18 pg_trickle_18-0.108.3-1PGSTY.el9.x86_64.rpm pigsty 0.108.3 6.4MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_trickle_18-0.108.3-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 18 pg_trickle_18 pg_trickle_18-0.108.3-1PGSTY.el9.aarch64.rpm pigsty 0.108.3 5.6MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_trickle_18-0.108.3-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 18 pg_trickle_18 pg_trickle_18-0.108.3-1PGSTY.el10.x86_64.rpm pigsty 0.108.3 6.4MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_trickle_18-0.108.3-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 18 pg_trickle_18 pg_trickle_18-0.108.3-1PGSTY.el10.aarch64.rpm pigsty 0.108.3 5.6MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_trickle_18-0.108.3-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-1PGSTY~bookworm_amd64.deb pigsty 0.108.3 5.7MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-1PGSTY~bookworm_arm64.deb pigsty 0.108.3 4.6MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-1PGSTY~trixie_amd64.deb pigsty 0.108.3 5.6MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-1PGSTY~trixie_arm64.deb pigsty 0.108.3 4.6MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-1PGSTY~jammy_amd64.deb pigsty 0.108.3 6.2MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-1PGSTY~jammy_arm64.deb pigsty 0.108.3 5.4MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-1PGSTY~noble_amd64.deb pigsty 0.108.3 6.2MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-1PGSTY~noble_amd64.deb
-@ u24.aarch64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-1PGSTY~noble_arm64.deb pigsty 0.108.3 5.4MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-1PGSTY~noble_arm64.deb
-@ u26.x86_64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-1PGSTY~resolute_amd64.deb pigsty 0.108.3 6.1MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-1PGSTY~resolute_arm64.deb pigsty 0.108.3 5.4MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-1PGSTY~resolute_arm64.deb
+@ el9.x86_64 18 pg_trickle_18 pg_trickle_18-0.108.3-2PGSTY.el9.x86_64.rpm pigsty 0.108.3 6.2MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_trickle_18-0.108.3-2PGSTY.el9.x86_64.rpm
+@ el9.aarch64 18 pg_trickle_18 pg_trickle_18-0.108.3-2PGSTY.el9.aarch64.rpm pigsty 0.108.3 5.8MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_trickle_18-0.108.3-2PGSTY.el9.aarch64.rpm
+@ el10.x86_64 18 pg_trickle_18 pg_trickle_18-0.108.3-2PGSTY.el10.x86_64.rpm pigsty 0.108.3 6.2MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_trickle_18-0.108.3-2PGSTY.el10.x86_64.rpm
+@ el10.aarch64 18 pg_trickle_18 pg_trickle_18-0.108.3-2PGSTY.el10.aarch64.rpm pigsty 0.108.3 5.8MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_trickle_18-0.108.3-2PGSTY.el10.aarch64.rpm
+@ d12.x86_64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-2PGSTY~bookworm_amd64.deb pigsty 0.108.3 4.5MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-2PGSTY~bookworm_amd64.deb
+@ d12.aarch64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-2PGSTY~bookworm_arm64.deb pigsty 0.108.3 3.8MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-2PGSTY~bookworm_arm64.deb
+@ d13.x86_64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-2PGSTY~trixie_amd64.deb pigsty 0.108.3 4.5MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-2PGSTY~trixie_amd64.deb
+@ d13.aarch64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-2PGSTY~trixie_arm64.deb pigsty 0.108.3 3.8MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-2PGSTY~trixie_arm64.deb
+@ u22.x86_64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-2PGSTY~jammy_amd64.deb pigsty 0.108.3 4.8MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-2PGSTY~jammy_amd64.deb
+@ u22.aarch64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-2PGSTY~jammy_arm64.deb pigsty 0.108.3 4.4MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-2PGSTY~jammy_arm64.deb
+@ u24.x86_64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-2PGSTY~noble_amd64.deb pigsty 0.108.3 4.8MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-2PGSTY~noble_amd64.deb
+@ u24.aarch64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-2PGSTY~noble_arm64.deb pigsty 0.108.3 4.4MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-2PGSTY~noble_arm64.deb
+@ u26.x86_64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-2PGSTY~resolute_amd64.deb pigsty 0.108.3 4.8MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-2PGSTY~resolute_amd64.deb
+@ u26.aarch64 18 postgresql-18-pg-trickle postgresql-18-pg-trickle_0.108.3-2PGSTY~resolute_arm64.deb pigsty 0.108.3 4.4MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-trickle/postgresql-18-pg-trickle_0.108.3-2PGSTY~resolute_arm64.deb
 {{< /pgext_matrix >}}
 
 ## Build
@@ -107,7 +121,7 @@ pig repo add pgsql -u          # Add repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install pg_trickle;          # Install for current active PG version
+pig install pg_trickle
 ```
 
 ```bash {tab="pig" value="pig"}
@@ -128,7 +142,7 @@ apt install -y postgresql-18-pg-trickle   # PG 18
 
 **Preload**:
 
-```bash
+```ini
 shared_preload_libraries = 'pg_trickle';
 ```
 

@@ -43,8 +43,8 @@ weight: 1120
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
 | [**EXT**](/ext/list#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.1.11` | {{< pgvers "19,18,17,16,15" >}} | `pg_when` | - |
-| [**RPM**](/ext/rpm#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.1.10` | {{< pgvers "18,17,16,15" >}} | `pg_when_$v` | - |
-| [**DEB**](/ext/deb#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.1.10` | {{< pgvers "18,17,16,15" >}} | `postgresql-$v-pg-when` | - |
+| [**RPM**](/ext/rpm#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.1.11` | {{< pgvers "19,18,17,16,15" >}} | `pg_when_$v` | - |
+| [**DEB**](/ext/deb#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.1.11` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-pg-when` | - |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
@@ -52,84 +52,98 @@ weight: 1120
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 |
 | el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 |
-| el9.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 |
-| el9.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 |
-| el10.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 |
-| el10.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 |
-| d12.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 |
-| d12.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 |
-| d13.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 |
-| d13.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 |
-| u22.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 |
-| u22.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 |
-| u24.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 |
-| u24.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 |
-| u26.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 |
-| u26.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 | AVAIL PIGSTY 0.1.10 1 |
+| el9.x86_64 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 |
+| el9.aarch64 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 |
+| el10.x86_64 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 |
+| el10.aarch64 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 |
+| d12.x86_64 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 |
+| d12.aarch64 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 |
+| d13.x86_64 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 |
+| d13.aarch64 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 |
+| u22.x86_64 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 |
+| u22.aarch64 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 |
+| u24.x86_64 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 |
+| u24.aarch64 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 |
+| u26.x86_64 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 |
+| u26.aarch64 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 | AVAIL PIGSTY 0.1.11 1 |
+@ el9.x86_64 19 pg_when_19 pg_when_19-0.1.11-1PGSTY.el9.x86_64.rpm pigsty 0.1.11 1.2MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_when_19-0.1.11-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 19 pg_when_19 pg_when_19-0.1.11-1PGSTY.el9.aarch64.rpm pigsty 0.1.11 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_when_19-0.1.11-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 19 pg_when_19 pg_when_19-0.1.11-1PGSTY.el10.x86_64.rpm pigsty 0.1.11 1.2MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_when_19-0.1.11-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 19 pg_when_19 pg_when_19-0.1.11-1PGSTY.el10.aarch64.rpm pigsty 0.1.11 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_when_19-0.1.11-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 19 postgresql-19-pg-when postgresql-19-pg-when_0.1.11-1PGSTY~bookworm_amd64.deb pigsty 0.1.11 815.1KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-when/postgresql-19-pg-when_0.1.11-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 19 postgresql-19-pg-when postgresql-19-pg-when_0.1.11-1PGSTY~bookworm_arm64.deb pigsty 0.1.11 723.4KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-when/postgresql-19-pg-when_0.1.11-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 19 postgresql-19-pg-when postgresql-19-pg-when_0.1.11-1PGSTY~trixie_amd64.deb pigsty 0.1.11 814.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-when/postgresql-19-pg-when_0.1.11-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 19 postgresql-19-pg-when postgresql-19-pg-when_0.1.11-1PGSTY~trixie_arm64.deb pigsty 0.1.11 723.8KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-when/postgresql-19-pg-when_0.1.11-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 19 postgresql-19-pg-when postgresql-19-pg-when_0.1.11-1PGSTY~jammy_amd64.deb pigsty 0.1.11 904.4KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-when/postgresql-19-pg-when_0.1.11-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 19 postgresql-19-pg-when postgresql-19-pg-when_0.1.11-1PGSTY~jammy_arm64.deb pigsty 0.1.11 852.4KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-when/postgresql-19-pg-when_0.1.11-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 19 postgresql-19-pg-when postgresql-19-pg-when_0.1.11-1PGSTY~noble_amd64.deb pigsty 0.1.11 902.9KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-when/postgresql-19-pg-when_0.1.11-1PGSTY~noble_amd64.deb
+@ u24.aarch64 19 postgresql-19-pg-when postgresql-19-pg-when_0.1.11-1PGSTY~noble_arm64.deb pigsty 0.1.11 843.5KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-when/postgresql-19-pg-when_0.1.11-1PGSTY~noble_arm64.deb
+@ u26.x86_64 19 postgresql-19-pg-when postgresql-19-pg-when_0.1.11-1PGSTY~resolute_amd64.deb pigsty 0.1.11 889.3KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-when/postgresql-19-pg-when_0.1.11-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 19 postgresql-19-pg-when postgresql-19-pg-when_0.1.11-1PGSTY~resolute_arm64.deb pigsty 0.1.11 841.3KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-when/postgresql-19-pg-when_0.1.11-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 18 pg_when_18 pg_when_18-0.1.10-1PGSTY.el8.x86_64.rpm pigsty 0.1.10 1.0MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_when_18-0.1.10-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 18 pg_when_18 pg_when_18-0.1.10-1PGSTY.el8.aarch64.rpm pigsty 0.1.10 973.7KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_when_18-0.1.10-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 18 pg_when_18 pg_when_18-0.1.10-1PGSTY.el9.x86_64.rpm pigsty 0.1.10 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_when_18-0.1.10-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 18 pg_when_18 pg_when_18-0.1.10-1PGSTY.el9.aarch64.rpm pigsty 0.1.10 1.0MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_when_18-0.1.10-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 18 pg_when_18 pg_when_18-0.1.10-1PGSTY.el10.x86_64.rpm pigsty 0.1.10 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_when_18-0.1.10-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 18 pg_when_18 pg_when_18-0.1.10-1PGSTY.el10.aarch64.rpm pigsty 0.1.10 1016.2KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_when_18-0.1.10-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.10-1PGSTY~bookworm_amd64.deb pigsty 0.1.10 882.4KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-when/postgresql-18-pg-when_0.1.10-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.10-1PGSTY~bookworm_arm64.deb pigsty 0.1.10 755.0KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-when/postgresql-18-pg-when_0.1.10-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.10-1PGSTY~trixie_amd64.deb pigsty 0.1.10 882.8KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-when/postgresql-18-pg-when_0.1.10-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.10-1PGSTY~trixie_arm64.deb pigsty 0.1.10 756.4KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-when/postgresql-18-pg-when_0.1.10-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.10-1PGSTY~jammy_amd64.deb pigsty 0.1.10 977.1KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-when/postgresql-18-pg-when_0.1.10-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.10-1PGSTY~jammy_arm64.deb pigsty 0.1.10 887.3KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-when/postgresql-18-pg-when_0.1.10-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.10-1PGSTY~noble_amd64.deb pigsty 0.1.10 967.6KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-when/postgresql-18-pg-when_0.1.10-1PGSTY~noble_amd64.deb
-@ u24.aarch64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.10-1PGSTY~noble_arm64.deb pigsty 0.1.10 877.5KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-when/postgresql-18-pg-when_0.1.10-1PGSTY~noble_arm64.deb
-@ u26.x86_64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.10-1PGSTY~resolute_amd64.deb pigsty 0.1.10 964.5KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-when/postgresql-18-pg-when_0.1.10-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.10-1PGSTY~resolute_arm64.deb pigsty 0.1.10 875.7KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-when/postgresql-18-pg-when_0.1.10-1PGSTY~resolute_arm64.deb
+@ el9.x86_64 18 pg_when_18 pg_when_18-0.1.11-1PGSTY.el9.x86_64.rpm pigsty 0.1.11 1.2MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_when_18-0.1.11-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 18 pg_when_18 pg_when_18-0.1.11-1PGSTY.el9.aarch64.rpm pigsty 0.1.11 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_when_18-0.1.11-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 18 pg_when_18 pg_when_18-0.1.11-1PGSTY.el10.x86_64.rpm pigsty 0.1.11 1.2MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_when_18-0.1.11-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 18 pg_when_18 pg_when_18-0.1.11-1PGSTY.el10.aarch64.rpm pigsty 0.1.11 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_when_18-0.1.11-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.11-1PGSTY~bookworm_amd64.deb pigsty 0.1.11 812.2KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-when/postgresql-18-pg-when_0.1.11-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.11-1PGSTY~bookworm_arm64.deb pigsty 0.1.11 724.3KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-when/postgresql-18-pg-when_0.1.11-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.11-1PGSTY~trixie_amd64.deb pigsty 0.1.11 813.1KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-when/postgresql-18-pg-when_0.1.11-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.11-1PGSTY~trixie_arm64.deb pigsty 0.1.11 724.4KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-when/postgresql-18-pg-when_0.1.11-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.11-1PGSTY~jammy_amd64.deb pigsty 0.1.11 901.2KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-when/postgresql-18-pg-when_0.1.11-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.11-1PGSTY~jammy_arm64.deb pigsty 0.1.11 850.9KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-when/postgresql-18-pg-when_0.1.11-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.11-1PGSTY~noble_amd64.deb pigsty 0.1.11 895.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-when/postgresql-18-pg-when_0.1.11-1PGSTY~noble_amd64.deb
+@ u24.aarch64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.11-1PGSTY~noble_arm64.deb pigsty 0.1.11 842.9KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-when/postgresql-18-pg-when_0.1.11-1PGSTY~noble_arm64.deb
+@ u26.x86_64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.11-1PGSTY~resolute_amd64.deb pigsty 0.1.11 885.9KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-when/postgresql-18-pg-when_0.1.11-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 18 postgresql-18-pg-when postgresql-18-pg-when_0.1.11-1PGSTY~resolute_arm64.deb pigsty 0.1.11 839.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-when/postgresql-18-pg-when_0.1.11-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 17 pg_when_17 pg_when_17-0.1.10-1PGSTY.el8.x86_64.rpm pigsty 0.1.10 1.0MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_when_17-0.1.10-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 17 pg_when_17 pg_when_17-0.1.10-1PGSTY.el8.aarch64.rpm pigsty 0.1.10 970.8KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_when_17-0.1.10-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 17 pg_when_17 pg_when_17-0.1.10-1PGSTY.el9.x86_64.rpm pigsty 0.1.10 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_when_17-0.1.10-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 17 pg_when_17 pg_when_17-0.1.10-1PGSTY.el9.aarch64.rpm pigsty 0.1.10 1.0MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_when_17-0.1.10-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 17 pg_when_17 pg_when_17-0.1.10-1PGSTY.el10.x86_64.rpm pigsty 0.1.10 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_when_17-0.1.10-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 17 pg_when_17 pg_when_17-0.1.10-1PGSTY.el10.aarch64.rpm pigsty 0.1.10 1015.4KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_when_17-0.1.10-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.10-1PGSTY~bookworm_amd64.deb pigsty 0.1.10 881.4KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-when/postgresql-17-pg-when_0.1.10-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.10-1PGSTY~bookworm_arm64.deb pigsty 0.1.10 753.8KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-when/postgresql-17-pg-when_0.1.10-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.10-1PGSTY~trixie_amd64.deb pigsty 0.1.10 881.4KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-when/postgresql-17-pg-when_0.1.10-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.10-1PGSTY~trixie_arm64.deb pigsty 0.1.10 754.7KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-when/postgresql-17-pg-when_0.1.10-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.10-1PGSTY~jammy_amd64.deb pigsty 0.1.10 976.1KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-when/postgresql-17-pg-when_0.1.10-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.10-1PGSTY~jammy_arm64.deb pigsty 0.1.10 884.1KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-when/postgresql-17-pg-when_0.1.10-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.10-1PGSTY~noble_amd64.deb pigsty 0.1.10 967.1KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-when/postgresql-17-pg-when_0.1.10-1PGSTY~noble_amd64.deb
-@ u24.aarch64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.10-1PGSTY~noble_arm64.deb pigsty 0.1.10 874.8KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-when/postgresql-17-pg-when_0.1.10-1PGSTY~noble_arm64.deb
-@ u26.x86_64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.10-1PGSTY~resolute_amd64.deb pigsty 0.1.10 962.8KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-when/postgresql-17-pg-when_0.1.10-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.10-1PGSTY~resolute_arm64.deb pigsty 0.1.10 873.7KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-when/postgresql-17-pg-when_0.1.10-1PGSTY~resolute_arm64.deb
+@ el9.x86_64 17 pg_when_17 pg_when_17-0.1.11-1PGSTY.el9.x86_64.rpm pigsty 0.1.11 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_when_17-0.1.11-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 17 pg_when_17 pg_when_17-0.1.11-1PGSTY.el9.aarch64.rpm pigsty 0.1.11 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_when_17-0.1.11-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 17 pg_when_17 pg_when_17-0.1.11-1PGSTY.el10.x86_64.rpm pigsty 0.1.11 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_when_17-0.1.11-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 17 pg_when_17 pg_when_17-0.1.11-1PGSTY.el10.aarch64.rpm pigsty 0.1.11 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_when_17-0.1.11-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.11-1PGSTY~bookworm_amd64.deb pigsty 0.1.11 809.8KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-when/postgresql-17-pg-when_0.1.11-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.11-1PGSTY~bookworm_arm64.deb pigsty 0.1.11 722.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-when/postgresql-17-pg-when_0.1.11-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.11-1PGSTY~trixie_amd64.deb pigsty 0.1.11 810.0KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-when/postgresql-17-pg-when_0.1.11-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.11-1PGSTY~trixie_arm64.deb pigsty 0.1.11 722.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-when/postgresql-17-pg-when_0.1.11-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.11-1PGSTY~jammy_amd64.deb pigsty 0.1.11 898.6KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-when/postgresql-17-pg-when_0.1.11-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.11-1PGSTY~jammy_arm64.deb pigsty 0.1.11 849.7KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-when/postgresql-17-pg-when_0.1.11-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.11-1PGSTY~noble_amd64.deb pigsty 0.1.11 894.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-when/postgresql-17-pg-when_0.1.11-1PGSTY~noble_amd64.deb
+@ u24.aarch64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.11-1PGSTY~noble_arm64.deb pigsty 0.1.11 840.8KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-when/postgresql-17-pg-when_0.1.11-1PGSTY~noble_arm64.deb
+@ u26.x86_64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.11-1PGSTY~resolute_amd64.deb pigsty 0.1.11 883.4KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-when/postgresql-17-pg-when_0.1.11-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 17 postgresql-17-pg-when postgresql-17-pg-when_0.1.11-1PGSTY~resolute_arm64.deb pigsty 0.1.11 836.5KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-when/postgresql-17-pg-when_0.1.11-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 16 pg_when_16 pg_when_16-0.1.10-1PGSTY.el8.x86_64.rpm pigsty 0.1.10 1.0MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_when_16-0.1.10-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 16 pg_when_16 pg_when_16-0.1.10-1PGSTY.el8.aarch64.rpm pigsty 0.1.10 969.4KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_when_16-0.1.10-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 16 pg_when_16 pg_when_16-0.1.10-1PGSTY.el9.x86_64.rpm pigsty 0.1.10 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_when_16-0.1.10-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 16 pg_when_16 pg_when_16-0.1.10-1PGSTY.el9.aarch64.rpm pigsty 0.1.10 1.0MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_when_16-0.1.10-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 16 pg_when_16 pg_when_16-0.1.10-1PGSTY.el10.x86_64.rpm pigsty 0.1.10 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_when_16-0.1.10-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 16 pg_when_16 pg_when_16-0.1.10-1PGSTY.el10.aarch64.rpm pigsty 0.1.10 1015.0KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_when_16-0.1.10-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.10-1PGSTY~bookworm_amd64.deb pigsty 0.1.10 880.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-when/postgresql-16-pg-when_0.1.10-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.10-1PGSTY~bookworm_arm64.deb pigsty 0.1.10 753.1KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-when/postgresql-16-pg-when_0.1.10-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.10-1PGSTY~trixie_amd64.deb pigsty 0.1.10 880.7KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-when/postgresql-16-pg-when_0.1.10-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.10-1PGSTY~trixie_arm64.deb pigsty 0.1.10 754.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-when/postgresql-16-pg-when_0.1.10-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.10-1PGSTY~jammy_amd64.deb pigsty 0.1.10 974.4KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-when/postgresql-16-pg-when_0.1.10-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.10-1PGSTY~jammy_arm64.deb pigsty 0.1.10 884.4KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-when/postgresql-16-pg-when_0.1.10-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.10-1PGSTY~noble_amd64.deb pigsty 0.1.10 965.9KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-when/postgresql-16-pg-when_0.1.10-1PGSTY~noble_amd64.deb
-@ u24.aarch64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.10-1PGSTY~noble_arm64.deb pigsty 0.1.10 875.1KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-when/postgresql-16-pg-when_0.1.10-1PGSTY~noble_arm64.deb
-@ u26.x86_64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.10-1PGSTY~resolute_amd64.deb pigsty 0.1.10 961.5KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-when/postgresql-16-pg-when_0.1.10-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.10-1PGSTY~resolute_arm64.deb pigsty 0.1.10 872.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-when/postgresql-16-pg-when_0.1.10-1PGSTY~resolute_arm64.deb
+@ el9.x86_64 16 pg_when_16 pg_when_16-0.1.11-1PGSTY.el9.x86_64.rpm pigsty 0.1.11 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_when_16-0.1.11-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 16 pg_when_16 pg_when_16-0.1.11-1PGSTY.el9.aarch64.rpm pigsty 0.1.11 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_when_16-0.1.11-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 16 pg_when_16 pg_when_16-0.1.11-1PGSTY.el10.x86_64.rpm pigsty 0.1.11 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_when_16-0.1.11-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 16 pg_when_16 pg_when_16-0.1.11-1PGSTY.el10.aarch64.rpm pigsty 0.1.11 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_when_16-0.1.11-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.11-1PGSTY~bookworm_amd64.deb pigsty 0.1.11 808.8KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-when/postgresql-16-pg-when_0.1.11-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.11-1PGSTY~bookworm_arm64.deb pigsty 0.1.11 719.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-when/postgresql-16-pg-when_0.1.11-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.11-1PGSTY~trixie_amd64.deb pigsty 0.1.11 809.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-when/postgresql-16-pg-when_0.1.11-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.11-1PGSTY~trixie_arm64.deb pigsty 0.1.11 719.4KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-when/postgresql-16-pg-when_0.1.11-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.11-1PGSTY~jammy_amd64.deb pigsty 0.1.11 897.0KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-when/postgresql-16-pg-when_0.1.11-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.11-1PGSTY~jammy_arm64.deb pigsty 0.1.11 848.2KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-when/postgresql-16-pg-when_0.1.11-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.11-1PGSTY~noble_amd64.deb pigsty 0.1.11 895.9KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-when/postgresql-16-pg-when_0.1.11-1PGSTY~noble_amd64.deb
+@ u24.aarch64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.11-1PGSTY~noble_arm64.deb pigsty 0.1.11 837.3KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-when/postgresql-16-pg-when_0.1.11-1PGSTY~noble_arm64.deb
+@ u26.x86_64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.11-1PGSTY~resolute_amd64.deb pigsty 0.1.11 882.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-when/postgresql-16-pg-when_0.1.11-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 16 postgresql-16-pg-when postgresql-16-pg-when_0.1.11-1PGSTY~resolute_arm64.deb pigsty 0.1.11 835.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-when/postgresql-16-pg-when_0.1.11-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 15 pg_when_15 pg_when_15-0.1.10-1PGSTY.el8.x86_64.rpm pigsty 0.1.10 1.0MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_when_15-0.1.10-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 15 pg_when_15 pg_when_15-0.1.10-1PGSTY.el8.aarch64.rpm pigsty 0.1.10 960.2KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_when_15-0.1.10-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 15 pg_when_15 pg_when_15-0.1.10-1PGSTY.el9.x86_64.rpm pigsty 0.1.10 1.0MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_when_15-0.1.10-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 15 pg_when_15 pg_when_15-0.1.10-1PGSTY.el9.aarch64.rpm pigsty 0.1.10 1022.5KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_when_15-0.1.10-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 15 pg_when_15 pg_when_15-0.1.10-1PGSTY.el10.x86_64.rpm pigsty 0.1.10 1.0MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_when_15-0.1.10-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 15 pg_when_15 pg_when_15-0.1.10-1PGSTY.el10.aarch64.rpm pigsty 0.1.10 1012.2KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_when_15-0.1.10-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.10-1PGSTY~bookworm_amd64.deb pigsty 0.1.10 875.0KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-when/postgresql-15-pg-when_0.1.10-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.10-1PGSTY~bookworm_arm64.deb pigsty 0.1.10 748.7KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-when/postgresql-15-pg-when_0.1.10-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.10-1PGSTY~trixie_amd64.deb pigsty 0.1.10 874.7KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-when/postgresql-15-pg-when_0.1.10-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.10-1PGSTY~trixie_arm64.deb pigsty 0.1.10 749.3KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-when/postgresql-15-pg-when_0.1.10-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.10-1PGSTY~jammy_amd64.deb pigsty 0.1.10 970.2KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-when/postgresql-15-pg-when_0.1.10-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.10-1PGSTY~jammy_arm64.deb pigsty 0.1.10 877.2KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-when/postgresql-15-pg-when_0.1.10-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.10-1PGSTY~noble_amd64.deb pigsty 0.1.10 959.9KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-when/postgresql-15-pg-when_0.1.10-1PGSTY~noble_amd64.deb
-@ u24.aarch64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.10-1PGSTY~noble_arm64.deb pigsty 0.1.10 868.4KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-when/postgresql-15-pg-when_0.1.10-1PGSTY~noble_arm64.deb
-@ u26.x86_64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.10-1PGSTY~resolute_amd64.deb pigsty 0.1.10 953.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-when/postgresql-15-pg-when_0.1.10-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.10-1PGSTY~resolute_arm64.deb pigsty 0.1.10 866.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-when/postgresql-15-pg-when_0.1.10-1PGSTY~resolute_arm64.deb
+@ el9.x86_64 15 pg_when_15 pg_when_15-0.1.11-1PGSTY.el9.x86_64.rpm pigsty 0.1.11 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_when_15-0.1.11-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 15 pg_when_15 pg_when_15-0.1.11-1PGSTY.el9.aarch64.rpm pigsty 0.1.11 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_when_15-0.1.11-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 15 pg_when_15 pg_when_15-0.1.11-1PGSTY.el10.x86_64.rpm pigsty 0.1.11 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_when_15-0.1.11-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 15 pg_when_15 pg_when_15-0.1.11-1PGSTY.el10.aarch64.rpm pigsty 0.1.11 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_when_15-0.1.11-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.11-1PGSTY~bookworm_amd64.deb pigsty 0.1.11 805.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-when/postgresql-15-pg-when_0.1.11-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.11-1PGSTY~bookworm_arm64.deb pigsty 0.1.11 719.1KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-when/postgresql-15-pg-when_0.1.11-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.11-1PGSTY~trixie_amd64.deb pigsty 0.1.11 807.1KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-when/postgresql-15-pg-when_0.1.11-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.11-1PGSTY~trixie_arm64.deb pigsty 0.1.11 719.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-when/postgresql-15-pg-when_0.1.11-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.11-1PGSTY~jammy_amd64.deb pigsty 0.1.11 896.1KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-when/postgresql-15-pg-when_0.1.11-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.11-1PGSTY~jammy_arm64.deb pigsty 0.1.11 844.0KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-when/postgresql-15-pg-when_0.1.11-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.11-1PGSTY~noble_amd64.deb pigsty 0.1.11 886.1KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-when/postgresql-15-pg-when_0.1.11-1PGSTY~noble_amd64.deb
+@ u24.aarch64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.11-1PGSTY~noble_arm64.deb pigsty 0.1.11 835.4KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-when/postgresql-15-pg-when_0.1.11-1PGSTY~noble_arm64.deb
+@ u26.x86_64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.11-1PGSTY~resolute_amd64.deb pigsty 0.1.11 879.8KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-when/postgresql-15-pg-when_0.1.11-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 15 postgresql-15-pg-when postgresql-15-pg-when_0.1.11-1PGSTY~resolute_arm64.deb pigsty 0.1.11 832.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-when/postgresql-15-pg-when_0.1.11-1PGSTY~resolute_arm64.deb
 {{< /pgext_matrix >}}
 
 ## Build
@@ -152,7 +166,7 @@ pig repo add pgsql -u          # Add repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install pg_when;          # Install for current active PG version
+pig install pg_when
 ```
 
 ```bash {tab="pig" value="pig"}
@@ -190,14 +204,14 @@ CREATE EXTENSION pg_when;
 
 Sources:
 
-- [pg_when 0.1.10 on PGXN](https://pgxn.org/dist/pg_when/0.1.10/)
-- [pg_when 0.1.10 README](https://github.com/frectonz/pg-when/blob/0.1.10/README.md)
-- [pg_when 0.1.10 Cargo manifest](https://api.pgxn.org/src/pg_when/pg_when-0.1.10/Cargo.toml)
-- [pg_when 0.1.10 control file](https://api.pgxn.org/src/pg_when/pg_when-0.1.10/pg_when.control)
-- [pg_when 0.1.10 exported functions](https://api.pgxn.org/src/pg_when/pg_when-0.1.10/src/when_is.rs)
-- [pg_when 0.1.10 relative-date implementation](https://api.pgxn.org/src/pg_when/pg_when-0.1.10/src/when_relative_date.rs)
+- [pg_when 0.1.11 on PGXN](https://pgxn.org/dist/pg_when/0.1.11/)
+- [pg_when 0.1.11 README](https://api.pgxn.org/src/pg_when/pg_when-0.1.11/README.md)
+- [pg_when 0.1.11 Cargo manifest](https://api.pgxn.org/src/pg_when/pg_when-0.1.11/Cargo.toml)
+- [pg_when 0.1.11 control file](https://api.pgxn.org/src/pg_when/pg_when-0.1.11/pg_when.control)
+- [pg_when 0.1.11 exported functions](https://api.pgxn.org/src/pg_when/pg_when-0.1.11/src/when_is.rs)
+- [pg_when 0.1.11 relative-date implementation](https://api.pgxn.org/src/pg_when/pg_when-0.1.11/src/when_relative_date.rs)
 
-`pg_when` 0.1.10 parses a constrained natural-language date and time expression and returns either a PostgreSQL `timestamptz` value or a Unix epoch value at a selected precision.
+`pg_when` 0.1.11 parses a constrained natural-language date and time expression and returns either a PostgreSQL `timestamptz` value or a Unix epoch value at a selected precision.
 
 ```sql
 CREATE EXTENSION pg_when;
@@ -235,7 +249,7 @@ If the time zone is omitted, the parser uses UTC. Supported inputs include relat
 ### Compatibility and Boundaries
 
 - The parser implements the documented grammar; it is not a general-purpose natural-language interpreter.
-- Upstream 0.1.10 declares PostgreSQL 13–18 features and pins pgrx 0.18.1. Pigsty packages cover PostgreSQL 14–18 and apply a locked pgrx 0.19.1 compatibility update.
+- Upstream 0.1.11 declares PostgreSQL 13–19 build features and pins pgrx 0.19.3. Server support in a particular binary package depends on that package's build.
 - `pg_when` is not relocatable and its control file requires a superuser for `CREATE EXTENSION`.
 - Invalid text raises an error. All five functions are `STRICT`, so a null input returns null; `nanos_at(text)` also errors when the epoch nanoseconds cannot fit in `bigint`.
-- The 0.1.10 SQL functions are declared `IMMUTABLE`, but relative expressions such as `now`, `tomorrow`, and `5 days ago` read the wall clock. Do not use relative-input calls in expression indexes or generated columns, and do not rely on them being reevaluated in cached plans; only fully specified date, time, and time-zone inputs are time-independent.
+- The 0.1.11 SQL functions are declared `IMMUTABLE`, but relative expressions such as `now`, `tomorrow`, and `5 days ago` read the wall clock. Do not use relative-input calls in expression indexes or generated columns, and do not rely on them being reevaluated in cached plans; only fully specified date, time, and time-zone inputs are time-independent.

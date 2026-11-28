@@ -166,7 +166,7 @@ pig repo add pgsql -u          # Add repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install hashtypes;          # Install for current active PG version
+pig install hashtypes
 ```
 
 ```bash {tab="pig" value="pig"}

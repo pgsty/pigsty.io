@@ -243,7 +243,7 @@ pig repo add pgsql -u          # Add repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install sslutils;          # Install for current active PG version
+pig install sslutils
 ```
 
 ```bash {tab="pig" value="pig"}

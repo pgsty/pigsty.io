@@ -20,7 +20,7 @@ weight: 1510
 
 | **Package** | **Version** | **Category** | **License** | **Language** |
 |:---------------------------------------------------:|:-------:|:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| [**`pgrouting`**](/ext/e/pgrouting) | `4.0.2` | <a class="ext-badge ext-badge--cate gis" href="/ext/cate/gis">GIS</a> | <a class="ext-badge ext-badge--license gpl20" href="/ext/license#gpl20">GPL-2.0</a> | <a class="ext-badge ext-badge--lang cpp" href="/ext/language#cpp">C++</a> |
+| [**`pgrouting`**](/ext/e/pgrouting) | `4.0.3` | <a class="ext-badge ext-badge--cate gis" href="/ext/cate/gis">GIS</a> | <a class="ext-badge ext-badge--license gpl20" href="/ext/license#gpl20">GPL-2.0</a> | <a class="ext-badge ext-badge--lang cpp" href="/ext/language#cpp">C++</a> |
 {.ext-table .wide .expand}
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
@@ -40,7 +40,7 @@ weight: 1510
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#gis) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `4.0.2` | {{< pgvers "19,18,17,16,15" >}} | `pgrouting` | `plpgsql`, `postgis` |
+| [**EXT**](/ext/list#gis) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `4.0.3` | {{< pgvers "19,18,17,16,15" >}} | `pgrouting` | `plpgsql`, `postgis` |
 | [**RPM**](/ext/rpm#gis) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `4.0.2` | {{< pgvers "19,18,17,16,15" >}} | `pgrouting_$v` | - |
 | [**DEB**](/ext/deb#gis) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `4.0.2` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-pgrouting` | - |
 {.ext-table .wide .expand}
@@ -48,67 +48,77 @@ weight: 1510
 {{< pgext_matrix >}}
 | **OS / PG** | **PG19** | **PG18** | **PG17** | **PG16** | **PG15** |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| el8.x86_64 | N/A PGDG - 0 | AVAIL PGDG 4.0.2 4 | AVAIL PGDG 4.0.2 9 | AVAIL PGDG 4.0.2 10 | AVAIL PGDG 4.0.2 17 |
-| el8.aarch64 | N/A PGDG - 0 | AVAIL PGDG 4.0.2 4 | AVAIL PGDG 4.0.2 9 | AVAIL PGDG 4.0.2 10 | AVAIL PGDG 4.0.2 15 |
-| el9.x86_64 | AVAIL PGDG 4.0.2 1 | AVAIL PGDG 4.0.2 1 | AVAIL PGDG 4.0.2 1 | AVAIL PGDG 4.0.2 1 | AVAIL PGDG 4.0.2 1 |
-| el9.aarch64 | AVAIL PGDG 4.0.2 1 | AVAIL PGDG 4.0.2 1 | AVAIL PGDG 4.0.2 1 | AVAIL PGDG 4.0.2 1 | AVAIL PGDG 4.0.2 1 |
-| el10.x86_64 | AVAIL PGDG 4.0.2 1 | AVAIL PGDG 4.0.2 1 | AVAIL PGDG 4.0.2 1 | AVAIL PGDG 4.0.2 1 | AVAIL PGDG 4.0.2 1 |
-| el10.aarch64 | AVAIL PGDG 4.0.2 1 | AVAIL PGDG 4.0.2 7 | AVAIL PGDG 4.0.2 7 | AVAIL PGDG 4.0.2 7 | AVAIL PGDG 4.0.2 7 |
-| d12.x86_64 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 |
-| d12.aarch64 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 |
-| d13.x86_64 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 |
-| d13.aarch64 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 |
-| u22.x86_64 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 |
-| u22.aarch64 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 |
-| u24.x86_64 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 |
-| u24.aarch64 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 |
-| u26.x86_64 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 |
-| u26.aarch64 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 | AVAIL PGDG 4.0.2 3 |
+| el8.x86_64 | N/A PGDG - 0 | AVAIL PGDG 4.0.3 5 | AVAIL PGDG 4.0.3 10 | AVAIL PGDG 4.0.3 11 | AVAIL PGDG 4.0.3 18 |
+| el8.aarch64 | N/A PGDG - 0 | AVAIL PGDG 4.0.3 5 | AVAIL PGDG 4.0.3 10 | AVAIL PGDG 4.0.3 11 | AVAIL PGDG 4.0.3 16 |
+| el9.x86_64 | AVAIL PGDG 4.0.3 2 | AVAIL PGDG 4.0.3 2 | AVAIL PGDG 4.0.3 2 | AVAIL PGDG 4.0.3 2 | AVAIL PGDG 4.0.3 2 |
+| el9.aarch64 | AVAIL PGDG 4.0.3 2 | AVAIL PGDG 4.0.3 2 | AVAIL PGDG 4.0.3 2 | AVAIL PGDG 4.0.3 2 | AVAIL PGDG 4.0.3 2 |
+| el10.x86_64 | AVAIL PGDG 4.0.3 2 | AVAIL PGDG 4.0.3 2 | AVAIL PGDG 4.0.3 2 | AVAIL PGDG 4.0.3 2 | AVAIL PGDG 4.0.3 2 |
+| el10.aarch64 | AVAIL PGDG 4.0.3 2 | AVAIL PGDG 4.0.3 8 | AVAIL PGDG 4.0.3 8 | AVAIL PGDG 4.0.3 8 | AVAIL PGDG 4.0.3 8 |
+| d12.x86_64 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 |
+| d12.aarch64 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 |
+| d13.x86_64 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 |
+| d13.aarch64 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 |
+| u22.x86_64 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 |
+| u22.aarch64 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 |
+| u24.x86_64 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 |
+| u24.aarch64 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 |
+| u26.x86_64 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 |
+| u26.aarch64 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 | AVAIL PGDG 4.0.3 3 |
+@ el9.x86_64 19 pgrouting_19 pgrouting_19-4.0.3-1PGDG.rhel9.9.x86_64.rpm pgdg 4.0.3 697.5KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-x86_64/pgrouting_19-4.0.3-1PGDG.rhel9.9.x86_64.rpm
 @ el9.x86_64 19 pgrouting_19 pgrouting_19-4.0.2-3PGDG.rhel9.9.x86_64.rpm pgdg 4.0.2 696.9KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-x86_64/pgrouting_19-4.0.2-3PGDG.rhel9.9.x86_64.rpm
+@ el9.aarch64 19 pgrouting_19 pgrouting_19-4.0.3-1PGDG.rhel9.9.aarch64.rpm pgdg 4.0.3 649.7KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-aarch64/pgrouting_19-4.0.3-1PGDG.rhel9.9.aarch64.rpm
 @ el9.aarch64 19 pgrouting_19 pgrouting_19-4.0.2-3PGDG.rhel9.9.aarch64.rpm pgdg 4.0.2 649.2KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-aarch64/pgrouting_19-4.0.2-3PGDG.rhel9.9.aarch64.rpm
+@ el10.x86_64 19 pgrouting_19 pgrouting_19-4.0.3-1PGDG.rhel10.3.x86_64.rpm pgdg 4.0.3 729.4KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/pgrouting_19-4.0.3-1PGDG.rhel10.3.x86_64.rpm
 @ el10.x86_64 19 pgrouting_19 pgrouting_19-4.0.2-3PGDG.rhel10.3.x86_64.rpm pgdg 4.0.2 727.9KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/pgrouting_19-4.0.2-3PGDG.rhel10.3.x86_64.rpm
+@ el10.aarch64 19 pgrouting_19 pgrouting_19-4.0.3-1PGDG.rhel10.3.aarch64.rpm pgdg 4.0.3 673.7KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/pgrouting_19-4.0.3-1PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 19 pgrouting_19 pgrouting_19-4.0.2-3PGDG.rhel10.3.aarch64.rpm pgdg 4.0.2 671.8KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/pgrouting_19-4.0.2-3PGDG.rhel10.3.aarch64.rpm
+@ d12.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.3-1.pgdg12+1_amd64.deb pgdg 4.0.3 813.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.3-1.pgdg12+1_amd64.deb
 @ d12.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg12+2_amd64.deb pgdg 4.0.2 814.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg12+2_amd64.deb
 @ d12.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg12+1_amd64.deb pgdg 4.0.2 813.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg12+1_amd64.deb
-@ d12.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.1-1.pgdg12+1_amd64.deb pgdg 4.0.1 813.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.1-1.pgdg12+1_amd64.deb
+@ d12.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.3-1.pgdg12+1_arm64.deb pgdg 4.0.3 695.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.3-1.pgdg12+1_arm64.deb
 @ d12.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg12+2_arm64.deb pgdg 4.0.2 695.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg12+2_arm64.deb
 @ d12.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg12+1_arm64.deb pgdg 4.0.2 695.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg12+1_arm64.deb
-@ d12.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.1-1.pgdg12+1_arm64.deb pgdg 4.0.1 695.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.1-1.pgdg12+1_arm64.deb
+@ d13.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.3-1.pgdg13+1_amd64.deb pgdg 4.0.3 900.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.3-1.pgdg13+1_amd64.deb
 @ d13.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg13+2_amd64.deb pgdg 4.0.2 902.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg13+2_amd64.deb
 @ d13.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg13+1_amd64.deb pgdg 4.0.2 902.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg13+1_amd64.deb
-@ d13.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.1-1.pgdg13+1_amd64.deb pgdg 4.0.1 902.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.1-1.pgdg13+1_amd64.deb
+@ d13.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.3-1.pgdg13+1_arm64.deb pgdg 4.0.3 771.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.3-1.pgdg13+1_arm64.deb
 @ d13.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg13+2_arm64.deb pgdg 4.0.2 772.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg13+2_arm64.deb
 @ d13.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg13+1_arm64.deb pgdg 4.0.2 773.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg13+1_arm64.deb
-@ d13.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.1-1.pgdg13+1_arm64.deb pgdg 4.0.1 772.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.1-1.pgdg13+1_arm64.deb
+@ u22.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.3-1.pgdg22.04+1_amd64.deb pgdg 4.0.3 615.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.3-1.pgdg22.04+1_amd64.deb
 @ u22.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg22.04+2_amd64.deb pgdg 4.0.2 614.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg22.04+2_amd64.deb
 @ u22.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg22.04+1_amd64.deb pgdg 4.0.2 614.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg22.04+1_amd64.deb
-@ u22.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.1-1.pgdg22.04+1_amd64.deb pgdg 4.0.1 614.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.1-1.pgdg22.04+1_amd64.deb
+@ u22.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.3-1.pgdg22.04+1_arm64.deb pgdg 4.0.3 523.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.3-1.pgdg22.04+1_arm64.deb
 @ u22.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg22.04+2_arm64.deb pgdg 4.0.2 522.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg22.04+2_arm64.deb
 @ u22.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg22.04+1_arm64.deb pgdg 4.0.2 522.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg22.04+1_arm64.deb
-@ u22.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.1-1.pgdg22.04+1_arm64.deb pgdg 4.0.1 521.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.1-1.pgdg22.04+1_arm64.deb
+@ u24.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.3-1.pgdg24.04+1_amd64.deb pgdg 4.0.3 597.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.3-1.pgdg24.04+1_amd64.deb
 @ u24.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg24.04+2_amd64.deb pgdg 4.0.2 596.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg24.04+2_amd64.deb
 @ u24.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg24.04+1_amd64.deb pgdg 4.0.2 596.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg24.04+1_amd64.deb
-@ u24.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.1-1.pgdg24.04+1_amd64.deb pgdg 4.0.1 596.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.1-1.pgdg24.04+1_amd64.deb
+@ u24.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.3-1.pgdg24.04+1_arm64.deb pgdg 4.0.3 518.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.3-1.pgdg24.04+1_arm64.deb
 @ u24.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg24.04+2_arm64.deb pgdg 4.0.2 518.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg24.04+2_arm64.deb
 @ u24.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg24.04+1_arm64.deb pgdg 4.0.2 518.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg24.04+1_arm64.deb
-@ u24.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.1-1.pgdg24.04+1_arm64.deb pgdg 4.0.1 518.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.1-1.pgdg24.04+1_arm64.deb
+@ u26.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.3-1.pgdg26.04+1_amd64.deb pgdg 4.0.3 640.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.3-1.pgdg26.04+1_amd64.deb
 @ u26.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg26.04+2_amd64.deb pgdg 4.0.2 640.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg26.04+2_amd64.deb
 @ u26.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg26.04+1_amd64.deb pgdg 4.0.2 640.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg26.04+1_amd64.deb
-@ u26.x86_64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.1-1.pgdg26.04+1_amd64.deb pgdg 4.0.1 639.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.1-1.pgdg26.04+1_amd64.deb
+@ u26.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.3-1.pgdg26.04+1_arm64.deb pgdg 4.0.3 567.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.3-1.pgdg26.04+1_arm64.deb
 @ u26.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg26.04+2_arm64.deb pgdg 4.0.2 566.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg26.04+2_arm64.deb
 @ u26.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.2-1.pgdg26.04+1_arm64.deb pgdg 4.0.2 566.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.2-1.pgdg26.04+1_arm64.deb
-@ u26.aarch64 19 postgresql-19-pgrouting postgresql-19-pgrouting_4.0.1-1.pgdg26.04+1_arm64.deb pgdg 4.0.1 566.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-19-pgrouting_4.0.1-1.pgdg26.04+1_arm64.deb
+@ el8.x86_64 18 pgrouting_18 pgrouting_18-4.0.3-1PGDG.rhel8.10.x86_64.rpm pgdg 4.0.3 907.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/pgrouting_18-4.0.3-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 pgrouting_18 pgrouting_18-4.0.2-3PGDG.rhel8.10.x86_64.rpm pgdg 4.0.2 905.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/pgrouting_18-4.0.2-3PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 pgrouting_18 pgrouting_18-4.0.2-1PGDG.rhel8.10.x86_64.rpm pgdg 4.0.2 905.1KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/pgrouting_18-4.0.2-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 pgrouting_18 pgrouting_18-4.0.1-1PGDG.rhel8.10.x86_64.rpm pgdg 4.0.1 904.6KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/pgrouting_18-4.0.1-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 pgrouting_18 pgrouting_18-3.8.0-1PGDG.rhel8.x86_64.rpm pgdg 3.8.0 943.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/pgrouting_18-3.8.0-1PGDG.rhel8.x86_64.rpm
+@ el8.aarch64 18 pgrouting_18 pgrouting_18-4.0.3-1PGDG.rhel8.10.aarch64.rpm pgdg 4.0.3 798.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/pgrouting_18-4.0.3-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 18 pgrouting_18 pgrouting_18-4.0.2-3PGDG.rhel8.10.aarch64.rpm pgdg 4.0.2 798.6KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/pgrouting_18-4.0.2-3PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 18 pgrouting_18 pgrouting_18-4.0.2-1PGDG.rhel8.10.aarch64.rpm pgdg 4.0.2 798.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/pgrouting_18-4.0.2-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 18 pgrouting_18 pgrouting_18-4.0.1-1PGDG.rhel8.10.aarch64.rpm pgdg 4.0.1 797.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/pgrouting_18-4.0.1-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 18 pgrouting_18 pgrouting_18-3.8.0-1PGDG.rhel8.aarch64.rpm pgdg 3.8.0 830.6KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/pgrouting_18-3.8.0-1PGDG.rhel8.aarch64.rpm
+@ el9.x86_64 18 pgrouting_18 pgrouting_18-4.0.3-1PGDG.rhel9.9.x86_64.rpm pgdg 4.0.3 697.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pgrouting_18-4.0.3-1PGDG.rhel9.9.x86_64.rpm
 @ el9.x86_64 18 pgrouting_18 pgrouting_18-4.0.2-3PGDG.rhel9.9.x86_64.rpm pgdg 4.0.2 697.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pgrouting_18-4.0.2-3PGDG.rhel9.9.x86_64.rpm
+@ el9.aarch64 18 pgrouting_18 pgrouting_18-4.0.3-1PGDG.rhel9.9.aarch64.rpm pgdg 4.0.3 650.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pgrouting_18-4.0.3-1PGDG.rhel9.9.aarch64.rpm
 @ el9.aarch64 18 pgrouting_18 pgrouting_18-4.0.2-3PGDG.rhel9.9.aarch64.rpm pgdg 4.0.2 649.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pgrouting_18-4.0.2-3PGDG.rhel9.9.aarch64.rpm
+@ el10.x86_64 18 pgrouting_18 pgrouting_18-4.0.3-1PGDG.rhel10.3.x86_64.rpm pgdg 4.0.3 729.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pgrouting_18-4.0.3-1PGDG.rhel10.3.x86_64.rpm
 @ el10.x86_64 18 pgrouting_18 pgrouting_18-4.0.2-3PGDG.rhel10.3.x86_64.rpm pgdg 4.0.2 728.1KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pgrouting_18-4.0.2-3PGDG.rhel10.3.x86_64.rpm
+@ el10.aarch64 18 pgrouting_18 pgrouting_18-4.0.3-1PGDG.rhel10.3.aarch64.rpm pgdg 4.0.3 673.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pgrouting_18-4.0.3-1PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 18 pgrouting_18 pgrouting_18-4.0.2-3PGDG.rhel10.3.aarch64.rpm pgdg 4.0.2 671.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pgrouting_18-4.0.2-3PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 18 pgrouting_18 pgrouting_18-4.0.2-3PGDG.rhel10.2.aarch64.rpm pgdg 4.0.2 672.6KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pgrouting_18-4.0.2-3PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 18 pgrouting_18 pgrouting_18-4.0.2-1PGDG.rhel10.2.aarch64.rpm pgdg 4.0.2 672.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pgrouting_18-4.0.2-1PGDG.rhel10.2.aarch64.rpm
@@ -116,36 +126,37 @@ weight: 1510
 @ el10.aarch64 18 pgrouting_18 pgrouting_18-4.0.1-1PGDG.rhel10.1.aarch64.rpm pgdg 4.0.1 670.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pgrouting_18-4.0.1-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 18 pgrouting_18 pgrouting_18-4.0.1-1PGDG.rhel10.0.aarch64.rpm pgdg 4.0.1 671.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pgrouting_18-4.0.1-1PGDG.rhel10.0.aarch64.rpm
 @ el10.aarch64 18 pgrouting_18 pgrouting_18-3.8.0-1PGDG.rhel10.aarch64.rpm pgdg 3.8.0 718.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pgrouting_18-3.8.0-1PGDG.rhel10.aarch64.rpm
+@ d12.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.3-1.pgdg12+1_amd64.deb pgdg 4.0.3 813.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.3-1.pgdg12+1_amd64.deb
 @ d12.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg12+2_amd64.deb pgdg 4.0.2 813.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg12+2_amd64.deb
 @ d12.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg12+1_amd64.deb pgdg 4.0.2 814.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg12+1_amd64.deb
-@ d12.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.1-1.pgdg12+1_amd64.deb pgdg 4.0.1 813.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.1-1.pgdg12+1_amd64.deb
+@ d12.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.3-1.pgdg12+1_arm64.deb pgdg 4.0.3 695.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.3-1.pgdg12+1_arm64.deb
 @ d12.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg12+2_arm64.deb pgdg 4.0.2 695.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg12+2_arm64.deb
 @ d12.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg12+1_arm64.deb pgdg 4.0.2 695.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg12+1_arm64.deb
-@ d12.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.1-1.pgdg12+1_arm64.deb pgdg 4.0.1 695.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.1-1.pgdg12+1_arm64.deb
+@ d13.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.3-1.pgdg13+1_amd64.deb pgdg 4.0.3 901.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.3-1.pgdg13+1_amd64.deb
 @ d13.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg13+2_amd64.deb pgdg 4.0.2 902.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg13+2_amd64.deb
 @ d13.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg13+1_amd64.deb pgdg 4.0.2 902.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg13+1_amd64.deb
-@ d13.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.1-1.pgdg13+1_amd64.deb pgdg 4.0.1 902.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.1-1.pgdg13+1_amd64.deb
+@ d13.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.3-1.pgdg13+1_arm64.deb pgdg 4.0.3 771.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.3-1.pgdg13+1_arm64.deb
 @ d13.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg13+2_arm64.deb pgdg 4.0.2 773.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg13+2_arm64.deb
 @ d13.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg13+1_arm64.deb pgdg 4.0.2 773.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg13+1_arm64.deb
-@ d13.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.1-1.pgdg13+1_arm64.deb pgdg 4.0.1 773.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.1-1.pgdg13+1_arm64.deb
+@ u22.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.3-1.pgdg22.04+1_amd64.deb pgdg 4.0.3 615.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.3-1.pgdg22.04+1_amd64.deb
 @ u22.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg22.04+2_amd64.deb pgdg 4.0.2 614.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg22.04+2_amd64.deb
 @ u22.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg22.04+1_amd64.deb pgdg 4.0.2 614.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg22.04+1_amd64.deb
-@ u22.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.1-1.pgdg22.04+1_amd64.deb pgdg 4.0.1 614.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.1-1.pgdg22.04+1_amd64.deb
+@ u22.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.3-1.pgdg22.04+1_arm64.deb pgdg 4.0.3 523.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.3-1.pgdg22.04+1_arm64.deb
 @ u22.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg22.04+2_arm64.deb pgdg 4.0.2 522.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg22.04+2_arm64.deb
 @ u22.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg22.04+1_arm64.deb pgdg 4.0.2 522.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg22.04+1_arm64.deb
-@ u22.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.1-1.pgdg22.04+1_arm64.deb pgdg 4.0.1 521.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.1-1.pgdg22.04+1_arm64.deb
+@ u24.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.3-1.pgdg24.04+1_amd64.deb pgdg 4.0.3 597.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.3-1.pgdg24.04+1_amd64.deb
 @ u24.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg24.04+2_amd64.deb pgdg 4.0.2 596.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg24.04+2_amd64.deb
 @ u24.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg24.04+1_amd64.deb pgdg 4.0.2 596.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg24.04+1_amd64.deb
-@ u24.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.1-1.pgdg24.04+1_amd64.deb pgdg 4.0.1 596.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.1-1.pgdg24.04+1_amd64.deb
+@ u24.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.3-1.pgdg24.04+1_arm64.deb pgdg 4.0.3 518.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.3-1.pgdg24.04+1_arm64.deb
 @ u24.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg24.04+2_arm64.deb pgdg 4.0.2 518.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg24.04+2_arm64.deb
 @ u24.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg24.04+1_arm64.deb pgdg 4.0.2 518.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg24.04+1_arm64.deb
-@ u24.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.1-1.pgdg24.04+1_arm64.deb pgdg 4.0.1 518.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.1-1.pgdg24.04+1_arm64.deb
+@ u26.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.3-1.pgdg26.04+1_amd64.deb pgdg 4.0.3 640.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.3-1.pgdg26.04+1_amd64.deb
 @ u26.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg26.04+2_amd64.deb pgdg 4.0.2 640.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg26.04+2_amd64.deb
 @ u26.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg26.04+1_amd64.deb pgdg 4.0.2 640.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg26.04+1_amd64.deb
-@ u26.x86_64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.1-1.pgdg26.04+1_amd64.deb pgdg 4.0.1 641.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.1-1.pgdg26.04+1_amd64.deb
+@ u26.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.3-1.pgdg26.04+1_arm64.deb pgdg 4.0.3 567.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.3-1.pgdg26.04+1_arm64.deb
 @ u26.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg26.04+2_arm64.deb pgdg 4.0.2 566.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg26.04+2_arm64.deb
 @ u26.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.2-1.pgdg26.04+1_arm64.deb pgdg 4.0.2 566.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.2-1.pgdg26.04+1_arm64.deb
-@ u26.aarch64 18 postgresql-18-pgrouting postgresql-18-pgrouting_4.0.1-1.pgdg26.04+1_arm64.deb pgdg 4.0.1 566.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-18-pgrouting_4.0.1-1.pgdg26.04+1_arm64.deb
+@ el8.x86_64 17 pgrouting_17 pgrouting_17-4.0.3-1PGDG.rhel8.10.x86_64.rpm pgdg 4.0.3 907.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-x86_64/pgrouting_17-4.0.3-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 17 pgrouting_17 pgrouting_17-4.0.2-3PGDG.rhel8.10.x86_64.rpm pgdg 4.0.2 905.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-x86_64/pgrouting_17-4.0.2-3PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 17 pgrouting_17 pgrouting_17-4.0.2-1PGDG.rhel8.10.x86_64.rpm pgdg 4.0.2 905.1KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-x86_64/pgrouting_17-4.0.2-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 17 pgrouting_17 pgrouting_17-4.0.1-1PGDG.rhel8.10.x86_64.rpm pgdg 4.0.1 904.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-x86_64/pgrouting_17-4.0.1-1PGDG.rhel8.10.x86_64.rpm
@@ -155,6 +166,7 @@ weight: 1510
 @ el8.x86_64 17 pgrouting_17 pgrouting_17-3.7.0-1PGDG.rhel8.x86_64.rpm pgdg 3.7.0 968.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-x86_64/pgrouting_17-3.7.0-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 17 pgrouting_17 pgrouting_17-3.6.3-1PGDG.rhel8.x86_64.rpm pgdg 3.6.3 958.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-x86_64/pgrouting_17-3.6.3-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 17 pgrouting_17 pgrouting_17-3.6.2-2PGDG.rhel8.x86_64.rpm pgdg 3.6.2 958.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-x86_64/pgrouting_17-3.6.2-2PGDG.rhel8.x86_64.rpm
+@ el8.aarch64 17 pgrouting_17 pgrouting_17-4.0.3-1PGDG.rhel8.10.aarch64.rpm pgdg 4.0.3 798.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/pgrouting_17-4.0.3-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 17 pgrouting_17 pgrouting_17-4.0.2-3PGDG.rhel8.10.aarch64.rpm pgdg 4.0.2 798.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/pgrouting_17-4.0.2-3PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 17 pgrouting_17 pgrouting_17-4.0.2-1PGDG.rhel8.10.aarch64.rpm pgdg 4.0.2 798.1KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/pgrouting_17-4.0.2-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 17 pgrouting_17 pgrouting_17-4.0.1-1PGDG.rhel8.10.aarch64.rpm pgdg 4.0.1 797.7KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/pgrouting_17-4.0.1-1PGDG.rhel8.10.aarch64.rpm
@@ -164,9 +176,13 @@ weight: 1510
 @ el8.aarch64 17 pgrouting_17 pgrouting_17-3.7.0-1PGDG.rhel8.aarch64.rpm pgdg 3.7.0 852.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/pgrouting_17-3.7.0-1PGDG.rhel8.aarch64.rpm
 @ el8.aarch64 17 pgrouting_17 pgrouting_17-3.6.3-1PGDG.rhel8.aarch64.rpm pgdg 3.6.3 840.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/pgrouting_17-3.6.3-1PGDG.rhel8.aarch64.rpm
 @ el8.aarch64 17 pgrouting_17 pgrouting_17-3.6.2-2PGDG.rhel8.aarch64.rpm pgdg 3.6.2 839.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/pgrouting_17-3.6.2-2PGDG.rhel8.aarch64.rpm
+@ el9.x86_64 17 pgrouting_17 pgrouting_17-4.0.3-1PGDG.rhel9.9.x86_64.rpm pgdg 4.0.3 697.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pgrouting_17-4.0.3-1PGDG.rhel9.9.x86_64.rpm
 @ el9.x86_64 17 pgrouting_17 pgrouting_17-4.0.2-3PGDG.rhel9.9.x86_64.rpm pgdg 4.0.2 697.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pgrouting_17-4.0.2-3PGDG.rhel9.9.x86_64.rpm
+@ el9.aarch64 17 pgrouting_17 pgrouting_17-4.0.3-1PGDG.rhel9.9.aarch64.rpm pgdg 4.0.3 649.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pgrouting_17-4.0.3-1PGDG.rhel9.9.aarch64.rpm
 @ el9.aarch64 17 pgrouting_17 pgrouting_17-4.0.2-3PGDG.rhel9.9.aarch64.rpm pgdg 4.0.2 649.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pgrouting_17-4.0.2-3PGDG.rhel9.9.aarch64.rpm
+@ el10.x86_64 17 pgrouting_17 pgrouting_17-4.0.3-1PGDG.rhel10.3.x86_64.rpm pgdg 4.0.3 729.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pgrouting_17-4.0.3-1PGDG.rhel10.3.x86_64.rpm
 @ el10.x86_64 17 pgrouting_17 pgrouting_17-4.0.2-3PGDG.rhel10.3.x86_64.rpm pgdg 4.0.2 727.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pgrouting_17-4.0.2-3PGDG.rhel10.3.x86_64.rpm
+@ el10.aarch64 17 pgrouting_17 pgrouting_17-4.0.3-1PGDG.rhel10.3.aarch64.rpm pgdg 4.0.3 673.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pgrouting_17-4.0.3-1PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 17 pgrouting_17 pgrouting_17-4.0.2-3PGDG.rhel10.3.aarch64.rpm pgdg 4.0.2 671.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pgrouting_17-4.0.2-3PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 17 pgrouting_17 pgrouting_17-4.0.2-3PGDG.rhel10.2.aarch64.rpm pgdg 4.0.2 672.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pgrouting_17-4.0.2-3PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 17 pgrouting_17 pgrouting_17-4.0.2-1PGDG.rhel10.2.aarch64.rpm pgdg 4.0.2 672.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pgrouting_17-4.0.2-1PGDG.rhel10.2.aarch64.rpm
@@ -174,36 +190,37 @@ weight: 1510
 @ el10.aarch64 17 pgrouting_17 pgrouting_17-4.0.1-1PGDG.rhel10.1.aarch64.rpm pgdg 4.0.1 670.5KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pgrouting_17-4.0.1-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 17 pgrouting_17 pgrouting_17-4.0.1-1PGDG.rhel10.0.aarch64.rpm pgdg 4.0.1 671.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pgrouting_17-4.0.1-1PGDG.rhel10.0.aarch64.rpm
 @ el10.aarch64 17 pgrouting_17 pgrouting_17-3.8.0-1PGDG.rhel10.aarch64.rpm pgdg 3.8.0 719.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pgrouting_17-3.8.0-1PGDG.rhel10.aarch64.rpm
+@ d12.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.3-1.pgdg12+1_amd64.deb pgdg 4.0.3 813.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.3-1.pgdg12+1_amd64.deb
 @ d12.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg12+2_amd64.deb pgdg 4.0.2 813.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg12+2_amd64.deb
 @ d12.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg12+1_amd64.deb pgdg 4.0.2 813.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg12+1_amd64.deb
-@ d12.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.1-1.pgdg12+1_amd64.deb pgdg 4.0.1 813.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.1-1.pgdg12+1_amd64.deb
+@ d12.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.3-1.pgdg12+1_arm64.deb pgdg 4.0.3 695.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.3-1.pgdg12+1_arm64.deb
 @ d12.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg12+2_arm64.deb pgdg 4.0.2 695.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg12+2_arm64.deb
 @ d12.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg12+1_arm64.deb pgdg 4.0.2 696.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg12+1_arm64.deb
-@ d12.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.1-1.pgdg12+1_arm64.deb pgdg 4.0.1 695.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.1-1.pgdg12+1_arm64.deb
+@ d13.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.3-1.pgdg13+1_amd64.deb pgdg 4.0.3 900.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.3-1.pgdg13+1_amd64.deb
 @ d13.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg13+2_amd64.deb pgdg 4.0.2 902.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg13+2_amd64.deb
 @ d13.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg13+1_amd64.deb pgdg 4.0.2 902.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg13+1_amd64.deb
-@ d13.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.1-1.pgdg13+1_amd64.deb pgdg 4.0.1 902.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.1-1.pgdg13+1_amd64.deb
+@ d13.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.3-1.pgdg13+1_arm64.deb pgdg 4.0.3 771.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.3-1.pgdg13+1_arm64.deb
 @ d13.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg13+2_arm64.deb pgdg 4.0.2 773.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg13+2_arm64.deb
 @ d13.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg13+1_arm64.deb pgdg 4.0.2 773.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg13+1_arm64.deb
-@ d13.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.1-1.pgdg13+1_arm64.deb pgdg 4.0.1 772.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.1-1.pgdg13+1_arm64.deb
+@ u22.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.3-1.pgdg22.04+1_amd64.deb pgdg 4.0.3 615.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.3-1.pgdg22.04+1_amd64.deb
 @ u22.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg22.04+2_amd64.deb pgdg 4.0.2 614.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg22.04+2_amd64.deb
 @ u22.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg22.04+1_amd64.deb pgdg 4.0.2 614.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg22.04+1_amd64.deb
-@ u22.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.1-1.pgdg22.04+1_amd64.deb pgdg 4.0.1 614.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.1-1.pgdg22.04+1_amd64.deb
+@ u22.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.3-1.pgdg22.04+1_arm64.deb pgdg 4.0.3 523.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.3-1.pgdg22.04+1_arm64.deb
 @ u22.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg22.04+2_arm64.deb pgdg 4.0.2 522.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg22.04+2_arm64.deb
 @ u22.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg22.04+1_arm64.deb pgdg 4.0.2 521.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg22.04+1_arm64.deb
-@ u22.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.1-1.pgdg22.04+1_arm64.deb pgdg 4.0.1 522.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.1-1.pgdg22.04+1_arm64.deb
+@ u24.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.3-1.pgdg24.04+1_amd64.deb pgdg 4.0.3 596.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.3-1.pgdg24.04+1_amd64.deb
 @ u24.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg24.04+2_amd64.deb pgdg 4.0.2 596.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg24.04+2_amd64.deb
 @ u24.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg24.04+1_amd64.deb pgdg 4.0.2 596.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg24.04+1_amd64.deb
-@ u24.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.1-1.pgdg24.04+1_amd64.deb pgdg 4.0.1 596.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.1-1.pgdg24.04+1_amd64.deb
+@ u24.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.3-1.pgdg24.04+1_arm64.deb pgdg 4.0.3 518.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.3-1.pgdg24.04+1_arm64.deb
 @ u24.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg24.04+2_arm64.deb pgdg 4.0.2 518.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg24.04+2_arm64.deb
 @ u24.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg24.04+1_arm64.deb pgdg 4.0.2 518.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg24.04+1_arm64.deb
-@ u24.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.1-1.pgdg24.04+1_arm64.deb pgdg 4.0.1 518.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.1-1.pgdg24.04+1_arm64.deb
+@ u26.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.3-1.pgdg26.04+1_amd64.deb pgdg 4.0.3 640.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.3-1.pgdg26.04+1_amd64.deb
 @ u26.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg26.04+2_amd64.deb pgdg 4.0.2 640.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg26.04+2_amd64.deb
 @ u26.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg26.04+1_amd64.deb pgdg 4.0.2 640.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg26.04+1_amd64.deb
-@ u26.x86_64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.1-1.pgdg26.04+1_amd64.deb pgdg 4.0.1 641.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.1-1.pgdg26.04+1_amd64.deb
+@ u26.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.3-1.pgdg26.04+1_arm64.deb pgdg 4.0.3 567.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.3-1.pgdg26.04+1_arm64.deb
 @ u26.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg26.04+2_arm64.deb pgdg 4.0.2 566.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg26.04+2_arm64.deb
 @ u26.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.2-1.pgdg26.04+1_arm64.deb pgdg 4.0.2 566.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.2-1.pgdg26.04+1_arm64.deb
-@ u26.aarch64 17 postgresql-17-pgrouting postgresql-17-pgrouting_4.0.1-1.pgdg26.04+1_arm64.deb pgdg 4.0.1 566.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-17-pgrouting_4.0.1-1.pgdg26.04+1_arm64.deb
+@ el8.x86_64 16 pgrouting_16 pgrouting_16-4.0.3-1PGDG.rhel8.10.x86_64.rpm pgdg 4.0.3 907.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/pgrouting_16-4.0.3-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 16 pgrouting_16 pgrouting_16-4.0.2-3PGDG.rhel8.10.x86_64.rpm pgdg 4.0.2 905.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/pgrouting_16-4.0.2-3PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 16 pgrouting_16 pgrouting_16-4.0.2-1PGDG.rhel8.10.x86_64.rpm pgdg 4.0.2 905.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/pgrouting_16-4.0.2-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 16 pgrouting_16 pgrouting_16-4.0.1-1PGDG.rhel8.10.x86_64.rpm pgdg 4.0.1 904.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/pgrouting_16-4.0.1-1PGDG.rhel8.10.x86_64.rpm
@@ -214,6 +231,7 @@ weight: 1510
 @ el8.x86_64 16 pgrouting_16 pgrouting_16-3.6.3-1PGDG.rhel8.x86_64.rpm pgdg 3.6.3 958.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/pgrouting_16-3.6.3-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 16 pgrouting_16 pgrouting_16-3.6.0-1PGDG.rhel8.x86_64.rpm pgdg 3.6.0 956.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/pgrouting_16-3.6.0-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 16 pgrouting_16 pgrouting_16-3.5.0-1.rhel8.x86_64.rpm pgdg 3.5.0 939.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/pgrouting_16-3.5.0-1.rhel8.x86_64.rpm
+@ el8.aarch64 16 pgrouting_16 pgrouting_16-4.0.3-1PGDG.rhel8.10.aarch64.rpm pgdg 4.0.3 798.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/pgrouting_16-4.0.3-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 16 pgrouting_16 pgrouting_16-4.0.2-3PGDG.rhel8.10.aarch64.rpm pgdg 4.0.2 798.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/pgrouting_16-4.0.2-3PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 16 pgrouting_16 pgrouting_16-4.0.2-1PGDG.rhel8.10.aarch64.rpm pgdg 4.0.2 798.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/pgrouting_16-4.0.2-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 16 pgrouting_16 pgrouting_16-4.0.1-1PGDG.rhel8.10.aarch64.rpm pgdg 4.0.1 797.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/pgrouting_16-4.0.1-1PGDG.rhel8.10.aarch64.rpm
@@ -224,9 +242,13 @@ weight: 1510
 @ el8.aarch64 16 pgrouting_16 pgrouting_16-3.6.3-1PGDG.rhel8.aarch64.rpm pgdg 3.6.3 840.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/pgrouting_16-3.6.3-1PGDG.rhel8.aarch64.rpm
 @ el8.aarch64 16 pgrouting_16 pgrouting_16-3.6.0-1PGDG.rhel8.aarch64.rpm pgdg 3.6.0 837.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/pgrouting_16-3.6.0-1PGDG.rhel8.aarch64.rpm
 @ el8.aarch64 16 pgrouting_16 pgrouting_16-3.5.0-1.rhel8.aarch64.rpm pgdg 3.5.0 818.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/pgrouting_16-3.5.0-1.rhel8.aarch64.rpm
+@ el9.x86_64 16 pgrouting_16 pgrouting_16-4.0.3-1PGDG.rhel9.9.x86_64.rpm pgdg 4.0.3 697.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pgrouting_16-4.0.3-1PGDG.rhel9.9.x86_64.rpm
 @ el9.x86_64 16 pgrouting_16 pgrouting_16-4.0.2-3PGDG.rhel9.9.x86_64.rpm pgdg 4.0.2 696.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pgrouting_16-4.0.2-3PGDG.rhel9.9.x86_64.rpm
+@ el9.aarch64 16 pgrouting_16 pgrouting_16-4.0.3-1PGDG.rhel9.9.aarch64.rpm pgdg 4.0.3 649.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pgrouting_16-4.0.3-1PGDG.rhel9.9.aarch64.rpm
 @ el9.aarch64 16 pgrouting_16 pgrouting_16-4.0.2-3PGDG.rhel9.9.aarch64.rpm pgdg 4.0.2 649.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pgrouting_16-4.0.2-3PGDG.rhel9.9.aarch64.rpm
+@ el10.x86_64 16 pgrouting_16 pgrouting_16-4.0.3-1PGDG.rhel10.3.x86_64.rpm pgdg 4.0.3 729.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pgrouting_16-4.0.3-1PGDG.rhel10.3.x86_64.rpm
 @ el10.x86_64 16 pgrouting_16 pgrouting_16-4.0.2-3PGDG.rhel10.3.x86_64.rpm pgdg 4.0.2 728.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pgrouting_16-4.0.2-3PGDG.rhel10.3.x86_64.rpm
+@ el10.aarch64 16 pgrouting_16 pgrouting_16-4.0.3-1PGDG.rhel10.3.aarch64.rpm pgdg 4.0.3 673.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pgrouting_16-4.0.3-1PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 16 pgrouting_16 pgrouting_16-4.0.2-3PGDG.rhel10.3.aarch64.rpm pgdg 4.0.2 671.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pgrouting_16-4.0.2-3PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 16 pgrouting_16 pgrouting_16-4.0.2-3PGDG.rhel10.2.aarch64.rpm pgdg 4.0.2 672.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pgrouting_16-4.0.2-3PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 16 pgrouting_16 pgrouting_16-4.0.2-1PGDG.rhel10.2.aarch64.rpm pgdg 4.0.2 672.5KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pgrouting_16-4.0.2-1PGDG.rhel10.2.aarch64.rpm
@@ -234,36 +256,37 @@ weight: 1510
 @ el10.aarch64 16 pgrouting_16 pgrouting_16-4.0.1-1PGDG.rhel10.1.aarch64.rpm pgdg 4.0.1 670.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pgrouting_16-4.0.1-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 16 pgrouting_16 pgrouting_16-4.0.1-1PGDG.rhel10.0.aarch64.rpm pgdg 4.0.1 671.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pgrouting_16-4.0.1-1PGDG.rhel10.0.aarch64.rpm
 @ el10.aarch64 16 pgrouting_16 pgrouting_16-3.8.0-1PGDG.rhel10.aarch64.rpm pgdg 3.8.0 718.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pgrouting_16-3.8.0-1PGDG.rhel10.aarch64.rpm
+@ d12.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.3-1.pgdg12+1_amd64.deb pgdg 4.0.3 813.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.3-1.pgdg12+1_amd64.deb
 @ d12.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg12+2_amd64.deb pgdg 4.0.2 813.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg12+2_amd64.deb
 @ d12.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg12+1_amd64.deb pgdg 4.0.2 813.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg12+1_amd64.deb
-@ d12.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.1-1.pgdg12+1_amd64.deb pgdg 4.0.1 813.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.1-1.pgdg12+1_amd64.deb
+@ d12.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.3-1.pgdg12+1_arm64.deb pgdg 4.0.3 695.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.3-1.pgdg12+1_arm64.deb
 @ d12.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg12+2_arm64.deb pgdg 4.0.2 695.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg12+2_arm64.deb
 @ d12.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg12+1_arm64.deb pgdg 4.0.2 695.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg12+1_arm64.deb
-@ d12.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.1-1.pgdg12+1_arm64.deb pgdg 4.0.1 695.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.1-1.pgdg12+1_arm64.deb
+@ d13.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.3-1.pgdg13+1_amd64.deb pgdg 4.0.3 900.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.3-1.pgdg13+1_amd64.deb
 @ d13.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg13+2_amd64.deb pgdg 4.0.2 902.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg13+2_amd64.deb
 @ d13.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg13+1_amd64.deb pgdg 4.0.2 902.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg13+1_amd64.deb
-@ d13.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.1-1.pgdg13+1_amd64.deb pgdg 4.0.1 902.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.1-1.pgdg13+1_amd64.deb
+@ d13.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.3-1.pgdg13+1_arm64.deb pgdg 4.0.3 771.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.3-1.pgdg13+1_arm64.deb
 @ d13.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg13+2_arm64.deb pgdg 4.0.2 772.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg13+2_arm64.deb
 @ d13.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg13+1_arm64.deb pgdg 4.0.2 773.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg13+1_arm64.deb
-@ d13.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.1-1.pgdg13+1_arm64.deb pgdg 4.0.1 772.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.1-1.pgdg13+1_arm64.deb
+@ u22.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.3-1.pgdg22.04+1_amd64.deb pgdg 4.0.3 614.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.3-1.pgdg22.04+1_amd64.deb
 @ u22.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg22.04+2_amd64.deb pgdg 4.0.2 614.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg22.04+2_amd64.deb
 @ u22.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg22.04+1_amd64.deb pgdg 4.0.2 614.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg22.04+1_amd64.deb
-@ u22.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.1-1.pgdg22.04+1_amd64.deb pgdg 4.0.1 614.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.1-1.pgdg22.04+1_amd64.deb
+@ u22.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.3-1.pgdg22.04+1_arm64.deb pgdg 4.0.3 523.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.3-1.pgdg22.04+1_arm64.deb
 @ u22.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg22.04+2_arm64.deb pgdg 4.0.2 522.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg22.04+2_arm64.deb
 @ u22.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg22.04+1_arm64.deb pgdg 4.0.2 522.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg22.04+1_arm64.deb
-@ u22.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.1-1.pgdg22.04+1_arm64.deb pgdg 4.0.1 521.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.1-1.pgdg22.04+1_arm64.deb
+@ u24.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.3-1.pgdg24.04+1_amd64.deb pgdg 4.0.3 597.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.3-1.pgdg24.04+1_amd64.deb
 @ u24.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg24.04+2_amd64.deb pgdg 4.0.2 597.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg24.04+2_amd64.deb
 @ u24.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg24.04+1_amd64.deb pgdg 4.0.2 596.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg24.04+1_amd64.deb
-@ u24.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.1-1.pgdg24.04+1_amd64.deb pgdg 4.0.1 596.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.1-1.pgdg24.04+1_amd64.deb
+@ u24.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.3-1.pgdg24.04+1_arm64.deb pgdg 4.0.3 518.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.3-1.pgdg24.04+1_arm64.deb
 @ u24.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg24.04+2_arm64.deb pgdg 4.0.2 518.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg24.04+2_arm64.deb
 @ u24.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg24.04+1_arm64.deb pgdg 4.0.2 518.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg24.04+1_arm64.deb
-@ u24.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.1-1.pgdg24.04+1_arm64.deb pgdg 4.0.1 518.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.1-1.pgdg24.04+1_arm64.deb
+@ u26.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.3-1.pgdg26.04+1_amd64.deb pgdg 4.0.3 640.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.3-1.pgdg26.04+1_amd64.deb
 @ u26.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg26.04+2_amd64.deb pgdg 4.0.2 640.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg26.04+2_amd64.deb
 @ u26.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg26.04+1_amd64.deb pgdg 4.0.2 640.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg26.04+1_amd64.deb
-@ u26.x86_64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.1-1.pgdg26.04+1_amd64.deb pgdg 4.0.1 641.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.1-1.pgdg26.04+1_amd64.deb
+@ u26.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.3-1.pgdg26.04+1_arm64.deb pgdg 4.0.3 567.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.3-1.pgdg26.04+1_arm64.deb
 @ u26.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg26.04+2_arm64.deb pgdg 4.0.2 566.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg26.04+2_arm64.deb
 @ u26.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.2-1.pgdg26.04+1_arm64.deb pgdg 4.0.2 566.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.2-1.pgdg26.04+1_arm64.deb
-@ u26.aarch64 16 postgresql-16-pgrouting postgresql-16-pgrouting_4.0.1-1.pgdg26.04+1_arm64.deb pgdg 4.0.1 566.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-16-pgrouting_4.0.1-1.pgdg26.04+1_arm64.deb
+@ el8.x86_64 15 pgrouting_15 pgrouting_15-4.0.3-1PGDG.rhel8.10.x86_64.rpm pgdg 4.0.3 907.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/pgrouting_15-4.0.3-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 15 pgrouting_15 pgrouting_15-4.0.2-3PGDG.rhel8.10.x86_64.rpm pgdg 4.0.2 905.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/pgrouting_15-4.0.2-3PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 15 pgrouting_15 pgrouting_15-4.0.2-1PGDG.rhel8.10.x86_64.rpm pgdg 4.0.2 905.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/pgrouting_15-4.0.2-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 15 pgrouting_15 pgrouting_15-4.0.1-1PGDG.rhel8.10.x86_64.rpm pgdg 4.0.1 904.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/pgrouting_15-4.0.1-1PGDG.rhel8.10.x86_64.rpm
@@ -281,6 +304,7 @@ weight: 1510
 @ el8.x86_64 15 pgrouting_15 pgrouting_15-3.3.3-1.rhel8.x86_64.rpm pgdg 3.3.3 868.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/pgrouting_15-3.3.3-1.rhel8.x86_64.rpm
 @ el8.x86_64 15 pgrouting_15 pgrouting_15-3.2.2-1.rhel8.x86_64.rpm pgdg 3.2.2 847.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/pgrouting_15-3.2.2-1.rhel8.x86_64.rpm
 @ el8.x86_64 15 pgrouting_15 pgrouting_15-3.1.4-1.rhel8.x86_64.rpm pgdg 3.1.4 789.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/pgrouting_15-3.1.4-1.rhel8.x86_64.rpm
+@ el8.aarch64 15 pgrouting_15 pgrouting_15-4.0.3-1PGDG.rhel8.10.aarch64.rpm pgdg 4.0.3 798.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/pgrouting_15-4.0.3-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 15 pgrouting_15 pgrouting_15-4.0.2-3PGDG.rhel8.10.aarch64.rpm pgdg 4.0.2 798.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/pgrouting_15-4.0.2-3PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 15 pgrouting_15 pgrouting_15-4.0.2-1PGDG.rhel8.10.aarch64.rpm pgdg 4.0.2 798.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/pgrouting_15-4.0.2-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 15 pgrouting_15 pgrouting_15-4.0.1-1PGDG.rhel8.10.aarch64.rpm pgdg 4.0.1 797.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/pgrouting_15-4.0.1-1PGDG.rhel8.10.aarch64.rpm
@@ -296,9 +320,13 @@ weight: 1510
 @ el8.aarch64 15 pgrouting_15 pgrouting_15-3.4.0-1.rhel8.aarch64.rpm pgdg 3.4.0 819.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/pgrouting_15-3.4.0-1.rhel8.aarch64.rpm
 @ el8.aarch64 15 pgrouting_15 pgrouting_15-3.3.4-1.rhel8.aarch64.rpm pgdg 3.3.4 775.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/pgrouting_15-3.3.4-1.rhel8.aarch64.rpm
 @ el8.aarch64 15 pgrouting_15 pgrouting_15-3.1.4-1.rhel8.aarch64.rpm pgdg 3.1.4 710.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/pgrouting_15-3.1.4-1.rhel8.aarch64.rpm
+@ el9.x86_64 15 pgrouting_15 pgrouting_15-4.0.3-1PGDG.rhel9.9.x86_64.rpm pgdg 4.0.3 697.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pgrouting_15-4.0.3-1PGDG.rhel9.9.x86_64.rpm
 @ el9.x86_64 15 pgrouting_15 pgrouting_15-4.0.2-3PGDG.rhel9.9.x86_64.rpm pgdg 4.0.2 697.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pgrouting_15-4.0.2-3PGDG.rhel9.9.x86_64.rpm
+@ el9.aarch64 15 pgrouting_15 pgrouting_15-4.0.3-1PGDG.rhel9.9.aarch64.rpm pgdg 4.0.3 649.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pgrouting_15-4.0.3-1PGDG.rhel9.9.aarch64.rpm
 @ el9.aarch64 15 pgrouting_15 pgrouting_15-4.0.2-3PGDG.rhel9.9.aarch64.rpm pgdg 4.0.2 649.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pgrouting_15-4.0.2-3PGDG.rhel9.9.aarch64.rpm
+@ el10.x86_64 15 pgrouting_15 pgrouting_15-4.0.3-1PGDG.rhel10.3.x86_64.rpm pgdg 4.0.3 729.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pgrouting_15-4.0.3-1PGDG.rhel10.3.x86_64.rpm
 @ el10.x86_64 15 pgrouting_15 pgrouting_15-4.0.2-3PGDG.rhel10.3.x86_64.rpm pgdg 4.0.2 728.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pgrouting_15-4.0.2-3PGDG.rhel10.3.x86_64.rpm
+@ el10.aarch64 15 pgrouting_15 pgrouting_15-4.0.3-1PGDG.rhel10.3.aarch64.rpm pgdg 4.0.3 674.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pgrouting_15-4.0.3-1PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 15 pgrouting_15 pgrouting_15-4.0.2-3PGDG.rhel10.3.aarch64.rpm pgdg 4.0.2 671.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pgrouting_15-4.0.2-3PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 15 pgrouting_15 pgrouting_15-4.0.2-3PGDG.rhel10.2.aarch64.rpm pgdg 4.0.2 672.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pgrouting_15-4.0.2-3PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 15 pgrouting_15 pgrouting_15-4.0.2-1PGDG.rhel10.2.aarch64.rpm pgdg 4.0.2 672.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pgrouting_15-4.0.2-1PGDG.rhel10.2.aarch64.rpm
@@ -306,36 +334,36 @@ weight: 1510
 @ el10.aarch64 15 pgrouting_15 pgrouting_15-4.0.1-1PGDG.rhel10.1.aarch64.rpm pgdg 4.0.1 670.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pgrouting_15-4.0.1-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 15 pgrouting_15 pgrouting_15-4.0.1-1PGDG.rhel10.0.aarch64.rpm pgdg 4.0.1 671.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pgrouting_15-4.0.1-1PGDG.rhel10.0.aarch64.rpm
 @ el10.aarch64 15 pgrouting_15 pgrouting_15-3.8.0-1PGDG.rhel10.aarch64.rpm pgdg 3.8.0 718.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pgrouting_15-3.8.0-1PGDG.rhel10.aarch64.rpm
+@ d12.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.3-1.pgdg12+1_amd64.deb pgdg 4.0.3 813.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.3-1.pgdg12+1_amd64.deb
 @ d12.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg12+2_amd64.deb pgdg 4.0.2 813.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg12+2_amd64.deb
 @ d12.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg12+1_amd64.deb pgdg 4.0.2 813.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg12+1_amd64.deb
-@ d12.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.1-1.pgdg12+1_amd64.deb pgdg 4.0.1 813.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.1-1.pgdg12+1_amd64.deb
+@ d12.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.3-1.pgdg12+1_arm64.deb pgdg 4.0.3 695.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.3-1.pgdg12+1_arm64.deb
 @ d12.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg12+2_arm64.deb pgdg 4.0.2 695.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg12+2_arm64.deb
 @ d12.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg12+1_arm64.deb pgdg 4.0.2 695.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg12+1_arm64.deb
-@ d12.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.1-1.pgdg12+1_arm64.deb pgdg 4.0.1 695.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.1-1.pgdg12+1_arm64.deb
+@ d13.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.3-1.pgdg13+1_amd64.deb pgdg 4.0.3 900.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.3-1.pgdg13+1_amd64.deb
 @ d13.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg13+2_amd64.deb pgdg 4.0.2 902.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg13+2_amd64.deb
 @ d13.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg13+1_amd64.deb pgdg 4.0.2 902.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg13+1_amd64.deb
-@ d13.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.1-1.pgdg13+1_amd64.deb pgdg 4.0.1 902.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.1-1.pgdg13+1_amd64.deb
+@ d13.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.3-1.pgdg13+1_arm64.deb pgdg 4.0.3 771.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.3-1.pgdg13+1_arm64.deb
 @ d13.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg13+2_arm64.deb pgdg 4.0.2 773.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg13+2_arm64.deb
 @ d13.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg13+1_arm64.deb pgdg 4.0.2 773.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg13+1_arm64.deb
-@ d13.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.1-1.pgdg13+1_arm64.deb pgdg 4.0.1 772.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.1-1.pgdg13+1_arm64.deb
+@ u22.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.3-1.pgdg22.04+1_amd64.deb pgdg 4.0.3 614.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.3-1.pgdg22.04+1_amd64.deb
 @ u22.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg22.04+2_amd64.deb pgdg 4.0.2 614.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg22.04+2_amd64.deb
 @ u22.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg22.04+1_amd64.deb pgdg 4.0.2 614.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg22.04+1_amd64.deb
-@ u22.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.1-1.pgdg22.04+1_amd64.deb pgdg 4.0.1 614.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.1-1.pgdg22.04+1_amd64.deb
+@ u22.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.3-1.pgdg22.04+1_arm64.deb pgdg 4.0.3 523.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.3-1.pgdg22.04+1_arm64.deb
 @ u22.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg22.04+2_arm64.deb pgdg 4.0.2 522.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg22.04+2_arm64.deb
 @ u22.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg22.04+1_arm64.deb pgdg 4.0.2 522.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg22.04+1_arm64.deb
-@ u22.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.1-1.pgdg22.04+1_arm64.deb pgdg 4.0.1 522.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.1-1.pgdg22.04+1_arm64.deb
+@ u24.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.3-1.pgdg24.04+1_amd64.deb pgdg 4.0.3 597.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.3-1.pgdg24.04+1_amd64.deb
 @ u24.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg24.04+2_amd64.deb pgdg 4.0.2 596.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg24.04+2_amd64.deb
 @ u24.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg24.04+1_amd64.deb pgdg 4.0.2 596.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg24.04+1_amd64.deb
-@ u24.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.1-1.pgdg24.04+1_amd64.deb pgdg 4.0.1 596.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.1-1.pgdg24.04+1_amd64.deb
+@ u24.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.3-1.pgdg24.04+1_arm64.deb pgdg 4.0.3 518.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.3-1.pgdg24.04+1_arm64.deb
 @ u24.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg24.04+2_arm64.deb pgdg 4.0.2 518.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg24.04+2_arm64.deb
 @ u24.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg24.04+1_arm64.deb pgdg 4.0.2 518.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg24.04+1_arm64.deb
-@ u24.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.1-1.pgdg24.04+1_arm64.deb pgdg 4.0.1 518.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.1-1.pgdg24.04+1_arm64.deb
+@ u26.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.3-1.pgdg26.04+1_amd64.deb pgdg 4.0.3 640.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.3-1.pgdg26.04+1_amd64.deb
 @ u26.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg26.04+2_amd64.deb pgdg 4.0.2 640.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg26.04+2_amd64.deb
 @ u26.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg26.04+1_amd64.deb pgdg 4.0.2 640.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg26.04+1_amd64.deb
-@ u26.x86_64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.1-1.pgdg26.04+1_amd64.deb pgdg 4.0.1 641.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.1-1.pgdg26.04+1_amd64.deb
+@ u26.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.3-1.pgdg26.04+1_arm64.deb pgdg 4.0.3 567.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.3-1.pgdg26.04+1_arm64.deb
 @ u26.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg26.04+2_arm64.deb pgdg 4.0.2 566.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg26.04+2_arm64.deb
 @ u26.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.2-1.pgdg26.04+1_arm64.deb pgdg 4.0.2 566.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.2-1.pgdg26.04+1_arm64.deb
-@ u26.aarch64 15 postgresql-15-pgrouting postgresql-15-pgrouting_4.0.1-1.pgdg26.04+1_arm64.deb pgdg 4.0.1 566.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgrouting/postgresql-15-pgrouting_4.0.1-1.pgdg26.04+1_arm64.deb
 {{< /pgext_matrix >}}
 
 
@@ -350,7 +378,7 @@ pig repo add pgdg -u          # Add PGDG repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install pgrouting;          # Install for current active PG version
+pig install pgrouting
 ```
 
 ```bash {tab="pig" value="pig"}
@@ -388,11 +416,11 @@ CREATE EXTENSION pgrouting CASCADE;  -- requires: plpgsql, postgis
 
 Sources:
 
-- [v4.0.2 release](https://github.com/pgRouting/pgrouting/releases/tag/v4.0.2)
-- [v4.0.2 README](https://github.com/pgRouting/pgrouting/blob/v4.0.2/README.md)
+- [v4.0.3 release](https://github.com/pgRouting/pgrouting/releases/tag/v4.0.3)
+- [v4.0.3 README](https://github.com/pgRouting/pgrouting/blob/v4.0.3/README.md)
 - [Official documentation](https://docs.pgrouting.org/latest/en/index.html)
 
-pgRouting 4.0.2 extends the PostGIS/PostgreSQL geospatial database to provide geospatial routing and other network analysis functionality. This release fixes allocation failures in `pgr_dijkstraVia` and `pgr_withPointsVia`, and makes negative-distance handling consistent in the driving-distance families.
+pgRouting 4.0.3 extends the PostGIS/PostgreSQL geospatial database to provide geospatial routing and other network analysis functionality. This release fixes duplicate nodes and edges in undirected `pgr_aStar`, `pgr_bdAstar` and `pgr_bdDijkstra` results when forward and reverse costs differ. Revalidate stored routes and downstream row counts when earlier results were materialized under that condition.
 
 This library contains the following features:
 
@@ -847,3 +875,7 @@ Returns: `(start_vid, end_vid, agg_cost)`
 SELECT * FROM pgr_floydWarshall(
   'SELECT id, source, target, cost, reverse_cost FROM edges');
 ```
+
+### Upgrading to 4.0.3
+
+Keep PostgreSQL, PostGIS and pgRouting libraries compatible. After replacing server files, use the available `ALTER EXTENSION pgrouting UPDATE` path and reconnect sessions holding the old library. Preserve topology, cost units and dependent objects; test representative directed and undirected routes before replacing materialized results. Shared preload is not required.

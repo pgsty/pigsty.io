@@ -194,7 +194,7 @@ pig repo add pgsql -u          # Add repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install omnigres;          # Install for current active PG version
+pig install omnigres
 ```
 
 ```bash {tab="pig" value="pig"}
@@ -221,7 +221,7 @@ apt install -y postgresql-15-omnigres   # PG 15
 
 **Preload**:
 
-```bash
+```ini
 shared_preload_libraries = 'omni--0.2.14.so';
 ```
 

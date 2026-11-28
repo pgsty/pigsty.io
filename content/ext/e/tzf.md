@@ -11,10 +11,10 @@ weight: 1680
     <div class="ext-card__title">ringsaturn/pg-tzf</div>
     <div class="ext-card__desc">https://github.com/ringsaturn/pg-tzf</div>
   </a>
-  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pg-tzf-0.3.1.tar.gz">
+  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pg-tzf-0.4.0.tar.gz">
     <div class="ext-card__kicker">Source</div>
-    <div class="ext-card__title">pg-tzf-0.3.1.tar.gz</div>
-    <div class="ext-card__desc">pg-tzf-0.3.1.tar.gz</div>
+    <div class="ext-card__title">pg-tzf-0.4.0.tar.gz</div>
+    <div class="ext-card__desc">pg-tzf-0.4.0.tar.gz</div>
   </a>
 </div>
 
@@ -25,7 +25,7 @@ weight: 1680
 
 | **Package** | **Version** | **Category** | **License** | **Language** |
 |:---------------------------------------------------:|:-------:|:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| [**`pg_tzf`**](/ext/e/tzf) | `0.3.1` | <a class="ext-badge ext-badge--cate gis" href="/ext/cate/gis">GIS</a> | <a class="ext-badge ext-badge--license mit" href="/ext/license#mit">MIT</a> | <a class="ext-badge ext-badge--lang rust" href="/ext/language#rust">Rust</a> |
+| [**`pg_tzf`**](/ext/e/tzf) | `0.4.0` | <a class="ext-badge ext-badge--cate gis" href="/ext/cate/gis">GIS</a> | <a class="ext-badge ext-badge--license mit" href="/ext/license#mit">MIT</a> | <a class="ext-badge ext-badge--lang rust" href="/ext/language#rust">Rust</a> |
 {.ext-table .wide .expand}
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
@@ -42,9 +42,9 @@ weight: 1680
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#gis) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.3.1` | {{< pgvers "19,18,17,16,15" >}} | `pg_tzf` | - |
-| [**RPM**](/ext/rpm#gis) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.3.1` | {{< pgvers "18,17,16,15" >}} | `pg_tzf_$v` | - |
-| [**DEB**](/ext/deb#gis) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.3.1` | {{< pgvers "18,17,16,15" >}} | `postgresql-$v-tzf` | - |
+| [**EXT**](/ext/list#gis) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.4.0` | {{< pgvers "19,18,17,16,15" >}} | `pg_tzf` | - |
+| [**RPM**](/ext/rpm#gis) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.4.0` | {{< pgvers "19,18,17,16,15" >}} | `pg_tzf_$v` | - |
+| [**DEB**](/ext/deb#gis) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.4.0` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-tzf` | - |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
@@ -52,84 +52,98 @@ weight: 1680
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 |
 | el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 |
-| el9.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 |
-| el9.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 |
-| el10.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 |
-| el10.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 |
-| d12.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 |
-| d12.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 |
-| d13.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 |
-| d13.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 |
-| u22.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 |
-| u22.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 |
-| u24.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 |
-| u24.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 |
-| u26.x86_64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 |
-| u26.aarch64 | MISS PIGSTY - 0 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 | AVAIL PIGSTY 0.3.1 1 |
+| el9.x86_64 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 |
+| el9.aarch64 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 |
+| el10.x86_64 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 |
+| el10.aarch64 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 |
+| d12.x86_64 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 |
+| d12.aarch64 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 |
+| d13.x86_64 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 |
+| d13.aarch64 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 |
+| u22.x86_64 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 |
+| u22.aarch64 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 |
+| u24.x86_64 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 |
+| u24.aarch64 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 |
+| u26.x86_64 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 |
+| u26.aarch64 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 | AVAIL PIGSTY 0.4.0 1 |
+@ el9.x86_64 19 pg_tzf_19 pg_tzf_19-0.4.0-1PGSTY.el9.x86_64.rpm pigsty 0.4.0 3.1MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_tzf_19-0.4.0-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 19 pg_tzf_19 pg_tzf_19-0.4.0-1PGSTY.el9.aarch64.rpm pigsty 0.4.0 3.1MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_tzf_19-0.4.0-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 19 pg_tzf_19 pg_tzf_19-0.4.0-1PGSTY.el10.x86_64.rpm pigsty 0.4.0 3.1MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_tzf_19-0.4.0-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 19 pg_tzf_19 pg_tzf_19-0.4.0-1PGSTY.el10.aarch64.rpm pigsty 0.4.0 3.1MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_tzf_19-0.4.0-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 19 postgresql-19-tzf postgresql-19-tzf_0.4.0-1PGSTY~bookworm_amd64.deb pigsty 0.4.0 2.6MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/tzf/postgresql-19-tzf_0.4.0-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 19 postgresql-19-tzf postgresql-19-tzf_0.4.0-1PGSTY~bookworm_arm64.deb pigsty 0.4.0 2.5MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/tzf/postgresql-19-tzf_0.4.0-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 19 postgresql-19-tzf postgresql-19-tzf_0.4.0-1PGSTY~trixie_amd64.deb pigsty 0.4.0 2.6MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/tzf/postgresql-19-tzf_0.4.0-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 19 postgresql-19-tzf postgresql-19-tzf_0.4.0-1PGSTY~trixie_arm64.deb pigsty 0.4.0 2.5MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/tzf/postgresql-19-tzf_0.4.0-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 19 postgresql-19-tzf postgresql-19-tzf_0.4.0-1PGSTY~jammy_amd64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/tzf/postgresql-19-tzf_0.4.0-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 19 postgresql-19-tzf postgresql-19-tzf_0.4.0-1PGSTY~jammy_arm64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/tzf/postgresql-19-tzf_0.4.0-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 19 postgresql-19-tzf postgresql-19-tzf_0.4.0-1PGSTY~noble_amd64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/tzf/postgresql-19-tzf_0.4.0-1PGSTY~noble_amd64.deb
+@ u24.aarch64 19 postgresql-19-tzf postgresql-19-tzf_0.4.0-1PGSTY~noble_arm64.deb pigsty 0.4.0 2.9MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/tzf/postgresql-19-tzf_0.4.0-1PGSTY~noble_arm64.deb
+@ u26.x86_64 19 postgresql-19-tzf postgresql-19-tzf_0.4.0-1PGSTY~resolute_amd64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/tzf/postgresql-19-tzf_0.4.0-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 19 postgresql-19-tzf postgresql-19-tzf_0.4.0-1PGSTY~resolute_arm64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/tzf/postgresql-19-tzf_0.4.0-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 18 pg_tzf_18 pg_tzf_18-0.3.1-1PGSTY.el8.x86_64.rpm pigsty 0.3.1 4.0MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_tzf_18-0.3.1-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 18 pg_tzf_18 pg_tzf_18-0.3.1-1PGSTY.el8.aarch64.rpm pigsty 0.3.1 3.9MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_tzf_18-0.3.1-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 18 pg_tzf_18 pg_tzf_18-0.3.1-1PGSTY.el9.x86_64.rpm pigsty 0.3.1 4.0MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_tzf_18-0.3.1-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 18 pg_tzf_18 pg_tzf_18-0.3.1-1PGSTY.el9.aarch64.rpm pigsty 0.3.1 3.9MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_tzf_18-0.3.1-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 18 pg_tzf_18 pg_tzf_18-0.3.1-1PGSTY.el10.x86_64.rpm pigsty 0.3.1 4.0MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_tzf_18-0.3.1-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 18 pg_tzf_18 pg_tzf_18-0.3.1-1PGSTY.el10.aarch64.rpm pigsty 0.3.1 3.9MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_tzf_18-0.3.1-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 18 postgresql-18-tzf postgresql-18-tzf_0.3.1-1PGSTY~bookworm_amd64.deb pigsty 0.3.1 3.5MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/tzf/postgresql-18-tzf_0.3.1-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 18 postgresql-18-tzf postgresql-18-tzf_0.3.1-1PGSTY~bookworm_arm64.deb pigsty 0.3.1 3.4MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/tzf/postgresql-18-tzf_0.3.1-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 18 postgresql-18-tzf postgresql-18-tzf_0.3.1-1PGSTY~trixie_amd64.deb pigsty 0.3.1 3.5MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/tzf/postgresql-18-tzf_0.3.1-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 18 postgresql-18-tzf postgresql-18-tzf_0.3.1-1PGSTY~trixie_arm64.deb pigsty 0.3.1 3.4MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/tzf/postgresql-18-tzf_0.3.1-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 18 postgresql-18-tzf postgresql-18-tzf_0.3.1-1PGSTY~jammy_amd64.deb pigsty 0.3.1 3.9MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/tzf/postgresql-18-tzf_0.3.1-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 18 postgresql-18-tzf postgresql-18-tzf_0.3.1-1PGSTY~jammy_arm64.deb pigsty 0.3.1 3.8MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/tzf/postgresql-18-tzf_0.3.1-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 18 postgresql-18-tzf postgresql-18-tzf_0.3.1-1PGSTY~noble_amd64.deb pigsty 0.3.1 3.9MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/tzf/postgresql-18-tzf_0.3.1-1PGSTY~noble_amd64.deb
-@ u24.aarch64 18 postgresql-18-tzf postgresql-18-tzf_0.3.1-1PGSTY~noble_arm64.deb pigsty 0.3.1 3.8MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/tzf/postgresql-18-tzf_0.3.1-1PGSTY~noble_arm64.deb
-@ u26.x86_64 18 postgresql-18-tzf postgresql-18-tzf_0.3.1-1PGSTY~resolute_amd64.deb pigsty 0.3.1 3.9MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/tzf/postgresql-18-tzf_0.3.1-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 18 postgresql-18-tzf postgresql-18-tzf_0.3.1-1PGSTY~resolute_arm64.deb pigsty 0.3.1 3.8MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/tzf/postgresql-18-tzf_0.3.1-1PGSTY~resolute_arm64.deb
+@ el9.x86_64 18 pg_tzf_18 pg_tzf_18-0.4.0-1PGSTY.el9.x86_64.rpm pigsty 0.4.0 3.1MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_tzf_18-0.4.0-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 18 pg_tzf_18 pg_tzf_18-0.4.0-1PGSTY.el9.aarch64.rpm pigsty 0.4.0 3.0MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_tzf_18-0.4.0-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 18 pg_tzf_18 pg_tzf_18-0.4.0-1PGSTY.el10.x86_64.rpm pigsty 0.4.0 3.1MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_tzf_18-0.4.0-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 18 pg_tzf_18 pg_tzf_18-0.4.0-1PGSTY.el10.aarch64.rpm pigsty 0.4.0 3.1MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_tzf_18-0.4.0-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 18 postgresql-18-tzf postgresql-18-tzf_0.4.0-1PGSTY~bookworm_amd64.deb pigsty 0.4.0 2.6MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/tzf/postgresql-18-tzf_0.4.0-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 18 postgresql-18-tzf postgresql-18-tzf_0.4.0-1PGSTY~bookworm_arm64.deb pigsty 0.4.0 2.5MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/tzf/postgresql-18-tzf_0.4.0-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 18 postgresql-18-tzf postgresql-18-tzf_0.4.0-1PGSTY~trixie_amd64.deb pigsty 0.4.0 2.6MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/tzf/postgresql-18-tzf_0.4.0-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 18 postgresql-18-tzf postgresql-18-tzf_0.4.0-1PGSTY~trixie_arm64.deb pigsty 0.4.0 2.5MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/tzf/postgresql-18-tzf_0.4.0-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 18 postgresql-18-tzf postgresql-18-tzf_0.4.0-1PGSTY~jammy_amd64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/tzf/postgresql-18-tzf_0.4.0-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 18 postgresql-18-tzf postgresql-18-tzf_0.4.0-1PGSTY~jammy_arm64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/tzf/postgresql-18-tzf_0.4.0-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 18 postgresql-18-tzf postgresql-18-tzf_0.4.0-1PGSTY~noble_amd64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/tzf/postgresql-18-tzf_0.4.0-1PGSTY~noble_amd64.deb
+@ u24.aarch64 18 postgresql-18-tzf postgresql-18-tzf_0.4.0-1PGSTY~noble_arm64.deb pigsty 0.4.0 2.9MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/tzf/postgresql-18-tzf_0.4.0-1PGSTY~noble_arm64.deb
+@ u26.x86_64 18 postgresql-18-tzf postgresql-18-tzf_0.4.0-1PGSTY~resolute_amd64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/tzf/postgresql-18-tzf_0.4.0-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 18 postgresql-18-tzf postgresql-18-tzf_0.4.0-1PGSTY~resolute_arm64.deb pigsty 0.4.0 2.9MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/tzf/postgresql-18-tzf_0.4.0-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 17 pg_tzf_17 pg_tzf_17-0.3.1-1PGSTY.el8.x86_64.rpm pigsty 0.3.1 4.0MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_tzf_17-0.3.1-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 17 pg_tzf_17 pg_tzf_17-0.3.1-1PGSTY.el8.aarch64.rpm pigsty 0.3.1 3.9MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_tzf_17-0.3.1-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 17 pg_tzf_17 pg_tzf_17-0.3.1-1PGSTY.el9.x86_64.rpm pigsty 0.3.1 4.0MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_tzf_17-0.3.1-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 17 pg_tzf_17 pg_tzf_17-0.3.1-1PGSTY.el9.aarch64.rpm pigsty 0.3.1 3.9MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_tzf_17-0.3.1-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 17 pg_tzf_17 pg_tzf_17-0.3.1-1PGSTY.el10.x86_64.rpm pigsty 0.3.1 4.0MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_tzf_17-0.3.1-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 17 pg_tzf_17 pg_tzf_17-0.3.1-1PGSTY.el10.aarch64.rpm pigsty 0.3.1 3.9MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_tzf_17-0.3.1-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 17 postgresql-17-tzf postgresql-17-tzf_0.3.1-1PGSTY~bookworm_amd64.deb pigsty 0.3.1 3.5MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/tzf/postgresql-17-tzf_0.3.1-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 17 postgresql-17-tzf postgresql-17-tzf_0.3.1-1PGSTY~bookworm_arm64.deb pigsty 0.3.1 3.4MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/tzf/postgresql-17-tzf_0.3.1-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 17 postgresql-17-tzf postgresql-17-tzf_0.3.1-1PGSTY~trixie_amd64.deb pigsty 0.3.1 3.5MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/tzf/postgresql-17-tzf_0.3.1-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 17 postgresql-17-tzf postgresql-17-tzf_0.3.1-1PGSTY~trixie_arm64.deb pigsty 0.3.1 3.4MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/tzf/postgresql-17-tzf_0.3.1-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 17 postgresql-17-tzf postgresql-17-tzf_0.3.1-1PGSTY~jammy_amd64.deb pigsty 0.3.1 3.9MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/tzf/postgresql-17-tzf_0.3.1-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 17 postgresql-17-tzf postgresql-17-tzf_0.3.1-1PGSTY~jammy_arm64.deb pigsty 0.3.1 3.8MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/tzf/postgresql-17-tzf_0.3.1-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 17 postgresql-17-tzf postgresql-17-tzf_0.3.1-1PGSTY~noble_amd64.deb pigsty 0.3.1 3.9MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/tzf/postgresql-17-tzf_0.3.1-1PGSTY~noble_amd64.deb
-@ u24.aarch64 17 postgresql-17-tzf postgresql-17-tzf_0.3.1-1PGSTY~noble_arm64.deb pigsty 0.3.1 3.8MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/tzf/postgresql-17-tzf_0.3.1-1PGSTY~noble_arm64.deb
-@ u26.x86_64 17 postgresql-17-tzf postgresql-17-tzf_0.3.1-1PGSTY~resolute_amd64.deb pigsty 0.3.1 3.9MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/tzf/postgresql-17-tzf_0.3.1-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 17 postgresql-17-tzf postgresql-17-tzf_0.3.1-1PGSTY~resolute_arm64.deb pigsty 0.3.1 3.8MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/tzf/postgresql-17-tzf_0.3.1-1PGSTY~resolute_arm64.deb
+@ el9.x86_64 17 pg_tzf_17 pg_tzf_17-0.4.0-1PGSTY.el9.x86_64.rpm pigsty 0.4.0 3.1MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_tzf_17-0.4.0-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 17 pg_tzf_17 pg_tzf_17-0.4.0-1PGSTY.el9.aarch64.rpm pigsty 0.4.0 3.0MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_tzf_17-0.4.0-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 17 pg_tzf_17 pg_tzf_17-0.4.0-1PGSTY.el10.x86_64.rpm pigsty 0.4.0 3.1MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_tzf_17-0.4.0-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 17 pg_tzf_17 pg_tzf_17-0.4.0-1PGSTY.el10.aarch64.rpm pigsty 0.4.0 3.1MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_tzf_17-0.4.0-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 17 postgresql-17-tzf postgresql-17-tzf_0.4.0-1PGSTY~bookworm_amd64.deb pigsty 0.4.0 2.6MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/tzf/postgresql-17-tzf_0.4.0-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 17 postgresql-17-tzf postgresql-17-tzf_0.4.0-1PGSTY~bookworm_arm64.deb pigsty 0.4.0 2.5MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/tzf/postgresql-17-tzf_0.4.0-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 17 postgresql-17-tzf postgresql-17-tzf_0.4.0-1PGSTY~trixie_amd64.deb pigsty 0.4.0 2.6MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/tzf/postgresql-17-tzf_0.4.0-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 17 postgresql-17-tzf postgresql-17-tzf_0.4.0-1PGSTY~trixie_arm64.deb pigsty 0.4.0 2.5MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/tzf/postgresql-17-tzf_0.4.0-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 17 postgresql-17-tzf postgresql-17-tzf_0.4.0-1PGSTY~jammy_amd64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/tzf/postgresql-17-tzf_0.4.0-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 17 postgresql-17-tzf postgresql-17-tzf_0.4.0-1PGSTY~jammy_arm64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/tzf/postgresql-17-tzf_0.4.0-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 17 postgresql-17-tzf postgresql-17-tzf_0.4.0-1PGSTY~noble_amd64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/tzf/postgresql-17-tzf_0.4.0-1PGSTY~noble_amd64.deb
+@ u24.aarch64 17 postgresql-17-tzf postgresql-17-tzf_0.4.0-1PGSTY~noble_arm64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/tzf/postgresql-17-tzf_0.4.0-1PGSTY~noble_arm64.deb
+@ u26.x86_64 17 postgresql-17-tzf postgresql-17-tzf_0.4.0-1PGSTY~resolute_amd64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/tzf/postgresql-17-tzf_0.4.0-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 17 postgresql-17-tzf postgresql-17-tzf_0.4.0-1PGSTY~resolute_arm64.deb pigsty 0.4.0 2.9MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/tzf/postgresql-17-tzf_0.4.0-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 16 pg_tzf_16 pg_tzf_16-0.3.1-1PGSTY.el8.x86_64.rpm pigsty 0.3.1 4.0MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_tzf_16-0.3.1-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 16 pg_tzf_16 pg_tzf_16-0.3.1-1PGSTY.el8.aarch64.rpm pigsty 0.3.1 3.9MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_tzf_16-0.3.1-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 16 pg_tzf_16 pg_tzf_16-0.3.1-1PGSTY.el9.x86_64.rpm pigsty 0.3.1 4.0MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_tzf_16-0.3.1-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 16 pg_tzf_16 pg_tzf_16-0.3.1-1PGSTY.el9.aarch64.rpm pigsty 0.3.1 3.9MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_tzf_16-0.3.1-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 16 pg_tzf_16 pg_tzf_16-0.3.1-1PGSTY.el10.x86_64.rpm pigsty 0.3.1 4.0MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_tzf_16-0.3.1-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 16 pg_tzf_16 pg_tzf_16-0.3.1-1PGSTY.el10.aarch64.rpm pigsty 0.3.1 3.9MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_tzf_16-0.3.1-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 16 postgresql-16-tzf postgresql-16-tzf_0.3.1-1PGSTY~bookworm_amd64.deb pigsty 0.3.1 3.5MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/tzf/postgresql-16-tzf_0.3.1-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 16 postgresql-16-tzf postgresql-16-tzf_0.3.1-1PGSTY~bookworm_arm64.deb pigsty 0.3.1 3.4MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/tzf/postgresql-16-tzf_0.3.1-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 16 postgresql-16-tzf postgresql-16-tzf_0.3.1-1PGSTY~trixie_amd64.deb pigsty 0.3.1 3.5MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/tzf/postgresql-16-tzf_0.3.1-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 16 postgresql-16-tzf postgresql-16-tzf_0.3.1-1PGSTY~trixie_arm64.deb pigsty 0.3.1 3.4MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/tzf/postgresql-16-tzf_0.3.1-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 16 postgresql-16-tzf postgresql-16-tzf_0.3.1-1PGSTY~jammy_amd64.deb pigsty 0.3.1 3.9MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/tzf/postgresql-16-tzf_0.3.1-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 16 postgresql-16-tzf postgresql-16-tzf_0.3.1-1PGSTY~jammy_arm64.deb pigsty 0.3.1 3.8MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/tzf/postgresql-16-tzf_0.3.1-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 16 postgresql-16-tzf postgresql-16-tzf_0.3.1-1PGSTY~noble_amd64.deb pigsty 0.3.1 3.9MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/tzf/postgresql-16-tzf_0.3.1-1PGSTY~noble_amd64.deb
-@ u24.aarch64 16 postgresql-16-tzf postgresql-16-tzf_0.3.1-1PGSTY~noble_arm64.deb pigsty 0.3.1 3.8MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/tzf/postgresql-16-tzf_0.3.1-1PGSTY~noble_arm64.deb
-@ u26.x86_64 16 postgresql-16-tzf postgresql-16-tzf_0.3.1-1PGSTY~resolute_amd64.deb pigsty 0.3.1 3.9MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/tzf/postgresql-16-tzf_0.3.1-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 16 postgresql-16-tzf postgresql-16-tzf_0.3.1-1PGSTY~resolute_arm64.deb pigsty 0.3.1 3.8MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/tzf/postgresql-16-tzf_0.3.1-1PGSTY~resolute_arm64.deb
+@ el9.x86_64 16 pg_tzf_16 pg_tzf_16-0.4.0-1PGSTY.el9.x86_64.rpm pigsty 0.4.0 3.1MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_tzf_16-0.4.0-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 16 pg_tzf_16 pg_tzf_16-0.4.0-1PGSTY.el9.aarch64.rpm pigsty 0.4.0 3.0MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_tzf_16-0.4.0-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 16 pg_tzf_16 pg_tzf_16-0.4.0-1PGSTY.el10.x86_64.rpm pigsty 0.4.0 3.1MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_tzf_16-0.4.0-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 16 pg_tzf_16 pg_tzf_16-0.4.0-1PGSTY.el10.aarch64.rpm pigsty 0.4.0 3.1MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_tzf_16-0.4.0-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 16 postgresql-16-tzf postgresql-16-tzf_0.4.0-1PGSTY~bookworm_amd64.deb pigsty 0.4.0 2.6MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/tzf/postgresql-16-tzf_0.4.0-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 16 postgresql-16-tzf postgresql-16-tzf_0.4.0-1PGSTY~bookworm_arm64.deb pigsty 0.4.0 2.5MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/tzf/postgresql-16-tzf_0.4.0-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 16 postgresql-16-tzf postgresql-16-tzf_0.4.0-1PGSTY~trixie_amd64.deb pigsty 0.4.0 2.6MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/tzf/postgresql-16-tzf_0.4.0-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 16 postgresql-16-tzf postgresql-16-tzf_0.4.0-1PGSTY~trixie_arm64.deb pigsty 0.4.0 2.5MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/tzf/postgresql-16-tzf_0.4.0-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 16 postgresql-16-tzf postgresql-16-tzf_0.4.0-1PGSTY~jammy_amd64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/tzf/postgresql-16-tzf_0.4.0-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 16 postgresql-16-tzf postgresql-16-tzf_0.4.0-1PGSTY~jammy_arm64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/tzf/postgresql-16-tzf_0.4.0-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 16 postgresql-16-tzf postgresql-16-tzf_0.4.0-1PGSTY~noble_amd64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/tzf/postgresql-16-tzf_0.4.0-1PGSTY~noble_amd64.deb
+@ u24.aarch64 16 postgresql-16-tzf postgresql-16-tzf_0.4.0-1PGSTY~noble_arm64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/tzf/postgresql-16-tzf_0.4.0-1PGSTY~noble_arm64.deb
+@ u26.x86_64 16 postgresql-16-tzf postgresql-16-tzf_0.4.0-1PGSTY~resolute_amd64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/tzf/postgresql-16-tzf_0.4.0-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 16 postgresql-16-tzf postgresql-16-tzf_0.4.0-1PGSTY~resolute_arm64.deb pigsty 0.4.0 2.9MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/tzf/postgresql-16-tzf_0.4.0-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 15 pg_tzf_15 pg_tzf_15-0.3.1-1PGSTY.el8.x86_64.rpm pigsty 0.3.1 4.0MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_tzf_15-0.3.1-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 15 pg_tzf_15 pg_tzf_15-0.3.1-1PGSTY.el8.aarch64.rpm pigsty 0.3.1 3.9MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_tzf_15-0.3.1-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 15 pg_tzf_15 pg_tzf_15-0.3.1-1PGSTY.el9.x86_64.rpm pigsty 0.3.1 3.9MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_tzf_15-0.3.1-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 15 pg_tzf_15 pg_tzf_15-0.3.1-1PGSTY.el9.aarch64.rpm pigsty 0.3.1 3.9MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_tzf_15-0.3.1-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 15 pg_tzf_15 pg_tzf_15-0.3.1-1PGSTY.el10.x86_64.rpm pigsty 0.3.1 4.0MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_tzf_15-0.3.1-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 15 pg_tzf_15 pg_tzf_15-0.3.1-1PGSTY.el10.aarch64.rpm pigsty 0.3.1 3.9MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_tzf_15-0.3.1-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 15 postgresql-15-tzf postgresql-15-tzf_0.3.1-1PGSTY~bookworm_amd64.deb pigsty 0.3.1 3.5MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/tzf/postgresql-15-tzf_0.3.1-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 15 postgresql-15-tzf postgresql-15-tzf_0.3.1-1PGSTY~bookworm_arm64.deb pigsty 0.3.1 3.4MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/tzf/postgresql-15-tzf_0.3.1-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 15 postgresql-15-tzf postgresql-15-tzf_0.3.1-1PGSTY~trixie_amd64.deb pigsty 0.3.1 3.5MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/tzf/postgresql-15-tzf_0.3.1-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 15 postgresql-15-tzf postgresql-15-tzf_0.3.1-1PGSTY~trixie_arm64.deb pigsty 0.3.1 3.4MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/tzf/postgresql-15-tzf_0.3.1-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 15 postgresql-15-tzf postgresql-15-tzf_0.3.1-1PGSTY~jammy_amd64.deb pigsty 0.3.1 3.9MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/tzf/postgresql-15-tzf_0.3.1-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 15 postgresql-15-tzf postgresql-15-tzf_0.3.1-1PGSTY~jammy_arm64.deb pigsty 0.3.1 3.8MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/tzf/postgresql-15-tzf_0.3.1-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 15 postgresql-15-tzf postgresql-15-tzf_0.3.1-1PGSTY~noble_amd64.deb pigsty 0.3.1 3.9MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/tzf/postgresql-15-tzf_0.3.1-1PGSTY~noble_amd64.deb
-@ u24.aarch64 15 postgresql-15-tzf postgresql-15-tzf_0.3.1-1PGSTY~noble_arm64.deb pigsty 0.3.1 3.8MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/tzf/postgresql-15-tzf_0.3.1-1PGSTY~noble_arm64.deb
-@ u26.x86_64 15 postgresql-15-tzf postgresql-15-tzf_0.3.1-1PGSTY~resolute_amd64.deb pigsty 0.3.1 3.9MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/tzf/postgresql-15-tzf_0.3.1-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 15 postgresql-15-tzf postgresql-15-tzf_0.3.1-1PGSTY~resolute_arm64.deb pigsty 0.3.1 3.8MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/tzf/postgresql-15-tzf_0.3.1-1PGSTY~resolute_arm64.deb
+@ el9.x86_64 15 pg_tzf_15 pg_tzf_15-0.4.0-1PGSTY.el9.x86_64.rpm pigsty 0.4.0 3.1MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_tzf_15-0.4.0-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 15 pg_tzf_15 pg_tzf_15-0.4.0-1PGSTY.el9.aarch64.rpm pigsty 0.4.0 3.0MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_tzf_15-0.4.0-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 15 pg_tzf_15 pg_tzf_15-0.4.0-1PGSTY.el10.x86_64.rpm pigsty 0.4.0 3.1MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_tzf_15-0.4.0-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 15 pg_tzf_15 pg_tzf_15-0.4.0-1PGSTY.el10.aarch64.rpm pigsty 0.4.0 3.0MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_tzf_15-0.4.0-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 15 postgresql-15-tzf postgresql-15-tzf_0.4.0-1PGSTY~bookworm_amd64.deb pigsty 0.4.0 2.6MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/tzf/postgresql-15-tzf_0.4.0-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 15 postgresql-15-tzf postgresql-15-tzf_0.4.0-1PGSTY~bookworm_arm64.deb pigsty 0.4.0 2.5MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/tzf/postgresql-15-tzf_0.4.0-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 15 postgresql-15-tzf postgresql-15-tzf_0.4.0-1PGSTY~trixie_amd64.deb pigsty 0.4.0 2.6MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/tzf/postgresql-15-tzf_0.4.0-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 15 postgresql-15-tzf postgresql-15-tzf_0.4.0-1PGSTY~trixie_arm64.deb pigsty 0.4.0 2.5MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/tzf/postgresql-15-tzf_0.4.0-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 15 postgresql-15-tzf postgresql-15-tzf_0.4.0-1PGSTY~jammy_amd64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/tzf/postgresql-15-tzf_0.4.0-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 15 postgresql-15-tzf postgresql-15-tzf_0.4.0-1PGSTY~jammy_arm64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/tzf/postgresql-15-tzf_0.4.0-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 15 postgresql-15-tzf postgresql-15-tzf_0.4.0-1PGSTY~noble_amd64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/tzf/postgresql-15-tzf_0.4.0-1PGSTY~noble_amd64.deb
+@ u24.aarch64 15 postgresql-15-tzf postgresql-15-tzf_0.4.0-1PGSTY~noble_arm64.deb pigsty 0.4.0 2.9MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/tzf/postgresql-15-tzf_0.4.0-1PGSTY~noble_arm64.deb
+@ u26.x86_64 15 postgresql-15-tzf postgresql-15-tzf_0.4.0-1PGSTY~resolute_amd64.deb pigsty 0.4.0 3.0MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/tzf/postgresql-15-tzf_0.4.0-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 15 postgresql-15-tzf postgresql-15-tzf_0.4.0-1PGSTY~resolute_arm64.deb pigsty 0.4.0 2.9MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/tzf/postgresql-15-tzf_0.4.0-1PGSTY~resolute_arm64.deb
 {{< /pgext_matrix >}}
 
 ## Build
@@ -152,7 +166,7 @@ pig repo add pgsql -u          # Add repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install pg_tzf;          # Install for current active PG version
+pig install pg_tzf
 ```
 
 ```bash {tab="pig" value="pig"}
@@ -186,14 +200,17 @@ apt install -y postgresql-15-tzf   # PG 15
 CREATE EXTENSION tzf;
 ```
 
-
-
-
 ## Usage
 
-Sources: [README](https://github.com/ringsaturn/pg-tzf/blob/v0.3.0/README.md), [v0.3.0 release](https://github.com/ringsaturn/pg-tzf/releases/tag/v0.3.0)
+Sources:
 
-`tzf` is a PostgreSQL extension for fast timezone lookup from longitude and latitude coordinates. The pgext catalog maps package `pg_tzf` to extension `tzf` and tracks version `0.3.0` for PostgreSQL 14-18.
+- [README](https://github.com/ringsaturn/pg-tzf/blob/v0.4.0/README.md)
+- [Control](https://github.com/ringsaturn/pg-tzf/blob/v0.4.0/tzf.control)
+- [Cargo](https://github.com/ringsaturn/pg-tzf/blob/v0.4.0/Cargo.toml)
+- [Rust API](https://github.com/ringsaturn/pg-tzf/blob/v0.4.0/src/lib.rs)
+- [Release](https://github.com/ringsaturn/pg-tzf/releases/tag/v0.4.0)
+
+`tzf` 0.4.0 looks up timezone names from longitude and latitude. The source package is `pg_tzf`, while the SQL extension name is `tzf`. Current builds support PostgreSQL 15–19; PostgreSQL 14 belongs to earlier releases. Installation requires a superuser and needs no preload or restart.
 
 ### Create the extension
 
@@ -242,9 +259,7 @@ SELECT unnest(
 ) AS timezones;
 ```
 
-### Notes
 
-- Upstream README documents support for PostgreSQL 14 through 18 builds.
-- Pre-built release tarballs contain `tzf.so`, `tzf.control`, and `tzf--<version>.sql`.
-- The current README still points to a complete schema in `sql/tzf.sql` and includes benchmark figures for the four lookup functions above.
-- Upstream v0.3.0 adds city-json powered tests for timezone lookup queries and dependency updates; the SQL API remains the four lookup functions above.
+### Compatibility
+
+Use longitude before latitude and keep paired arrays aligned. Version 0.4.0 adds PostgreSQL 19 support with pgrx 0.20.1; the four lookup APIs remain available. Select the artifact matching the server major version.

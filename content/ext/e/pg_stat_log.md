@@ -68,36 +68,36 @@ weight: 6040
 @ el9.aarch64 19 pg_stat_log_19 pg_stat_log_19-0.3-2PGDG.rhel9.9.aarch64.rpm pgdg 0.3 29.5KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-aarch64/pg_stat_log_19-0.3-2PGDG.rhel9.9.aarch64.rpm
 @ el10.x86_64 19 pg_stat_log_19 pg_stat_log_19-0.3-2PGDG.rhel10.3.x86_64.rpm pgdg 0.3 29.7KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/pg_stat_log_19-0.3-2PGDG.rhel10.3.x86_64.rpm
 @ el10.aarch64 19 pg_stat_log_19 pg_stat_log_19-0.3-2PGDG.rhel10.3.aarch64.rpm pgdg 0.3 29.8KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/pg_stat_log_19-0.3-2PGDG.rhel10.3.aarch64.rpm
+@ d12.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-2.pgdg12+1_amd64.deb pgdg 0.3 49.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-2.pgdg12+1_amd64.deb
 @ d12.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg12+2_amd64.deb pgdg 0.3 49.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg12+2_amd64.deb
 @ d12.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg12+1_amd64.deb pgdg 0.3 49.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg12+1_amd64.deb
-@ d12.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.2-1.pgdg12+2_amd64.deb pgdg 0.2 41.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.2-1.pgdg12+2_amd64.deb
+@ d12.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-2.pgdg12+1_arm64.deb pgdg 0.3 49.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-2.pgdg12+1_arm64.deb
 @ d12.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg12+2_arm64.deb pgdg 0.3 49.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg12+2_arm64.deb
 @ d12.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg12+1_arm64.deb pgdg 0.3 49.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg12+1_arm64.deb
-@ d12.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.2-1.pgdg12+2_arm64.deb pgdg 0.2 42.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.2-1.pgdg12+2_arm64.deb
+@ d13.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-2.pgdg13+1_amd64.deb pgdg 0.3 49.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-2.pgdg13+1_amd64.deb
 @ d13.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg13+2_amd64.deb pgdg 0.3 49.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg13+2_amd64.deb
 @ d13.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg13+1_amd64.deb pgdg 0.3 49.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg13+1_amd64.deb
-@ d13.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.2-1.pgdg13+2_amd64.deb pgdg 0.2 42.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.2-1.pgdg13+2_amd64.deb
+@ d13.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-2.pgdg13+1_arm64.deb pgdg 0.3 49.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-2.pgdg13+1_arm64.deb
 @ d13.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg13+2_arm64.deb pgdg 0.3 49.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg13+2_arm64.deb
 @ d13.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg13+1_arm64.deb pgdg 0.3 49.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg13+1_arm64.deb
-@ d13.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.2-1.pgdg13+2_arm64.deb pgdg 0.2 42.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.2-1.pgdg13+2_arm64.deb
+@ u22.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-2.pgdg22.04+1_amd64.deb pgdg 0.3 50.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-2.pgdg22.04+1_amd64.deb
 @ u22.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg22.04+2_amd64.deb pgdg 0.3 49.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg22.04+2_amd64.deb
 @ u22.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg22.04+1_amd64.deb pgdg 0.3 50.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg22.04+1_amd64.deb
-@ u22.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.2-1.pgdg22.04+2_amd64.deb pgdg 0.2 42.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.2-1.pgdg22.04+2_amd64.deb
+@ u22.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-2.pgdg22.04+1_arm64.deb pgdg 0.3 50.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-2.pgdg22.04+1_arm64.deb
 @ u22.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg22.04+2_arm64.deb pgdg 0.3 50.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg22.04+2_arm64.deb
 @ u22.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg22.04+1_arm64.deb pgdg 0.3 49.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg22.04+1_arm64.deb
-@ u22.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.2-1.pgdg22.04+2_arm64.deb pgdg 0.2 42.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.2-1.pgdg22.04+2_arm64.deb
+@ u24.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-2.pgdg24.04+1_amd64.deb pgdg 0.3 49.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-2.pgdg24.04+1_amd64.deb
 @ u24.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg24.04+2_amd64.deb pgdg 0.3 49.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg24.04+2_amd64.deb
 @ u24.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg24.04+1_amd64.deb pgdg 0.3 49.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg24.04+1_amd64.deb
-@ u24.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.2-1.pgdg24.04+2_amd64.deb pgdg 0.2 42.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.2-1.pgdg24.04+2_amd64.deb
+@ u24.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-2.pgdg24.04+1_arm64.deb pgdg 0.3 49.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-2.pgdg24.04+1_arm64.deb
 @ u24.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg24.04+2_arm64.deb pgdg 0.3 49.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg24.04+2_arm64.deb
 @ u24.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg24.04+1_arm64.deb pgdg 0.3 49.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg24.04+1_arm64.deb
-@ u24.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.2-1.pgdg24.04+2_arm64.deb pgdg 0.2 42.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.2-1.pgdg24.04+2_arm64.deb
+@ u26.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-2.pgdg26.04+1_amd64.deb pgdg 0.3 49.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-2.pgdg26.04+1_amd64.deb
 @ u26.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg26.04+2_amd64.deb pgdg 0.3 49.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg26.04+2_amd64.deb
 @ u26.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg26.04+1_amd64.deb pgdg 0.3 49.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg26.04+1_amd64.deb
-@ u26.x86_64 19 postgresql-19-stat-log postgresql-19-stat-log_0.2-1.pgdg26.04+2_amd64.deb pgdg 0.2 41.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.2-1.pgdg26.04+2_amd64.deb
+@ u26.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-2.pgdg26.04+1_arm64.deb pgdg 0.3 49.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-2.pgdg26.04+1_arm64.deb
 @ u26.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg26.04+2_arm64.deb pgdg 0.3 49.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg26.04+2_arm64.deb
 @ u26.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.3-1.pgdg26.04+1_arm64.deb pgdg 0.3 49.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.3-1.pgdg26.04+1_arm64.deb
-@ u26.aarch64 19 postgresql-19-stat-log postgresql-19-stat-log_0.2-1.pgdg26.04+2_arm64.deb pgdg 0.2 42.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-19-stat-log_0.2-1.pgdg26.04+2_arm64.deb
 @ el8.x86_64 18 pg_stat_log_18 pg_stat_log_18-0.3-2PGDG.rhel8.10.x86_64.rpm pgdg 0.3 29.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/pg_stat_log_18-0.3-2PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 pg_stat_log_18 pg_stat_log_18-0.3-1PGDG.rhel8.10.x86_64.rpm pgdg 0.3 29.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/pg_stat_log_18-0.3-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 pg_stat_log_18 pg_stat_log_18-0.2-1PGDG.rhel8.10.x86_64.rpm pgdg 0.2 24.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/pg_stat_log_18-0.2-1PGDG.rhel8.10.x86_64.rpm
@@ -116,36 +116,36 @@ weight: 6040
 @ el10.aarch64 18 pg_stat_log_18 pg_stat_log_18-0.1-1PGDG.rhel10.2.aarch64.rpm pgdg 0.1 23.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pg_stat_log_18-0.1-1PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 18 pg_stat_log_18 pg_stat_log_18-0.1-1PGDG.rhel10.1.aarch64.rpm pgdg 0.1 23.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pg_stat_log_18-0.1-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 18 pg_stat_log_18 pg_stat_log_18-0.1-1PGDG.rhel10.0.aarch64.rpm pgdg 0.1 23.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pg_stat_log_18-0.1-1PGDG.rhel10.0.aarch64.rpm
+@ d12.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-2.pgdg12+1_amd64.deb pgdg 0.3 50.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-2.pgdg12+1_amd64.deb
 @ d12.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg12+2_amd64.deb pgdg 0.3 50.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg12+2_amd64.deb
 @ d12.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg12+1_amd64.deb pgdg 0.3 50.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg12+1_amd64.deb
-@ d12.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.2-1.pgdg12+2_amd64.deb pgdg 0.2 42.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.2-1.pgdg12+2_amd64.deb
+@ d12.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-2.pgdg12+1_arm64.deb pgdg 0.3 50.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-2.pgdg12+1_arm64.deb
 @ d12.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg12+2_arm64.deb pgdg 0.3 50.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg12+2_arm64.deb
 @ d12.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg12+1_arm64.deb pgdg 0.3 50.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg12+1_arm64.deb
-@ d12.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.2-1.pgdg12+2_arm64.deb pgdg 0.2 42.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.2-1.pgdg12+2_arm64.deb
+@ d13.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-2.pgdg13+1_amd64.deb pgdg 0.3 50.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-2.pgdg13+1_amd64.deb
 @ d13.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg13+2_amd64.deb pgdg 0.3 50.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg13+2_amd64.deb
 @ d13.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg13+1_amd64.deb pgdg 0.3 50.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg13+1_amd64.deb
-@ d13.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.2-1.pgdg13+2_amd64.deb pgdg 0.2 42.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.2-1.pgdg13+2_amd64.deb
+@ d13.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-2.pgdg13+1_arm64.deb pgdg 0.3 50.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-2.pgdg13+1_arm64.deb
 @ d13.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg13+2_arm64.deb pgdg 0.3 50.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg13+2_arm64.deb
 @ d13.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg13+1_arm64.deb pgdg 0.3 50.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg13+1_arm64.deb
-@ d13.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.2-1.pgdg13+2_arm64.deb pgdg 0.2 42.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.2-1.pgdg13+2_arm64.deb
+@ u22.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-2.pgdg22.04+1_amd64.deb pgdg 0.3 50.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-2.pgdg22.04+1_amd64.deb
 @ u22.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg22.04+2_amd64.deb pgdg 0.3 50.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg22.04+2_amd64.deb
 @ u22.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg22.04+1_amd64.deb pgdg 0.3 50.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg22.04+1_amd64.deb
-@ u22.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.2-1.pgdg22.04+2_amd64.deb pgdg 0.2 43.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.2-1.pgdg22.04+2_amd64.deb
+@ u22.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-2.pgdg22.04+1_arm64.deb pgdg 0.3 51.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-2.pgdg22.04+1_arm64.deb
 @ u22.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg22.04+2_arm64.deb pgdg 0.3 50.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg22.04+2_arm64.deb
 @ u22.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg22.04+1_arm64.deb pgdg 0.3 50.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg22.04+1_arm64.deb
-@ u22.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.2-1.pgdg22.04+2_arm64.deb pgdg 0.2 42.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.2-1.pgdg22.04+2_arm64.deb
+@ u24.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-2.pgdg24.04+1_amd64.deb pgdg 0.3 50.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-2.pgdg24.04+1_amd64.deb
 @ u24.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg24.04+2_amd64.deb pgdg 0.3 50.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg24.04+2_amd64.deb
 @ u24.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg24.04+1_amd64.deb pgdg 0.3 50.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg24.04+1_amd64.deb
-@ u24.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.2-1.pgdg24.04+2_amd64.deb pgdg 0.2 42.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.2-1.pgdg24.04+2_amd64.deb
+@ u24.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-2.pgdg24.04+1_arm64.deb pgdg 0.3 50.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-2.pgdg24.04+1_arm64.deb
 @ u24.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg24.04+2_arm64.deb pgdg 0.3 50.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg24.04+2_arm64.deb
 @ u24.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg24.04+1_arm64.deb pgdg 0.3 50.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg24.04+1_arm64.deb
-@ u24.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.2-1.pgdg24.04+2_arm64.deb pgdg 0.2 42.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.2-1.pgdg24.04+2_arm64.deb
+@ u26.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-2.pgdg26.04+1_amd64.deb pgdg 0.3 50.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-2.pgdg26.04+1_amd64.deb
 @ u26.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg26.04+2_amd64.deb pgdg 0.3 50.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg26.04+2_amd64.deb
 @ u26.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg26.04+1_amd64.deb pgdg 0.3 49.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg26.04+1_amd64.deb
-@ u26.x86_64 18 postgresql-18-stat-log postgresql-18-stat-log_0.2-1.pgdg26.04+2_amd64.deb pgdg 0.2 42.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.2-1.pgdg26.04+2_amd64.deb
+@ u26.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-2.pgdg26.04+1_arm64.deb pgdg 0.3 50.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-2.pgdg26.04+1_arm64.deb
 @ u26.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg26.04+2_arm64.deb pgdg 0.3 49.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg26.04+2_arm64.deb
 @ u26.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.3-1.pgdg26.04+1_arm64.deb pgdg 0.3 49.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.3-1.pgdg26.04+1_arm64.deb
-@ u26.aarch64 18 postgresql-18-stat-log postgresql-18-stat-log_0.2-1.pgdg26.04+2_arm64.deb pgdg 0.2 42.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pg-stat-log/postgresql-18-stat-log_0.2-1.pgdg26.04+2_arm64.deb
 {{< /pgext_matrix >}}
 
 
@@ -160,7 +160,7 @@ pig repo add pgdg -u          # Add PGDG repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install pg_stat_log;          # Install for current active PG version
+pig install pg_stat_log
 ```
 
 ```bash {tab="pig" value="pig"}
@@ -181,7 +181,7 @@ apt install -y postgresql-18-stat-log   # PG 18
 
 **Preload**:
 
-```bash
+```ini
 shared_preload_libraries = '$libdir/pg_stat_log';
 ```
 

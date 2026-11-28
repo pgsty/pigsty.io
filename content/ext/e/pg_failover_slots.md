@@ -273,7 +273,7 @@ pig repo add pgdg -u          # Add PGDG repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install pg_failover_slots;          # Install for current active PG version
+pig install pg_failover_slots
 ```
 
 ```bash {tab="pig" value="pig"}
@@ -300,7 +300,7 @@ apt install -y postgresql-15-pg-failover-slots   # PG 15
 
 **Preload**:
 
-```bash
+```ini
 shared_preload_libraries = 'pg_failover_slots';
 ```
 

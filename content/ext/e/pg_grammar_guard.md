@@ -11,10 +11,10 @@ weight: 1890
     <div class="ext-card__title">Manuelreyesbravo/pg_grammar_guard</div>
     <div class="ext-card__desc">https://github.com/Manuelreyesbravo/pg_grammar_guard</div>
   </a>
-  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pg_grammar_guard-0.4.9.tar.gz">
+  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pg_grammar_guard-0.4.10.tar.gz">
     <div class="ext-card__kicker">Source</div>
-    <div class="ext-card__title">pg_grammar_guard-0.4.9.tar.gz</div>
-    <div class="ext-card__desc">pg_grammar_guard-0.4.9.tar.gz</div>
+    <div class="ext-card__title">pg_grammar_guard-0.4.10.tar.gz</div>
+    <div class="ext-card__desc">pg_grammar_guard-0.4.10.tar.gz</div>
   </a>
 </div>
 
@@ -25,7 +25,7 @@ weight: 1890
 
 | **Package** | **Version** | **Category** | **License** | **Language** |
 |:---------------------------------------------------:|:-------:|:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| [**`pg_grammar_guard`**](/ext/e/pg_grammar_guard) | `0.4.9` | <a class="ext-badge ext-badge--cate rag" href="/ext/cate/rag">RAG</a> | <a class="ext-badge ext-badge--license apache20" href="/ext/license#apache20">Apache-2.0</a> | <a class="ext-badge ext-badge--lang sql" href="/ext/language#sql">SQL</a> |
+| [**`pg_grammar_guard`**](/ext/e/pg_grammar_guard) | `0.4.10` | <a class="ext-badge ext-badge--cate rag" href="/ext/cate/rag">RAG</a> | <a class="ext-badge ext-badge--license apache20" href="/ext/license#apache20">Apache-2.0</a> | <a class="ext-badge ext-badge--lang sql" href="/ext/language#sql">SQL</a> |
 {.ext-table .wide .expand}
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
@@ -45,9 +45,9 @@ weight: 1890
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#rag) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.4.9` | {{< pgvers "19,18,17,16,15" >}} | `pg_grammar_guard` | `pg_living_assertions` |
-| [**RPM**](/ext/rpm#rag) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.4.9` | {{< pgvers "19,18,17,16,15" >}} | `pg_grammar_guard_$v` | `pg_living_assertions_$v` |
-| [**DEB**](/ext/deb#rag) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.4.9` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-pg-grammar-guard` | `postgresql-$v-pg-living-assertions` |
+| [**EXT**](/ext/list#rag) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.4.10` | {{< pgvers "19,18,17,16,15" >}} | `pg_grammar_guard` | `pg_living_assertions` |
+| [**RPM**](/ext/rpm#rag) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.4.10` | {{< pgvers "19,18,17,16,15" >}} | `pg_grammar_guard_$v` | `pg_living_assertions_$v` |
+| [**DEB**](/ext/deb#rag) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.4.10` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-pg-grammar-guard` | `postgresql-$v-pg-living-assertions` |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
@@ -55,98 +55,98 @@ weight: 1890
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 |
 | el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 |
-| el9.x86_64 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 |
-| el9.aarch64 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 |
-| el10.x86_64 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 |
-| el10.aarch64 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 |
-| d12.x86_64 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 |
-| d12.aarch64 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 |
-| d13.x86_64 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 |
-| d13.aarch64 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 |
-| u22.x86_64 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 |
-| u22.aarch64 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 |
-| u24.x86_64 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 |
-| u24.aarch64 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 |
-| u26.x86_64 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 |
-| u26.aarch64 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 | AVAIL PIGSTY 0.4.9 1 |
-@ el9.x86_64 19 pg_grammar_guard_19 pg_grammar_guard_19-0.4.9-1PGSTY.el9.noarch.rpm pigsty 0.4.9 37.5KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_grammar_guard_19-0.4.9-1PGSTY.el9.noarch.rpm
-@ el9.aarch64 19 pg_grammar_guard_19 pg_grammar_guard_19-0.4.9-1PGSTY.el9.noarch.rpm pigsty 0.4.9 37.5KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_grammar_guard_19-0.4.9-1PGSTY.el9.noarch.rpm
-@ el10.x86_64 19 pg_grammar_guard_19 pg_grammar_guard_19-0.4.9-1PGSTY.el10.noarch.rpm pigsty 0.4.9 37.6KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_grammar_guard_19-0.4.9-1PGSTY.el10.noarch.rpm
-@ el10.aarch64 19 pg_grammar_guard_19 pg_grammar_guard_19-0.4.9-1PGSTY.el10.noarch.rpm pigsty 0.4.9 37.6KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_grammar_guard_19-0.4.9-1PGSTY.el10.noarch.rpm
-@ d12.x86_64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb
-@ d12.aarch64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb
-@ d13.x86_64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb
-@ d13.aarch64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb
-@ u22.x86_64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb pigsty 0.4.9 28.3KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb
-@ u22.aarch64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb pigsty 0.4.9 28.3KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb
-@ u24.x86_64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb
-@ u24.aarch64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb
-@ u26.x86_64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb
-@ u26.aarch64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb
+| el9.x86_64 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 |
+| el9.aarch64 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 |
+| el10.x86_64 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 |
+| el10.aarch64 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 |
+| d12.x86_64 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 |
+| d12.aarch64 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 |
+| d13.x86_64 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 |
+| d13.aarch64 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 |
+| u22.x86_64 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 |
+| u22.aarch64 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 |
+| u24.x86_64 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 |
+| u24.aarch64 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 |
+| u26.x86_64 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 |
+| u26.aarch64 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 | AVAIL PIGSTY 0.4.10 1 |
+@ el9.x86_64 19 pg_grammar_guard_19 pg_grammar_guard_19-0.4.10-1PGSTY.el9.noarch.rpm pigsty 0.4.10 38.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_grammar_guard_19-0.4.10-1PGSTY.el9.noarch.rpm
+@ el9.aarch64 19 pg_grammar_guard_19 pg_grammar_guard_19-0.4.10-1PGSTY.el9.noarch.rpm pigsty 0.4.10 38.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_grammar_guard_19-0.4.10-1PGSTY.el9.noarch.rpm
+@ el10.x86_64 19 pg_grammar_guard_19 pg_grammar_guard_19-0.4.10-1PGSTY.el10.noarch.rpm pigsty 0.4.10 38.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_grammar_guard_19-0.4.10-1PGSTY.el10.noarch.rpm
+@ el10.aarch64 19 pg_grammar_guard_19 pg_grammar_guard_19-0.4.10-1PGSTY.el10.noarch.rpm pigsty 0.4.10 38.4KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_grammar_guard_19-0.4.10-1PGSTY.el10.noarch.rpm
+@ d12.x86_64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb
+@ d12.aarch64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb
+@ d13.x86_64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb
+@ d13.aarch64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb
+@ u22.x86_64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb pigsty 0.4.10 28.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb
+@ u22.aarch64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb pigsty 0.4.10 28.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb
+@ u24.x86_64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb pigsty 0.4.10 28.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb
+@ u24.aarch64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb pigsty 0.4.10 28.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb
+@ u26.x86_64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb pigsty 0.4.10 28.7KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb
+@ u26.aarch64 19 postgresql-19-pg-grammar-guard postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb pigsty 0.4.10 28.7KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-19-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb
 @ el8.x86_64 18 pg_grammar_guard_18 pg_grammar_guard_18-0.4.9-1PGSTY.el8.noarch.rpm pigsty 0.4.9 38.4KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_grammar_guard_18-0.4.9-1PGSTY.el8.noarch.rpm
 @ el8.aarch64 18 pg_grammar_guard_18 pg_grammar_guard_18-0.4.9-1PGSTY.el8.noarch.rpm pigsty 0.4.9 38.4KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_grammar_guard_18-0.4.9-1PGSTY.el8.noarch.rpm
-@ el9.x86_64 18 pg_grammar_guard_18 pg_grammar_guard_18-0.4.9-1PGSTY.el9.noarch.rpm pigsty 0.4.9 37.5KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_grammar_guard_18-0.4.9-1PGSTY.el9.noarch.rpm
-@ el9.aarch64 18 pg_grammar_guard_18 pg_grammar_guard_18-0.4.9-1PGSTY.el9.noarch.rpm pigsty 0.4.9 37.5KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_grammar_guard_18-0.4.9-1PGSTY.el9.noarch.rpm
-@ el10.x86_64 18 pg_grammar_guard_18 pg_grammar_guard_18-0.4.9-1PGSTY.el10.noarch.rpm pigsty 0.4.9 37.6KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_grammar_guard_18-0.4.9-1PGSTY.el10.noarch.rpm
-@ el10.aarch64 18 pg_grammar_guard_18 pg_grammar_guard_18-0.4.9-1PGSTY.el10.noarch.rpm pigsty 0.4.9 37.6KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_grammar_guard_18-0.4.9-1PGSTY.el10.noarch.rpm
-@ d12.x86_64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb
-@ d12.aarch64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb
-@ d13.x86_64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb
-@ d13.aarch64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb
-@ u22.x86_64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb pigsty 0.4.9 28.3KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb
-@ u22.aarch64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb pigsty 0.4.9 28.3KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb
-@ u24.x86_64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb
-@ u24.aarch64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb
-@ u26.x86_64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb
-@ u26.aarch64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb
+@ el9.x86_64 18 pg_grammar_guard_18 pg_grammar_guard_18-0.4.10-1PGSTY.el9.noarch.rpm pigsty 0.4.10 38.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_grammar_guard_18-0.4.10-1PGSTY.el9.noarch.rpm
+@ el9.aarch64 18 pg_grammar_guard_18 pg_grammar_guard_18-0.4.10-1PGSTY.el9.noarch.rpm pigsty 0.4.10 38.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_grammar_guard_18-0.4.10-1PGSTY.el9.noarch.rpm
+@ el10.x86_64 18 pg_grammar_guard_18 pg_grammar_guard_18-0.4.10-1PGSTY.el10.noarch.rpm pigsty 0.4.10 38.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_grammar_guard_18-0.4.10-1PGSTY.el10.noarch.rpm
+@ el10.aarch64 18 pg_grammar_guard_18 pg_grammar_guard_18-0.4.10-1PGSTY.el10.noarch.rpm pigsty 0.4.10 38.4KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_grammar_guard_18-0.4.10-1PGSTY.el10.noarch.rpm
+@ d12.x86_64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb
+@ d12.aarch64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb
+@ d13.x86_64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb
+@ d13.aarch64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb
+@ u22.x86_64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb pigsty 0.4.10 28.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb
+@ u22.aarch64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb pigsty 0.4.10 28.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb
+@ u24.x86_64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb pigsty 0.4.10 28.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb
+@ u24.aarch64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb pigsty 0.4.10 28.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb
+@ u26.x86_64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb pigsty 0.4.10 28.8KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb
+@ u26.aarch64 18 postgresql-18-pg-grammar-guard postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb pigsty 0.4.10 28.8KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-18-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb
 @ el8.x86_64 17 pg_grammar_guard_17 pg_grammar_guard_17-0.4.9-1PGSTY.el8.noarch.rpm pigsty 0.4.9 38.4KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_grammar_guard_17-0.4.9-1PGSTY.el8.noarch.rpm
 @ el8.aarch64 17 pg_grammar_guard_17 pg_grammar_guard_17-0.4.9-1PGSTY.el8.noarch.rpm pigsty 0.4.9 38.4KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_grammar_guard_17-0.4.9-1PGSTY.el8.noarch.rpm
-@ el9.x86_64 17 pg_grammar_guard_17 pg_grammar_guard_17-0.4.9-1PGSTY.el9.noarch.rpm pigsty 0.4.9 37.5KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_grammar_guard_17-0.4.9-1PGSTY.el9.noarch.rpm
-@ el9.aarch64 17 pg_grammar_guard_17 pg_grammar_guard_17-0.4.9-1PGSTY.el9.noarch.rpm pigsty 0.4.9 37.5KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_grammar_guard_17-0.4.9-1PGSTY.el9.noarch.rpm
-@ el10.x86_64 17 pg_grammar_guard_17 pg_grammar_guard_17-0.4.9-1PGSTY.el10.noarch.rpm pigsty 0.4.9 37.6KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_grammar_guard_17-0.4.9-1PGSTY.el10.noarch.rpm
-@ el10.aarch64 17 pg_grammar_guard_17 pg_grammar_guard_17-0.4.9-1PGSTY.el10.noarch.rpm pigsty 0.4.9 37.6KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_grammar_guard_17-0.4.9-1PGSTY.el10.noarch.rpm
-@ d12.x86_64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb
-@ d12.aarch64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb
-@ d13.x86_64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb
-@ d13.aarch64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb
-@ u22.x86_64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb pigsty 0.4.9 28.3KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb
-@ u22.aarch64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb pigsty 0.4.9 28.3KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb
-@ u24.x86_64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb
-@ u24.aarch64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb
-@ u26.x86_64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb
-@ u26.aarch64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb
+@ el9.x86_64 17 pg_grammar_guard_17 pg_grammar_guard_17-0.4.10-1PGSTY.el9.noarch.rpm pigsty 0.4.10 38.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_grammar_guard_17-0.4.10-1PGSTY.el9.noarch.rpm
+@ el9.aarch64 17 pg_grammar_guard_17 pg_grammar_guard_17-0.4.10-1PGSTY.el9.noarch.rpm pigsty 0.4.10 38.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_grammar_guard_17-0.4.10-1PGSTY.el9.noarch.rpm
+@ el10.x86_64 17 pg_grammar_guard_17 pg_grammar_guard_17-0.4.10-1PGSTY.el10.noarch.rpm pigsty 0.4.10 38.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_grammar_guard_17-0.4.10-1PGSTY.el10.noarch.rpm
+@ el10.aarch64 17 pg_grammar_guard_17 pg_grammar_guard_17-0.4.10-1PGSTY.el10.noarch.rpm pigsty 0.4.10 38.4KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_grammar_guard_17-0.4.10-1PGSTY.el10.noarch.rpm
+@ d12.x86_64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb
+@ d12.aarch64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb
+@ d13.x86_64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb
+@ d13.aarch64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb
+@ u22.x86_64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb pigsty 0.4.10 28.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb
+@ u22.aarch64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb pigsty 0.4.10 28.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb
+@ u24.x86_64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb pigsty 0.4.10 28.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb
+@ u24.aarch64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb pigsty 0.4.10 28.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb
+@ u26.x86_64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb pigsty 0.4.10 28.7KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb
+@ u26.aarch64 17 postgresql-17-pg-grammar-guard postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb pigsty 0.4.10 28.7KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-17-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb
 @ el8.x86_64 16 pg_grammar_guard_16 pg_grammar_guard_16-0.4.9-1PGSTY.el8.noarch.rpm pigsty 0.4.9 38.4KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_grammar_guard_16-0.4.9-1PGSTY.el8.noarch.rpm
 @ el8.aarch64 16 pg_grammar_guard_16 pg_grammar_guard_16-0.4.9-1PGSTY.el8.noarch.rpm pigsty 0.4.9 38.4KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_grammar_guard_16-0.4.9-1PGSTY.el8.noarch.rpm
-@ el9.x86_64 16 pg_grammar_guard_16 pg_grammar_guard_16-0.4.9-1PGSTY.el9.noarch.rpm pigsty 0.4.9 37.5KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_grammar_guard_16-0.4.9-1PGSTY.el9.noarch.rpm
-@ el9.aarch64 16 pg_grammar_guard_16 pg_grammar_guard_16-0.4.9-1PGSTY.el9.noarch.rpm pigsty 0.4.9 37.5KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_grammar_guard_16-0.4.9-1PGSTY.el9.noarch.rpm
-@ el10.x86_64 16 pg_grammar_guard_16 pg_grammar_guard_16-0.4.9-1PGSTY.el10.noarch.rpm pigsty 0.4.9 37.6KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_grammar_guard_16-0.4.9-1PGSTY.el10.noarch.rpm
-@ el10.aarch64 16 pg_grammar_guard_16 pg_grammar_guard_16-0.4.9-1PGSTY.el10.noarch.rpm pigsty 0.4.9 37.6KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_grammar_guard_16-0.4.9-1PGSTY.el10.noarch.rpm
-@ d12.x86_64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb
-@ d12.aarch64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb
-@ d13.x86_64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb
-@ d13.aarch64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb
-@ u22.x86_64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb pigsty 0.4.9 28.3KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb
-@ u22.aarch64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb pigsty 0.4.9 28.3KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb
-@ u24.x86_64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb
-@ u24.aarch64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb
-@ u26.x86_64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb
-@ u26.aarch64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb
+@ el9.x86_64 16 pg_grammar_guard_16 pg_grammar_guard_16-0.4.10-1PGSTY.el9.noarch.rpm pigsty 0.4.10 38.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_grammar_guard_16-0.4.10-1PGSTY.el9.noarch.rpm
+@ el9.aarch64 16 pg_grammar_guard_16 pg_grammar_guard_16-0.4.10-1PGSTY.el9.noarch.rpm pigsty 0.4.10 38.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_grammar_guard_16-0.4.10-1PGSTY.el9.noarch.rpm
+@ el10.x86_64 16 pg_grammar_guard_16 pg_grammar_guard_16-0.4.10-1PGSTY.el10.noarch.rpm pigsty 0.4.10 38.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_grammar_guard_16-0.4.10-1PGSTY.el10.noarch.rpm
+@ el10.aarch64 16 pg_grammar_guard_16 pg_grammar_guard_16-0.4.10-1PGSTY.el10.noarch.rpm pigsty 0.4.10 38.4KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_grammar_guard_16-0.4.10-1PGSTY.el10.noarch.rpm
+@ d12.x86_64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb
+@ d12.aarch64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb
+@ d13.x86_64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb
+@ d13.aarch64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb
+@ u22.x86_64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb pigsty 0.4.10 28.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb
+@ u22.aarch64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb pigsty 0.4.10 28.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb
+@ u24.x86_64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb pigsty 0.4.10 28.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb
+@ u24.aarch64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb pigsty 0.4.10 28.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb
+@ u26.x86_64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb pigsty 0.4.10 28.7KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb
+@ u26.aarch64 16 postgresql-16-pg-grammar-guard postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb pigsty 0.4.10 28.7KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-16-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb
 @ el8.x86_64 15 pg_grammar_guard_15 pg_grammar_guard_15-0.4.9-1PGSTY.el8.noarch.rpm pigsty 0.4.9 38.4KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_grammar_guard_15-0.4.9-1PGSTY.el8.noarch.rpm
 @ el8.aarch64 15 pg_grammar_guard_15 pg_grammar_guard_15-0.4.9-1PGSTY.el8.noarch.rpm pigsty 0.4.9 38.4KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_grammar_guard_15-0.4.9-1PGSTY.el8.noarch.rpm
-@ el9.x86_64 15 pg_grammar_guard_15 pg_grammar_guard_15-0.4.9-1PGSTY.el9.noarch.rpm pigsty 0.4.9 37.5KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_grammar_guard_15-0.4.9-1PGSTY.el9.noarch.rpm
-@ el9.aarch64 15 pg_grammar_guard_15 pg_grammar_guard_15-0.4.9-1PGSTY.el9.noarch.rpm pigsty 0.4.9 37.5KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_grammar_guard_15-0.4.9-1PGSTY.el9.noarch.rpm
-@ el10.x86_64 15 pg_grammar_guard_15 pg_grammar_guard_15-0.4.9-1PGSTY.el10.noarch.rpm pigsty 0.4.9 37.6KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_grammar_guard_15-0.4.9-1PGSTY.el10.noarch.rpm
-@ el10.aarch64 15 pg_grammar_guard_15 pg_grammar_guard_15-0.4.9-1PGSTY.el10.noarch.rpm pigsty 0.4.9 37.6KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_grammar_guard_15-0.4.9-1PGSTY.el10.noarch.rpm
-@ d12.x86_64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb
-@ d12.aarch64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~bookworm_all.deb
-@ d13.x86_64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb
-@ d13.aarch64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb pigsty 0.4.9 29.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~trixie_all.deb
-@ u22.x86_64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb pigsty 0.4.9 28.3KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb
-@ u22.aarch64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb pigsty 0.4.9 28.3KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~jammy_all.deb
-@ u24.x86_64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb
-@ u24.aarch64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~noble_all.deb
-@ u26.x86_64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb
-@ u26.aarch64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb pigsty 0.4.9 28.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.9-1PGSTY~resolute_all.deb
+@ el9.x86_64 15 pg_grammar_guard_15 pg_grammar_guard_15-0.4.10-1PGSTY.el9.noarch.rpm pigsty 0.4.10 38.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_grammar_guard_15-0.4.10-1PGSTY.el9.noarch.rpm
+@ el9.aarch64 15 pg_grammar_guard_15 pg_grammar_guard_15-0.4.10-1PGSTY.el9.noarch.rpm pigsty 0.4.10 38.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_grammar_guard_15-0.4.10-1PGSTY.el9.noarch.rpm
+@ el10.x86_64 15 pg_grammar_guard_15 pg_grammar_guard_15-0.4.10-1PGSTY.el10.noarch.rpm pigsty 0.4.10 38.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_grammar_guard_15-0.4.10-1PGSTY.el10.noarch.rpm
+@ el10.aarch64 15 pg_grammar_guard_15 pg_grammar_guard_15-0.4.10-1PGSTY.el10.noarch.rpm pigsty 0.4.10 38.4KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_grammar_guard_15-0.4.10-1PGSTY.el10.noarch.rpm
+@ d12.x86_64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb
+@ d12.aarch64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~bookworm_all.deb
+@ d13.x86_64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb
+@ d13.aarch64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb pigsty 0.4.10 30.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~trixie_all.deb
+@ u22.x86_64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb pigsty 0.4.10 28.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb
+@ u22.aarch64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb pigsty 0.4.10 28.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~jammy_all.deb
+@ u24.x86_64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb pigsty 0.4.10 28.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb
+@ u24.aarch64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb pigsty 0.4.10 28.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~noble_all.deb
+@ u26.x86_64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb pigsty 0.4.10 28.7KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb
+@ u26.aarch64 15 postgresql-15-pg-grammar-guard postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb pigsty 0.4.10 28.7KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-grammar-guard/postgresql-15-pg-grammar-guard_0.4.10-1PGSTY~resolute_all.deb
 {{< /pgext_matrix >}}
 
 ## Build
@@ -169,7 +169,7 @@ pig repo add pgsql -u          # Add repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install pg_grammar_guard;          # Install for current active PG version
+pig install pg_grammar_guard
 ```
 
 ```bash {tab="pig" value="pig"}
@@ -207,11 +207,12 @@ CREATE EXTENSION pg_grammar_guard CASCADE;  -- requires: pg_living_assertions
 
 Sources:
 
-- [README.md](https://api.pgxn.org/src/pg_grammar_guard/pg_grammar_guard-0.4.8/README.md)
-- [pg_grammar_guard.control](https://api.pgxn.org/src/pg_grammar_guard/pg_grammar_guard-0.4.8/pg_grammar_guard.control)
-- [CHANGELOG.md](https://api.pgxn.org/src/pg_grammar_guard/pg_grammar_guard-0.4.8/CHANGELOG.md)
+- [README.md](https://api.pgxn.org/src/pg_grammar_guard/pg_grammar_guard-0.4.10/README.md)
+- [pg_grammar_guard.control](https://api.pgxn.org/src/pg_grammar_guard/pg_grammar_guard-0.4.10/pg_grammar_guard.control)
+- [CHANGELOG.md](https://api.pgxn.org/src/pg_grammar_guard/pg_grammar_guard-0.4.10/CHANGELOG.md)
+- [pg_grammar_guard--0.4.9--0.4.10.sql](https://api.pgxn.org/src/pg_grammar_guard/pg_grammar_guard-0.4.10/pg_grammar_guard--0.4.9--0.4.10.sql)
 
-`pg_grammar_guard` 0.4.8 creates GBNF or JSON Schema from catalog identifiers and watches approved grammars for drift. It is pure SQL and requires `pg_living_assertions` 0.5.9 or later.
+`pg_grammar_guard` 0.4.10 creates GBNF or JSON Schema from catalog identifiers and watches approved grammars for drift. It is pure SQL and requires `pg_living_assertions` 0.5.6 or later (0.5.10 or later recommended).
 
 ### Core Workflow
 
@@ -227,3 +228,7 @@ SELECT grammar_guard.grammar_for_json(ARRAY[
 ### Operational Boundaries
 
 `grammar_guard.catalog_tables()` and `grammar_guard.catalog_columns()` expose catalog names; `grammar_guard.grammar_for_json()` assembles typed fields, nested structures and bounded arrays. `grammar_guard.watch()` records the SQL that regenerates a grammar, and `grammar_guard.check_grammar()` compares it with the approved state in `living_assertions.status`. The generating query resolves with its author search path and executes as that author. Input NULLs, empty/duplicate field names, empty pivots and invalid bounds are rejected; `max_items` is capped at 1000. Version 0.4.8 changes canonical fingerprints, and the ordered catalog list can make an existing watch fail once: inspect and re-approve it. A grammar controls allowed tokens, not semantic correctness or authorization. Register trusted SQL only. No preload is required. Current Apache-2.0 licensing begins at 0.4.4; earlier releases retain their original license.
+
+### Current Compatibility
+
+Version 0.4.10 updates documentation and tested compatibility without changing SQL objects. Upstream records PostgreSQL 11–19 coverage. The supplied 0.4.9-to-0.4.10 SQL update advances the extension version only; keep the earlier role and dependency requirements above.

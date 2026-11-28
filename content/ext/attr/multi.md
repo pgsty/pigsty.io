@@ -146,8 +146,8 @@ Package [`pg_statecharts`](/ext/e/pg_statecharts) contains **2** extensions:
 
 | **ID** | **Extension** | **Version** | **Attr** | **Schema** | **Description** |
 |:------:|:-----------|:--------:|:--------:|:---------|:---------|
-| 2695 | [**`pg_statecharts`**](/ext/e/pg_statecharts) | `0.1.0` | `----d--` | `fsm` | Hierarchical state machines and transactional event handling |
-| 2696 | [`pg_statecharts_dev`](/ext/e/pg_statecharts_dev) | `0.1.0` | `----d--` | `fsm` | SCXML import and migration tooling for pg_statecharts |
+| 2695 | [**`pg_statecharts`**](/ext/e/pg_statecharts) | `0.2.0` | `----d--` | `fsm` | Hierarchical state machines and transactional event handling |
+| 2696 | [`pg_statecharts_dev`](/ext/e/pg_statecharts_dev) | `0.2.0` | `----d--` | `fsm` | SCXML import and migration tooling for pg_statecharts |
 {.ext-table .wide .expand}
 
 ## pg_lion

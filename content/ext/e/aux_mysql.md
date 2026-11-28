@@ -6,15 +6,15 @@ weight: 9420
 ---
 
 <div class="ext-cards">
-  <a class="ext-card ext-card--repo" href="https://github.com/HaloTech-Co-Ltd/openHalo">
+  <a class="ext-card ext-card--repo" href="https://github.com/pgsty/openhalo">
     <div class="ext-card__kicker">Repository</div>
-    <div class="ext-card__title">HaloTech-Co-Ltd/openHalo</div>
-    <div class="ext-card__desc">https://github.com/HaloTech-Co-Ltd/openHalo</div>
+    <div class="ext-card__title">pgsty/openhalo</div>
+    <div class="ext-card__desc">https://github.com/pgsty/openhalo</div>
   </a>
-  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/openhalodb-1.0.tar.gz">
+  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/openhalodb-19.0.0.tar.gz">
     <div class="ext-card__kicker">Source</div>
-    <div class="ext-card__title">openhalodb-1.0.tar.gz</div>
-    <div class="ext-card__desc">openhalodb-1.0.tar.gz</div>
+    <div class="ext-card__title">openhalodb-19.0.0.tar.gz</div>
+    <div class="ext-card__desc">openhalodb-19.0.0.tar.gz</div>
   </a>
 </div>
 
@@ -25,12 +25,12 @@ weight: 9420
 
 | **Package** | **Version** | **Category** | **License** | **Language** |
 |:---------------------------------------------------:|:-------:|:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| [**`openhalo`**](/ext/e/aux_mysql) | `1.5` | <a class="ext-badge ext-badge--cate sim" href="/ext/cate/sim">SIM</a> | <a class="ext-badge ext-badge--license gpl30" href="/ext/license#gpl30">GPL-3.0</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
+| [**`openhalo`**](/ext/e/aux_mysql) | `2.0` | <a class="ext-badge ext-badge--cate sim" href="/ext/cate/sim">SIM</a> | <a class="ext-badge ext-badge--license gpl30orlater" href="/ext/license#gpl30orlater">GPL-3.0-or-later</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
 {.ext-table .wide .expand}
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
 |:-----:|:-------------------------------------------------------------------------|:--------------------------------------------:|:---------------------------------------------:|:--------------------------------------------:|:---------------------------------------------:|:--------------------------------------------:|:--------------------------------------------:|:----------|
-| 9420  | [**`aux_mysql`**](/ext/e/aux_mysql) | <span class="ext-flag ext-flag--no">No</span> | <span class="ext-flag ext-flag--yes">Yes</span> | <span class="ext-flag ext-flag--no">No</span> | <span class="ext-flag ext-flag--yes">Yes</span> | <span class="ext-flag ext-flag--no">No</span> | <span class="ext-flag ext-flag--no">No</span> | `mysql` |
+| 9420  | [**`aux_mysql`**](/ext/e/aux_mysql) | <span class="ext-flag ext-flag--no">No</span> | <span class="ext-flag ext-flag--yes">Yes</span> | <span class="ext-flag ext-flag--yes">Yes</span> | <span class="ext-flag ext-flag--yes">Yes</span> | <span class="ext-flag ext-flag--no">No</span> | <span class="ext-flag ext-flag--no">No</span> | `mysql` |
 {.ext-table .wide .expand}
 
 | **Related** | [`mysql_fdw`](/ext/e/mysql_fdw) [`db_migrator`](/ext/e/db_migrator) [`postgres_fdw`](/ext/e/postgres_fdw) [`orafce`](/ext/e/orafce) [`db2fce`](/ext/e/db2fce) [`tds_fdw`](/ext/e/tds_fdw) [`db2_fdw`](/ext/e/db2_fdw) |
@@ -38,16 +38,16 @@ weight: 9420
 {.ext-table .ext-table--rel}
 
 
-> module_pathname=$libdir/mysm; openHalo 14.x only
+> Requires the OpenHalo kernel. OpenHalo 19 bundles aux_mysql 2.0.
 
 
 ## Version
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#sim) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.5` | - | `openhalo` | - |
-| [**RPM**](/ext/rpm#sim) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.0` | - | `openhalodb-$v` | - |
-| [**DEB**](/ext/deb#sim) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.0` | - | `openhalodb-$v` | - |
+| [**EXT**](/ext/list#sim) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.0` | {{< pgvers "19" >}} | `openhalo` | - |
+| [**RPM**](/ext/rpm#sim) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `19.0.0` | {{< pgvers "19" >}} | `openhalodb-19` | - |
+| [**DEB**](/ext/deb#sim) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `19.0.0` | {{< pgvers "19" >}} | `openhalodb-19` | - |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
@@ -55,20 +55,34 @@ weight: 9420
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | el8.x86_64 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
 | el8.aarch64 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el9.x86_64 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el9.aarch64 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el10.x86_64 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el10.aarch64 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d12.x86_64 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d12.aarch64 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d13.x86_64 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d13.aarch64 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u22.x86_64 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u22.aarch64 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u24.x86_64 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u24.aarch64 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u26.x86_64 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u26.aarch64 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| el9.x86_64 | AVAIL PIGSTY 19.0.0 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| el9.aarch64 | AVAIL PIGSTY 19.0.0 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| el10.x86_64 | AVAIL PIGSTY 19.0.0 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| el10.aarch64 | AVAIL PIGSTY 19.0.0 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| d12.x86_64 | AVAIL PIGSTY 19.0.0 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| d12.aarch64 | AVAIL PIGSTY 19.0.0 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| d13.x86_64 | AVAIL PIGSTY 19.0.0 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| d13.aarch64 | AVAIL PIGSTY 19.0.0 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u22.x86_64 | AVAIL PIGSTY 19.0.0 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u22.aarch64 | AVAIL PIGSTY 19.0.0 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u24.x86_64 | AVAIL PIGSTY 19.0.0 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u24.aarch64 | AVAIL PIGSTY 19.0.0 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u26.x86_64 | AVAIL PIGSTY 19.0.0 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u26.aarch64 | AVAIL PIGSTY 19.0.0 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+@ el9.x86_64 19 openhalodb-19 openhalodb-19-19.0.0-1PGSTY.el9.x86_64.rpm pigsty 19.0.0 24.2MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/openhalodb-19-19.0.0-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 19 openhalodb-19 openhalodb-19-19.0.0-1PGSTY.el9.aarch64.rpm pigsty 19.0.0 23.8MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/openhalodb-19-19.0.0-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 19 openhalodb-19 openhalodb-19-19.0.0-1PGSTY.el10.x86_64.rpm pigsty 19.0.0 24.3MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/openhalodb-19-19.0.0-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 19 openhalodb-19 openhalodb-19-19.0.0-1PGSTY.el10.aarch64.rpm pigsty 19.0.0 23.9MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/openhalodb-19-19.0.0-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 19 openhalodb-19 openhalodb-19_19.0.0-1PGSTY~bookworm_amd64.deb pigsty 19.0.0 24.0MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/o/openhalodb-19/openhalodb-19_19.0.0-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 19 openhalodb-19 openhalodb-19_19.0.0-1PGSTY~bookworm_arm64.deb pigsty 19.0.0 23.3MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/o/openhalodb-19/openhalodb-19_19.0.0-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 19 openhalodb-19 openhalodb-19_19.0.0-1PGSTY~trixie_amd64.deb pigsty 19.0.0 21.9MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/o/openhalodb-19/openhalodb-19_19.0.0-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 19 openhalodb-19 openhalodb-19_19.0.0-1PGSTY~trixie_arm64.deb pigsty 19.0.0 21.3MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/o/openhalodb-19/openhalodb-19_19.0.0-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 19 openhalodb-19 openhalodb-19_19.0.0-1PGSTY~jammy_amd64.deb pigsty 19.0.0 26.0MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/o/openhalodb-19/openhalodb-19_19.0.0-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 19 openhalodb-19 openhalodb-19_19.0.0-1PGSTY~jammy_arm64.deb pigsty 19.0.0 25.7MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/o/openhalodb-19/openhalodb-19_19.0.0-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 19 openhalodb-19 openhalodb-19_19.0.0-1PGSTY~noble_amd64.deb pigsty 19.0.0 24.2MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/o/openhalodb-19/openhalodb-19_19.0.0-1PGSTY~noble_amd64.deb
+@ u24.aarch64 19 openhalodb-19 openhalodb-19_19.0.0-1PGSTY~noble_arm64.deb pigsty 19.0.0 23.9MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/o/openhalodb-19/openhalodb-19_19.0.0-1PGSTY~noble_arm64.deb
+@ u26.x86_64 19 openhalodb-19 openhalodb-19_19.0.0-1PGSTY~resolute_amd64.deb pigsty 19.0.0 23.7MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/o/openhalodb-19/openhalodb-19_19.0.0-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 19 openhalodb-19 openhalodb-19_19.0.0-1PGSTY~resolute_arm64.deb pigsty 19.0.0 23.3MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/o/openhalodb-19/openhalodb-19_19.0.0-1PGSTY~resolute_arm64.deb
 {{< /pgext_matrix >}}
 
 ## Build
@@ -91,16 +105,26 @@ pig repo add pgsql -u          # Add repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install openhalo;          # Install for current active PG version
+pig install openhalo
 ```
 
 ```bash {tab="pig" value="pig"}
+pig ext install -y openhalo -v 19  # PG 19
 ```
 
 ```bash {tab="dnf" value="dnf"}
+dnf install -y openhalodb-19       # PG 19
 ```
 
 ```bash {tab="apt" value="apt"}
+apt install -y openhalodb-19   # PG 19
+```
+
+
+**Preload**:
+
+```ini
+shared_preload_libraries = 'aux_mysql';
 ```
 
 
@@ -110,54 +134,22 @@ pig install openhalo;          # Install for current active PG version
 CREATE EXTENSION aux_mysql;
 ```
 
-
-
-
 ## Usage
 
-> [aux_mysql: MySQL Supplementary Extension](https://github.com/HaloTech-Co-Ltd/openHalo)
+Sources:
 
-The `aux_mysql` extension is part of the openHalo project, providing MySQL compatibility functions and features for PostgreSQL. It enables PostgreSQL to understand MySQL SQL dialect and communication protocol.
+- [19.0.0 manual](https://github.com/pgsty/openhalo/blob/v19.0.0/README.md)
+- [2.0 control file](https://github.com/pgsty/openhalo/blob/v19.0.0/contrib/aux_mysql/aux_mysql.control)
 
-### Enabling
+`aux_mysql` 2.0 ships with OpenHalo 19.0.0 and provides MySQL wire protocol, syntax, and functions. Run `pig install openhalo-19` to install the `openhalodb-19` kernel package. This command selects PG19 even when another PostgreSQL major is active.
+
+### Enable and connect
+
+New OpenHalo 19 clusters load `aux_mysql` through `shared_preload_libraries` by default. The extension creates ICU collations, so use a database with an ICU-compatible encoding such as `UTF8`. As an administrator, connect over PostgreSQL to the database named by `mysql.database` (default `postgres`) and create the extension.
 
 ```sql
-CREATE EXTENSION aux_mysql CASCADE;
+CREATE EXTENSION aux_mysql;
+SELECT extversion FROM pg_extension WHERE extname = 'aux_mysql';
 ```
 
-### Overview
-
-When used with openHalo's MySQL compatibility mode, this extension allows:
-
-- MySQL client connections via the MySQL wire protocol (port 3306)
-- MySQL-compatible SQL syntax parsing
-- MySQL-compatible functions and operators
-
-### MySQL Compatibility Mode
-
-Configure in `postgresql.conf`:
-
-```ini
-database_compat_mode = 'mysql'      -- enable MySQL mode
-mysql.listener_on = true            -- enable MySQL protocol listener
-mysql.port = 3306                   -- MySQL protocol port
-```
-
-After enabling, MySQL clients can connect directly:
-
-```bash
-mysql -P 3306 -h 127.0.0.1
-```
-
-### Key Features
-
-- MySQL-compatible SQL dialect support
-- MySQL wire protocol compatibility (TDS)
-- MySQL-style authentication (`mysql_native_password`)
-- Common MySQL functions and operators available in PostgreSQL
-
-### Notes
-
-- This extension is designed to work as part of the openHalo distribution
-- Standard PostgreSQL connections continue to work alongside MySQL protocol connections
-- Not all MySQL features are supported; focuses on commonly used functionality
+On OpenHalo 19 the query returns `2.0`. With `mysql.listener_on` enabled, MySQL clients can connect to `mysql.port` (default 3306). MySQL databases map to schemas in the selected PostgreSQL database. The extension installs casts in that database. Use a separate database for workloads that require stock PostgreSQL casts.

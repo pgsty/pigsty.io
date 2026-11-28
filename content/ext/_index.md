@@ -48,11 +48,13 @@ Everything can be solved with PostgreSQL! Check out our blog post: [**PostgreSQL
 
 | **Type** | **All** | **PGDG** | **PIGSTY** | **CONTRIB** | | **PG19** | **PG18** | **PG17** | **PG16** | **PG15** |
 |:------:|:------:|:------:|:------:|:------:|:---:|:------:|:------:|:------:|:------:|:------:|
-| **ALL** | 627 | 147 | 448 | 73 | | 515 | 619 | 604 | 586 | 553 |
-| **EL** | 626 | 144 | 409 | 73 | | 449 | 615 | 602 | 586 | 556 |
-| **Debian** | 620 | 114 | 433 | 73 | | 441 | 610 | 596 | 581 | 552 |
+| **ALL** | 627 | 147 | 448 | 73 | | 522 | 620 | 604 | 587 | 554 |
+| **EL** | 626 | 144 | 409 | 73 | | 521 | 619 | 603 | 587 | 558 |
+| **Debian** | 620 | 114 | 433 | 73 | | 517 | 613 | 597 | 581 | 553 |
 {.ext-table .wide .expand}
 
+> **627** is the packaged catalog total; EL, Debian/Ubuntu, and per-major PostgreSQL rows show actual platform coverage and may be smaller than 627.
+>
 > See: [Extension List](/ext/list), [RPM List](/ext/rpm), [DEB List](/ext/deb), [Repository](/ext/repo)
 
 --------
@@ -80,7 +82,7 @@ Everything can be solved with PostgreSQL! Check out our blog post: [**PostgreSQL
 | <a class="ext-badge ext-badge--cate etl" href="/ext/cate/etl">ETL</a> | [`pglogical`](/ext/e/pglogical)  [`pglogical_ticker`](/ext/e/pglogical_ticker)  [`pgl_ddl_deploy`](/ext/e/pgl_ddl_deploy)  [`logical_ddl`](/ext/e/logical_ddl)  [`pg_failover_slots`](/ext/e/pg_failover_slots)  [`db_migrator`](/ext/e/db_migrator)  [`pgactive`](/ext/e/pgactive)  [`spock`](/ext/e/spock)  [`lolor`](/ext/e/lolor)  [`pgclone`](/ext/e/pgclone)  [`pgmqtt`](/ext/e/pgmqtt)  [`wal2json`](/ext/e/wal2json)  [`wal2mongo`](/ext/e/wal2mongo)  [`decoderbufs`](/ext/e/decoderbufs)  [`decoder_raw`](/ext/e/decoder_raw)  [`mimeo`](/ext/e/mimeo)  [`repmgr`](/ext/e/repmgr)  [`pg_fact_loader`](/ext/e/pg_fact_loader)  [`pg_bulkload`](/ext/e/pg_bulkload) |
 {.ext-table .wide .expand}
 
-| <a class="ext-badge ext-badge--license mit" href="/ext/license#mit">MIT</a> | <a class="ext-badge ext-badge--license isc" href="/ext/license#isc">ISC</a> | <a class="ext-badge ext-badge--license postgresql" href="/ext/license#postgresql">PostgreSQL</a> | <a class="ext-badge ext-badge--license 0bsd" href="/ext/license#0bsd">0BSD</a> | <a class="ext-badge ext-badge--license bsd 2clause" href="/ext/license#bsd2clause">BSD 2-Clause</a> | <a class="ext-badge ext-badge--license bsd 3clause" href="/ext/license#bsd3clause">BSD 3-Clause</a> | <a class="ext-badge ext-badge--license artistic10" href="/ext/license#artistic10">Artistic-1.0</a> <a class="ext-badge ext-badge--license artistic20" href="/ext/license#artistic20">Artistic-2.0</a> |
+| <a class="ext-badge ext-badge--license mit" href="/ext/license#mit">MIT</a> | <a class="ext-badge ext-badge--license isc" href="/ext/license#isc">ISC</a> | <a class="ext-badge ext-badge--license postgresql" href="/ext/license#postgresql">PostgreSQL</a> | <a class="ext-badge ext-badge--license 0bsd" href="/ext/license#0bsd">0BSD</a> | <a class="ext-badge ext-badge--license bsd2clause" href="/ext/license#bsd2clause">BSD-2-Clause</a> | <a class="ext-badge ext-badge--license bsd3clause" href="/ext/license#bsd3clause">BSD-3-Clause</a> | <a class="ext-badge ext-badge--license artistic10" href="/ext/license#artistic10">Artistic-1.0</a> <a class="ext-badge ext-badge--license artistic20" href="/ext/license#artistic20">Artistic-2.0</a> |
 |:------:|:------:|:------:|:------:|:------:|:------:|:------:|
 {.full-width .wide .expand}
 
@@ -135,7 +137,7 @@ This project is developed and maintained by [**PGSTY**](https://github.com/pgsty
 | **Repository** | **Description** |
 |:------|:------|
 | [pgsty](https://github.com/pgsty) | PGSTY organization homepage |
-| [pgsty/pgext](https://github.com/pgsty/pgext) | This website, extension metadata, and management tools |
+| [pgsty/pgext](https://github.com/pgsty/pgext) | Extension metadata, usage sources, and management tools |
 | [pgsty/pigsty](https://github.com/pgsty/pigsty) | PostgreSQL database distribution |
 | [pgsty/pig](https://github.com/pgsty/pig) | PostgreSQL package manager |
 | [pgsty/rpm](https://github.com/pgsty/rpm) | RPM build source code |

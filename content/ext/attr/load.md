@@ -5,7 +5,7 @@ description: "PostgreSQL extensions that require dynamic loading"
 weight: 10
 ---
 
-The following **137** extensions require loading in [`shared_preload_libraries`](https://www.postgresql.org/docs/current/runtime-config-client.html#GUC-SHARED-PRELOAD-LIBRARIES) to function properly.
+The following **138** extensions require loading in [`shared_preload_libraries`](https://www.postgresql.org/docs/current/runtime-config-client.html#GUC-SHARED-PRELOAD-LIBRARIES) to function properly.
 
 You need to modify the [`shared_preload_libraries`](https://www.postgresql.org/docs/current/runtime-config-client.html#GUC-SHARED-PRELOAD-LIBRARIES) parameter in `postgresql.conf`, add the extension library, and restart the database.
 
@@ -48,7 +48,7 @@ You need to modify the [`shared_preload_libraries`](https://www.postgresql.org/d
 | [`pg_hint_plan`](/ext/e/pg_hint_plan) | `pg_hint_plan` | Give PostgreSQL ability to manually force some decisions in execution plans. |
 | [`plan_filter`](/ext/e/plan_filter) | `plan_filter` | Cooperative statement and transaction guards based on estimated plan cost |
 | [`pg_ivm`](/ext/e/pg_ivm) | `pg_ivm` | incremental view maintenance on PostgreSQL |
-| [`pg_trickle`](/ext/e/pg_trickle) | `pg_trickle` | Streaming tables and differential view maintenance for PostgreSQL 18 |
+| [`pg_trickle`](/ext/e/pg_trickle) | `pg_trickle` | Streaming tables and differential view maintenance for PostgreSQL |
 | [`pg_durable`](/ext/e/pg_durable) | `pg_durable` | SQL-native durable orchestrations for PostgreSQL |
 | [`pg_disorder`](/ext/e/pg_disorder) | `pg_disorder` | Perturb unordered SELECT row order to expose order-dependent tests |
 | [`pg_local_cache`](/ext/e/pg_local_cache) | `pg_local_cache` | Transaction-aware shared-memory cache serving PostgreSQL primary-key rows over RESP2 MGET |
@@ -114,7 +114,7 @@ You need to modify the [`shared_preload_libraries`](https://www.postgresql.org/d
 | [`logerrors`](/ext/e/logerrors) | `logerrors` | Function for collecting statistics about messages in logfile |
 | [`pg_auth_mon`](/ext/e/pg_auth_mon) | `pg_auth_mon` | monitor connection attempts per user |
 | [`pg_oidc_validator`](/ext/e/pg_oidc_validator) | `pg_oidc_validator` | OAuth and OIDC token validator for PostgreSQL 18 |
-| [`oidc_validator`](/ext/e/oidc_validator) | `oidc_validator` | PostgreSQL 18 OIDC bearer-token validator plugin written in Rust |
+| [`oidc_validator`](/ext/e/oidc_validator) | `oidc_validator` | OIDC bearer-token validator for PostgreSQL OAuth authentication |
 | [`credcheck`](/ext/e/credcheck) | `credcheck` | credcheck - postgresql plain text credential checker |
 | [`set_user`](/ext/e/set_user) | `set_user` | similar to SET ROLE but with added logging |
 | [`pg_snakeoil`](/ext/e/pg_snakeoil) | `pg_snakeoil` | The PostgreSQL Antivirus |
@@ -137,6 +137,7 @@ You need to modify the [`shared_preload_libraries`](https://www.postgresql.org/d
 | [`pg_dbms_job`](/ext/e/pg_dbms_job) | `pg_dbms_job` | Extension to add Oracle DBMS_JOB full compatibility to PostgreSQL |
 | [`pg_dbms_errlog`](/ext/e/pg_dbms_errlog) | `pg_dbms_errlog` | Emulate DBMS_ERRLOG Oracle module to log DML errors in a dedicated table. |
 | [`babelfishpg_tds`](/ext/e/babelfishpg_tds) | `babelfishpg_tds` | SQL Server TDS protocol extension |
+| [`aux_mysql`](/ext/e/aux_mysql) | `aux_mysql` | MySQL Supplementary Extension |
 | [`pgs3`](/ext/e/pgs3) | `pgs3` | S3-compatible object storage endpoint implemented inside PostgreSQL |
 | [`kafgres`](/ext/e/kafgres) | `kafgres` | Kafka protocol broker embedded in PostgreSQL |
 | [`pglogical`](/ext/e/pglogical) | `pglogical` | PostgreSQL Logical Replication |

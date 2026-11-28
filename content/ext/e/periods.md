@@ -44,7 +44,7 @@ weight: 1030
 |:----:|:----:|:----:|:------:|:--------:|:----:|
 | [**EXT**](/ext/list#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.2.3` | {{< pgvers "19,18,17,16,15" >}} | `periods` | `btree_gist` |
 | [**RPM**](/ext/rpm#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.2.3` | {{< pgvers "19,18,17,16,15" >}} | `periods_$v` | - |
-| [**DEB**](/ext/deb#time) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `1.2.3` | {{< pgvers "18,17,16,15" >}} | `postgresql-$v-periods` | - |
+| [**DEB**](/ext/deb#time) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `1.2.3` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-periods` | - |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
@@ -56,20 +56,30 @@ weight: 1030
 | el9.aarch64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 2 | AVAIL PIGSTY 1.2.3 2 | AVAIL PIGSTY 1.2.3 2 |
 | el10.x86_64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 2 | AVAIL PIGSTY 1.2.3 2 | AVAIL PIGSTY 1.2.3 2 |
 | el10.aarch64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 5 | AVAIL PIGSTY 1.2.3 5 | AVAIL PIGSTY 1.2.3 5 |
-| d12.x86_64 | MISS PGDG - 0 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
-| d12.aarch64 | MISS PGDG - 0 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
-| d13.x86_64 | MISS PGDG - 0 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
-| d13.aarch64 | MISS PGDG - 0 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
-| u22.x86_64 | MISS PGDG - 0 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
-| u22.aarch64 | MISS PGDG - 0 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
-| u24.x86_64 | MISS PGDG - 0 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
-| u24.aarch64 | MISS PGDG - 0 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
-| u26.x86_64 | MISS PGDG - 0 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
-| u26.aarch64 | MISS PGDG - 0 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
+| d12.x86_64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
+| d12.aarch64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
+| d13.x86_64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
+| d13.aarch64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
+| u22.x86_64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
+| u22.aarch64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
+| u24.x86_64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
+| u24.aarch64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
+| u26.x86_64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
+| u26.aarch64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 | AVAIL PGDG 1.2.3 1 |
 @ el9.x86_64 19 periods_19 periods_19-1.2.3-1PGSTY.el9.x86_64.rpm pigsty 1.2.3 55.5KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/periods_19-1.2.3-1PGSTY.el9.x86_64.rpm
 @ el9.aarch64 19 periods_19 periods_19-1.2.3-1PGSTY.el9.aarch64.rpm pigsty 1.2.3 55.1KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/periods_19-1.2.3-1PGSTY.el9.aarch64.rpm
 @ el10.x86_64 19 periods_19 periods_19-1.2.3-1PGSTY.el10.x86_64.rpm pigsty 1.2.3 55.7KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/periods_19-1.2.3-1PGSTY.el10.x86_64.rpm
 @ el10.aarch64 19 periods_19 periods_19-1.2.3-1PGSTY.el10.aarch64.rpm pigsty 1.2.3 55.3KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/periods_19-1.2.3-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 19 postgresql-19-periods postgresql-19-periods_1.2.3-1PGSTY~bookworm_amd64.deb pigsty 1.2.3 47.1KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/postgresql-periods/postgresql-19-periods_1.2.3-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 19 postgresql-19-periods postgresql-19-periods_1.2.3-1PGSTY~bookworm_arm64.deb pigsty 1.2.3 46.4KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/postgresql-periods/postgresql-19-periods_1.2.3-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 19 postgresql-19-periods postgresql-19-periods_1.2.3-1PGSTY~trixie_amd64.deb pigsty 1.2.3 47.3KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/postgresql-periods/postgresql-19-periods_1.2.3-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 19 postgresql-19-periods postgresql-19-periods_1.2.3-1PGSTY~trixie_arm64.deb pigsty 1.2.3 46.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/postgresql-periods/postgresql-19-periods_1.2.3-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 19 postgresql-19-periods postgresql-19-periods_1.2.3-1PGSTY~jammy_amd64.deb pigsty 1.2.3 48.1KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/postgresql-periods/postgresql-19-periods_1.2.3-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 19 postgresql-19-periods postgresql-19-periods_1.2.3-1PGSTY~jammy_arm64.deb pigsty 1.2.3 47.9KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/postgresql-periods/postgresql-19-periods_1.2.3-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 19 postgresql-19-periods postgresql-19-periods_1.2.3-1PGSTY~noble_amd64.deb pigsty 1.2.3 47.6KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/postgresql-periods/postgresql-19-periods_1.2.3-1PGSTY~noble_amd64.deb
+@ u24.aarch64 19 postgresql-19-periods postgresql-19-periods_1.2.3-1PGSTY~noble_arm64.deb pigsty 1.2.3 47.0KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/postgresql-periods/postgresql-19-periods_1.2.3-1PGSTY~noble_arm64.deb
+@ u26.x86_64 19 postgresql-19-periods postgresql-19-periods_1.2.3-1PGSTY~resolute_amd64.deb pigsty 1.2.3 47.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/postgresql-periods/postgresql-19-periods_1.2.3-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 19 postgresql-19-periods postgresql-19-periods_1.2.3-1PGSTY~resolute_arm64.deb pigsty 1.2.3 46.7KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/postgresql-periods/postgresql-19-periods_1.2.3-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 18 periods_18 periods_18-1.2.3-1PGSTY.el8.x86_64.rpm pigsty 1.2.3 56.6KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/periods_18-1.2.3-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 18 periods_18 periods_18-1.2.3-1PGSTY.el8.aarch64.rpm pigsty 1.2.3 56.3KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/periods_18-1.2.3-1PGSTY.el8.aarch64.rpm
 @ el9.x86_64 18 periods_18 periods_18-1.2.3-1PGSTY.el9.x86_64.rpm pigsty 1.2.3 55.5KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/periods_18-1.2.3-1PGSTY.el9.x86_64.rpm
@@ -173,10 +183,10 @@ weight: 1030
 
 ## Build
 
-You can build the RPM packages for `periods` using `pig build`:
+You can build the RPM / DEB packages for `periods` using `pig build`:
 
 ```bash
-pig build pkg periods         # build RPM packages
+pig build pkg periods         # build RPM / DEB packages
 ```
 
 
@@ -191,7 +201,7 @@ pig repo add pgsql -u          # Add repo and update cache
 Install the extension using [**pig**](https://pig.pgsty.com) or `apt/yum/dnf`:
 
 ```bash {tab="Install" group="extension-install" value="install"}
-pig install periods;          # Install for current active PG version
+pig install periods
 ```
 
 ```bash {tab="pig" value="pig"}
