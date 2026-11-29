@@ -108,7 +108,7 @@ All four ports must be different. Parameters can change each port. Restrict JMX 
 This role provides a core Kafka deployment baseline. A complete streaming platform or managed service requires additional components or procedures for:
 
 - Existing partition reassignment and replica balancing after expansion. Playbooks manage member join, retirement, and replacement, but data movement needs an explicit plan.
-- Increasing the frozen `default.replication.factor` after expansion. Kafka 4.3 requires explicit data migration and a static-configuration maintenance window.
+- Increasing the frozen `default.replication.factor` after expansion. Kafka 4.x requires explicit data migration and a static-configuration maintenance window.
 - Changing existing topic replication factors, deleting topics, and deleting users.
 - Migrating formatted clusters online from `plaintext` to `scram`.
 - Kafka upgrades, feature-level finalization, backup, restore, and disaster exercises.

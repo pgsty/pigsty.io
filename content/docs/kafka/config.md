@@ -23,7 +23,7 @@ KAFKA uses 16 persistent public parameters. The role derives topology, listeners
 Before writing the inventory, confirm these requirements:
 
 - [`NODE`](/docs/node) manages the hosts, and the software repository is reachable. Every member and client can route directly to `inventory_hostname`.
-- Each operation uses `-l` to select exactly all members of one `kafka_cluster`. Do not select a node, subset, or multiple clusters.
+- Each operation selects every member of each targeted `kafka_cluster` (one cluster, several complete clusters, or a bare run over the whole inventory). Partial member selection is refused.
 - `kafka_seq` is unique per cluster. Controller count is odd. Broker count meets failure-domain and capacity requirements.
 - `9092`, `9093`, `9308`, and `9404` do not conflict. INFRA nodes can reach both metrics ports.
 - `kafka_data` uses a dedicated filesystem. Size it for retention, peak writes, replication, recovery time, and growth.
@@ -157,7 +157,7 @@ The manifest records bootstrap facts. After commissioning, live Raft state contr
 
 | Identity | Source | Example | Constraint |
 |:---|:---|:---|:---|
-| Cluster name | `kafka_cluster` | `kf-main` | Starts with a letter or digit; only letters, digits, underscores, and hyphens |
+| Cluster name | `kafka_cluster` | `kf-main` | Starts with a letter or digit; only letters, digits, underscores, and hyphens (max 51 chars, used in cert CN) |
 | Node number | `kafka_seq` | `1` | Non-negative integer, unique within the cluster |
 | Instance name | Auto-generated | `kf-main-1` | `${kafka_cluster}-${kafka_seq}` |
 | Node role | `kafka_role` | `combined` | One of the three native roles |
@@ -203,7 +203,7 @@ Permit these minimum network flows:
 | All Kafka members | All controllers | `9093` | KRaft metadata quorum |
 | Infra/VictoriaMetrics | All Kafka nodes | `9404` | JVM/Kafka metrics |
 | Infra/VictoriaMetrics | Selected Exporter nodes | `9308` | Cluster/Topic/Consumer metrics |
-{.full-width}
+{.full-width .wide}
 
 Metrics use HTTP even with `scram`. Restrict these ports to the monitoring network through firewalls.
 
@@ -246,7 +246,7 @@ min_insync_replicas = max(1, replication_factor - 1)
 
 The manifest freezes initial topic-default RF, internal-topic RF, and cluster minISR. After expansion:
 
-- `default.replication.factor` retains its initial value. Kafka 4.3 cannot update it through dynamic broker configuration.
+- `default.replication.factor` retains its initial value. Kafka 4.x cannot update it through dynamic broker configuration.
 - Existing internal and business topics retain their RF.
 - Broker admission does not imply balanced data.
 - RF changes require a reviewed `kafka-reassign-partitions.sh` plan. Increasing the static default also requires controller HA or an explicit maintenance window. A safe full-cluster rolling restart applies it.
@@ -298,11 +298,11 @@ Any reserved key causes identity preflight to fail before writing files.
 
 `kafka_security: scram` selects a complete production profile. Its controls cannot be combined individually. It enables:
 
-- Pigsty CA certificates for each node.
+- Pigsty CA certificates for each node with per-cluster CN `pigsty-kafka-<cluster>` (isolating controller mTLS across clusters under the same CA).
 - Mutual TLS on controllers.
 - SASL_SSL + SCRAM-SHA-512 for broker/client and inter-broker traffic.
-- `StandardAuthorizer`, default denial, and role-managed administration and monitoring identities.
-- Minimum monitoring ACLs before starting the protocol exporter.
+- `StandardAuthorizer`, default denial, and three role-managed principals (`pigsty-broker-a`, `pigsty-broker-b`, `pigsty-monitor`).
+- Minimum monitoring ACLs before starting the protocol exporter (`SASL_USER_PASSWORD` passed via `/etc/default/kafka_exporter`, never command-line arguments).
 
 Application resources are declared through two domain objects:
 
@@ -341,19 +341,18 @@ Ordinary playbooks cannot change the security profile after bootstrap. [Protecte
 
 ## Packages and File Layout
 
-Platform mappings install `java-runtime` and `kafka-stack`. The payload verified on 2026-07-16 contained Kafka 4.3.1, `kafka_exporter` 1.9.0, and JMX Exporter 1.6.0. Actual versions depend on target-platform repositories and installed packages.
+Platform mappings install `java-runtime` and `kafka-stack`. The payload verified on EL9/Ubuntu 24.04 contains Kafka 4.4.0, `kafka_exporter` 1.11.0, and JMX Exporter 1.7.0. Actual versions depend on target-platform repositories and installed packages.
 
 | Path | Purpose |
 |:---|:---|
 | `/opt/kafka/` | Kafka programs and CLI |
 | `/etc/kafka/server.properties` | Role-generated service configuration |
-| `/etc/kafka/admin.properties` | Role-generated broker admin channel; the CLI should always use it |
+| `/etc/kafka/admin.properties` | Role-generated broker admin channel (uses the active broker slot); the CLI should always use it |
 | `/etc/kafka/controller.properties` | Role-generated controller admin channel |
 | `/etc/kafka/log4j2.yaml` | Journald logging configuration |
 | `/etc/kafka/jmx_exporter.yml` | Bounded metrics rules rendered when JMX is enabled |
 | `/etc/kafka/manifest.yml` | Authoritative copy of the bootstrap manifest on the node |
 | `/etc/kafka/secrets.yml` | Copy of the internal secrets on a `scram` node |
-| `/etc/kafka/.pigsty-applied-static.sha256` | Fingerprint of the static config proven live; the rolling-restart trigger |
 | `/etc/kafka/pki/kafka.pem` | PEM private key and certificate on a `scram` node; the trust anchor uses the system `/etc/pki/ca.crt` |
 | `${kafka_data}/data/` | Topic log data |
 | `${kafka_data}/metadata/` | KRaft metadata and `meta.properties` |

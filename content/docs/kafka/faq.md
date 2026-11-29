@@ -216,7 +216,16 @@ Plan each membership change. Retain an odd controller count with a live majority
 
 The role uses `package_map['java-runtime']` and `package_map['kafka-stack']`. It has no `kafka_version`, `scala_version`, or exporter version parameters. Target-platform repositories and installed packages determine versions.
 
-The payload verified on 2026-07-16 contained Kafka 4.3.1, `kafka_exporter` 1.9.0, and JMX Exporter 1.6.0. Before upgrades, separately review compatibility, backup, rollback, rolling order, and feature level. Replacing packages alone is insufficient.
+The payload verified on EL9 and Ubuntu 24.04 contains Kafka 4.4.0, `kafka_exporter` 1.11.0, and JMX Exporter 1.7.0. Before upgrades, separately review compatibility, backup, rollback, rolling order, and feature level. After upgrading packages, run `./kafka.yml -l <cls> -e kafka_restart=true` to roll nodes behind the health gates.
+
+
+--------
+
+## Why should SCRAM credentials be re-keyed instead of deleted? (KAFKA-20774)
+
+In Apache Kafka 3.5 through 4.4 ([KAFKA-20774](https://issues.apache.org/jira/browse/KAFKA-20774), fixed in 4.5), deleting a SCRAM credential (`--delete-config SCRAM-SHA-512`) can trigger a metadata-replay bug: any broker that rebuilds its metadata image from an empty base (restarting before writing its next metadata snapshot, roughly within an hour, or joining with an empty disk) can end up loading **no SCRAM credentials at all**, rejecting every client, admin tool, and inter-broker peer.
+
+Pigsty's `kafka` role therefore **never deletes** a SCRAM credential: credential rotation re-keys the retired standby slot (`pigsty-broker-a|b`) to an unstored random password. Operators should follow the same rule on Kafka `<= 4.4` — revoke a user by removing its ACLs and re-keying its password to a random secret rather than deleting its SCRAM record. If a manual deletion already broke a broker, re-add a password for every deleted user (via healthy brokers after stopping broken ones, or via a temporary mTLS rescue listener if all brokers are affected), then restart the affected brokers (or replace any node that already wrote a broken snapshot via `kafka-rm.yml` + `kafka.yml`). See `roles/kafka/README.md` for the step-by-step rescue procedure.
 
 
 --------

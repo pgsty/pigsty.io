@@ -44,7 +44,7 @@ Set `kafka_cluster` and `kafka_seq`. `kafka_role` has a default. Omit it on ever
 
 ### `kafka_cluster`
 
-Required cluster identity. Start with a letter or digit. Use only letters, digits, underscores, and hyphens:
+Required cluster identity. Start with a letter or digit. Use only letters, digits, underscores, and hyphens, at most 51 characters (so the per-cluster node certificate CN `pigsty-kafka-<cluster>` fits the 64-character X.509 limit):
 
 ```yaml
 kafka_cluster: kf-main
@@ -257,7 +257,7 @@ kafka_users:
 
 Constraints:
 
-- `name` must be unique in the list. Required `password` must contain at least 12 characters and should reference secret management.
+- `name` must be unique in the list and cannot use the reserved role-owned principals `pigsty-monitor`, `pigsty-broker-a`, or `pigsty-broker-b`. Required `password` must be a quoted string of at least 12 characters and should reference secret management.
 - ACL `resource`: `topic`, `group`, `transactional_id`, or `cluster`.
 - `pattern`: `literal` (default) or `prefixed`.
 - Operations: `Read`, `Write`, `Create`, `Delete`, `Alter`, `Describe`, `ClusterAction`, `DescribeConfigs`, `AlterConfigs`, `IdempotentWrite`.
@@ -281,7 +281,7 @@ kafka_topics:
       retention.ms: 604800000
 ```
 
-Identity prechecks validate only unique `name` values. Kafka checks partitions and RF at creation: both must be at least 1; RF cannot exceed current broker count. These errors appear during resource convergence, not `--check`. The rules are:
+Prechecks validate unique `name` values and require `replication_factor` to be no lower than effective `min.insync.replicas` (the topic's `config`, else the frozen cluster value). Kafka checks partitions and RF bounds at creation: both must be at least 1; RF cannot exceed current broker count. Those broker-side errors appear during resource convergence, not `--check`. The rules are:
 
 - Create missing topics idempotently.
 - Increase partitions only; decreases fail.
@@ -298,7 +298,8 @@ Use these variables only with command-line `-e` for individual operations. They 
 
 | Action | Playbook | Transient Variable | Protection Condition |
 |:-------|:---------------|:------------------------------------------------------------------------------------|:-------------------------------|
-| Rotate internal credentials | `kafka.yml`    | `kafka_rotate_credentials=true`, `kafka_rotate_confirm=<cluster>`                    | A healthy, fully-formatted `scram` cluster |
+| Gated rolling restart | `kafka.yml` | `kafka_restart=true` (cluster-wide extra-var or per-host var) | Complete cluster; runs behind quorum and min-ISR pre/post gates (e.g. after package upgrade) |
+| Rotate internal credentials | `kafka.yml`    | `kafka_rotate_credentials=true`, `kafka_rotate_confirm=<cluster>`                    | A healthy, fully-formatted `scram` cluster with no unfinished prior rotation |
 | Rotate certificates | `kafka.yml`    | `kafka_rotate_certificates=true`, `kafka_rotate_confirm=<cluster>`                   | A healthy, fully-formatted `scram` cluster |
 | Tear down the cluster | `kafka-rm.yml` | `kafka_rm_data` (default `true`), `kafka_rm_pkg` (default `false`), `kafka_safeguard` (default `false`) | Explicit `-l` required; `kafka_safeguard=true` aborts all deletion |
 {.full-width .wide .expand}

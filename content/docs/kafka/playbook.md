@@ -21,9 +21,11 @@ aliases: [/docs/pilot/kafka/playbook]
 ## `kafka.yml`
 
 ```bash
-./kafka.yml --check -l kf-main   # dry run first
-./kafka.yml -l kf-main           # create or converge one cluster
-./kafka.yml                      # bare run: create / converge ALL kafka clusters
+./kafka.yml --check -l kf-main                  # dry run first
+./kafka.yml -l kf-main                          # create or converge one cluster
+./kafka.yml                                     # bare run: create / converge ALL kafka clusters
+./kafka.yml -l kf-main -e kafka_restart=true    # gated rolling restart of every node (e.g. after package upgrade)
+./kafka.yml -l kf-main --skip-tags kafka_launch # reconcile resources/monitoring without touching services (degraded cluster)
 ```
 
 **Every selected cluster must be complete.** Select one cluster, several clusters, or the whole inventory without a limit. Execution is serial within each cluster and concurrent across clusters. Partial cluster selection is rejected.
@@ -41,13 +43,13 @@ A single `kafka.yml` play runs `node_id`, then `kafka`, like `pgsql.yml`. The ro
 |:---------|:------------------|:----------------------------------------------------------------------------------------------|
 | Identity | `kafka-id`        | Derive and assert identity, cluster completeness, roles, racks, ports, and reserved keys      |
 | Install  | `kafka_install`   | Create the `kafka` system user, install the `java-runtime` and `kafka-stack` packages         |
-| Config   | `kafka_config`    | Read/restore/create the manifest, issue security material, render config, compute the static fingerprint, format empty storage, decide the lifecycle path |
-| Launch   | `kafka_launch`    | Converge an unhealthy cluster, join controllers and admit brokers one at a time, strict rolling, commit the manifest and applied static state |
+| Config   | `kafka_config`    | Read/restore/create the manifest, install helpers, issue security material, render config, inspect loaded static state, decide the lifecycle path, format empty storage |
+| Launch   | `kafka_launch`    | Converge an unhealthy cluster, join controllers and admit brokers one at a time, strict rolling restart, commission the manifest, retire any rotated standby slot |
 | Provision | `kafka_provision` | Converge dynamic min-ISR, user credentials, ACLs, quotas, and declarative topics; report internal-topic RF drift |
 | Monitor  | `kafka_monitor`   | Configure the protocol exporter and register VictoriaMetrics targets                          |
 {.full-width .wide .expand}
 
-`any_errors_fatal: true` stops further dangerous work after a stage failure. Fix the cause, then rerun on the full cluster. The role uses live state and persistent fingerprints to resume without blindly reformatting.
+`any_errors_fatal: true` stops further dangerous work after a stage failure. Fix the cause, then rerun on the full cluster. The role uses live state and systemd start timestamps against static file mtimes to resume without blindly reformatting.
 
 
 --------
@@ -65,50 +67,50 @@ Stopped or unhealthy clusters enter convergence:
 3. On initial bootstrap, verify that the initial Controller Directory IDs appear in the live Quorum. When restoring a fully stopped commissioned cluster with pending Controller Observers, resume their `add-controller` promotion after recovery;
 4. Start pure brokers.
 5. Wait for broker listeners and full cluster health.
-6. Commission the Manifest (`kafka_commission`) and persist the static fingerprint only after the configuration has run successfully and all declared Controllers are official Voters, rather than Observers.
+6. Commission the Manifest only after the cluster passes health checks and all declared Controllers are official Voters, rather than Observers.
 
 Startup, admission, and rolling decisions use only the role's Kafka CLI/metadata administration channel. JMX does not participate.
 
 
 ### Adding Brokers or Controllers to a Healthy Cluster
 
-Newly formatted `kafka_role: broker` nodes enter through `admit`, one at a time. Each must start, register, and become unfenced before the next proceeds.
+Newly formatted `kafka_role: broker` nodes enter one at a time. Each must start, register, and become unfenced before the next proceeds.
 
-New Combined/Controller nodes join the dynamic Quorum one at a time (`join`). For a commissioned cluster, the role formats each new node with `--no-initial-controllers`, starts it as an Observer, waits for metadata catch-up, then runs `add-controller` to promote it to Voter. Post-checks require membership in the Voter set and full cluster health; the static fingerprint is persisted only after promotion. The process is reentrant and resumes from live state after interruption. If a dead predecessor's Voter entry still uses the node's `node.id`, configuration fails early with the exact `kafka-rm.yml` command needed to retire it first.
+New Combined/Controller nodes join the dynamic Quorum one at a time. For a commissioned cluster, the role formats each new node with `--no-initial-controllers`, starts it as an Observer, waits for metadata catch-up, then runs `add-controller` to promote it to Voter. Post-checks require membership in the Voter set and full cluster health. The process is reentrant and resumes from live state after interruption. If a dead predecessor's Voter entry still uses the node's `node.id`, configuration fails early with the exact `kafka-rm.yml` command needed to retire it first.
 
 Admission and join prove membership only. They do not move existing partitions to new brokers. Run explicit reassignment separately.
 
 
 ### Static Changes on a Healthy Cluster
 
-When the rendered static fingerprint changes, the strict rolling restart handles one node at a time:
+When any static input is newer than a running node's Kafka process (or when `kafka_restart=true` or certificate rotation is requested), the strict rolling restart handles one node at a time:
 
-- Before restart, check Controller majority, zero lag and recent catch-up for all official Voters, Offline Partitions, Under Replicated, Under Min ISR, and each partition's effective ISR after removing the target;
+- Before restart, check Controller majority, recent catch-up for all official Voters (within `5000ms`), Offline Partitions, Under Replicated Partitions, and each replicated partition's remaining ISR against `min.insync.replicas` after removing the target. A replicated topic whose `replication_factor` equals `min.insync.replicas` (`RF > 1`) stops the roll immediately with the fix named; single-replica topics (`RF = 1`) and topics with `RF < min.insync.replicas` warn and proceed;
 - Single-Controller or single-Broker development clusters skip majority/ISR prechecks with a brief outage warning. Two-Controller clusters skip the Controller majority-loss check only when both declared Controllers are confirmed active official Voters, never pending Observers; Broker `min.insync.replicas` checks remain, and a warning is emitted.
 - After restart, require controller voter membership and catch-up, broker registration and unfenced state, and replica reentry into ISR.
 - Any failed check immediately stops work on remaining nodes.
 
 When repairs and static changes coincide, convergence starts only stopped members. It does not restart online members in parallel. After quorum recovery and catch-up, strict rolling restarts apply remaining static changes.
 
-An unchanged static fingerprint causes no restart. Dynamic resources still update online during resource convergence.
+If no static input is newer than the running process, Kafka does not restart. Dynamic resources still update online during resource convergence.
 
 
 --------
 
 ## Task Tags
 
-Main `kafka.yml` tags:
+Main `kafka.yml` tags (the six phases order one pass and read facts from earlier phases, so only `kafka_install` and `register` are standalone entrypoints):
 
 | Tag | Phase / Purpose |
 |:----------------------------------------------|:-------------------------------------------------------|
 | `id` / `node-id` | Derive host identity through `node_id` |
 | `kafka-id` | Always-run identity, full-cluster scope, and topology assertions |
-| `kafka_install` | Installation entry point, including `kafka_user` and `kafka_pkg` |
-| `kafka_config` | Configuration entry point, including `kafka_dir`, `kafka_meta`, `kafka_manifest`, `kafka_security`, `kafka_fingerprint`, `kafka_format`, and `kafka_lifecycle` |
-| `kafka_launch` | Launch entry point, including `converge`, `join`, `admit`, `roll`, and `kafka_commission` |
+| `kafka_install` | Installation entry point, including `kafka_user` and `kafka_pkg` (standalone) |
+| `kafka_config` | Manifest, helper scripts, security material, runtime config, static-state check, lifecycle path, and storage format |
+| `kafka_launch` | Converge, one-at-a-time node entry and rolling restart, manifest commission, and standby credential retirement |
 | `kafka_provision` | Converge dynamic minISR, Topics, Users, ACLs, and Quotas |
 | `kafka_monitor` / `monitor` | Configure/clean protocol exporters (`kafka_exporter`) and register monitoring |
-| `kafka_register` / `register` / `add_metrics` | Refresh VictoriaMetrics file-discovery targets only |
+| `kafka_register` / `register` / `add_metrics` | Refresh VictoriaMetrics file-discovery targets only (standalone) |
 {.full-width}
 
 Main `kafka-rm.yml` tags:
@@ -124,7 +126,7 @@ Main `kafka-rm.yml` tags:
 | `kafka_pkg` | Uninstall `kafka-stack` according to `kafka_rm_pkg` |
 {.full-width}
 
-Run full `kafka.yml` for ordinary configuration changes. Let the role select the lifecycle path. Tags mainly support development, diagnostics, and controlled repair. Do not bypass the state machine with `-t kafka_config` or single-node limits.
+Run full `kafka.yml` for ordinary configuration changes. Let the role select the lifecycle path. Only `kafka_install` and `register` are standalone entrypoints; while a cluster is degraded (a dead member not yet replaced), `--skip-tags kafka_launch` still converges users, ACLs, quotas, topics, and monitoring without starting or restarting Kafka, and any config rendered meanwhile is rolled out by the next full run. Do not bypass the state machine with `-t kafka_config` or single-node limits.
 
 
 --------
@@ -160,14 +162,11 @@ Do not delete `meta.properties`, the manifest, or the secrets to bypass these pr
 
 --------
 
-## Static Fingerprint and Recoverable Re-runs
+## Detecting Static Changes and Recoverable Re-runs
 
-The role fingerprints static files that affect Kafka. It writes `/etc/kafka/.pigsty-applied-static.sha256` only after one of these conditions:
+Kafka loads static configuration only at startup. For each active node, the role compares `systemd`'s UTC `ExecMainStartTimestamp` against the modification times of the static inputs (`/etc/kafka/server.properties`, `/etc/kafka/log4j2.yaml`, `/etc/kafka/jmx_exporter.yml`, `/etc/default/kafka`, `/etc/systemd/system/kafka.service`, and in `scram` mode `/etc/kafka/pki/kafka.pem` and `/etc/pki/ca.crt`). Any file newer than the running process triggers a gated rolling restart without maintaining an extra state file.
 
-- Converge has started successfully and passed global health checks; nodes awaiting Quorum promotion defer persistence until `join` promotion completes;
-- Strict rolling restarts the node, completes catch-up, and passes post-restart checks.
-
-Interrupted runs do not mark unverified changes as applied. The next full run still detects the pending static restart.
+If an earlier run renders new configuration and fails before restarting a node, the next full run still detects those newer files and completes the roll.
 
 
 --------
@@ -210,7 +209,7 @@ Rotation variables are one-time extra-vars; do not put them in `pigsty.yml`. Run
   -e kafka_rotate_confirm=kf-main
 ```
 
-The role maintains active and standby internal identities. It updates the inactive credential through the live administration channel, then atomically switches the protected local record. A strict rolling restart follows. The old active identity becomes standby for the next rotation. Reruns can therefore recover after interruption.
+The role owns two super-user slots (`pigsty-broker-a|b`) for inter-broker and admin traffic plus `pigsty-monitor` for `kafka_exporter`. Credential rotation re-keys the standby slot and `pigsty-monitor` through the live admin channel, updates `/etc/kafka/secrets.yml`, and rolls every member onto the new active slot while the previous slot stays valid. Once every member runs the new slot, the retired standby slot is re-keyed to an unstored random secret (**never deleted**, avoiding [KAFKA-20774](/docs/kafka/faq#why-should-scram-credentials-be-re-keyed-instead-of-deleted-kafka-20774)). An interrupted rotation is finished by rerunning without the flag, and a new rotation is refused while the standby slot still authenticates.
 
 
 ### Certificate Rotation
@@ -225,7 +224,7 @@ The role maintains active and standby internal identities. It updates the inacti
   -e kafka_rotate_confirm=kf-main
 ```
 
-The role removes issued node certificates from shared PKI. The same Pigsty CA issues new node keys and certificates. It updates node PEM bundles, then performs strict rolling restarts. Old and new certificates share trust, so staged CA changes are unnecessary. If the health precheck fails, rotation never starts and deployed certificates stay unchanged.
+The Pigsty CA reissues per-node private keys and certificates in place under `files/pki/kafka/` (with per-cluster CN `pigsty-kafka-<cluster>`), updates node PEM bundles, and performs strict rolling restarts. Old and new certificates share the same CA trust anchor, so staged CA changes are unnecessary. If the health precheck fails, rotation never starts and deployed certificates stay unchanged.
 
 
 --------
@@ -237,7 +236,7 @@ A **nonempty `-l/--limit` is mandatory**; running without it fails before enteri
 
 1. Remove KRaft Voter entries through a survivor (`kafka_retire`, proper subsets only, **before stopping services or deleting disks**). Quorum must be readable; an unreadable Quorum or failed `remove-controller` aborts the entire play before further stops or deletion;
 2. Deregister VictoriaMetrics targets (`kafka_deregister`);
-3. Stop and disable `kafka_exporter` and `kafka` (`kafka`);
+3. Stop and disable `kafka_exporter` and `kafka` (`kafka`). Full-cluster teardown with `kafka_rm_data=true` sends `SIGKILL` to Kafka first so teardown completes immediately instead of waiting for a 180-second controlled-shutdown timeout when no quorum survives; member retirement and `kafka_rm_data=false` still stop gracefully;
 4. Unregister Brokers through a survivor (`kafka_retire`, proper subsets only, using `kafka-cluster.sh unregister` after stopping). Only already-unregistered results are tolerated; other errors abort;
 5. Delete exporter configuration, systemd environment/unit files, and helper scripts (`kafka_config`);
 6. Delete data directories and node-local `/etc/kafka` recovery state (`kafka_data`, controlled by `kafka_rm_data`);

@@ -247,7 +247,7 @@ Healthy clusters should have exactly one active controller. Prioritize increases
 | `kafka:csg_topic:lag` | Group/Topic | current | Partition lag, deduplicated and summed |
 | `kafka:csg:lag` | Consumer group | current | Total group lag across topics |
 | `kafka:cls:lag` | Logical cluster | current | Total cluster lag across consumer groups |
-{.full-width}
+{.full-width .wide .expand}
 
 ### JVM and Broker
 

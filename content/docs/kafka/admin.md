@@ -15,7 +15,7 @@ These CLI examples use the generated `/etc/kafka/admin.properties`. Keep `--comm
 
 > [!NOTE] --command-config on the console tools requires a Kafka 4.2+ CLI
 > Starting with Kafka 4.2, [KIP-1147](https://cwiki.apache.org/confluence/display/KAFKA/KIP-1147:+Improve+consistency+of+command-line+arguments) standardized `--command-config` for files and `--command-property` for key-value arguments across all CLIs.
-> `/opt/kafka/bin` comes from the Pigsty repository, currently with a 4.3.x payload. It supports these examples.
+> `/opt/kafka/bin` comes from the Pigsty repository, currently with a 4.4.x payload. It supports these examples.
 > External 4.1 or older console tools require `--producer.config` and `--consumer.config`.
 > Administration tools such as `kafka-topics.sh`, `kafka-configs.sh`, `kafka-acls.sh`, `kafka-consumer-groups.sh`, and `kafka-metadata-quorum.sh` already used `--command-config`. They are unaffected.
 
@@ -32,6 +32,7 @@ These CLI examples use the generated `/etc/kafka/admin.properties`. Keep `--comm
 | [**Remove Cluster**](/docs/kafka/playbook#cluster-teardown) | `./kafka-rm.yml -l <cls>` | Tear down a whole cluster; deletes data by default |
 | [**Replace Failed Node**](#replace-failed-node) | retire → provision → rejoin | Three commands; replicas are re-inherited automatically |
 | [**Config Cluster**](#config-cluster)   | `./kafka.yml -l <cls>`         | Edit the inventory, then roll under safety gates   |
+| [**Rolling Restart**](#config-cluster)  | `./kafka.yml -l <cls> -e kafka_restart=true` | Gated rolling restart of every node (e.g. after package upgrade) |
 | [**Manage Topics**](#manage-topics)     | `./kafka.yml -l <cls>`         | Declaratively create topics, grow partitions, set configs |
 | [**Manage Users**](#manage-users-and-acls) | `./kafka.yml -l <cls>`      | Declaratively converge users, ACLs, and quotas     |
 | [**Rotate Credentials**](#rotate-credentials-and-certificates) | `./kafka.yml -e kafka_rotate_...` | Protected internal credential / certificate rotation |
@@ -74,7 +75,7 @@ curl -fsS http://<exporter-ip>:9308/metrics | grep -E '^(kafka_brokers|kafka_top
 
 ## Health Check
 
-Lifecycle checks use the administration channel, not JMX. They check dynamic quorum, unavailable partitions, under-replication, and under-min-ISR:
+Lifecycle checks use the administration channel, not JMX. Cluster health checks dynamic quorum, unavailable partitions, and under-replicated partitions (while rolling preflight checks per-partition `min.insync.replicas`):
 
 ```bash
 sudo -u kafka /usr/local/bin/pigsty-kafka-health cluster \
@@ -118,7 +119,7 @@ Inspect controller replication state:
   describe --replication
 ```
 
-If there is no Leader, a member remains behind, or the Voter set differs from expectations, stop other changes and preserve logs, the Manifest, and `meta.properties` for investigation. The `pigsty-kafka-health` gate parses `describe --replication` directly and checks each official Voter for `Lag == 0` and recent fetch/catch-up times within the threshold; Observers awaiting promotion are excluded. Remove dead Voters through [Scale In](#shrink-cluster) or [Replace a Failed Node](#replace-failed-node). Do not manually rewrite quorum state.
+If there is no Leader, a member remains behind, or the Voter set differs from expectations, stop other changes and preserve logs, the Manifest, and `meta.properties` for investigation. The `pigsty-kafka-health` gate parses `describe --replication` directly and verifies that every official Voter fetched and caught up within `5000ms` (an idle leader appends a no-op record every 500ms, so 1-record lag at the sampling instant is normal); Observers awaiting promotion are excluded. Remove dead Voters through [Scale In](#shrink-cluster) or [Replace a Failed Node](#replace-failed-node). Do not manually rewrite quorum state.
 
 --------
 
@@ -184,7 +185,10 @@ kafka_users:
       consumer_byte_rate: 20971520
 ```
 
-A full run idempotently applies the password, user ACL set, and explicitly declared quota fields. Never commit plaintext passwords or print them in logs. Removing an entry does not delete the principal or credentials. Deletion and full revocation need a separately reviewed procedure.
+A full run idempotently applies the password, user ACL set, and explicitly declared quota fields. Never commit plaintext passwords or print them in logs. Removing an entry does not delete the principal or credentials.
+
+> [!WARNING] Do Not Manually Delete SCRAM Credentials on Kafka <= 4.4 (KAFKA-20774)
+> Up through Kafka 4.4 (fixed in 4.5 as [KAFKA-20774](https://issues.apache.org/jira/browse/KAFKA-20774)), deleting a SCRAM credential (`--delete-config SCRAM-SHA-512`) can cause a broker that rebuilds metadata from an empty base (restarting before its next metadata snapshot, or joining with an empty disk) to load **zero** SCRAM credentials and reject all clients and peers. Revoke a user by re-keying its password to a random unstored secret and removing its ACLs instead. See [FAQ: KAFKA-20774](/docs/kafka/faq#why-should-scram-credentials-be-re-keyed-instead-of-deleted-kafka-20774).
 
 
 --------
@@ -244,14 +248,16 @@ After editing `pigsty.yml`, run against complete clusters:
 ```bash
 ./kafka.yml --check -l kf-main
 ./kafka.yml -l kf-main
+./kafka.yml -l kf-main -e kafka_restart=true      # gated rolling restart of every node (e.g. after package upgrade)
+./kafka.yml -l kf-main --skip-tags kafka_launch   # converge users/ACLs/topics/monitoring on a degraded cluster without touching services
 ```
 
-Live health and the static fingerprint determine the execution path:
+Live health and systemd start timestamps compared against static file modification times determine the execution path:
 
 - Unhealthy or stopped cluster: start only stopped Controllers, restore and catch up the Quorum, then start Brokers. Pending Controller Observer promotions also resume after recovery. If static changes exist, members that were already running then enter strict rolling restart.
 - **Controller join pending:** Join each node as an observer, wait for catch-up, then promote with `add-controller`. Process one node at a time.
 - **Healthy with new pure brokers:** Format, start, and verify registration one node at a time.
-- Healthy cluster with static changes: roll one node at a time, checking Controller zero lag and recent catch-up, Quorum, Offline Partitions, Under Min ISR, and ISR catch-up before and after each restart. Single-node development clusters and two-Controller clusters whose declared Controllers are both active official Voters receive a topology-based majority-loss exemption with a warning.
+- Healthy cluster with static changes (or `kafka_restart=true`): roll one node at a time, checking Controller majority and recent catch-up (`<= 5000ms`), Offline Partitions, Under Replicated Partitions, per-partition `min.insync.replicas`, and ISR catch-up before and after each restart. Replicated topics with `RF == min.insync.replicas` (`RF > 1`) fail fast and block the roll; single-replica topics and `RF < min.insync.replicas` topics warn and proceed. Single-node development clusters and two-Controller clusters whose declared Controllers are both active official Voters receive a topology-based majority-loss exemption with a warning.
 - **No static changes:** Do not restart Kafka.
 
 Do not bypass the full state machine with `-t kafka_config`. `kafka_provision` applies topics, users, ACLs, and quotas. The role determines whether static changes require restarts.
@@ -271,17 +277,17 @@ Add new `kafka_role: broker`, `combined`, or `controller` members to a healthy c
 
 The role processes one new node at a time according to its type:
 
-- **Pure broker:** Format, start, and verify registration and an unfenced state (`admit`).
-- **Combined/controller:** Format with `--no-initial-controllers`. Start as an observer, catch up on metadata, and promote with `add-controller`. Verify voter membership and full cluster health (`join`).
+- **Pure broker:** Format, start, and verify registration and an unfenced state.
+- **Combined/controller:** Format with `--no-initial-controllers`. Start as an observer, catch up on metadata, and promote with `add-controller`. Verify voter membership and full cluster health.
 
-`quorum-join-hosts` and `broker-admission-hosts` list processed nodes at completion. Note these behaviors:
+Note these behaviors:
 
 - A new controller-capable node changes `controller.quorum.bootstrap.servers` on all members. Existing nodes then undergo one strict rolling restart with health checks.
 - An even controller count triggers a warning. It adds no fault tolerance; keep the count odd.
 
 Joining does not move existing partitions to the new broker. Separately generate, review, and monitor a `kafka-reassign-partitions.sh` plan. Limit disk and network load, and prepare rollback. Registration alone does not complete expansion.
 
-More brokers do not automatically increase the replication policy. Kafka 4.3 cannot change `default.replication.factor` dynamically. After expansion from one broker to three, the initial RF=1 remains. New topics without explicit RF still use RF=1. First reassign existing partitions. Then plan controller HA or a maintenance window.
+More brokers do not automatically increase the replication policy. Kafka 4.x cannot change `default.replication.factor` dynamically. After expansion from one broker to three, the initial RF=1 remains. New topics without explicit RF still use RF=1. First reassign existing partitions. Then plan controller HA or a maintenance window.
 
 Apply the new static default with a safe full-cluster rolling restart. Do not bypass downtime checks to change this default.
 
@@ -329,7 +335,7 @@ If you skip step 1, `kafka.yml` stops during configuration on the re-imaged node
 
 ## Rotate Credentials and Certificates
 
-Healthy, formatted `scram` clusters support two mutually exclusive protected actions: internal credential rotation and certificate rotation. Both require exact complete clusters and matching `kafka_rotate_confirm`. Run `--check` first where possible. The same Pigsty CA reissues certificates, so old and new certificates trust each other. Strict rolling restarts apply rotation one node at a time.
+Healthy, formatted `scram` clusters support two mutually exclusive protected actions: internal credential rotation and certificate rotation. Both require exact complete clusters and matching `kafka_rotate_confirm`. Run `--check` first where possible. Credential rotation switches between `pigsty-broker-a|b`, rotates `pigsty-monitor`, rolls every node, and then re-keys the retired standby slot to an unstored random secret (never deleting SCRAM credentials, avoiding KAFKA-20774). Certificate rotation reissues per-cluster (`CN=pigsty-kafka-<cluster>`) keys and certificates in place from the same Pigsty CA so old and new certificates trust each other during the roll.
 
 See [**Protected Rotation**](/docs/kafka/playbook#protected-rotation) for commands and failure behavior. The security profile remains a bootstrap-only setting. Rotation does not support online migration from `plaintext` to `scram`.
 
