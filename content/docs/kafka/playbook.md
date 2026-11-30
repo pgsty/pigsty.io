@@ -25,7 +25,7 @@ aliases: [/docs/pilot/kafka/playbook]
 ./kafka.yml -l kf-main                          # create or converge one cluster
 ./kafka.yml                                     # bare run: create / converge ALL kafka clusters
 ./kafka.yml -l kf-main -e kafka_restart=true    # gated rolling restart of every node (e.g. after package upgrade)
-./kafka.yml -l kf-main --skip-tags kafka_launch # reconcile resources/monitoring without touching services (degraded cluster)
+./kafka.yml -l kf-main --skip-tags kafka_launch # reconcile resources/monitoring while skipping Kafka launch/restart (reachable degraded cluster)
 ```
 
 **Every selected cluster must be complete.** Select one cluster, several clusters, or the whole inventory without a limit. Execution is serial within each cluster and concurrent across clusters. Partial cluster selection is rejected.
@@ -85,8 +85,8 @@ Admission and join prove membership only. They do not move existing partitions t
 
 When any static input is newer than a running node's Kafka process (or when `kafka_restart=true` or certificate rotation is requested), the strict rolling restart handles one node at a time:
 
-- Before restart, check Controller majority, recent catch-up for all official Voters (within `5000ms`), Offline Partitions, Under Replicated Partitions, and each replicated partition's remaining ISR against `min.insync.replicas` after removing the target. A replicated topic whose `replication_factor` equals `min.insync.replicas` (`RF > 1`) stops the roll immediately with the fix named; single-replica topics (`RF = 1`) and topics with `RF < min.insync.replicas` warn and proceed;
-- Single-Controller or single-Broker development clusters skip majority/ISR prechecks with a brief outage warning. Two-Controller clusters skip the Controller majority-loss check only when both declared Controllers are confirmed active official Voters, never pending Observers; Broker `min.insync.replicas` checks remain, and a warning is emitted.
+- Before restart, check Controller majority, recent catch-up for all official Voters (within `5000ms`), Offline Partitions, Under Replicated Partitions, and each replicated partition's remaining ISR against its effective `min.insync.replicas` (`min(min.insync.replicas, RF)`) after removing the target. Any replicated topic (`RF > 1`) with `min.insync.replicas >= RF` stops the roll immediately with the fix named; single-replica topics (`RF = 1`) warn and proceed;
+- Single-Controller and single-Broker exceptions apply independently: a sole Controller skips only the Controller majority check (keeping Broker minISR checks when other brokers exist), and a sole Broker skips only the Broker preflight, each with a brief outage warning. Two-Controller clusters skip the Controller majority-loss check only when both declared Controllers are confirmed active official Voters, never pending Observers; Broker `min.insync.replicas` checks remain, and a warning is emitted.
 - After restart, require controller voter membership and catch-up, broker registration and unfenced state, and replica reentry into ISR.
 - Any failed check immediately stops work on remaining nodes.
 
@@ -122,11 +122,11 @@ Main `kafka-rm.yml` tags:
 | `kafka_deregister` / `deregister` / `rm_metrics` | Remove VictoriaMetrics file-discovery targets |
 | `kafka` | Stop and disable `kafka_exporter` and `kafka` services |
 | `kafka_config` | Delete exporter configuration, systemd units/environment files, and health scripts |
-| `kafka_data` | Delete data roots and `/etc/kafka` according to `kafka_rm_data` |
+| `kafka_data` | For proper subsets, run `kafka_retire` (voter + broker) and stop services before deleting data roots and `/etc/kafka` according to `kafka_rm_data` (refuses a partial wipe if `kafka_retire` is skipped) |
 | `kafka_pkg` | Uninstall `kafka-stack` according to `kafka_rm_pkg` |
 {.full-width}
 
-Run full `kafka.yml` for ordinary configuration changes. Let the role select the lifecycle path. Only `kafka_install` and `register` are standalone entrypoints; while a cluster is degraded (a dead member not yet replaced), `--skip-tags kafka_launch` still converges users, ACLs, quotas, topics, and monitoring without starting or restarting Kafka, and any config rendered meanwhile is rolled out by the next full run. Do not bypass the state machine with `-t kafka_config` or single-node limits.
+Run full `kafka.yml` for ordinary configuration changes. Let the role select the lifecycle path. Only `kafka_install` and `register` are standalone entrypoints; while a cluster is degraded (all selected machines Ansible-reachable and a broker able to serve admin requests, e.g. a stopped Kafka process or under-replicated partitions), `--skip-tags kafka_launch` still converges users, ACLs, quotas, topics, and monitoring while skipping Kafka launch and rolling restarts (`kafka_exporter` may still update during monitoring), and any config rendered meanwhile is rolled out by the next full run. Do not bypass the state machine with `-t kafka_config` or single-node limits.
 
 
 --------

@@ -45,7 +45,7 @@ Both targets use `job=kafka`. JMX has a `role` label; protocol targets do not.
 
 [`kafka_jmx_exporter_enabled`](/docs/kafka/param#kafka_jmx_exporter_enabled) defaults to `true`. After disabling it, run the full `kafka.yml` playbook to remove the Java Agent through a rolling restart and update monitoring targets. `-t register` refreshes target files only.
 
-An instance without JMX has no JVM, KRaft, broker-internal, or instance-liveness metrics, and the corresponding alerts lose their data. If all members disable JMX, Kafka Overview / Kafka Instance can no longer discover the cluster, and `KafkaDown` cannot detect it. Protocol exporters continue running, so topic, partition, and consumer-group monitoring remains available.
+An instance without JMX has no JVM, KRaft, broker-internal, or instance-liveness metrics, and the corresponding alerts lose their data. Reliable `KafkaControllerCountMismatch` evaluation requires JMX coverage on every controller-capable member. If all members disable JMX, Kafka Overview / Kafka Instance can no longer discover the cluster, and `KafkaDown` cannot detect it. Protocol exporters continue running, so topic, partition, and consumer-group monitoring remains available.
 
 An instance with neither JMX nor a protocol exporter has a valid empty target list, `[]`. This does not mean the target file is corrupt.
 

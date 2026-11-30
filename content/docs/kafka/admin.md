@@ -249,7 +249,7 @@ After editing `pigsty.yml`, run against complete clusters:
 ./kafka.yml --check -l kf-main
 ./kafka.yml -l kf-main
 ./kafka.yml -l kf-main -e kafka_restart=true      # gated rolling restart of every node (e.g. after package upgrade)
-./kafka.yml -l kf-main --skip-tags kafka_launch   # converge users/ACLs/topics/monitoring on a degraded cluster without touching services
+./kafka.yml -l kf-main --skip-tags kafka_launch   # converge users/ACLs/topics/monitoring on a reachable degraded cluster while skipping Kafka launch/restart
 ```
 
 Live health and systemd start timestamps compared against static file modification times determine the execution path:
@@ -257,7 +257,7 @@ Live health and systemd start timestamps compared against static file modificati
 - Unhealthy or stopped cluster: start only stopped Controllers, restore and catch up the Quorum, then start Brokers. Pending Controller Observer promotions also resume after recovery. If static changes exist, members that were already running then enter strict rolling restart.
 - **Controller join pending:** Join each node as an observer, wait for catch-up, then promote with `add-controller`. Process one node at a time.
 - **Healthy with new pure brokers:** Format, start, and verify registration one node at a time.
-- Healthy cluster with static changes (or `kafka_restart=true`): roll one node at a time, checking Controller majority and recent catch-up (`<= 5000ms`), Offline Partitions, Under Replicated Partitions, per-partition `min.insync.replicas`, and ISR catch-up before and after each restart. Replicated topics with `RF == min.insync.replicas` (`RF > 1`) fail fast and block the roll; single-replica topics and `RF < min.insync.replicas` topics warn and proceed. Single-node development clusters and two-Controller clusters whose declared Controllers are both active official Voters receive a topology-based majority-loss exemption with a warning.
+- Healthy cluster with static changes (or `kafka_restart=true`): roll one node at a time, checking Controller majority and recent catch-up (`<= 5000ms`), Offline Partitions, Under Replicated Partitions, per-partition effective `min.insync.replicas` (`min(min.insync.replicas, RF)`), and ISR catch-up before and after each restart. Replicated topics (`RF > 1`) with `min.insync.replicas >= RF` fail fast and block the roll; single-replica topics warn and proceed. Sole-Controller, sole-Broker, and two-Controller (when both declared Controllers are active official Voters) topologies apply their respective preflight exemptions independently with a warning.
 - **No static changes:** Do not restart Kafka.
 
 Do not bypass the full state machine with `-t kafka_config`. `kafka_provision` applies topics, users, ACLs, and quotas. The role determines whether static changes require restarts.
@@ -304,7 +304,7 @@ Apply the new static default with a safe full-cluster rolling restart. Do not by
 
 The sequence is: use a survivor to run `remove-controller` before stopping services if the target is a KRaft Voter (strictly serial for multiple members; abort without stopping services or deleting disks if Quorum is unreadable or removal fails) → deregister monitoring targets → stop services → use a survivor to run `kafka-cluster.sh unregister` for the Broker (only an already-unregistered result is tolerated; other errors abort) → clean local configuration and data, subject to `kafka_rm_data`. If dead and live members both need retirement, retire dead members first. Remove the inventory entry from `pigsty.yml` only after checking the live Quorum, Broker registration, replica health, and target node state.
 
-Before retirement, confirm that remaining controllers form a majority and have an odd count. Remaining brokers must support the highest topic RF. If the target still holds replicas, the role warns. Those partitions remain under-replicated until explicit reassignment or replacement with the same `kafka_seq`. Such a replacement inherits assignments and resynchronizes automatically. **For planned shrink, drain replicas through reassignment before retirement.**
+Before retirement, confirm that remaining controllers form a majority and have an odd count. Remaining brokers must support the highest topic RF. If the target still holds replicas, the role warns after stopping and unregistering it. Those partitions remain under-replicated until explicit reassignment or replacement with the same `kafka_seq`. Such a replacement inherits **assignments** and resynchronizes **records only from surviving replicas**; wiping the last copy of a partition requires a backup to recover its records. **For planned shrink, drain replicas through reassignment before retirement.**
 
 
 --------
@@ -316,10 +316,10 @@ For permanent node loss, such as destroyed disks or retired hardware, retain the
 ```bash
 ./kafka-rm.yml -l 10.10.10.13     # 1. retire the dead member: remove voter entry & broker registration (works while unreachable)
 ./node.yml     -l 10.10.10.13     # 2. provision the replacement machine (repaired or new, same IP)
-./kafka.yml    -l kf-main         # 3. rejoin: format, catch up, admit/promote; replica assignment is re-inherited and resynced
+./kafka.yml    -l kf-main         # 3. rejoin: format, catch up, admit/promote; inherits assignments and resyncs from surviving replicas
 ```
 
-Step 1 delegates metadata operations to a surviving member, so it works for unreachable nodes. It also removes monitoring targets to stop `KafkaDown` alerts. In step 3, the same `kafka_seq` makes the broker inherit its previous partition assignment. It resynchronizes from surviving replicas without manual reassignment.
+Step 1 delegates metadata operations to a surviving member, so it works for unreachable nodes. It also removes monitoring targets to stop `KafkaDown` alerts. In step 3, the same `kafka_seq` makes the broker inherit its previous partition assignments and resynchronize records from surviving replicas without manual reassignment (partitions whose last replica was lost on the dead disk cannot be recovered without a backup).
 
 If you skip step 1, `kafka.yml` stops during configuration on the re-imaged node. It reports the stale voter directory ID and exact `kafka-rm.yml` command. Run that command, then retry. The join procedure can resume safely: another `kafka.yml` run continues from live state.
 
