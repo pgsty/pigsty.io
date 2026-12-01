@@ -19,7 +19,7 @@ aliases:
 
 The `mongo` template (`conf/fork/mongo.yml`, selected with `-c mongo` or `-c fork/mongo`) is a **PostgreSQL deployment mode**, not a standalone Pigsty module. It consists of:
 
-- PostgreSQL 18 managed by the standard `PGSQL` module
+- PostgreSQL managed by the standard `PGSQL` module, with 18 as the default. The template supports PG16–19, with PG16–18 available on EL8.
 - The `documentdb` extension and its required preload libraries
 - A stateless FerretDB proxy deployed with Pigsty's Docker APP workflow
 

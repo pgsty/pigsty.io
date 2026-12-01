@@ -1,12 +1,12 @@
 ---
 title: fat
 weight: 240
-description: Feature-All-Test template, single-node installation of all extensions, builds local repo with PG 14-18 all versions
+description: Single-node Feature-All-Test template with a local cache of PostgreSQL 15–18 server and extension packages.
 icon: fa-solid fa-database
 categories: [Reference]
 ---
 
-The `fat` configuration template is Pigsty's **Feature-All-Test** template. It installs all extension plugins on one node. It also builds a local software repository with all extensions for PostgreSQL 14-18, which covers five major versions.
+`fat` is Pigsty's **Feature-All-Test** template. It installs the extension package groups for the selected PostgreSQL major on one node and caches server and extension packages for PostgreSQL 15, 16, 17, and 18 in a local repository.
 
 Use this configuration for testing and development. It provides a complete software package cache and supports tests of all extensions.
 
@@ -17,7 +17,7 @@ Use this configuration for testing and development. It provides a complete softw
 
 - Config Name: `fat`
 - Node Count: Single node
-- Description: Feature-All-Test template, installs all extensions, builds local repo with PG 14-18 all versions
+- Description: Installs extension packages on one node and builds a local repository for PostgreSQL 15–18
 - OS Distro: `el8`, `el9`, `el10`, `d12`, `d13`, `u22`, `u24`, `u26`
 - OS Arch: `x86_64`, `aarch64`
 - Related: [`meta`](/docs/conf/meta/), [`slim`](/docs/conf/slim/), [`fat`](/docs/conf/fat/)
@@ -28,7 +28,7 @@ Usage:
 ./configure -c fat [-i <primary_ip>]
 ```
 
-To specify a particular PostgreSQL version:
+`-v` selects the major version of the local instance. Choose 15, 16, 17, or 18 (the default). The local repository caches all four versions with any selection.
 
 ```bash
 ./configure -c fat -v 16   # Use PostgreSQL 16
@@ -51,8 +51,8 @@ Source: [`pigsty/conf/fat.yml`](https://github.com/pgsty/pigsty/blob/main/conf/f
 The `fat` template provides a **full-featured test configuration**. Use it to test completeness and build offline packages.
 
 **Key Features**:
-- **All Extensions**: Installs all categorized extension packages for PostgreSQL 18
-- **Multi-version Repository**: Local repo contains all five major versions of PostgreSQL 14-18
+- **All Extensions**: Installs the extension package groups for the selected PostgreSQL major
+- **Multi-version Repository**: Caches server and extension packages for PostgreSQL 15–18
 - **Complete Component Stack**: Includes Silo backup, Docker applications, VIP, etc.
 - **Enterprise Components**: Includes Kafka, PolarDB, IvorySQL, TigerBeetle, etc.
 
@@ -60,13 +60,13 @@ The `fat` template provides a **full-featured test configuration**. Use it to te
 
 | Category | Description |
 |:--|:--|
-| PostgreSQL 14-18 | Five major versions' kernels and all extensions |
+| PostgreSQL 15–18 | Server and extension package groups for all four major versions |
 | Extension Categories | `time`, `gis`, `rag`, `fts`, `olap`, `feat`, `lang`, `type`, `util`, `func`, `admin`, `stat`, `sec`, `fdw`, `sim`, `etl` |
 | Enterprise Components | `kafka-stack`, Java Runtime, Sealos, TigerBeetle |
-| Database Kernels | PolarDB, IvorySQL |
+| Database Kernels | PolarDB 17 and IvorySQL 18 (including contrib) |
 
 **Differences from rich**:
-- `fat` contains all five versions of PostgreSQL 14-18. The `rich` template contains only the current default version.
+- `fat` caches PostgreSQL 15–18. The `rich` template caches only the current default version.
 - `fat` contains additional enterprise components (Kafka, PolarDB, IvorySQL, etc.)
 - `fat` requires larger disk space and longer build time
 
