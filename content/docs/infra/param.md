@@ -101,13 +101,14 @@ The INFRA module deploys Pigsty infrastructure. This includes the local software
 | [`certbot_options`](#certbot_options)               |  `string`  | `G/A` | Certbot extra command line options                       |
 {.wide .expand}
 
-[`DNS`](#dns) parameters configure DNSMasq DNS server, including enable switch, listen port, and dynamic DNS records.
+[`DNS`](#dns) parameters configure DNSMasq DNS server, including enable switch, listen port, dynamic DNS records, and upstream servers.
 
-| Parameter                     |    Type    | Level | Description                             |
-|:------------------------------|:----------:|:-----:|:----------------------------------------|
-| [`dns_enabled`](#dns_enabled) |   `bool`   | `G/I` | Setup dnsmasq on this infra node?       |
-| [`dns_port`](#dns_port)       |   `port`   |  `G`  | DNS server listen port, default 53      |
-| [`dns_records`](#dns_records) | `string[]` |  `G`  | Dynamic DNS records resolved by dnsmasq |
+| Parameter                         |    Type    | Level | Description                                                |
+|:----------------------------------|:----------:|:-----:|:-----------------------------------------------------------|
+| [`dns_enabled`](#dns_enabled)     |   `bool`   | `G/I` | Setup dnsmasq on this infra node?                          |
+| [`dns_port`](#dns_port)           |   `port`   |  `G`  | DNS server listen port, default 53                         |
+| [`dns_records`](#dns_records)     | `string[]` |  `G`  | Dynamic DNS records resolved by dnsmasq                    |
+| [`dns_upstreams`](#dns_upstreams) | `string[]` | `G/I` | Upstream DNS servers of dnsmasq, `/etc/resolv.conf` if empty |
 
 [`VICTORIA`](#victoria) parameters configure the VictoriaMetrics/Logs/Traces observability stack, including enable switches, ports, and data retention policies.
 
@@ -960,6 +961,7 @@ dns_port: 53                      # DNS server listen port
 dns_records:                      # dynamic DNS records
   - "${admin_ip} i.pigsty"
   - "${admin_ip} m.pigsty supa.pigsty api.pigsty adm.pigsty cli.pigsty ddl.pigsty"
+dns_upstreams: []                 # upstream DNS servers of dnsmasq, use /etc/resolv.conf if empty
 ```
 
 
@@ -1009,6 +1011,38 @@ Common domain name purposes:
 - `api.pigsty`: API service
 - `adm.pigsty`: Admin service
 - Others customized based on actual deployment needs
+
+
+
+
+### `dns_upstreams`
+
+name: `dns_upstreams`, type: `string[]`, level: `G/I`
+
+Upstream DNS servers of dnsmasq. The default is an empty list `[]`.
+
+With an empty list, dnsmasq forwards the queries it cannot answer to the DNS servers in `/etc/resolv.conf`.
+With a non-empty list, Pigsty adds `no-resolv` to `/etc/dnsmasq.conf` so dnsmasq skips `/etc/resolv.conf`, and writes one `server=` line per entry.
+
+```yaml
+dns_upstreams:
+  - 10.0.0.53                     # global upstream: every other domain goes here
+  - /corp.internal/10.1.1.53      # per-domain upstream: only corp.internal goes to this server
+  - 127.0.0.1#5353                # a resolver on another local port
+```
+
+Entries are written as they are, in the dnsmasq `server=` syntax. Set upstream servers explicitly in these cases:
+
+- The node address lives on an interface that comes up after dnsmasq, such as an overlay network (WireGuard, Tailscale) or a VIP used as the node address. dnsmasq then fails to recognize its own address in `/etc/resolv.conf` and forwards queries to itself, and a burst of queries can time out for internal and external names alike.
+- Several Infra nodes are listed in [`node_dns_servers`](/docs/node/param#node_dns_servers), which makes their dnsmasq instances upstream servers of each other.
+- You want corporate DNS servers or per-domain forwarding declared in the inventory.
+
+Notes:
+
+- Use IP addresses. A hostname is resolved through the node's own resolver, whose first entry is dnsmasq itself.
+- Keep one global server without a domain, otherwise queries for unmatched domains are refused (`REFUSED`).
+- `server=` lines that already exist in `/etc/dnsmasq.d/` are added to this list, so keep upstream servers in one place.
+- Run `./infra.yml -t dns_config,dns_launch` to regenerate the configuration and restart dnsmasq. When upstreams are explicit, Pigsty runs `dnsmasq --test` before replacing the file. Clear the list and run the same command to return to the default behavior.
 
 
 

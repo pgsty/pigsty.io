@@ -97,6 +97,34 @@ PGSQL cluster/instance domains are registered by default to `/etc/dnsmasq.d/pigs
 
 ----------------
 
+## What if dnsmasq on an infra node forwards queries to itself and lookups time out?
+
+When the infra node address lives on an interface that comes up after dnsmasq (an overlay network such as WireGuard or Tailscale, or a VIP used as the node address), dnsmasq fails to recognize its own address in `/etc/resolv.conf` at start and uses it as an upstream server.
+During a burst of queries, `apt update` for example, internal and external names can time out together for tens of seconds up to a minute, then recover on their own. The dnsmasq log confirms it:
+
+```bash
+journalctl -u dnsmasq | grep nameserver    # "using nameserver <node address>#53" means this problem
+```
+
+Give dnsmasq explicit upstream servers to fix it. Set [`dns_upstreams`](/docs/infra/param#dns_upstreams) in the inventory to the IP addresses of DNS servers reachable from your site:
+
+```yaml
+dns_upstreams: [ 10.0.0.53 ]
+```
+
+Then render the config again and restart dnsmasq:
+
+```bash
+./infra.yml -t dns_config,dns_launch
+```
+
+If you placed `no-resolv` and `server=` lines under `/etc/dnsmasq.d/` by hand before, remove that file after switching to the parameter, so that `server=` lines from both places do not add up.
+
+
+
+
+----------------
+
 ## How to expose new upstream services via Nginx?
 
 You can access services directly through IP:Port. However, we recommend domain names and the Nginx proxy for WebUI access. This centralizes access, reduces exposed ports, and simplifies access control and auditing.

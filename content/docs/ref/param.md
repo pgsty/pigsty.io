@@ -8,7 +8,7 @@ categories: [Reference]
 
 Use this page to find Pigsty v4.x parameters. For full explanations, read each module's `param` page.
 
-The `files/cmdb.sql` defaults contain **399 public parameters** across 12 modules, including deployment and protected removal settings. See [**Modules**](/docs/ref/module/) for maturity levels.
+The `files/cmdb.sql` defaults contain **401 public parameters** across 12 modules, including deployment and protected removal settings. See [**Modules**](/docs/ref/module/) for maturity levels.
 
 --------
 
@@ -17,10 +17,10 @@ The `files/cmdb.sql` defaults contain **399 public parameters** across 12 module
 | Module | Groups | Parameters | Description |
 |:----------------------------------:|:------:|:-------:|:-------------------------------------|
 | [**`PGSQL`**](/docs/pgsql/param) | 10 | 125 | PostgreSQL HA, backups, and PITR |
-| [**`INFRA`**](/docs/infra/param) | 10 | 73 | Repositories and Victoria observability |
+| [**`INFRA`**](/docs/infra/param) | 10 | 74 | Repositories and Victoria observability |
 | [**`NODE`**](/docs/node/param) | 11 | 73 | Node initialization, tuning, and operations baseline |
 | [**`ETCD`**](/docs/etcd/param) | 2 | 13 | ETCD clusters and removal safeguards |
-| [**`VAULT`**](/docs/vault/param) | 2 | 8 | OpenBao secrets clusters and removal safeguards |
+| [**`VAULT`**](/docs/vault/param) | 2 | 9 | OpenBao secrets clusters and removal safeguards |
 | [**`MINIO`**](/docs/minio/param) | 2 | 22 | Silo deployment, monitoring, and removal |
 | [**`REDIS`**](/docs/redis/param) | 2 | 22 | Redis/Valkey deployment and removal |
 | [**`DOCKER`**](/docs/docker/param) | 1 | 8 | Docker engine settings |
@@ -28,7 +28,7 @@ The `files/cmdb.sql` defaults contain **399 public parameters** across 12 module
 | [**`VIBE`**](/docs/vibe/param) | 6 | 18 | Code/Jupyter/Node.js/Claude/Codex |
 | [**`KAFKA`**](/docs/kafka/param) | 2 | 19 | Kafka deployment, including kafka_jmx_exporter_enabled, and removal safeguards |
 | [**`MYSQL`**](/docs/mysql/param) | 6 | 16 | Native MySQL 8.4 deployment, backups, monitoring, and removal |
-| **Total** | **55** | **399** | Default records in files/cmdb.sql |
+| **Total** | **55** | **401** | Default records in files/cmdb.sql |
 {.wide .expand}
 
 > `cmdb.sql` combines `INFRA_ID` and `INFRA_PACKAGE`, giving INFRA 9 groups; docs split them into 10 for navigation. NODE also defines platform-derived `node_tuned_profile_dir` in `defaults/main.yml`, so its [**parameter page**](/docs/node/param) lists 74 entries. Native [**MYSQL 8.4**](/docs/mysql/param/#quick-reference) exposes 16 parameters, including `mysql_data`, `mysql_backup_dir`, `mysql_backup_retention`, and 3 removal safeguards. Fixed ports, versions, and timers are not public parameters.

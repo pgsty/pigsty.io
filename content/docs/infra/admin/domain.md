@@ -119,6 +119,7 @@ Pigsty runs dnsmasq on INFRA nodes as a DNS server.
 | [`dns_enabled`](/docs/infra/param#dns_enabled)         | `true`          | Enable DNS service  |
 | [`dns_port`](/docs/infra/param#dns_port)               | `53`            | DNS listen port     |
 | [`dns_records`](/docs/infra/param#dns_records)         | See below       | Default DNS records |
+| [`dns_upstreams`](/docs/infra/param#dns_upstreams)     | `[]`            | Upstream DNS servers |
 
 Default DNS records:
 
@@ -126,6 +127,15 @@ Default DNS records:
 dns_records:
   - "${admin_ip} i.pigsty"
   - "${admin_ip} m.pigsty sss.pigsty api.pigsty adm.pigsty cli.pigsty ddl.pigsty"
+```
+
+By default, dnsmasq forwards the queries it cannot answer to the DNS servers in `/etc/resolv.conf`.
+To pin upstream servers or forward specific domains, set [`dns_upstreams`](/docs/infra/param#dns_upstreams). dnsmasq then skips `/etc/resolv.conf` and uses the listed servers along with any `server=` directives in `/etc/dnsmasq.d/`.
+
+```yaml
+dns_upstreams:
+  - 10.0.0.53                     # global upstream
+  - /corp.internal/10.1.1.53      # per-domain upstream
 ```
 
 ### Dynamic DNS Registration
