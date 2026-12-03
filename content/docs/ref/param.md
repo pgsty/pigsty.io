@@ -8,7 +8,7 @@ categories: [Reference]
 
 Use this page to find Pigsty v4.x parameters. For full explanations, read each module's `param` page.
 
-The `files/cmdb.sql` defaults contain **401 public parameters** across 12 modules, including deployment and protected removal settings. See [**Modules**](/docs/ref/module/) for maturity levels.
+The `files/cmdb.sql` defaults contain **402 public parameters** across 12 modules, including deployment and protected removal settings. See [**Modules**](/docs/ref/module/) for maturity levels.
 
 --------
 
@@ -16,7 +16,7 @@ The `files/cmdb.sql` defaults contain **401 public parameters** across 12 module
 
 | Module | Groups | Parameters | Description |
 |:----------------------------------:|:------:|:-------:|:-------------------------------------|
-| [**`PGSQL`**](/docs/pgsql/param) | 10 | 125 | PostgreSQL HA, backups, and PITR |
+| [**`PGSQL`**](/docs/pgsql/param) | 10 | 126 | PostgreSQL HA, backups, and PITR |
 | [**`INFRA`**](/docs/infra/param) | 10 | 74 | Repositories and Victoria observability |
 | [**`NODE`**](/docs/node/param) | 11 | 73 | Node initialization, tuning, and operations baseline |
 | [**`ETCD`**](/docs/etcd/param) | 2 | 13 | ETCD clusters and removal safeguards |
@@ -28,10 +28,10 @@ The `files/cmdb.sql` defaults contain **401 public parameters** across 12 module
 | [**`VIBE`**](/docs/vibe/param) | 6 | 18 | Code/Jupyter/Node.js/Claude/Codex |
 | [**`KAFKA`**](/docs/kafka/param) | 2 | 19 | Kafka deployment, including kafka_jmx_exporter_enabled, and removal safeguards |
 | [**`MYSQL`**](/docs/mysql/param) | 6 | 16 | Native MySQL 8.4 deployment, backups, monitoring, and removal |
-| **Total** | **55** | **401** | Default records in files/cmdb.sql |
+| **Total** | **55** | **402** | Default records in files/cmdb.sql |
 {.wide .expand}
 
-> `cmdb.sql` combines `INFRA_ID` and `INFRA_PACKAGE`, giving INFRA 9 groups; docs split them into 10 for navigation. NODE also defines platform-derived `node_tuned_profile_dir` in `defaults/main.yml`, so its [**parameter page**](/docs/node/param) lists 74 entries. Native [**MYSQL 8.4**](/docs/mysql/param/#quick-reference) exposes 16 parameters, including `mysql_data`, `mysql_backup_dir`, `mysql_backup_retention`, and 3 removal safeguards. Fixed ports, versions, and timers are not public parameters.
+> The CMDB registers 54 parameter groups. The navigation table lists 55 because it shows `INFRA_ID` and `INFRA_PACKAGE` separately. NODE also defines platform-derived `node_tuned_profile_dir` in `defaults/main.yml`, so its [**parameter page**](/docs/node/param) lists 74 entries. Native [**MYSQL 8.4**](/docs/mysql/param/#quick-reference) exposes 16 parameters, including `mysql_data`, `mysql_backup_dir`, `mysql_backup_retention`, and 3 removal safeguards. Fixed ports, versions, and timers are not public parameters.
 
 --------
 
@@ -39,7 +39,7 @@ The `files/cmdb.sql` defaults contain **401 public parameters** across 12 module
 
 | Module | Major Groups |
 |:-----------------------------------:|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|  [**`PGSQL`**](/docs/pgsql/param)  | [`PG_ID`](/docs/pgsql/param/#pg_id)、[`PG_BUSINESS`](/docs/pgsql/param/#pg_business)、[`PG_INSTALL`](/docs/pgsql/param/#pg_install)、[`PG_BOOTSTRAP`](/docs/pgsql/param/#pg_bootstrap)、[`PG_PROVISION`](/docs/pgsql/param/#pg_provision)、[`PG_BACKUP`](/docs/pgsql/param/#pg_backup)、[`PG_ACCESS`](/docs/pgsql/param/#pg_access)、[`PG_MONITOR`](/docs/pgsql/param/#pg_monitor)、[`PG_PITR`](/docs/pgsql/param/)、[`PG_REMOVE`](/docs/pgsql/param/#pg_remove)                                |
+|  [**`PGSQL`**](/docs/pgsql/param)  | [`PG_ID`](/docs/pgsql/param/#pg_id)、[`PG_BUSINESS`](/docs/pgsql/param/#pg_business)、[`PG_INSTALL`](/docs/pgsql/param/#pg_install)、[`PG_BOOTSTRAP`](/docs/pgsql/param/#pg_bootstrap)、[`PG_PROVISION`](/docs/pgsql/param/#pg_provision)、[`PG_BACKUP`](/docs/pgsql/param/#pg_backup)、[`PG_PITR`](/docs/pgsql/param/#pg_pitr-group)、[`PG_ACCESS`](/docs/pgsql/param/#pg_access)、[`PG_MONITOR`](/docs/pgsql/param/#pg_monitor)、[`PG_REMOVE`](/docs/pgsql/param/#pg_remove)                                |
 |  [**`INFRA`**](/docs/infra/param)   | [`META`](/docs/infra/param/#meta), [`CA`](/docs/infra/param/#ca), [`INFRA_ID`](/docs/infra/param/#infra_id), [`REPO`](/docs/infra/param/#repo), [`INFRA_PACKAGE`](/docs/infra/param/#infra_package), [`NGINX`](/docs/infra/param/#nginx), [`DNS`](/docs/infra/param/#dns), [`VICTORIA`](/docs/infra/param/#victoria), [`PROMETHEUS`](/docs/infra/param/#prometheus), [`GRAFANA`](/docs/infra/param/#grafana) |
 |   [**`NODE`**](/docs/node/param)    | [`NODE_ID`](/docs/node/param/#node_id), [`NODE_DNS`](/docs/node/param/#node_dns), [`NODE_PACKAGE`](/docs/node/param/#node_package), [`NODE_TUNE`](/docs/node/param/#node_tune), [`NODE_SEC`](/docs/node/param/#node_sec), [`NODE_ADMIN`](/docs/node/param/#node_admin), [`NODE_TIME`](/docs/node/param/#node_time), [`NODE_VIP`](/docs/node/param/#node_vip)<br>[`HAPROXY`](/docs/node/param/#haproxy), [`NODE_EXPORTER`](/docs/node/param/#node_exporter), [`VECTOR`](/docs/node/param/#vector) |
 |   [**`ETCD`**](/docs/etcd/param)    | [`ETCD`](/docs/etcd/param/#etcd), [`ETCD_REMOVE`](/docs/etcd/param/#etcd_remove) |

@@ -32,6 +32,7 @@ Operators must still harden, verify, and audit the deployment for its environmen
 
 ## Configuration Reference
 
+- For clients using `sslmode=verify-full`, add application hostnames, IPv4 or IPv6 addresses to the server certificate with [`pg_sans`](/docs/pgsql/param/#pg_sans).
 - [**HBA Configuration**](/docs/pgsql/config/hba): declare PostgreSQL and PgBouncer authentication rules.
 - [**Access Control Configuration**](/docs/pgsql/config/acl): configure default roles, application users, object privileges, and database ACLs.
 - [**User Configuration**](/docs/pgsql/config/user): define user attributes, role membership, and connection-pool options.

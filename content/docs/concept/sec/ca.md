@@ -86,7 +86,7 @@ The local CA issues certificates for these components under one trust chain:
 
 Key server certificate **SANs (Subject Alternative Names)** automatically cover common endpoints for `verify-full` hostname verification:
 
-- **PostgreSQL**: `localhost`, `<pg_cluster>`, `<pg_cluster>-<pg_seq>`, `<pg_cluster><pg_dns_suffix>` when the suffix is nonempty, `127.0.0.1`, instance IP, and enabled cluster [`pg_vip_address`](/docs/pgsql/param#pg_vip_address) / node [`vip_address`](/docs/node/param#vip_address).
+- **PostgreSQL**: `localhost`, `<pg_cluster>`, `<pg_cluster>-<pg_seq>`, `<pg_cluster><pg_dns_suffix>` when the suffix is nonempty, `127.0.0.1`, instance IP, enabled cluster [`pg_vip_address`](/docs/pgsql/param#pg_vip_address) / node [`vip_address`](/docs/node/param#vip_address), the node IPs and VIP of the dedicated [`pg_service_provider`](/docs/pgsql/param#pg_service_provider) group, and any extra DNS names, IPv4 or IPv6 addresses listed in [`pg_sans`](/docs/pgsql/param/#pg_sans). A client connecting by name checks a `DNS:` entry. A client connecting by address checks the corresponding `IP:` entry.
 - **VAULT (OpenBao)**: certificates under `/etc/openbao/tls/` (`ca.crt`, `server.crt`, `server.key`) include `localhost`, `<vault_instance>`, [`vault_domain`](/docs/vault/param#vault_domain), `127.0.0.1`, instance IP, and optional node VIP.
 - **Nginx self-signed**: `i.pigsty`, all domains declared in `infra_portal`, `localhost`, all `infra` node IPs, and enabled node Layer 2 VIPs.
 

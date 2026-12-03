@@ -518,4 +518,6 @@ pg_default_services:  [{ name: primary ,port: 10013 ,dest: postgres  ,check: /pr
 
 Use a **unique** port for each delegated service in the proxy cluster.
 
+With `sslmode=verify-full`, clients see the backend PostgreSQL certificate through HAProxy. Each member's certificate covers the dedicated proxy nodes' IPs and their enabled node VIPs. When several clusters share a proxy IP, give each cluster its own application hostname and add that name to its [`pg_sans`](/docs/pgsql/param/#pg_sans).
+
 A dedicated load balancer cluster example is provided in the 20-node production environment simulation [sandbox](/docs/deploy/sandbox): [`conf/ha/simu.yml`](https://github.com/pgsty/pigsty/blob/main/conf/ha/simu.yml)

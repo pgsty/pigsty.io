@@ -1,6 +1,6 @@
 ---
 title: Parameters
-description: Customize PostgreSQL clusters with 120 parameters in the PGSQL module
+description: Defaults, scope, and examples for the 126 PGSQL parameters in 10 groups.
 weight: 2000
 icon: fa-solid fa-sliders
 categories: [Reference]
@@ -23,17 +23,20 @@ You can upgrade a standard PGSQL cluster to a distributed database cluster in pl
 ------------------------------
 
 
-| Section                         | Description                                                             |
-|:--------------------------------|:------------------------------------------------------------------------|
-| [`PG_ID`](#pg_id)               | PostgreSQL cluster and instance identity parameters                     |
-| [`PG_BUSINESS`](#pg_business)   | Business users, databases, services and access control rule definition  |
-| [`PG_INSTALL`](#pg_install)     | PostgreSQL installation: version, paths, packages                       |
-| [`PG_BOOTSTRAP`](#pg_bootstrap) | PostgreSQL cluster initialization: Patroni high availability            |
-| [`PG_PROVISION`](#pg_provision) | PostgreSQL cluster template provisioning: roles, privileges, extensions |
-| [`PG_BACKUP`](#pg_backup)       | pgBackRest backup and recovery configuration                            |
-| [`PG_ACCESS`](#pg_access)       | Service exposure, connection pooling, VIP, DNS client access config     |
-| [`PG_MONITOR`](#pg_monitor)     | PostgreSQL monitoring exporter configuration                            |
-| [`PG_REMOVE`](#pg_remove)       | PostgreSQL instance cleanup and uninstall configuration                 |
+The CMDB registers 126 PGSQL parameters in 10 groups.
+
+| Group | Parameters | Purpose |
+|:---|---:|:---|
+| [`PG_ID`](#pg_id) | 11 | PostgreSQL cluster and instance identity parameters |
+| [`PG_BUSINESS`](#pg_business) | 13 | Business users, databases, services and access control rule definition |
+| [`PG_INSTALL`](#pg_install) | 10 | PostgreSQL installation: version, paths, packages |
+| [`PG_BOOTSTRAP`](#pg_bootstrap) | 38 | PostgreSQL cluster initialization: Patroni high availability |
+| [`PG_PROVISION`](#pg_provision) | 9 | PostgreSQL cluster template provisioning: roles, privileges, extensions |
+| [`PG_BACKUP`](#pg_backup) | 5 | pgBackRest backup and recovery configuration |
+| [`PG_PITR`](#pg_pitr-group) | 1 | Point-in-time recovery target and options |
+| [`PG_ACCESS`](#pg_access) | 17 | Connection pooling, services, VIPs, DNS, and PostgreSQL certificate SANs |
+| [`PG_MONITOR`](#pg_monitor) | 18 | PostgreSQL monitoring exporter configuration |
+| [`PG_REMOVE`](#pg_remove) | 4 | PostgreSQL instance cleanup and uninstall configuration |
 
 
 ----------------
@@ -150,7 +153,7 @@ You can upgrade a standard PGSQL cluster to a distributed database cluster in pl
 
 | Parameter                                         |     Type      | Level | Description                                                 |
 |:--------------------------------------------------|:-------------:|:-----:|:------------------------------------------------------------|
-| [`pg_provision`](#pg_provision)                   |    `bool`     | `C`   | provision postgres cluster content after bootstrap?         |
+| [`pg_provision`](#pg_provision-1)                   |    `bool`     | `C`   | provision postgres cluster content after bootstrap?         |
 | [`pg_init`](#pg_init)                             |   `string`    | `G/C` | init script for cluster template, `pg-init` by default      |
 | [`pg_default_roles`](#pg_default_roles)           |   `role[]`    | `G/C` | default predefined roles and system users in postgres       |
 | [`pg_default_privileges`](#pg_default_privileges) |  `string[]`   | `G/C` | default privileges when created by admin user               |
@@ -171,12 +174,20 @@ You can upgrade a standard PGSQL cluster to a distributed database cluster in pl
 | [`pgbackrest_method`](#pgbackrest_method)           | `enum` | `C`   | pgbackrest repo method: local,minio,etc...                |
 | [`pgbackrest_init_backup`](#pgbackrest_init_backup) | `bool` | `C`   | perform full backup after init? `true` by default         |
 | [`pgbackrest_repo`](#pgbackrest_repo)               | `dict` | `G/C` | pgbackrest repo definition                                |
+{.full-width}
+
+--------
+
+[`PG_PITR`](#pg_pitr-group) sets the recovery target and options for a point-in-time restore.
+
+| Parameter | Type | Level | Description |
+|:---|:---:|:---:|:---|
 | [`pg_pitr`](#pg_pitr) | `dict` | `C/A` | PITR target, source repository, and recovery options |
 {.full-width}
 
 --------
 
-[`PG_ACCESS`](#pg_access) configures services, connection pooling, VIP, DNS, and other client access options.
+The 17 [`PG_ACCESS`](#pg_access) parameters configure service endpoints, connection pooling, VIPs, DNS, and PostgreSQL server certificate SANs.
 
 | Parameter                                             |    Type     | Level | Description                                                       |
 |:------------------------------------------------------|:-----------:|:-----:|:------------------------------------------------------------------|
@@ -196,6 +207,7 @@ You can upgrade a standard PGSQL cluster to a distributed database cluster in pl
 | [`pg_vip_interface`](#pg_vip_interface)               |  `string`   | `C/I` | vip network interface to bind, `auto` by default                  |
 | [`pg_dns_suffix`](#pg_dns_suffix)                     |  `string`   |  `C`  | pgsql dns suffix, empty by default                                |
 | [`pg_dns_target`](#pg_dns_target)                     |   `enum`    |  `C`  | PG DNS resolves to: auto, primary, vip, none, or specific IP      |
+| [`pg_sans`](#pg_sans)                                 | `string[]`  | `C/I` | Extra DNS names, IPv4 or IPv6 addresses for the PostgreSQL server certificate |
 {.wide .expand}
 
 --------
@@ -2154,7 +2166,6 @@ pgbackrest_repo:                  # pgbackrest repo: https://pgbackrest.org/conf
     cipher_pass: pgBackRest       # AES encryption password, default is 'pgBackRest'
     retention_full_type: time     # retain full backup by time on minio repo
     retention_full: 14            # keep full backups from the past 14 days
-#pg_pitr: {}                      # define a PITR task; undefined by default
 ```
 
 ### `pgbackrest_enabled`
@@ -2256,6 +2267,10 @@ An incremental backup then copies changed blocks, rather than complete changed f
 This substantially reduces backup size and duration, especially for large databases.
 Enable it for object storage repositories when possible.
 
+------------------------------
+
+## `PG_PITR` {#pg_pitr-group}
+
 ### `pg_pitr`
 
 Parameter: `pg_pitr`, Type: `dict`, Level: `C/A`
@@ -2296,6 +2311,7 @@ This section handles database access paths, including:
 - Deploy Pgbouncer connection pooler on each PGSQL node and set default behavior
 - Publish service ports through local or dedicated haproxy nodes
 - Bind optional L2 VIP and register DNS records
+- Add client-facing names and addresses to the PostgreSQL server certificate with [`pg_sans`](#pg_sans)
 
 ```yaml
 pgbouncer_enabled: true           # if disabled, pgbouncer will not be launched on pgsql host
@@ -2318,6 +2334,7 @@ pg_vip_address: 127.0.0.1/24      # vip address in `<ipv4>/<mask>` format, requi
 pg_vip_interface: auto            # vip network interface to listen, auto by default
 pg_dns_suffix: ''                 # pgsql dns suffix, '' by default
 pg_dns_target: auto               # auto, primary, vip, none, or ad hoc ip
+pg_sans: []                       # extra DNS names, IPv4 or IPv6 addresses for the PostgreSQL server certificate SAN
 ```
 
 
@@ -2460,6 +2477,8 @@ pg_default_services:             # alloc port 10001 and 10002 for pg-test primar
   - { name: replica ,port: 10002 ,dest: postgres  ,check: /read-only ,selector: "[]" , backup: "[? pg_role == `primary` || pg_role == `offline` ]" }
 ```
 
+HAProxy passes PostgreSQL traffic through at the TCP layer. Each PG member's certificate covers the proxy nodes' IPs and their enabled node [`vip_address`](/docs/node/param#vip_address). Use YAML booleans `true` or `false` for `vip_enabled` on proxy nodes. Add other client-facing names or addresses with [`pg_sans`](#pg_sans). Updating the control-node role or changing proxy group membership can change the SAN set even with `pg_sans: []`. Apply the change to each PG cluster the group serves with `./pgsql.yml -l <cls> -t pg_cert,pg_reload`.
+
 
 
 
@@ -2525,7 +2544,7 @@ VIP address in `<ipv4>/<mask>` format is required if VIP is enabled.
 
 Default value: `127.0.0.1/24`. This value consists of two parts: `ipv4` and `mask`, separated by `/`.
 
-With [`pg_vip_enabled`](#pg_vip_enabled), initial issuance of `/pg/cert/server.crt` includes the mask-free `pg_vip_address` in SANs, plus node `vip_address` when `vip_enabled` is set. Clients can then use `sslmode=verify-full` through the VIP. If the address changes after initialization, remove `files/pki/pgsql/<cls>-<seq>.{key,crt}` on the control node, rerun `./pgsql.yml -l <cls> -t pg_cert`, and reload PostgreSQL. See [**Configure PG VIP**](/docs/pgsql/tutorial/pg-vip/#tls-certificates-and-san).
+With [`pg_vip_enabled`](#pg_vip_enabled), `/pg/cert/server.crt` includes the mask-free `pg_vip_address` in SANs, plus node `vip_address` when `vip_enabled` is set. Clients can then use `sslmode=verify-full` through the VIP. If the address changes later, rerun `./pgsql.yml -l <cls> -t pg_cert,pg_reload`: a changed SAN list reissues the certificates with the same key. See [**Configure PG VIP**](/docs/pgsql/tutorial/pg-vip/#tls-certificates-and-san).
 
 ### `pg_vip_interface`
 
@@ -2565,7 +2584,7 @@ The cluster DNS name becomes `{{ pg_cluster }}{{ pg_dns_suffix }}`.
 
 For example, `pg_dns_suffix: .db.vip.company.tld` gives `pg-test` the cluster DNS name `pg-test.db.vip.company.tld`.
 
-When `pg_dns_suffix` is nonempty, initial issuance of `/pg/cert/server.crt` adds the full cluster domain to SANs, inserting a leading `.` if needed. If the suffix changes after initialization, remove `files/pki/pgsql/<cls>-<seq>.{key,crt}` on the control node, rerun `./pgsql.yml -l <cls> -t pg_cert`, and reload PostgreSQL.
+The suffix is appended as is, so start it with a `.`. When `pg_dns_suffix` is nonempty, `/pg/cert/server.crt` also includes the full cluster domain in SANs. After changing the suffix, run `./pgsql.yml -l <cls> -t pg_cert,pg_reload,pg_dns` to update the certificates and Pigsty-managed DNS records. Use [`pg_sans`](#pg_sans) for additional application hostnames.
 
 ### `pg_dns_target`
 
@@ -2583,6 +2602,42 @@ Otherwise, it selects the primary instance IP.
 * `auto`: resolve to `pg_vip_address` if `pg_vip_enabled`, or fallback to cluster primary instance IP address
 * `none`: do not bind to any IP address
 * `<ipv4>`: bind to the given IP address
+
+
+
+### `pg_sans`
+
+Parameter name: `pg_sans`, type: `string[]`, level: `C/I`, default: `[]`.
+
+Add the DNS names, IPv4 addresses, or IPv6 addresses that clients use to reach PostgreSQL to the server certificate's Subject Alternative Name (SAN) extension. Set the list in the cluster's `vars` so every member can pass `verify-full` with the same name after a switchover. A host-level list replaces the list that instance inherits.
+
+```yaml
+pg-test:
+  vars:
+    pg_sans:
+      - 'writer.example.net'  # DNS:writer.example.net
+      - '203.0.113.10'        # IP:203.0.113.10
+      - '2001:db8::10'        # IP:2001:db8::10
+```
+
+Use a list even for a single endpoint, for example `pg_sans: ['writer.example.net']`. Enter the hostname or address on its own. Omit the URL scheme, port, IPv6 brackets, and CIDR mask. Pigsty adds `DNS:` to names and `IP:` to both IPv4 and IPv6 addresses. You can also supply either uppercase prefix explicitly. Use `'*.db.example.net'` for a wildcard or `'DNS:123'` for a numeric-only hostname. Quote the strings in YAML, especially IPv6 addresses. A client connecting by name only needs that name covered. Add the corresponding IP if clients also connect by address. Manage DNS records separately.
+
+Pigsty merges these entries with the following inventory-derived SANs and removes duplicates.
+
+- `localhost`, `127.0.0.1`, the cluster name, the instance name `<pg_cluster>-<pg_seq>`, and the instance IP.
+- The full cluster name `<pg_cluster><pg_dns_suffix>` when [`pg_dns_suffix`](#pg_dns_suffix) is set.
+- The cluster [`pg_vip_address`](#pg_vip_address) and this node's [`vip_address`](/docs/node/param#vip_address) when enabled.
+- Each proxy node's IP and enabled node VIP in the dedicated [`pg_service_provider`](#pg_service_provider) group.
+
+`pg_sans` was added after v4.6.0. Update the `pgsql` role on a v4.6.0 control node before using it. Certificate issuance with all three input types has been verified on representative Ansible releases from 2.9 through 2.22. Minimal installations from 2.10 onward require a compatible `community.crypto` collection.
+
+After the SAN set changes, reissue the certificates with the cluster's existing key and CA and reload PostgreSQL.
+
+```bash
+./pgsql.yml -l pg-test -t pg_cert,pg_reload
+```
+
+New connections use the new certificate. Apply `pgbouncer_reload` if PgBouncer accepts client TLS. If [Patroni HTTPS](#patroni_ssl_enabled) is enabled, apply `patroni_reload` one member at a time. Verify a fresh TLS handshake through the client endpoint. See the [**Cloudflare Hyperdrive tutorial**](/docs/pgsql/tutorial/hyperdrive/).
 
 
 
