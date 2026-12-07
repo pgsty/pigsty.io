@@ -83,7 +83,7 @@ The default installation directory for the `polar` kernel is now `/usr/polar-17`
 PolarDB PG still requires the `replicator` replication user to be `SUPERUSER`.
 Native PostgreSQL does not have this requirement.
 
-PolarDB can leave the backup-end record in the active WAL segment. With `pg_mode: polar`, Pigsty sets `archive-timeout=600` in `[global:backup]` and `[global:check]` of `/etc/pgbackrest/pgbackrest.conf`, exceeding the default 300-second `archive_timeout`. This prevents `pgbackrest backup` or `pgbackrest check` from reporting failure while waiting for a WAL switch under low write load.
+Upstream PolarDB targets shared storage with a 1 GiB default WAL segment size, disables automatic WAL switching during online backups, and skips zero-padding on WAL switches. With `pg_mode: polar`, Pigsty passes `initdb --wal-segsize=16` in the Patroni bootstrap template and sets `polar_enable_switch_wal_in_backup = on` and `polar_skip_padding_zero_wal_pages = off`, aligning local-storage WAL segment sizing, archive compression, and pgBackRest online backups with native PostgreSQL.
 
 --------
 
