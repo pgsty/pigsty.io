@@ -79,4 +79,4 @@ Deploy:
 ./juice.yml -l <host>
 ```
 
-The control node requires `ansible-core >= 2.16`. The playbook skips hosts where `juice_instances` is undefined, `null`, or an empty dict, and hosts without a matching instance when `-e fsname=<name>` is set. Instance names are JuiceFS volume names: 3–63 lowercase letters, digits, or hyphens, with no leading or trailing hyphen. See [**Configuration Validation**](/docs/juice/config#configuration-validation).
+Supports Ansible 2.9+ controllers (and EL 8+ targets on Enterprise Linux). The playbook skips hosts where `juice_instances` is undefined, `null`, or an empty dict, and hosts without a matching instance when `-e fsname=<name>` is set. Instance names are JuiceFS volume names: 3–63 lowercase letters, digits, or hyphens, with no leading or trailing hyphen. See [**Configuration Validation**](/docs/juice/config#configuration-validation).

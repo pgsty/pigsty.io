@@ -16,7 +16,7 @@ The JUICE module provides the `juice.yml` playbook to deploy and remove JuiceFS 
 Task structure in [`juice.yml`](https://github.com/pgsty/pigsty/blob/main/juice.yml):
 
 ```bash
-juice_id        : validate ansible-core version, cache path, instance fields, and conflicts (always)
+juice_id        : validate cache path, instance fields, and conflicts (always)
 juice_install   : install juicefs package
 juice_cache     : create shared cache dir
 juice_clean     : stop and remove state=absent instances; refresh targets after successful unmount
@@ -45,7 +45,7 @@ Examples:
 ./juice.yml -l 10.10.10.10 -e fsname=jfs   # only deploy jfs instance
 ```
 
-The control node requires `ansible-core >= 2.16`. Hosts where `juice_instances` is undefined, `null`, or empty, or that lack the instance selected by `-e fsname=<name>`, are skipped. Even without `-l`, unrelated nodes receive no packages, cache directories, or empty target files. Still use `-l` to make the scope explicit.
+Hosts where `juice_instances` is undefined, `null`, or empty, or that lack the instance selected by `-e fsname=<name>`, are skipped. Even without `-l`, unrelated nodes receive no packages, cache directories, or empty target files. Still use `-l` to make the scope explicit.
 
 --------
 
@@ -53,7 +53,7 @@ The control node requires `ansible-core >= 2.16`. Hosts where `juice_instances` 
 
 | Tag | Description |
 |:-----------------|:------------------------------------------------------|
-| `juice_id` | Validate `ansible-core >= 2.16`, cache path, instance fields, and conflicts; always runs |
+| `juice_id` | Validate cache path, instance fields, and conflicts; always runs |
 | `juice_install` | Install `juicefs` package |
 | `juice_cache` | Create shared cache dir |
 | `juice_clean` | Stop and remove `state: absent` instances; preserve configuration on unmount failure; refresh targets |
@@ -110,9 +110,9 @@ juice_instances:
 ./juice.yml -l <host> -e fsname=jfs -t juice_clean
 ```
 
-Removal stops and disables the systemd service (`ExecStop` runs `juicefs umount`), requires `systemctl show <unit> --property=Result` to be `success`, deletes the unit and environment file, and reloads systemd.
+Removal stops and disables the active systemd service (`ExecStop` runs `juicefs umount`), requires `systemctl show <unit> --property=Result` to be `Result=success` (and when `path` is retained, verifies that `<path>` no longer has this volume mounted on top), deletes the unit and environment file, and reloads systemd when files were removed.
 The role **does not run a forced lazy unmount with `umount -l`**. If a busy mount causes `ExecStop` to fail, cleanup aborts before deleting files or refreshing targets, preserving the state for troubleshooting.
-After successful cleanup, `juice_clean` refreshes the node's monitoring target file, or deletes it if no active `state: create` instances remain. A full `juice.yml` run without tags also cleans up `state: absent` instances.
+After successful cleanup, `juice_clean` refreshes the node's monitoring target file, or deletes it if no active `state: create` instances remain. A full `juice.yml` run without tags also cleans up `state: absent` instances, skipping package installation and cache directory creation when only `absent` entries are selected.
 Do not delete the inventory entry before cleanup succeeds; otherwise the playbook cannot determine which instance to remove.
 
 The following are **not deleted**; reclaim them manually if required:

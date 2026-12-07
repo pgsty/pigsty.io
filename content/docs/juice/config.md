@@ -88,13 +88,12 @@ juice_instances:
 
 ## Configuration Validation
 
-Every `juice.yml` run starts with `juice_id`, which validates the runtime environment, `juice_cache`, and `juice_instances`. These tasks use the `always` tag, run with any tag selection, and fail immediately on invalid input:
+Every `juice.yml` run starts with `juice_id`, which validates `juice_cache` and `juice_instances`. These tasks use the `always` tag, run with any tag selection, and fail immediately on invalid input:
 
-- The control node requires `ansible-core >= 2.16`.
-- `juice_cache` must be a non-root absolute path without `.` or `..` components. It must neither equal nor contain, nor be contained by, any `state: create` instance's `path`.
+- When the run selects at least one `state: create` instance, `juice_cache` must be a clean non-root absolute path matching `^(/[A-Za-z0-9._-]+)+$` without spaces, `.`, or `..` components, and must neither equal nor overlap any `state: create` instance's `path`. Pure `absent` cleanup runs skip this check.
 - `juice_instances` must be a dict; `state` accepts only `create` (default) or `absent`.
-- `state: create` instances require a non-root absolute `path` without `.` or `..` components and a `meta` URL. Names must match `^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$`.
-- `unit` must be a valid bare systemd unit name without `.service`. **All instances on the node, including `state: absent` entries, must have distinct units** so cleanup cannot stop a new instance accidentally.
+- `state: create` instances require a clean non-root absolute `path` matching `^(/[A-Za-z0-9._-]+)+$` without spaces, `.`, or `..` components and a single-line non-empty `meta` URL. Names must match `^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$`. Optional `data` must be a string (split with shell quoting rules—quote values containing spaces; literal `$` characters such as `$HOME` are preserved), and optional `mount` must be a single-line string (`%` and `$` are escaped as `%%` and `$$` in the rendered systemd unit).
+- `unit` must be a valid bare systemd unit name without `.service`. Each `state: create` instance's `unit` must be distinct from all other entries on the node, including `state: absent` entries, so cleanup cannot stop a new instance accidentally.
 - `state: create` instances on a node must use distinct `port` values (default `9567`) and distinct `path` values.
 
 `state: absent` instances need neither `path` nor `meta`, but must retain an original custom `unit`. They are exempt from name and port/path conflict checks. An old instance can therefore be marked `absent` while a new name reuses its port or mount point. Legacy entries with invalid names can also be removed.
@@ -193,5 +192,5 @@ app:
 - `port` is exposed on `0.0.0.0`. Use firewall or security group to restrict access.
 - A change to `data` does not update an existing filesystem. Migrate the data manually.
 - `meta` and `data` can contain database or object-storage credentials. Restrict access to `pigsty.yml`. Use dedicated accounts with the minimum required privileges. Never keep example passwords in production.
-- Normal playbook output shows only the instance name for loop items and hides the format command. However, `--diff` still exposes `meta` in environment file differences.
+- Playbook output shows only the instance name for loop items and hides both the format command and environment-file diffs (even with `--diff`) to protect credentials.
 - A client mounted with `--read-only` cannot change filesystem root attributes. `juice_dir` fails if actual values differ from `owner` / `group` / `mode`; make the configuration match the existing attributes.

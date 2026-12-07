@@ -33,12 +33,12 @@ See [FAQ](/docs/juice/faq/) for more.
 Initialization steps:
 
 - Skip hosts where `juice_instances` is undefined, `null`, or empty, or where `-e fsname=<name>` has no match
-- Validate `ansible-core >= 2.16` on the control node, `juice_cache`, and instance settings (names, required fields, `unit`, and port/path conflicts; see [**Configuration Validation**](/docs/juice/config#configuration-validation))
+- Validate `juice_cache` and instance settings (names, required fields, `unit`, and port/path conflicts; see [**Configuration Validation**](/docs/juice/config#configuration-validation))
 - Install `juicefs` package
 - Create shared cache dir (default `/data/juice`)
 - Run `juicefs format --no-update` (effective only on first creation; print the last error line on failure), then use `juicefs status` to verify that the existing metadata volume name matches the instance name
 - Render `/etc/default/<unit>` with mode `0600` and the systemd unit with mode `0644`
-- Start the service and wait for a real mount using `systemctl is-active`, `findmnt` (requiring exactly `FSTYPE="fuse.juicefs"` and `SOURCE="JuiceFS:<name>"`), and `stat -f`; `juicefs mount` creates the mount point if absent
+- Start the service and wait for a real mount using `systemctl is-active`, `findmnt` (requiring `fuse.juicefs JuiceFS:<name>`), and `stat -f`; `juicefs mount` creates the mount point if absent
 - After mount readiness is verified, set the filesystem root owner, group, and mode (default `root:root 0755`)
 - Register to VictoriaMetrics (if infra node exists)
 
@@ -85,7 +85,7 @@ juice_instances:
 
 Removal actions:
 
-- Stop and disable the active systemd service (`ExecStop` runs `juicefs umount`) and require `systemctl show <unit> --property=Result` to be `success`; **no forced lazy unmount with `umount -l` is performed**
+- Stop and disable the active systemd service (`ExecStop` runs `juicefs umount`) and require `systemctl show <unit> --property=Result` to be `Result=success` (also checking that `<path>` no longer has this volume mounted on top when `path` is retained); **no forced lazy unmount with `umount -l` is performed**
 - If unmount fails, for example with `Device or resource busy`, stop immediately before deleting unit/environment files or refreshing targets. Release the mount with `fuser -vm <path>` or `lsof`, then rerun `juice_clean`.
 - After confirming a successful stop, delete the `.service` unit and `/etc/default/<unit>` environment file, then reload systemd
 - Rewrite this node's VictoriaMetrics target file without `state: absent` instances; delete `/infra/targets/juice/<ip>.yml` if no `state: create` instances remain
@@ -213,8 +213,8 @@ Use the commands under [**Metadata Connection Issues**](#metadata-connection-iss
 
 After starting the service, `juice_launch` checks readiness every 2 seconds, retrying up to 30 times for a total of 60 seconds. Running `-t juice_dir` alone performs the same check before changing directory attributes. All three conditions must hold:
 
-1. `systemctl is-active --quiet <unit>` reports an active service;
-2. `findmnt -knP -d backward -f -M <path> -o FSTYPE,SOURCE` returns exactly `FSTYPE="fuse.juicefs" SOURCE="JuiceFS:<name>"`;
+1. `systemctl is-active <unit>` reports an active service;
+2. `findmnt -krn -d backward -f -M <path> -o FSTYPE,SOURCE` returns `fuse.juicefs JuiceFS:<name>`;
 3. `stat -f <path>` can access the mounted filesystem.
 
 A timeout or source mismatch fails the task. Inspect service state, mounts, and logs:
@@ -222,7 +222,7 @@ A timeout or source mismatch fails the task. Inspect service state, mounts, and 
 ```bash
 systemctl show juicefs-jfs -p ActiveState -p MainPID -p Result
 journalctl -u juicefs-jfs -n 50 --no-pager
-findmnt -knP -d backward -f -M /fs -o FSTYPE,SOURCE
+findmnt -krn -d backward -f -M /fs -o FSTYPE,SOURCE
 ```
 
 ### Metadata Connection Issues

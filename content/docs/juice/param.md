@@ -45,7 +45,7 @@ juice_instances: {}
 Parameter: `juice_cache`, type: `path`, level: `C`
 
 Shared local cache directory for all JuiceFS instances, default `/data/juice`.
-JuiceFS separates caches by filesystem UUID under this directory. It must be a non-root absolute path without `.` or `..` components and must neither equal nor overlap any active instance's mount `path`.
+JuiceFS separates caches by filesystem UUID under this directory. It must be a clean non-root absolute path (`[A-Za-z0-9._/-]`, without spaces, `.`, or `..` components) and must neither equal nor overlap any active instance's mount `path`.
 
 ```yaml
 juice_cache: /data/juice
@@ -75,7 +75,7 @@ Instance fields:
 |:--------|:--:|:-----------------|:-----------------------------------|
 | `path` | Conditional | - | Non-root absolute mount path; required for `create`, unique on the node |
 | `meta` | Conditional | - | Metadata engine URL; required for `create`, PostgreSQL recommended |
-| `data`  | No | `''` | `juicefs format` options (only effective on first creation) |
+| `data`  | No | `''` | `juicefs format` options (only effective on first creation; quote values containing spaces) |
 | `unit` | No | `juicefs-<name>` | Bare systemd service name without `.service`, unique across all instances |
 | `mount` | No | `''` | Extra `juicefs mount` options |
 | `port` | No | `9567` | Metrics port, unique among active instances on the node |
