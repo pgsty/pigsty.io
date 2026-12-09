@@ -183,14 +183,14 @@ apt install -y postgresql-15-pg-query-rewrite   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_query_rewrite';
+shared_preload_libraries = 'pg_query_rewrite'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_query_rewrite;
+CREATE EXTENSION "pg_query_rewrite";
 ```
 
 

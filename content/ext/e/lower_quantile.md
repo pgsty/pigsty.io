@@ -197,7 +197,7 @@ apt install -y postgresql-15-lower-quantile   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION lower_quantile;
+CREATE EXTENSION "lower_quantile";
 ```
 
 

@@ -200,7 +200,7 @@ apt install -y postgresql-15-acl   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION acl;
+CREATE EXTENSION "acl";
 ```
 
 

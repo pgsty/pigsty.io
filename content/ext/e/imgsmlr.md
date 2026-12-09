@@ -200,7 +200,7 @@ apt install -y postgresql-15-imgsmlr   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION imgsmlr;
+CREATE EXTENSION "imgsmlr";
 ```
 
 

@@ -197,7 +197,7 @@ apt install -y postgresql-15-pg-polyline   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_polyline;
+CREATE EXTENSION "pg_polyline";
 ```
 
 

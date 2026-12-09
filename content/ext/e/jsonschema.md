@@ -200,7 +200,7 @@ apt install -y postgresql-15-jsonschema   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION jsonschema;
+CREATE EXTENSION "jsonschema";
 ```
 
 ## Usage

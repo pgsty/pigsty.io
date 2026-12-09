@@ -180,14 +180,14 @@ apt install -y postgresql-15-pg-tracing   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_tracing';
+shared_preload_libraries = 'pg_tracing'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_tracing;
+CREATE EXTENSION "pg_tracing";
 ```
 
 

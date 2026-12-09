@@ -200,7 +200,7 @@ apt install -y postgresql-15-parray-gin   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION parray_gin;
+CREATE EXTENSION "parray_gin";
 ```
 
 

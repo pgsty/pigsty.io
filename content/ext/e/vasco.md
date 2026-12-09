@@ -197,7 +197,7 @@ apt install -y postgresql-15-vasco   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION vasco;
+CREATE EXTENSION "vasco";
 ```
 
 

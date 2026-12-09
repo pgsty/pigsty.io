@@ -197,7 +197,7 @@ apt install -y postgresql-15-pg-session-jwt   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_session_jwt;
+CREATE EXTENSION "pg_session_jwt";
 ```
 
 

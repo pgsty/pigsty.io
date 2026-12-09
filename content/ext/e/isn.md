@@ -49,7 +49,7 @@ weight: 3930
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION isn;
+CREATE EXTENSION "isn";
 ```
 
 

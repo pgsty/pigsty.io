@@ -30,7 +30,7 @@ weight: 4530
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
 |:-----:|:-------------------------------------------------------------------------|:--------------------------------------------:|:---------------------------------------------:|:--------------------------------------------:|:---------------------------------------------:|:--------------------------------------------:|:--------------------------------------------:|:----------|
-| 4530  | [**`pg_uuid_v8`**](/ext/e/pg_uuid_v8) | <span class="ext-flag ext-flag--no">No</span> | <span class="ext-flag ext-flag--yes">Yes</span> | <span class="ext-flag ext-flag--no">No</span> | <span class="ext-flag ext-flag--yes">Yes</span> | <span class="ext-flag ext-flag--no">No</span> | <span class="ext-flag ext-flag--no">No</span> | - |
+| 4530  | [**`pg_uuid_v8`**](/ext/e/pg_uuid_v8) | <span class="ext-flag ext-flag--no">No</span> | <span class="ext-flag ext-flag--yes">Yes</span> | <span class="ext-flag ext-flag--no">No</span> | <span class="ext-flag ext-flag--yes">Yes</span> | <span class="ext-flag ext-flag--no">No</span> | <span class="ext-flag ext-flag--no">No</span> | `public` |
 {.ext-table .wide .expand}
 
 | **Related** | [`pg_uuidv7`](/ext/e/pg_uuidv7) [`sequential_uuids`](/ext/e/sequential_uuids) [`snowflake`](/ext/e/snowflake) [`pg_idkit`](/ext/e/pg_idkit) [`pgx_ulid`](/ext/e/pgx_ulid) [`uuid-ossp`](/ext/e/uuid-ossp) [`typeid`](/ext/e/typeid) [`permuteseq`](/ext/e/permuteseq) |
@@ -38,7 +38,7 @@ weight: 4530
 {.ext-table .ext-table--rel}
 
 
-> Upstream 1.1.0 ships on PGXN only; pinned to public so uuid operator commutators resolve on PostgreSQL 17 and 18.
+> Pigsty packages pin the public schema.
 
 
 ## Version
@@ -200,7 +200,7 @@ apt install -y postgresql-15-pg-uuid-v8   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_uuid_v8;
+CREATE EXTENSION "pg_uuid_v8";
 ```
 
 ## Usage
@@ -289,4 +289,4 @@ ALTER EXTENSION pg_uuid_v8 UPDATE TO '1.1';
 
 Version 1.1 changes timestamp storage from microseconds to milliseconds. The old 48-bit microsecond field rolled over about every 8.9 years and could not reliably recover current absolute dates; the 48-bit millisecond field lasts about 8,925 years. Relative ordering of pre-1.1 values was unaffected, but absolute time extraction and range predicates for those existing values remain unreliable after the upgrade because their encoded representation is not rewritten.
 
-The PGXN metadata targets PostgreSQL 12 or later; current Pigsty packages cover PostgreSQL 14–18. Pigsty packages pin the extension to `public` and make it non-relocatable so the added operators resolve consistently. Keep an ordinary `created_at` column when provenance, auditability, sub-millisecond precision, or migrations across seeds and modes matter.
+The PGXN metadata targets PostgreSQL 12 or later; current Pigsty packages cover PostgreSQL 15–19. Pigsty packages pin the extension to `public` and make it non-relocatable so the added operators resolve consistently. Keep an ordinary `created_at` column when provenance, auditability, sub-millisecond precision, or migrations across seeds and modes matter.

@@ -350,7 +350,7 @@ apt install -y postgresql-15-pg-crash   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_crash';
+shared_preload_libraries = 'pg_crash'
 ```
 
 

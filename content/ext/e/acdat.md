@@ -200,7 +200,7 @@ apt install -y postgresql-15-acdat   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION acdat;
+CREATE EXTENSION "acdat";
 ```
 
 ## Usage

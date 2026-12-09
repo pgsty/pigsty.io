@@ -200,7 +200,7 @@ apt install -y postgresql-15-supautils   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'supautils';
+shared_preload_libraries = 'supautils'
 ```
 
 

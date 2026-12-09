@@ -50,7 +50,7 @@ weight: 6930
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION pg_buffercache;
+CREATE EXTENSION "pg_buffercache";
 ```
 
 

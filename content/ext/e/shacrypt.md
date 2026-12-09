@@ -197,7 +197,7 @@ apt install -y postgresql-15-shacrypt   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION shacrypt;
+CREATE EXTENSION "shacrypt";
 ```
 
 

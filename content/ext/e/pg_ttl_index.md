@@ -200,14 +200,14 @@ apt install -y postgresql-15-ttl-index   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_ttl_index';
+shared_preload_libraries = 'pg_ttl_index'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_ttl_index;
+CREATE EXTENSION "pg_ttl_index";
 ```
 
 

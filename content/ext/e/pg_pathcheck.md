@@ -145,7 +145,7 @@ apt install -y postgresql-17-pg-pathcheck   # PG 17
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_pathcheck';
+shared_preload_libraries = 'pg_pathcheck'
 ```
 
 

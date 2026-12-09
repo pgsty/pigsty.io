@@ -200,7 +200,7 @@ apt install -y postgresql-15-textsearch-intl   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION textsearch_intl CASCADE;  -- requires: unaccent
+CREATE EXTENSION "textsearch_intl" CASCADE;  -- requires: unaccent
 ```
 
 ## Usage

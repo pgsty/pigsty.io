@@ -197,7 +197,7 @@ apt install -y postgresql-15-pg-arraymath   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION arraymath;
+CREATE EXTENSION "arraymath";
 ```
 
 

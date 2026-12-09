@@ -197,7 +197,7 @@ apt install -y postgresql-15-pg-tiktoken   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_tiktoken;
+CREATE EXTENSION "pg_tiktoken";
 ```
 
 

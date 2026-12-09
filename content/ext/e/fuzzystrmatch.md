@@ -47,7 +47,7 @@ weight: 2380
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION fuzzystrmatch;
+CREATE EXTENSION "fuzzystrmatch";
 ```
 
 

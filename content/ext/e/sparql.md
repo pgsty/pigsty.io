@@ -197,7 +197,7 @@ apt install -y postgresql-15-pgsparql   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION sparql CASCADE;  -- requires: plperl, plperlu
+CREATE EXTENSION "sparql" CASCADE;  -- requires: plperl, plperlu
 ```
 
 

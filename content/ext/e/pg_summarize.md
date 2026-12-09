@@ -200,7 +200,7 @@ apt install -y postgresql-15-pg-summarize   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_summarize;
+CREATE EXTENSION "pg_summarize";
 ```
 
 

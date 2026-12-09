@@ -200,14 +200,14 @@ apt install -y postgresql-15-vchord   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'vchord';
+shared_preload_libraries = 'vchord'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION vchord CASCADE;  -- requires: vector
+CREATE EXTENSION "vchord" CASCADE;  -- requires: vector
 ```
 
 ## Usage

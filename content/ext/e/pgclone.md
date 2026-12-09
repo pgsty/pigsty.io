@@ -200,14 +200,14 @@ apt install -y postgresql-15-pgclone   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pgclone';
+shared_preload_libraries = 'pgclone'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pgclone;
+CREATE EXTENSION "pgclone";
 ```
 
 ## Usage

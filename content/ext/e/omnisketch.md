@@ -197,7 +197,7 @@ apt install -y postgresql-15-omnisketch   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION omnisketch;
+CREATE EXTENSION "omnisketch";
 ```
 
 

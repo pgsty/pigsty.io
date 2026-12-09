@@ -145,7 +145,7 @@ apt install -y postgresql-17-pgcontext   # PG 17
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pgcontext;
+CREATE EXTENSION "pgcontext";
 ```
 
 ## Usage

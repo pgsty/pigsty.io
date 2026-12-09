@@ -143,14 +143,14 @@ apt install -y postgresql-18-pg-orca   # PG 18
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_orca';
+shared_preload_libraries = 'pg_orca'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_orca;
+CREATE EXTENSION "pg_orca";
 ```
 
 

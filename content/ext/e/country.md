@@ -197,7 +197,7 @@ apt install -y postgresql-15-pg-country   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION country;
+CREATE EXTENSION "country";
 ```
 
 

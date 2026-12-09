@@ -11,10 +11,10 @@ weight: 2561
     <div class="ext-card__title">main/pg_extension_base</div>
     <div class="ext-card__desc">https://github.com/Snowflake-Labs/pg_lake/tree/main/pg_extension_base</div>
   </a>
-  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pg_lake-3.7.3.tar.gz">
+  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pg_lake-3.7.4.tar.gz">
     <div class="ext-card__kicker">Source</div>
-    <div class="ext-card__title">pg_lake-3.7.3.tar.gz</div>
-    <div class="ext-card__desc">pg_lake-3.7.3.tar.gz</div>
+    <div class="ext-card__title">pg_lake-3.7.4.tar.gz</div>
+    <div class="ext-card__desc">pg_lake-3.7.4.tar.gz</div>
   </a>
 </div>
 
@@ -54,8 +54,8 @@ weight: 2561
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
 | [**EXT**](/ext/list#olap) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `3.7` | {{< pgvers "19,18,17,16" >}} | `pg_lake` | - |
-| [**RPM**](/ext/rpm#olap) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `3.7.3` | {{< pgvers "19,18,17,16" >}} | `pg_lake_$v` | - |
-| [**DEB**](/ext/deb#olap) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `3.7.3` | {{< pgvers "19,18,17,16" >}} | `postgresql-$v-pg-lake` | - |
+| [**RPM**](/ext/rpm#olap) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `3.7.4` | {{< pgvers "19,18,17,16" >}} | `pg_lake_$v` | - |
+| [**DEB**](/ext/deb#olap) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `3.7.4` | {{< pgvers "19,18,17,16" >}} | `postgresql-$v-pg-lake` | - |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
@@ -63,20 +63,76 @@ weight: 2561
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | el8.x86_64 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
 | el8.aarch64 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el9.x86_64 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | N/A PIGSTY - 0 |
-| el9.aarch64 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | N/A PIGSTY - 0 |
-| el10.x86_64 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | N/A PIGSTY - 0 |
-| el10.aarch64 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | N/A PIGSTY - 0 |
-| d12.x86_64 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | N/A PIGSTY - 0 |
-| d12.aarch64 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | N/A PIGSTY - 0 |
-| d13.x86_64 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | N/A PIGSTY - 0 |
-| d13.aarch64 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | N/A PIGSTY - 0 |
-| u22.x86_64 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | N/A PIGSTY - 0 |
-| u22.aarch64 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | N/A PIGSTY - 0 |
-| u24.x86_64 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | N/A PIGSTY - 0 |
-| u24.aarch64 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | N/A PIGSTY - 0 |
-| u26.x86_64 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | N/A PIGSTY - 0 |
-| u26.aarch64 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | AVAIL PIGSTY 3.7.3 1 | N/A PIGSTY - 0 |
+| el9.x86_64 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | N/A PIGSTY - 0 |
+| el9.aarch64 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | N/A PIGSTY - 0 |
+| el10.x86_64 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | N/A PIGSTY - 0 |
+| el10.aarch64 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | N/A PIGSTY - 0 |
+| d12.x86_64 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | N/A PIGSTY - 0 |
+| d12.aarch64 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | N/A PIGSTY - 0 |
+| d13.x86_64 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | N/A PIGSTY - 0 |
+| d13.aarch64 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | N/A PIGSTY - 0 |
+| u22.x86_64 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | N/A PIGSTY - 0 |
+| u22.aarch64 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | N/A PIGSTY - 0 |
+| u24.x86_64 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | N/A PIGSTY - 0 |
+| u24.aarch64 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | N/A PIGSTY - 0 |
+| u26.x86_64 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | N/A PIGSTY - 0 |
+| u26.aarch64 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | AVAIL PIGSTY 3.7.4 1 | N/A PIGSTY - 0 |
+@ el9.x86_64 19 pg_lake_19 pg_lake_19-3.7.4-1PGSTY.el9.x86_64.rpm pigsty 3.7.4 21.3MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_lake_19-3.7.4-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 19 pg_lake_19 pg_lake_19-3.7.4-1PGSTY.el9.aarch64.rpm pigsty 3.7.4 19.5MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_lake_19-3.7.4-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 19 pg_lake_19 pg_lake_19-3.7.4-1PGSTY.el10.x86_64.rpm pigsty 3.7.4 22.3MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_lake_19-3.7.4-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 19 pg_lake_19 pg_lake_19-3.7.4-1PGSTY.el10.aarch64.rpm pigsty 3.7.4 20.1MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_lake_19-3.7.4-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 19 postgresql-19-pg-lake postgresql-19-pg-lake_3.7.4-1PGSTY~bookworm_amd64.deb pigsty 3.7.4 20.6MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-lake/postgresql-19-pg-lake_3.7.4-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 19 postgresql-19-pg-lake postgresql-19-pg-lake_3.7.4-1PGSTY~bookworm_arm64.deb pigsty 3.7.4 18.3MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-lake/postgresql-19-pg-lake_3.7.4-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 19 postgresql-19-pg-lake postgresql-19-pg-lake_3.7.4-1PGSTY~trixie_amd64.deb pigsty 3.7.4 21.6MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-lake/postgresql-19-pg-lake_3.7.4-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 19 postgresql-19-pg-lake postgresql-19-pg-lake_3.7.4-1PGSTY~trixie_arm64.deb pigsty 3.7.4 19.1MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-lake/postgresql-19-pg-lake_3.7.4-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 19 postgresql-19-pg-lake postgresql-19-pg-lake_3.7.4-1PGSTY~jammy_amd64.deb pigsty 3.7.4 20.5MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-lake/postgresql-19-pg-lake_3.7.4-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 19 postgresql-19-pg-lake postgresql-19-pg-lake_3.7.4-1PGSTY~jammy_arm64.deb pigsty 3.7.4 19.1MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-lake/postgresql-19-pg-lake_3.7.4-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 19 postgresql-19-pg-lake postgresql-19-pg-lake_3.7.4-1PGSTY~noble_amd64.deb pigsty 3.7.4 20.6MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-lake/postgresql-19-pg-lake_3.7.4-1PGSTY~noble_amd64.deb
+@ u24.aarch64 19 postgresql-19-pg-lake postgresql-19-pg-lake_3.7.4-1PGSTY~noble_arm64.deb pigsty 3.7.4 19.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-lake/postgresql-19-pg-lake_3.7.4-1PGSTY~noble_arm64.deb
+@ u26.x86_64 19 postgresql-19-pg-lake postgresql-19-pg-lake_3.7.4-1PGSTY~resolute_amd64.deb pigsty 3.7.4 21.2MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-lake/postgresql-19-pg-lake_3.7.4-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 19 postgresql-19-pg-lake postgresql-19-pg-lake_3.7.4-1PGSTY~resolute_arm64.deb pigsty 3.7.4 20.1MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-lake/postgresql-19-pg-lake_3.7.4-1PGSTY~resolute_arm64.deb
+@ el9.x86_64 18 pg_lake_18 pg_lake_18-3.7.4-1PGSTY.el9.x86_64.rpm pigsty 3.7.4 21.3MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_lake_18-3.7.4-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 18 pg_lake_18 pg_lake_18-3.7.4-1PGSTY.el9.aarch64.rpm pigsty 3.7.4 19.6MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_lake_18-3.7.4-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 18 pg_lake_18 pg_lake_18-3.7.4-1PGSTY.el10.x86_64.rpm pigsty 3.7.4 22.3MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_lake_18-3.7.4-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 18 pg_lake_18 pg_lake_18-3.7.4-1PGSTY.el10.aarch64.rpm pigsty 3.7.4 20.2MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_lake_18-3.7.4-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 18 postgresql-18-pg-lake postgresql-18-pg-lake_3.7.4-1PGSTY~bookworm_amd64.deb pigsty 3.7.4 20.6MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-lake/postgresql-18-pg-lake_3.7.4-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 18 postgresql-18-pg-lake postgresql-18-pg-lake_3.7.4-1PGSTY~bookworm_arm64.deb pigsty 3.7.4 18.3MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-lake/postgresql-18-pg-lake_3.7.4-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 18 postgresql-18-pg-lake postgresql-18-pg-lake_3.7.4-1PGSTY~trixie_amd64.deb pigsty 3.7.4 21.6MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-lake/postgresql-18-pg-lake_3.7.4-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 18 postgresql-18-pg-lake postgresql-18-pg-lake_3.7.4-1PGSTY~trixie_arm64.deb pigsty 3.7.4 19.1MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-lake/postgresql-18-pg-lake_3.7.4-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 18 postgresql-18-pg-lake postgresql-18-pg-lake_3.7.4-1PGSTY~jammy_amd64.deb pigsty 3.7.4 20.5MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-lake/postgresql-18-pg-lake_3.7.4-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 18 postgresql-18-pg-lake postgresql-18-pg-lake_3.7.4-1PGSTY~jammy_arm64.deb pigsty 3.7.4 19.2MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-lake/postgresql-18-pg-lake_3.7.4-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 18 postgresql-18-pg-lake postgresql-18-pg-lake_3.7.4-1PGSTY~noble_amd64.deb pigsty 3.7.4 20.6MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-lake/postgresql-18-pg-lake_3.7.4-1PGSTY~noble_amd64.deb
+@ u24.aarch64 18 postgresql-18-pg-lake postgresql-18-pg-lake_3.7.4-1PGSTY~noble_arm64.deb pigsty 3.7.4 19.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-lake/postgresql-18-pg-lake_3.7.4-1PGSTY~noble_arm64.deb
+@ u26.x86_64 18 postgresql-18-pg-lake postgresql-18-pg-lake_3.7.4-1PGSTY~resolute_amd64.deb pigsty 3.7.4 21.3MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-lake/postgresql-18-pg-lake_3.7.4-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 18 postgresql-18-pg-lake postgresql-18-pg-lake_3.7.4-1PGSTY~resolute_arm64.deb pigsty 3.7.4 20.1MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-lake/postgresql-18-pg-lake_3.7.4-1PGSTY~resolute_arm64.deb
+@ el9.x86_64 17 pg_lake_17 pg_lake_17-3.7.4-1PGSTY.el9.x86_64.rpm pigsty 3.7.4 21.3MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_lake_17-3.7.4-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 17 pg_lake_17 pg_lake_17-3.7.4-1PGSTY.el9.aarch64.rpm pigsty 3.7.4 19.5MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_lake_17-3.7.4-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 17 pg_lake_17 pg_lake_17-3.7.4-1PGSTY.el10.x86_64.rpm pigsty 3.7.4 22.3MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_lake_17-3.7.4-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 17 pg_lake_17 pg_lake_17-3.7.4-1PGSTY.el10.aarch64.rpm pigsty 3.7.4 20.1MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_lake_17-3.7.4-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 17 postgresql-17-pg-lake postgresql-17-pg-lake_3.7.4-1PGSTY~bookworm_amd64.deb pigsty 3.7.4 20.6MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-lake/postgresql-17-pg-lake_3.7.4-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 17 postgresql-17-pg-lake postgresql-17-pg-lake_3.7.4-1PGSTY~bookworm_arm64.deb pigsty 3.7.4 18.3MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-lake/postgresql-17-pg-lake_3.7.4-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 17 postgresql-17-pg-lake postgresql-17-pg-lake_3.7.4-1PGSTY~trixie_amd64.deb pigsty 3.7.4 21.6MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-lake/postgresql-17-pg-lake_3.7.4-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 17 postgresql-17-pg-lake postgresql-17-pg-lake_3.7.4-1PGSTY~trixie_arm64.deb pigsty 3.7.4 19.1MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-lake/postgresql-17-pg-lake_3.7.4-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 17 postgresql-17-pg-lake postgresql-17-pg-lake_3.7.4-1PGSTY~jammy_amd64.deb pigsty 3.7.4 20.7MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-lake/postgresql-17-pg-lake_3.7.4-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 17 postgresql-17-pg-lake postgresql-17-pg-lake_3.7.4-1PGSTY~jammy_arm64.deb pigsty 3.7.4 19.4MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-lake/postgresql-17-pg-lake_3.7.4-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 17 postgresql-17-pg-lake postgresql-17-pg-lake_3.7.4-1PGSTY~noble_amd64.deb pigsty 3.7.4 20.6MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-lake/postgresql-17-pg-lake_3.7.4-1PGSTY~noble_amd64.deb
+@ u24.aarch64 17 postgresql-17-pg-lake postgresql-17-pg-lake_3.7.4-1PGSTY~noble_arm64.deb pigsty 3.7.4 19.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-lake/postgresql-17-pg-lake_3.7.4-1PGSTY~noble_arm64.deb
+@ u26.x86_64 17 postgresql-17-pg-lake postgresql-17-pg-lake_3.7.4-1PGSTY~resolute_amd64.deb pigsty 3.7.4 21.2MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-lake/postgresql-17-pg-lake_3.7.4-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 17 postgresql-17-pg-lake postgresql-17-pg-lake_3.7.4-1PGSTY~resolute_arm64.deb pigsty 3.7.4 20.1MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-lake/postgresql-17-pg-lake_3.7.4-1PGSTY~resolute_arm64.deb
+@ el9.x86_64 16 pg_lake_16 pg_lake_16-3.7.4-1PGSTY.el9.x86_64.rpm pigsty 3.7.4 21.3MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_lake_16-3.7.4-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 16 pg_lake_16 pg_lake_16-3.7.4-1PGSTY.el9.aarch64.rpm pigsty 3.7.4 19.5MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_lake_16-3.7.4-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 16 pg_lake_16 pg_lake_16-3.7.4-1PGSTY.el10.x86_64.rpm pigsty 3.7.4 22.2MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_lake_16-3.7.4-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 16 pg_lake_16 pg_lake_16-3.7.4-1PGSTY.el10.aarch64.rpm pigsty 3.7.4 20.1MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_lake_16-3.7.4-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 16 postgresql-16-pg-lake postgresql-16-pg-lake_3.7.4-1PGSTY~bookworm_amd64.deb pigsty 3.7.4 20.5MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-lake/postgresql-16-pg-lake_3.7.4-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 16 postgresql-16-pg-lake postgresql-16-pg-lake_3.7.4-1PGSTY~bookworm_arm64.deb pigsty 3.7.4 18.2MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-lake/postgresql-16-pg-lake_3.7.4-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 16 postgresql-16-pg-lake postgresql-16-pg-lake_3.7.4-1PGSTY~trixie_amd64.deb pigsty 3.7.4 21.5MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-lake/postgresql-16-pg-lake_3.7.4-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 16 postgresql-16-pg-lake postgresql-16-pg-lake_3.7.4-1PGSTY~trixie_arm64.deb pigsty 3.7.4 19.1MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-lake/postgresql-16-pg-lake_3.7.4-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 16 postgresql-16-pg-lake postgresql-16-pg-lake_3.7.4-1PGSTY~jammy_amd64.deb pigsty 3.7.4 20.7MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-lake/postgresql-16-pg-lake_3.7.4-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 16 postgresql-16-pg-lake postgresql-16-pg-lake_3.7.4-1PGSTY~jammy_arm64.deb pigsty 3.7.4 19.3MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-lake/postgresql-16-pg-lake_3.7.4-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 16 postgresql-16-pg-lake postgresql-16-pg-lake_3.7.4-1PGSTY~noble_amd64.deb pigsty 3.7.4 20.5MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-lake/postgresql-16-pg-lake_3.7.4-1PGSTY~noble_amd64.deb
+@ u24.aarch64 16 postgresql-16-pg-lake postgresql-16-pg-lake_3.7.4-1PGSTY~noble_arm64.deb pigsty 3.7.4 19.2MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-lake/postgresql-16-pg-lake_3.7.4-1PGSTY~noble_arm64.deb
+@ u26.x86_64 16 postgresql-16-pg-lake postgresql-16-pg-lake_3.7.4-1PGSTY~resolute_amd64.deb pigsty 3.7.4 21.2MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-lake/postgresql-16-pg-lake_3.7.4-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 16 postgresql-16-pg-lake postgresql-16-pg-lake_3.7.4-1PGSTY~resolute_arm64.deb pigsty 3.7.4 20.1MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-lake/postgresql-16-pg-lake_3.7.4-1PGSTY~resolute_arm64.deb
 {{< /pgext_matrix >}}
 
 ## Build
@@ -127,20 +183,22 @@ apt install -y postgresql-16-pg-lake   # PG 16
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_extension_base';
+shared_preload_libraries = 'pg_extension_base'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_extension_base;
+CREATE EXTENSION "pg_extension_base";
 ```
 
 ## Usage
 
 Sources:
 
+- [pg_extension_base.control (3.7.4)](https://github.com/Snowflake-Labs/pg_lake/blob/v3.7.4/pg_extension_base/pg_extension_base.control)
+- [pg_lake 3.7.4](https://github.com/Snowflake-Labs/pg_lake/releases/tag/v3.7.4)
 - [3.7.0 pg_extension_base.control](https://github.com/Snowflake-Labs/pg_lake/blob/v3.7.0/pg_extension_base/pg_extension_base.control)
 - [3.7.0 v3.7.0](https://github.com/Snowflake-Labs/pg_lake/releases/tag/v3.7.0)
 
@@ -155,7 +213,7 @@ Sources:
 
 `pg_extension_base` is Snowflake's infrastructure extension for other PostgreSQL extensions. It provides control-file-driven library preloading, database-scoped lifecycle workers, dependency-aware updates, and short-lived attached workers. Application users normally install it as a dependency of `pg_lake`; extension developers use its C and SQL APIs directly.
 
-The reviewed upstream release is `3.6.0`, with SQL extension version `3.6` and PostgreSQL 16–19 support. Existing packaged versions are tracked separately. Keep libraries and the query server from the same release.
+Release `3.7.4` supports PostgreSQL 16–19. This component uses SQL version `3.7`.
 
 ### Enable the Infrastructure
 
@@ -219,6 +277,6 @@ The base infrastructure starts the worker after server startup, `CREATE EXTENSIO
 
 Upstream 3.6.0 adds PostgreSQL 19 support and uses DuckDB 1.5.6. Deploy matching libraries and `pgduck_server`, keep `pg_extension_base` preloaded, restart loaded processes and apply the supplied SQL updates to version 3.6. This component's 3.5-to-3.6 SQL migration is empty; the matching runtime and its dependencies still need the coordinated release upgrade.
 
-### Upstream 3.7.0
+### Upgrading to 3.7.4
 
-The current reviewed release is 3.7.0 and this component's control version is 3.7. Earlier version sections describe historical behavior and package examples. Upgrade the complete family with matching libraries and `pgduck_server`, restart processes holding old code, and apply the supplied extension updates to SQL version 3.7. This does not establish package availability.
+3.7.0 introduced SQL version 3.7. When upgrading from 3.7.3, replace the family libraries and `pgduck_server` together and restart processes holding the old code. Databases already on SQL 3.7 keep that revision. For older installations, apply the supplied SQL scripts in dependency order and check each component’s `extversion`.

@@ -200,14 +200,14 @@ apt install -y postgresql-15-pg-command-fw   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_command_fw';
+shared_preload_libraries = 'pg_command_fw'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_command_fw;
+CREATE EXTENSION "pg_command_fw";
 ```
 
 

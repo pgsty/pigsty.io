@@ -10,7 +10,7 @@ Pigsty provides three pieces of infrastructure to help users harness the collabo
 
 - [**Packaged Extension Catalog**](/ext/list): Browse detailed information, usage, metadata, download links and docs for [**{{< param pgext_count >}} packaged extensions**](/ext/list)
 - [**Extension Repository**](/docs/repo/pgsql): Get pre-built RPM/DEB binary packages, available on [**16 Linux system and architecture combinations**](/ext/os)
-- [**Package Manager**](/docs/pig): Use the [`pig`](/docs/pig) CLI tool to abstract away OS and architecture differences for one-click extension installation
+- [**Package Manager**](https://pig.pgsty.com/docs/): Use the [`pig`](https://pig.pgsty.com/docs/) CLI tool to abstract away OS and architecture differences for one-click extension installation
 
 The full [**PGEXT.CLOUD directory**](https://pgext.cloud/) lists **{{< pgext-universe-count >}} extensions**, including **{{< param pgext_count >}} packaged extensions**. Package availability depends on the operating system, architecture, and PostgreSQL version.
 

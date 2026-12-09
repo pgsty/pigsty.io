@@ -46,7 +46,7 @@ weight: 4900
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION dict_xsyn;
+CREATE EXTENSION "dict_xsyn";
 ```
 
 

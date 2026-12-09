@@ -200,7 +200,7 @@ apt install -y postgresql-15-pg-integrity-checksums   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_integrity_checksums;
+CREATE EXTENSION "pg_integrity_checksums";
 ```
 
 ## Usage

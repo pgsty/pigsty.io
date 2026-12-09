@@ -200,14 +200,14 @@ apt install -y postgresql-15-pg-roast   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_roast';
+shared_preload_libraries = 'pg_roast'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_roast;
+CREATE EXTENSION "pg_roast";
 ```
 
 ## Usage

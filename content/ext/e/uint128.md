@@ -200,7 +200,7 @@ apt install -y postgresql-15-pg-uint128   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION uint128;
+CREATE EXTENSION "uint128";
 ```
 
 ## Usage

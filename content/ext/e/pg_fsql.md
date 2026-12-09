@@ -200,7 +200,7 @@ apt install -y postgresql-15-pg-fsql   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_fsql CASCADE;  -- requires: plpgsql
+CREATE EXTENSION "pg_fsql" CASCADE;  -- requires: plpgsql
 ```
 
 

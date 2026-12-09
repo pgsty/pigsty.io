@@ -172,14 +172,14 @@ apt install -y postgresql-15-pg-ducklake   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_ducklake';
+shared_preload_libraries = 'pg_ducklake'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_ducklake;
+CREATE EXTENSION "pg_ducklake";
 ```
 
 

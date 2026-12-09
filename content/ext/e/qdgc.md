@@ -202,7 +202,7 @@ apt install -y postgresql-15-qdgc   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION qdgc;
+CREATE EXTENSION "qdgc";
 ```
 
 ## Usage

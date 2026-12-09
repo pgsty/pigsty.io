@@ -11,10 +11,10 @@ weight: 3011
     <div class="ext-card__title">plv8/pljs</div>
     <div class="ext-card__desc">https://github.com/plv8/pljs</div>
   </a>
-  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pljs-1.0.5.tar.gz">
+  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pljs-1.0.6.tar.gz">
     <div class="ext-card__kicker">Source</div>
-    <div class="ext-card__title">pljs-1.0.5.tar.gz</div>
-    <div class="ext-card__desc">pljs-1.0.5.tar.gz</div>
+    <div class="ext-card__title">pljs-1.0.6.tar.gz</div>
+    <div class="ext-card__desc">pljs-1.0.6.tar.gz</div>
   </a>
 </div>
 
@@ -25,7 +25,7 @@ weight: 3011
 
 | **Package** | **Version** | **Category** | **License** | **Language** |
 |:---------------------------------------------------:|:-------:|:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| [**`pljs`**](/ext/e/pljs) | `1.0.5` | <a class="ext-badge ext-badge--cate lang" href="/ext/cate/lang">LANG</a> | <a class="ext-badge ext-badge--license postgresql" href="/ext/license#postgresql">PostgreSQL</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
+| [**`pljs`**](/ext/e/pljs) | `1.0.6` | <a class="ext-badge ext-badge--cate lang" href="/ext/cate/lang">LANG</a> | <a class="ext-badge ext-badge--license postgresql" href="/ext/license#postgresql">PostgreSQL</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
 {.ext-table .wide .expand}
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
@@ -38,43 +38,64 @@ weight: 3011
 {.ext-table .ext-table--rel}
 
 
-> with submodules, hot fix with CONFIG_VERSION
-
-
 ## Version
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#lang) | <a class="ext-badge ext-badge--repo mixed" href="/ext/repo#mixed">MIXED</a> | `1.0.5` | {{< pgvers "18,17,16,15" >}} | `pljs` | - |
-| [**RPM**](/ext/rpm#lang) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.0.5` | {{< pgvers "18,17,16,15" >}} | `pljs_$v` | - |
-| [**DEB**](/ext/deb#lang) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `1.0.5` | {{< pgvers "18,17,16,15" >}} | `postgresql-$v-pljs` | - |
+| [**EXT**](/ext/list#lang) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.0.6` | {{< pgvers "19,18,17,16,15" >}} | `pljs` | - |
+| [**RPM**](/ext/rpm#lang) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.0.6` | {{< pgvers "19,18,17,16,15" >}} | `pljs_$v` | - |
+| [**DEB**](/ext/deb#lang) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.0.6` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-pljs` | - |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
 | **OS / PG** | **PG19** | **PG18** | **PG17** | **PG16** | **PG15** |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 1.0.5 1 | AVAIL PIGSTY 1.0.5 1 | AVAIL PIGSTY 1.0.5 1 | AVAIL PIGSTY 1.0.5 1 |
-| el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 1.0.5 1 | AVAIL PIGSTY 1.0.5 1 | AVAIL PIGSTY 1.0.5 1 | AVAIL PIGSTY 1.0.5 1 |
-| el9.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 1.0.5 1 | AVAIL PIGSTY 1.0.5 1 | AVAIL PIGSTY 1.0.5 1 | AVAIL PIGSTY 1.0.5 1 |
-| el9.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 1.0.5 1 | AVAIL PIGSTY 1.0.5 1 | AVAIL PIGSTY 1.0.5 1 | AVAIL PIGSTY 1.0.5 1 |
-| el10.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 1.0.5 1 | AVAIL PIGSTY 1.0.5 1 | AVAIL PIGSTY 1.0.5 1 | AVAIL PIGSTY 1.0.5 1 |
-| el10.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 1.0.5 1 | AVAIL PIGSTY 1.0.5 1 | AVAIL PIGSTY 1.0.5 1 | AVAIL PIGSTY 1.0.5 1 |
-| d12.x86_64 | N/A PGDG - 0 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
-| d12.aarch64 | N/A PGDG - 0 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
-| d13.x86_64 | N/A PGDG - 0 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
-| d13.aarch64 | N/A PGDG - 0 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
-| u22.x86_64 | N/A PGDG - 0 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
-| u22.aarch64 | N/A PGDG - 0 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
-| u24.x86_64 | N/A PGDG - 0 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
-| u24.aarch64 | N/A PGDG - 0 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
-| u26.x86_64 | N/A PGDG - 0 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
-| u26.aarch64 | N/A PGDG - 0 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
-@ el8.x86_64 18 pljs_18 pljs_18-1.0.5-1PGSTY.el8.x86_64.rpm pigsty 1.0.5 436.1KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pljs_18-1.0.5-1PGSTY.el8.x86_64.rpm
-@ el8.aarch64 18 pljs_18 pljs_18-1.0.5-1PGSTY.el8.aarch64.rpm pigsty 1.0.5 403.1KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pljs_18-1.0.5-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 18 pljs_18 pljs_18-1.0.5-1PGSTY.el9.x86_64.rpm pigsty 1.0.5 444.0KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pljs_18-1.0.5-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 18 pljs_18 pljs_18-1.0.5-1PGSTY.el9.aarch64.rpm pigsty 1.0.5 426.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pljs_18-1.0.5-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 18 pljs_18 pljs_18-1.0.5-1PGSTY.el10.x86_64.rpm pigsty 1.0.5 470.0KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pljs_18-1.0.5-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 18 pljs_18 pljs_18-1.0.5-1PGSTY.el10.aarch64.rpm pigsty 1.0.5 435.8KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pljs_18-1.0.5-1PGSTY.el10.aarch64.rpm
+| el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 |
+| el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 |
+| el9.x86_64 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 |
+| el9.aarch64 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 |
+| el10.x86_64 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 |
+| el10.aarch64 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 | AVAIL PIGSTY 1.0.6 2 |
+| d12.x86_64 | AVAIL PIGSTY 1.0.6 1 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
+| d12.aarch64 | AVAIL PIGSTY 1.0.6 1 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
+| d13.x86_64 | AVAIL PIGSTY 1.0.6 1 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
+| d13.aarch64 | AVAIL PIGSTY 1.0.6 1 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
+| u22.x86_64 | AVAIL PIGSTY 1.0.6 1 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
+| u22.aarch64 | AVAIL PIGSTY 1.0.6 1 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
+| u24.x86_64 | AVAIL PIGSTY 1.0.6 1 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
+| u24.aarch64 | AVAIL PIGSTY 1.0.6 1 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
+| u26.x86_64 | AVAIL PIGSTY 1.0.6 1 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
+| u26.aarch64 | AVAIL PIGSTY 1.0.6 1 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 | AVAIL PGDG 1.0.5 3 |
+@ el9.x86_64 19 pljs_19 pljs_19-1.0.6-1PGSTY.el9.x86_64.rpm pigsty 1.0.6 520.1KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pljs_19-1.0.6-1PGSTY.el9.x86_64.rpm
+@ el9.x86_64 19 pljs_19 pljs_19-1.0.6-1PGDG.rhel9.9.x86_64.rpm pgdg 1.0.6 407.8KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-x86_64/pljs_19-1.0.6-1PGDG.rhel9.9.x86_64.rpm
+@ el9.aarch64 19 pljs_19 pljs_19-1.0.6-1PGSTY.el9.aarch64.rpm pigsty 1.0.6 506.7KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pljs_19-1.0.6-1PGSTY.el9.aarch64.rpm
+@ el9.aarch64 19 pljs_19 pljs_19-1.0.6-1PGDG.rhel9.9.aarch64.rpm pgdg 1.0.6 394.6KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-aarch64/pljs_19-1.0.6-1PGDG.rhel9.9.aarch64.rpm
+@ el10.x86_64 19 pljs_19 pljs_19-1.0.6-1PGSTY.el10.x86_64.rpm pigsty 1.0.6 552.3KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pljs_19-1.0.6-1PGSTY.el10.x86_64.rpm
+@ el10.x86_64 19 pljs_19 pljs_19-1.0.6-1PGDG.rhel10.3.x86_64.rpm pgdg 1.0.6 438.7KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/pljs_19-1.0.6-1PGDG.rhel10.3.x86_64.rpm
+@ el10.aarch64 19 pljs_19 pljs_19-1.0.6-1PGSTY.el10.aarch64.rpm pigsty 1.0.6 521.5KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pljs_19-1.0.6-1PGSTY.el10.aarch64.rpm
+@ el10.aarch64 19 pljs_19 pljs_19-1.0.6-1PGDG.rhel10.3.aarch64.rpm pgdg 1.0.6 408.1KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/pljs_19-1.0.6-1PGDG.rhel10.3.aarch64.rpm
+@ d12.x86_64 19 postgresql-19-pljs postgresql-19-pljs_1.0.6-1PGSTY~bookworm_amd64.deb pigsty 1.0.6 494.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pljs/postgresql-19-pljs_1.0.6-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 19 postgresql-19-pljs postgresql-19-pljs_1.0.6-1PGSTY~bookworm_arm64.deb pigsty 1.0.6 456.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pljs/postgresql-19-pljs_1.0.6-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 19 postgresql-19-pljs postgresql-19-pljs_1.0.6-1PGSTY~trixie_amd64.deb pigsty 1.0.6 514.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pljs/postgresql-19-pljs_1.0.6-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 19 postgresql-19-pljs postgresql-19-pljs_1.0.6-1PGSTY~trixie_arm64.deb pigsty 1.0.6 461.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pljs/postgresql-19-pljs_1.0.6-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 19 postgresql-19-pljs postgresql-19-pljs_1.0.6-1PGSTY~jammy_amd64.deb pigsty 1.0.6 509.6KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pljs/postgresql-19-pljs_1.0.6-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 19 postgresql-19-pljs postgresql-19-pljs_1.0.6-1PGSTY~jammy_arm64.deb pigsty 1.0.6 496.6KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pljs/postgresql-19-pljs_1.0.6-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 19 postgresql-19-pljs postgresql-19-pljs_1.0.6-1PGSTY~noble_amd64.deb pigsty 1.0.6 506.1KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pljs/postgresql-19-pljs_1.0.6-1PGSTY~noble_amd64.deb
+@ u24.aarch64 19 postgresql-19-pljs postgresql-19-pljs_1.0.6-1PGSTY~noble_arm64.deb pigsty 1.0.6 495.4KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pljs/postgresql-19-pljs_1.0.6-1PGSTY~noble_arm64.deb
+@ u26.x86_64 19 postgresql-19-pljs postgresql-19-pljs_1.0.6-1PGSTY~resolute_amd64.deb pigsty 1.0.6 527.6KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pljs/postgresql-19-pljs_1.0.6-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 19 postgresql-19-pljs postgresql-19-pljs_1.0.6-1PGSTY~resolute_arm64.deb pigsty 1.0.6 499.6KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pljs/postgresql-19-pljs_1.0.6-1PGSTY~resolute_arm64.deb
+@ el8.x86_64 18 pljs_18 pljs_18-1.0.6-1PGSTY.el8.x86_64.rpm pigsty 1.0.6 525.2KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pljs_18-1.0.6-1PGSTY.el8.x86_64.rpm
+@ el8.x86_64 18 pljs_18 pljs_18-1.0.6-1PGDG.rhel8.10.x86_64.rpm pgdg 1.0.6 413.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/pljs_18-1.0.6-1PGDG.rhel8.10.x86_64.rpm
+@ el8.aarch64 18 pljs_18 pljs_18-1.0.6-1PGSTY.el8.aarch64.rpm pigsty 1.0.6 489.6KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pljs_18-1.0.6-1PGSTY.el8.aarch64.rpm
+@ el8.aarch64 18 pljs_18 pljs_18-1.0.6-1PGDG.rhel8.10.aarch64.rpm pgdg 1.0.6 379.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/pljs_18-1.0.6-1PGDG.rhel8.10.aarch64.rpm
+@ el9.x86_64 18 pljs_18 pljs_18-1.0.6-1PGSTY.el9.x86_64.rpm pigsty 1.0.6 520.6KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pljs_18-1.0.6-1PGSTY.el9.x86_64.rpm
+@ el9.x86_64 18 pljs_18 pljs_18-1.0.6-1PGDG.rhel9.9.x86_64.rpm pgdg 1.0.6 407.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pljs_18-1.0.6-1PGDG.rhel9.9.x86_64.rpm
+@ el9.aarch64 18 pljs_18 pljs_18-1.0.6-1PGSTY.el9.aarch64.rpm pigsty 1.0.6 506.5KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pljs_18-1.0.6-1PGSTY.el9.aarch64.rpm
+@ el9.aarch64 18 pljs_18 pljs_18-1.0.6-1PGDG.rhel9.9.aarch64.rpm pgdg 1.0.6 394.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pljs_18-1.0.6-1PGDG.rhel9.9.aarch64.rpm
+@ el10.x86_64 18 pljs_18 pljs_18-1.0.6-1PGSTY.el10.x86_64.rpm pigsty 1.0.6 552.5KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pljs_18-1.0.6-1PGSTY.el10.x86_64.rpm
+@ el10.x86_64 18 pljs_18 pljs_18-1.0.6-1PGDG.rhel10.3.x86_64.rpm pgdg 1.0.6 438.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pljs_18-1.0.6-1PGDG.rhel10.3.x86_64.rpm
+@ el10.aarch64 18 pljs_18 pljs_18-1.0.6-1PGSTY.el10.aarch64.rpm pigsty 1.0.6 521.4KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pljs_18-1.0.6-1PGSTY.el10.aarch64.rpm
+@ el10.aarch64 18 pljs_18 pljs_18-1.0.6-1PGDG.rhel10.3.aarch64.rpm pgdg 1.0.6 408.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pljs_18-1.0.6-1PGDG.rhel10.3.aarch64.rpm
 @ d12.x86_64 18 postgresql-18-pljs postgresql-18-pljs_1.0.5-1.pgdg12+2_amd64.deb pgdg 1.0.5 410.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pljs/postgresql-18-pljs_1.0.5-1.pgdg12+2_amd64.deb
 @ d12.x86_64 18 postgresql-18-pljs postgresql-18-pljs_1.0.5-1.pgdg12+1_amd64.deb pgdg 1.0.5 410.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pljs/postgresql-18-pljs_1.0.5-1.pgdg12+1_amd64.deb
 @ d12.x86_64 18 postgresql-18-pljs postgresql-18-pljs_1.0.5-1PIGSTY~bookworm_amd64.deb pigsty 1.0.5 409.1KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pljs/postgresql-18-pljs_1.0.5-1PIGSTY~bookworm_amd64.deb
@@ -105,12 +126,18 @@ weight: 3011
 @ u26.aarch64 18 postgresql-18-pljs postgresql-18-pljs_1.0.5-1.pgdg26.04+2_arm64.deb pgdg 1.0.5 381.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pljs/postgresql-18-pljs_1.0.5-1.pgdg26.04+2_arm64.deb
 @ u26.aarch64 18 postgresql-18-pljs postgresql-18-pljs_1.0.5-1.pgdg26.04+1_arm64.deb pgdg 1.0.5 381.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pljs/postgresql-18-pljs_1.0.5-1.pgdg26.04+1_arm64.deb
 @ u26.aarch64 18 postgresql-18-pljs postgresql-18-pljs_1.0.5-1PIGSTY~resolute_arm64.deb pigsty 1.0.5 429.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pljs/postgresql-18-pljs_1.0.5-1PIGSTY~resolute_arm64.deb
-@ el8.x86_64 17 pljs_17 pljs_17-1.0.5-1PGSTY.el8.x86_64.rpm pigsty 1.0.5 435.9KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pljs_17-1.0.5-1PGSTY.el8.x86_64.rpm
-@ el8.aarch64 17 pljs_17 pljs_17-1.0.5-1PGSTY.el8.aarch64.rpm pigsty 1.0.5 403.0KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pljs_17-1.0.5-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 17 pljs_17 pljs_17-1.0.5-1PGSTY.el9.x86_64.rpm pigsty 1.0.5 443.8KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pljs_17-1.0.5-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 17 pljs_17 pljs_17-1.0.5-1PGSTY.el9.aarch64.rpm pigsty 1.0.5 426.1KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pljs_17-1.0.5-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 17 pljs_17 pljs_17-1.0.5-1PGSTY.el10.x86_64.rpm pigsty 1.0.5 470.0KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pljs_17-1.0.5-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 17 pljs_17 pljs_17-1.0.5-1PGSTY.el10.aarch64.rpm pigsty 1.0.5 436.0KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pljs_17-1.0.5-1PGSTY.el10.aarch64.rpm
+@ el8.x86_64 17 pljs_17 pljs_17-1.0.6-1PGSTY.el8.x86_64.rpm pigsty 1.0.6 524.6KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pljs_17-1.0.6-1PGSTY.el8.x86_64.rpm
+@ el8.x86_64 17 pljs_17 pljs_17-1.0.6-1PGDG.rhel8.10.x86_64.rpm pgdg 1.0.6 413.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-x86_64/pljs_17-1.0.6-1PGDG.rhel8.10.x86_64.rpm
+@ el8.aarch64 17 pljs_17 pljs_17-1.0.6-1PGSTY.el8.aarch64.rpm pigsty 1.0.6 489.4KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pljs_17-1.0.6-1PGSTY.el8.aarch64.rpm
+@ el8.aarch64 17 pljs_17 pljs_17-1.0.6-1PGDG.rhel8.10.aarch64.rpm pgdg 1.0.6 379.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/pljs_17-1.0.6-1PGDG.rhel8.10.aarch64.rpm
+@ el9.x86_64 17 pljs_17 pljs_17-1.0.6-1PGSTY.el9.x86_64.rpm pigsty 1.0.6 520.0KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pljs_17-1.0.6-1PGSTY.el9.x86_64.rpm
+@ el9.x86_64 17 pljs_17 pljs_17-1.0.6-1PGDG.rhel9.9.x86_64.rpm pgdg 1.0.6 407.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pljs_17-1.0.6-1PGDG.rhel9.9.x86_64.rpm
+@ el9.aarch64 17 pljs_17 pljs_17-1.0.6-1PGSTY.el9.aarch64.rpm pigsty 1.0.6 506.4KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pljs_17-1.0.6-1PGSTY.el9.aarch64.rpm
+@ el9.aarch64 17 pljs_17 pljs_17-1.0.6-1PGDG.rhel9.9.aarch64.rpm pgdg 1.0.6 394.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pljs_17-1.0.6-1PGDG.rhel9.9.aarch64.rpm
+@ el10.x86_64 17 pljs_17 pljs_17-1.0.6-1PGSTY.el10.x86_64.rpm pigsty 1.0.6 552.2KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pljs_17-1.0.6-1PGSTY.el10.x86_64.rpm
+@ el10.x86_64 17 pljs_17 pljs_17-1.0.6-1PGDG.rhel10.3.x86_64.rpm pgdg 1.0.6 438.7KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pljs_17-1.0.6-1PGDG.rhel10.3.x86_64.rpm
+@ el10.aarch64 17 pljs_17 pljs_17-1.0.6-1PGSTY.el10.aarch64.rpm pigsty 1.0.6 521.1KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pljs_17-1.0.6-1PGSTY.el10.aarch64.rpm
+@ el10.aarch64 17 pljs_17 pljs_17-1.0.6-1PGDG.rhel10.3.aarch64.rpm pgdg 1.0.6 408.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pljs_17-1.0.6-1PGDG.rhel10.3.aarch64.rpm
 @ d12.x86_64 17 postgresql-17-pljs postgresql-17-pljs_1.0.5-1.pgdg12+2_amd64.deb pgdg 1.0.5 410.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pljs/postgresql-17-pljs_1.0.5-1.pgdg12+2_amd64.deb
 @ d12.x86_64 17 postgresql-17-pljs postgresql-17-pljs_1.0.5-1.pgdg12+1_amd64.deb pgdg 1.0.5 410.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pljs/postgresql-17-pljs_1.0.5-1.pgdg12+1_amd64.deb
 @ d12.x86_64 17 postgresql-17-pljs postgresql-17-pljs_1.0.5-1PIGSTY~bookworm_amd64.deb pigsty 1.0.5 408.8KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pljs/postgresql-17-pljs_1.0.5-1PIGSTY~bookworm_amd64.deb
@@ -141,12 +168,18 @@ weight: 3011
 @ u26.aarch64 17 postgresql-17-pljs postgresql-17-pljs_1.0.5-1.pgdg26.04+2_arm64.deb pgdg 1.0.5 381.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pljs/postgresql-17-pljs_1.0.5-1.pgdg26.04+2_arm64.deb
 @ u26.aarch64 17 postgresql-17-pljs postgresql-17-pljs_1.0.5-1.pgdg26.04+1_arm64.deb pgdg 1.0.5 382.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pljs/postgresql-17-pljs_1.0.5-1.pgdg26.04+1_arm64.deb
 @ u26.aarch64 17 postgresql-17-pljs postgresql-17-pljs_1.0.5-1PIGSTY~resolute_arm64.deb pigsty 1.0.5 429.4KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pljs/postgresql-17-pljs_1.0.5-1PIGSTY~resolute_arm64.deb
-@ el8.x86_64 16 pljs_16 pljs_16-1.0.5-1PGSTY.el8.x86_64.rpm pigsty 1.0.5 436.0KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pljs_16-1.0.5-1PGSTY.el8.x86_64.rpm
-@ el8.aarch64 16 pljs_16 pljs_16-1.0.5-1PGSTY.el8.aarch64.rpm pigsty 1.0.5 403.3KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pljs_16-1.0.5-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 16 pljs_16 pljs_16-1.0.5-1PGSTY.el9.x86_64.rpm pigsty 1.0.5 443.9KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pljs_16-1.0.5-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 16 pljs_16 pljs_16-1.0.5-1PGSTY.el9.aarch64.rpm pigsty 1.0.5 426.4KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pljs_16-1.0.5-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 16 pljs_16 pljs_16-1.0.5-1PGSTY.el10.x86_64.rpm pigsty 1.0.5 470.1KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pljs_16-1.0.5-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 16 pljs_16 pljs_16-1.0.5-1PGSTY.el10.aarch64.rpm pigsty 1.0.5 436.0KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pljs_16-1.0.5-1PGSTY.el10.aarch64.rpm
+@ el8.x86_64 16 pljs_16 pljs_16-1.0.6-1PGSTY.el8.x86_64.rpm pigsty 1.0.6 524.7KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pljs_16-1.0.6-1PGSTY.el8.x86_64.rpm
+@ el8.x86_64 16 pljs_16 pljs_16-1.0.6-1PGDG.rhel8.10.x86_64.rpm pgdg 1.0.6 413.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/pljs_16-1.0.6-1PGDG.rhel8.10.x86_64.rpm
+@ el8.aarch64 16 pljs_16 pljs_16-1.0.6-1PGSTY.el8.aarch64.rpm pigsty 1.0.6 489.5KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pljs_16-1.0.6-1PGSTY.el8.aarch64.rpm
+@ el8.aarch64 16 pljs_16 pljs_16-1.0.6-1PGDG.rhel8.10.aarch64.rpm pgdg 1.0.6 379.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/pljs_16-1.0.6-1PGDG.rhel8.10.aarch64.rpm
+@ el9.x86_64 16 pljs_16 pljs_16-1.0.6-1PGSTY.el9.x86_64.rpm pigsty 1.0.6 519.9KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pljs_16-1.0.6-1PGSTY.el9.x86_64.rpm
+@ el9.x86_64 16 pljs_16 pljs_16-1.0.6-1PGDG.rhel9.9.x86_64.rpm pgdg 1.0.6 407.5KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pljs_16-1.0.6-1PGDG.rhel9.9.x86_64.rpm
+@ el9.aarch64 16 pljs_16 pljs_16-1.0.6-1PGSTY.el9.aarch64.rpm pigsty 1.0.6 506.1KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pljs_16-1.0.6-1PGSTY.el9.aarch64.rpm
+@ el9.aarch64 16 pljs_16 pljs_16-1.0.6-1PGDG.rhel9.9.aarch64.rpm pgdg 1.0.6 394.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pljs_16-1.0.6-1PGDG.rhel9.9.aarch64.rpm
+@ el10.x86_64 16 pljs_16 pljs_16-1.0.6-1PGSTY.el10.x86_64.rpm pigsty 1.0.6 551.8KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pljs_16-1.0.6-1PGSTY.el10.x86_64.rpm
+@ el10.x86_64 16 pljs_16 pljs_16-1.0.6-1PGDG.rhel10.3.x86_64.rpm pgdg 1.0.6 438.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pljs_16-1.0.6-1PGDG.rhel10.3.x86_64.rpm
+@ el10.aarch64 16 pljs_16 pljs_16-1.0.6-1PGSTY.el10.aarch64.rpm pigsty 1.0.6 520.9KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pljs_16-1.0.6-1PGSTY.el10.aarch64.rpm
+@ el10.aarch64 16 pljs_16 pljs_16-1.0.6-1PGDG.rhel10.3.aarch64.rpm pgdg 1.0.6 407.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pljs_16-1.0.6-1PGDG.rhel10.3.aarch64.rpm
 @ d12.x86_64 16 postgresql-16-pljs postgresql-16-pljs_1.0.5-1.pgdg12+2_amd64.deb pgdg 1.0.5 410.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pljs/postgresql-16-pljs_1.0.5-1.pgdg12+2_amd64.deb
 @ d12.x86_64 16 postgresql-16-pljs postgresql-16-pljs_1.0.5-1.pgdg12+1_amd64.deb pgdg 1.0.5 410.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pljs/postgresql-16-pljs_1.0.5-1.pgdg12+1_amd64.deb
 @ d12.x86_64 16 postgresql-16-pljs postgresql-16-pljs_1.0.5-1PIGSTY~bookworm_amd64.deb pigsty 1.0.5 408.8KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pljs/postgresql-16-pljs_1.0.5-1PIGSTY~bookworm_amd64.deb
@@ -177,12 +210,18 @@ weight: 3011
 @ u26.aarch64 16 postgresql-16-pljs postgresql-16-pljs_1.0.5-1.pgdg26.04+2_arm64.deb pgdg 1.0.5 381.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pljs/postgresql-16-pljs_1.0.5-1.pgdg26.04+2_arm64.deb
 @ u26.aarch64 16 postgresql-16-pljs postgresql-16-pljs_1.0.5-1.pgdg26.04+1_arm64.deb pgdg 1.0.5 381.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pljs/postgresql-16-pljs_1.0.5-1.pgdg26.04+1_arm64.deb
 @ u26.aarch64 16 postgresql-16-pljs postgresql-16-pljs_1.0.5-1PIGSTY~resolute_arm64.deb pigsty 1.0.5 429.4KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pljs/postgresql-16-pljs_1.0.5-1PIGSTY~resolute_arm64.deb
-@ el8.x86_64 15 pljs_15 pljs_15-1.0.5-1PGSTY.el8.x86_64.rpm pigsty 1.0.5 435.9KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pljs_15-1.0.5-1PGSTY.el8.x86_64.rpm
-@ el8.aarch64 15 pljs_15 pljs_15-1.0.5-1PGSTY.el8.aarch64.rpm pigsty 1.0.5 403.0KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pljs_15-1.0.5-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 15 pljs_15 pljs_15-1.0.5-1PGSTY.el9.x86_64.rpm pigsty 1.0.5 444.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pljs_15-1.0.5-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 15 pljs_15 pljs_15-1.0.5-1PGSTY.el9.aarch64.rpm pigsty 1.0.5 426.8KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pljs_15-1.0.5-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 15 pljs_15 pljs_15-1.0.5-1PGSTY.el10.x86_64.rpm pigsty 1.0.5 470.1KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pljs_15-1.0.5-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 15 pljs_15 pljs_15-1.0.5-1PGSTY.el10.aarch64.rpm pigsty 1.0.5 436.1KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pljs_15-1.0.5-1PGSTY.el10.aarch64.rpm
+@ el8.x86_64 15 pljs_15 pljs_15-1.0.6-1PGSTY.el8.x86_64.rpm pigsty 1.0.6 525.3KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pljs_15-1.0.6-1PGSTY.el8.x86_64.rpm
+@ el8.x86_64 15 pljs_15 pljs_15-1.0.6-1PGDG.rhel8.10.x86_64.rpm pgdg 1.0.6 414.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/pljs_15-1.0.6-1PGDG.rhel8.10.x86_64.rpm
+@ el8.aarch64 15 pljs_15 pljs_15-1.0.6-1PGSTY.el8.aarch64.rpm pigsty 1.0.6 489.9KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pljs_15-1.0.6-1PGSTY.el8.aarch64.rpm
+@ el8.aarch64 15 pljs_15 pljs_15-1.0.6-1PGDG.rhel8.10.aarch64.rpm pgdg 1.0.6 380.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/pljs_15-1.0.6-1PGDG.rhel8.10.aarch64.rpm
+@ el9.x86_64 15 pljs_15 pljs_15-1.0.6-1PGSTY.el9.x86_64.rpm pigsty 1.0.6 521.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pljs_15-1.0.6-1PGSTY.el9.x86_64.rpm
+@ el9.x86_64 15 pljs_15 pljs_15-1.0.6-1PGDG.rhel9.9.x86_64.rpm pgdg 1.0.6 409.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pljs_15-1.0.6-1PGDG.rhel9.9.x86_64.rpm
+@ el9.aarch64 15 pljs_15 pljs_15-1.0.6-1PGSTY.el9.aarch64.rpm pigsty 1.0.6 507.8KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pljs_15-1.0.6-1PGSTY.el9.aarch64.rpm
+@ el9.aarch64 15 pljs_15 pljs_15-1.0.6-1PGDG.rhel9.9.aarch64.rpm pgdg 1.0.6 396.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pljs_15-1.0.6-1PGDG.rhel9.9.aarch64.rpm
+@ el10.x86_64 15 pljs_15 pljs_15-1.0.6-1PGSTY.el10.x86_64.rpm pigsty 1.0.6 553.0KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pljs_15-1.0.6-1PGSTY.el10.x86_64.rpm
+@ el10.x86_64 15 pljs_15 pljs_15-1.0.6-1PGDG.rhel10.3.x86_64.rpm pgdg 1.0.6 440.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pljs_15-1.0.6-1PGDG.rhel10.3.x86_64.rpm
+@ el10.aarch64 15 pljs_15 pljs_15-1.0.6-1PGSTY.el10.aarch64.rpm pigsty 1.0.6 521.9KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pljs_15-1.0.6-1PGSTY.el10.aarch64.rpm
+@ el10.aarch64 15 pljs_15 pljs_15-1.0.6-1PGDG.rhel10.3.aarch64.rpm pgdg 1.0.6 409.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pljs_15-1.0.6-1PGDG.rhel10.3.aarch64.rpm
 @ d12.x86_64 15 postgresql-15-pljs postgresql-15-pljs_1.0.5-1.pgdg12+2_amd64.deb pgdg 1.0.5 410.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pljs/postgresql-15-pljs_1.0.5-1.pgdg12+2_amd64.deb
 @ d12.x86_64 15 postgresql-15-pljs postgresql-15-pljs_1.0.5-1.pgdg12+1_amd64.deb pgdg 1.0.5 409.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pljs/postgresql-15-pljs_1.0.5-1.pgdg12+1_amd64.deb
 @ d12.x86_64 15 postgresql-15-pljs postgresql-15-pljs_1.0.5-1PIGSTY~bookworm_amd64.deb pigsty 1.0.5 408.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pljs/postgresql-15-pljs_1.0.5-1PIGSTY~bookworm_amd64.deb
@@ -239,6 +278,7 @@ pig install pljs
 ```
 
 ```bash {tab="pig" value="pig"}
+pig ext install -y pljs -v 19  # PG 19
 pig ext install -y pljs -v 18  # PG 18
 pig ext install -y pljs -v 17  # PG 17
 pig ext install -y pljs -v 16  # PG 16
@@ -246,6 +286,7 @@ pig ext install -y pljs -v 15  # PG 15
 ```
 
 ```bash {tab="dnf" value="dnf"}
+dnf install -y pljs_19       # PG 19
 dnf install -y pljs_18       # PG 18
 dnf install -y pljs_17       # PG 17
 dnf install -y pljs_16       # PG 16
@@ -253,6 +294,7 @@ dnf install -y pljs_15       # PG 15
 ```
 
 ```bash {tab="apt" value="apt"}
+apt install -y postgresql-19-pljs   # PG 19
 apt install -y postgresql-18-pljs   # PG 18
 apt install -y postgresql-17-pljs   # PG 17
 apt install -y postgresql-16-pljs   # PG 16
@@ -263,120 +305,75 @@ apt install -y postgresql-15-pljs   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pljs;
+CREATE EXTENSION "pljs";
 ```
-
-
-
 
 ## Usage
 
-> [pljs: PL/JavaScript trusted procedural language](https://github.com/plv8/pljs)
+Sources:
 
-`pljs` enables writing PostgreSQL functions in JavaScript using the QuickJS engine.
+- [README.md](https://github.com/plv8/pljs/blob/v1.0.6/README.md)
+- [pljs.control](https://github.com/plv8/pljs/blob/v1.0.6/pljs.control)
+- [pljs.sql](https://github.com/plv8/pljs/blob/v1.0.6/pljs.sql)
+- [docs/FUNCTIONS.md](https://github.com/plv8/pljs/blob/v1.0.6/docs/FUNCTIONS.md)
+- [docs/TYPES.md](https://github.com/plv8/pljs/blob/v1.0.6/docs/TYPES.md)
+- [docs/CHANGELOG.md](https://github.com/plv8/pljs/blob/v1.0.6/docs/CHANGELOG.md)
+- [src/pljs.c](https://github.com/plv8/pljs/blob/v1.0.6/src/pljs.c)
+- [.github/workflows/build_and_test.yml](https://github.com/plv8/pljs/blob/v1.0.6/.github/workflows/build_and_test.yml)
 
-```sql
-CREATE EXTENSION pljs;
-DO $$ pljs.elog(NOTICE, "Hello, World!") $$ LANGUAGE pljs;
-```
+`pljs` 1.0.6 runs PostgreSQL functions in the QuickJS JavaScript engine. The upstream README describes PostgreSQL 14 and later; this release explicitly adds PostgreSQL 19 and its CI matrix covers 16–19. Review the conversion changes below before upgrading existing functions.
 
 ### Create Functions
 
-```sql
-CREATE FUNCTION pljs_add(a int, b int) RETURNS int AS $$
-  return a + b;
-$$ LANGUAGE pljs;
-
-SELECT pljs_add(1, 2);  -- 3
-```
-
-### Database Access
+A superuser installs the extension into `pg_catalog`. It creates a trusted procedural language; the extension itself still requires superuser installation and is not relocatable. No shared preload is required.
 
 ```sql
-CREATE FUNCTION get_users() RETURNS SETOF json AS $$
-  var rows = pljs.execute('SELECT * FROM users');
-  for (var i = 0; i < rows.length; i++) {
-    pljs.return_next(JSON.stringify(rows[i]));
-  }
-$$ LANGUAGE pljs;
+CREATE EXTENSION pljs;
+CREATE FUNCTION js_add(a integer, b integer) RETURNS integer
+LANGUAGE pljs AS $$ return a + b; $$;
+SELECT js_add(1, 2);
+DO $$ pljs.elog(NOTICE, "Hello, World!"); $$ LANGUAGE pljs;
+SELECT pljs_version();
 ```
 
-Execute with arguments:
+Functions use ordinary PostgreSQL privileges. `pljs_info()` returns runtime memory information, but the installation SQL revokes its PUBLIC permission; grant it only where appropriate.
 
-```js
-var rows = pljs.execute('SELECT * FROM tbl WHERE id = $1', [42]);
-var affected = pljs.execute('DELETE FROM tbl WHERE price > $1', [1000]);
-```
+### SQL Access and Resources
 
-### Prepared Statements
-
-```js
-var plan = pljs.prepare('SELECT * FROM tbl WHERE col = $1', ['int']);
-var rows = plan.execute([1]);
-plan.free();
-```
-
-### Cursors
-
-```js
-var plan = pljs.prepare('SELECT * FROM tbl WHERE col = $1', ['int']);
-var cursor = plan.cursor([1]);
-var row;
-while (row = cursor.fetch()) {
-    // process row
-}
-cursor.close();
-plan.free();
-```
-
-### Subtransactions
-
-```js
-try {
-  pljs.subtransaction(function() {
-    pljs.execute("INSERT INTO tbl VALUES(1)");
-    pljs.execute("INSERT INTO tbl VALUES(1/0)"); // error - rolls back
-  });
-} catch(e) {
-  // handle error
-}
-```
-
-### Logging
-
-```js
-pljs.elog(DEBUG1, 'debug message');
-pljs.elog(NOTICE, 'notice message');
-pljs.elog(WARNING, 'warning message');
-pljs.elog(ERROR, 'error message');
-```
-
-### Find Other PLJS Functions
+`pljs.execute(sql, args)` executes SQL with positional parameters and returns result rows or the affected-row count. `pljs.prepare(sql, types)` creates a reusable plan; call `plan.free()` when finished. A plan also supports `plan.cursor(args)`, with `fetch()`, `move()` and `close()` on the cursor.
 
 ```sql
-CREATE FUNCTION callee(a int) RETURNS int AS $$ return a * a $$ LANGUAGE pljs;
-CREATE FUNCTION caller(a int, t int) RETURNS int AS $$
-  var func = pljs.find_function("callee");
-  return func(a);
-$$ LANGUAGE pljs;
+CREATE FUNCTION js_lookup(value integer) RETURNS integer
+LANGUAGE pljs AS $$
+    var plan = pljs.prepare('SELECT $1::integer + 1 AS result', ['integer']);
+    try {
+        return plan.execute([value])[0].result;
+    } finally {
+        plan.free();
+    }
+$$;
+SELECT js_lookup(41);
 ```
 
-### Window Functions
+`pljs.subtransaction(callback)` runs a callback in a subtransaction, allowing JavaScript to catch its PostgreSQL errors. In 1.0.6 caught PostgreSQL errors expose `e.sqlstate`; rethrowing the caught object preserves that SQLSTATE. Cursor errors and errors from `pljs.return_next()` can be caught without silently tearing down the outer SPI connection.
 
-```sql
-CREATE FUNCTION my_window_func(val int) RETURNS int AS $$
-  var winobj = pljs.get_window_object();
-  var pos = winobj.get_current_position();
-  var total = winobj.get_partition_row_count();
-  return winobj.get_func_arg_in_current(0);
-$$ LANGUAGE pljs WINDOW;
-```
+### Additional Interfaces
 
-Window object methods: `get_current_position()`, `get_partition_row_count()`, `set_mark_position(pos)`, `rows_are_peers(pos1, pos2)`, `get_func_arg_in_partition(argno, relpos, seektype, mark_pos)`, `get_func_arg_in_frame(argno, relpos, seektype, mark_pos)`, `get_func_arg_in_current(argno)`, `get_partition_local()`, `set_partition_local(obj)`.
+`pljs.return_next(row)` emits rows from a set-returning function. Return objects must match the declared result columns. `pljs.find_function(name)` resolves another PLJS function subject to execution permission. `pljs.elog(level, message)` emits PostgreSQL messages. Trigger functions receive the trigger context and can execute SQL in 1.0.6. Window functions use `pljs.get_window_object()` for partition positions, row counts, peer comparisons, argument access and partition-local state.
 
-### Utility Functions
+### Configuration
 
-```sql
-SELECT pljs_info();     -- memory and stack usage as JSON
-SELECT pljs_version();  -- extension version
-```
+The versioned implementation defines `pljs.execution_timeout` in seconds: default 300, range 1–65536, user-settable. `pljs.memory_limit` is a superuser setting in MB: default 512, range 64–3096; changing it updates an initialized runtime. `pljs.start_proc` names a function invoked when the user's JavaScript context is initialized, subject to execution permission. These are session/server settings; memory limits should be considered per backend, not as a cluster-wide budget.
+
+### 1.0.6 Upgrade Boundaries
+
+The release fixes cursor and memory safety failures, Linux crashes in `localeCompare()` and `normalize()`, composite set-returning results, trigger SQL access and variadic argument forwarding. Replace sessions still using the old library after installing the release. Verify the loaded version with `pljs_version()`; the source Makefile generates a fresh installation SQL script, so do not assume it provides an arbitrary SQL upgrade path.
+
+Review existing JavaScript for these behavior changes:
+
+- `bytea` arrives as `Uint8Array`, preserving arbitrary bytes. Code that treated it as UTF-8 text must convert deliberately.
+- `int8` arrives as `BigInt`. Convert it explicitly before returning JSON, since ordinary JSON serialization rejects `BigInt`.
+- Types without dedicated converters use their own text I/O. Enums, `money` and OID aliases can now arrive as strings; cast an OID alias to `oid` in SQL when a numeric OID is required.
+- Domains follow their base conversions and enforce constraints. A domain over JSON now supplies a parsed value, and a domain over boolean supplies a boolean. Type modifiers are checked on returned composite/trigger columns.
+
+Test affected functions and stored data conversions before replacing an older installation; fixing a converter does not repair data previously altered by it.

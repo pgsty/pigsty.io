@@ -200,7 +200,7 @@ apt install -y postgresql-15-pg-json-diff   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_json_diff;
+CREATE EXTENSION "pg_json_diff";
 ```
 
 ## Usage

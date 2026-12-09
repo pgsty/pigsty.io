@@ -47,7 +47,7 @@ weight: 8980
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION file_fdw;
+CREATE EXTENSION "file_fdw";
 ```
 
 

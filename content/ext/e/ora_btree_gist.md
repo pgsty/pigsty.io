@@ -6,15 +6,15 @@ weight: 9160
 ---
 
 <div class="ext-cards">
-  <a class="ext-card ext-card--repo" href="https://github.com/IvorySQL/IvorySQL/tree/master/contrib/ora_btree_gist">
+  <a class="ext-card ext-card--repo" href="https://github.com/IvorySQL/IvorySQL/tree/2269591ea327cbf99e7db6f518ec6ecf67cdadee/contrib/ora_btree_gist">
     <div class="ext-card__kicker">Repository</div>
     <div class="ext-card__title">contrib/ora_btree_gist</div>
-    <div class="ext-card__desc">https://github.com/IvorySQL/IvorySQL/tree/master/contrib/ora_btree_gist</div>
+    <div class="ext-card__desc">https://github.com/IvorySQL/IvorySQL/tree/2269591ea327cbf99e7db6f518ec6ecf67cdadee/contrib/ora_btree_gist</div>
   </a>
-  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/ivorysql-5.6.tar.gz">
+  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/ivorysql-6.0.tar.gz ivorysql-5.6.tar.gz ivorysql-4.6.tar.gz ivorysql-3.4.tar.gz">
     <div class="ext-card__kicker">Source</div>
-    <div class="ext-card__title">ivorysql-5.6.tar.gz</div>
-    <div class="ext-card__desc">ivorysql-5.6.tar.gz</div>
+    <div class="ext-card__title">ivorysql-6.0.tar.gz ivorysql-5.6.tar.gz ivorysql-4.6.tar.gz ivorysql-3.4.tar.gz</div>
+    <div class="ext-card__desc">ivorysql-6.0.tar.gz ivorysql-5.6.tar.gz ivorysql-4.6.tar.gz ivorysql-3.4.tar.gz</div>
   </a>
 </div>
 
@@ -43,37 +43,94 @@ weight: 9160
 {.ext-table .ext-table--rel}
 
 
-> from contrib/ora_btree_gist/ora_btree_gist.control and package metadata
-
-
 ## Version
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#sim) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.0` | {{< pgvers "18" >}} | `ivorysql` | `ivorysql_ora` |
-| [**RPM**](/ext/rpm#sim) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `5.6` | {{< pgvers "18" >}} | `ivorysql-$v` | - |
-| [**DEB**](/ext/deb#sim) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `5.6` | {{< pgvers "18" >}} | `ivorysql-$v` | - |
+| [**EXT**](/ext/list#sim) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.0` | {{< pgvers "19,18,17,16" >}} | `ivorysql` | `ivorysql_ora` |
+| [**RPM**](/ext/rpm#sim) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `6.0` | {{< pgvers "19,18,17,16" >}} | `ivorysql-$v` | - |
+| [**DEB**](/ext/deb#sim) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `6.0` | {{< pgvers "19,18,17,16" >}} | `ivorysql-$v` | - |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
 | **OS / PG** | **PG19** | **PG18** | **PG17** | **PG16** | **PG15** |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 5.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 5.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el9.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 5.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el9.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 5.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el10.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 5.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el10.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 5.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d12.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 5.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d12.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 5.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d13.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 5.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d13.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 5.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u22.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 5.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u22.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 5.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u24.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 5.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u24.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 5.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u26.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 5.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u26.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 5.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| el8.x86_64 | AVAIL PIGSTY 6.0 1 | AVAIL PIGSTY 5.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| el8.aarch64 | AVAIL PIGSTY 6.0 1 | AVAIL PIGSTY 5.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| el9.x86_64 | AVAIL PIGSTY 6.0 1 | AVAIL PIGSTY 5.6 1 | AVAIL PIGSTY 4.6 1 | AVAIL PIGSTY 3.4 1 | N/A PIGSTY - 0 |
+| el9.aarch64 | AVAIL PIGSTY 6.0 1 | AVAIL PIGSTY 5.6 1 | AVAIL PIGSTY 4.6 1 | AVAIL PIGSTY 3.4 1 | N/A PIGSTY - 0 |
+| el10.x86_64 | AVAIL PIGSTY 6.0 1 | AVAIL PIGSTY 5.6 1 | AVAIL PIGSTY 4.6 1 | AVAIL PIGSTY 3.4 1 | N/A PIGSTY - 0 |
+| el10.aarch64 | AVAIL PIGSTY 6.0 1 | AVAIL PIGSTY 5.6 1 | AVAIL PIGSTY 4.6 1 | AVAIL PIGSTY 3.4 1 | N/A PIGSTY - 0 |
+| d12.x86_64 | AVAIL PIGSTY 6.0 1 | AVAIL PIGSTY 5.6 1 | AVAIL PIGSTY 4.6 1 | AVAIL PIGSTY 3.4 1 | N/A PIGSTY - 0 |
+| d12.aarch64 | AVAIL PIGSTY 6.0 1 | AVAIL PIGSTY 5.6 1 | AVAIL PIGSTY 4.6 1 | AVAIL PIGSTY 3.4 1 | N/A PIGSTY - 0 |
+| d13.x86_64 | AVAIL PIGSTY 6.0 1 | AVAIL PIGSTY 5.6 1 | AVAIL PIGSTY 4.6 1 | AVAIL PIGSTY 3.4 1 | N/A PIGSTY - 0 |
+| d13.aarch64 | AVAIL PIGSTY 6.0 1 | AVAIL PIGSTY 5.6 1 | AVAIL PIGSTY 4.6 1 | AVAIL PIGSTY 3.4 1 | N/A PIGSTY - 0 |
+| u22.x86_64 | AVAIL PIGSTY 6.0 1 | AVAIL PIGSTY 5.6 1 | AVAIL PIGSTY 4.6 1 | AVAIL PIGSTY 3.4 1 | N/A PIGSTY - 0 |
+| u22.aarch64 | AVAIL PIGSTY 6.0 1 | AVAIL PIGSTY 5.6 1 | AVAIL PIGSTY 4.6 1 | AVAIL PIGSTY 3.4 1 | N/A PIGSTY - 0 |
+| u24.x86_64 | AVAIL PIGSTY 6.0 1 | AVAIL PIGSTY 5.6 1 | AVAIL PIGSTY 4.6 1 | AVAIL PIGSTY 3.4 1 | N/A PIGSTY - 0 |
+| u24.aarch64 | AVAIL PIGSTY 6.0 1 | AVAIL PIGSTY 5.6 1 | AVAIL PIGSTY 4.6 1 | AVAIL PIGSTY 3.4 1 | N/A PIGSTY - 0 |
+| u26.x86_64 | AVAIL PIGSTY 6.0 1 | AVAIL PIGSTY 5.6 1 | AVAIL PIGSTY 4.6 1 | AVAIL PIGSTY 3.4 1 | N/A PIGSTY - 0 |
+| u26.aarch64 | AVAIL PIGSTY 6.0 1 | AVAIL PIGSTY 5.6 1 | AVAIL PIGSTY 4.6 1 | AVAIL PIGSTY 3.4 1 | N/A PIGSTY - 0 |
+@ el8.x86_64 19 ivorysql-19 ivorysql-19-6.0-1PGSTY.el8.x86_64.rpm pigsty 6.0 25.6MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/ivorysql-19-6.0-1PGSTY.el8.x86_64.rpm
+@ el8.aarch64 19 ivorysql-19 ivorysql-19-6.0-1PGSTY.el8.aarch64.rpm pigsty 6.0 25.0MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/ivorysql-19-6.0-1PGSTY.el8.aarch64.rpm
+@ el9.x86_64 19 ivorysql-19 ivorysql-19-6.0-2PGSTY.el9.x86_64.rpm pigsty 6.0 24.4MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/ivorysql-19-6.0-2PGSTY.el9.x86_64.rpm
+@ el9.aarch64 19 ivorysql-19 ivorysql-19-6.0-2PGSTY.el9.aarch64.rpm pigsty 6.0 24.1MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/ivorysql-19-6.0-2PGSTY.el9.aarch64.rpm
+@ el10.x86_64 19 ivorysql-19 ivorysql-19-6.0-2PGSTY.el10.x86_64.rpm pigsty 6.0 24.5MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/ivorysql-19-6.0-2PGSTY.el10.x86_64.rpm
+@ el10.aarch64 19 ivorysql-19 ivorysql-19-6.0-2PGSTY.el10.aarch64.rpm pigsty 6.0 24.2MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/ivorysql-19-6.0-2PGSTY.el10.aarch64.rpm
+@ d12.x86_64 19 ivorysql-19 ivorysql-19_6.0-2PGSTY~bookworm_amd64.deb pigsty 6.0 24.1MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/i/ivorysql-19/ivorysql-19_6.0-2PGSTY~bookworm_amd64.deb
+@ d12.aarch64 19 ivorysql-19 ivorysql-19_6.0-2PGSTY~bookworm_arm64.deb pigsty 6.0 23.5MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/i/ivorysql-19/ivorysql-19_6.0-2PGSTY~bookworm_arm64.deb
+@ d13.x86_64 19 ivorysql-19 ivorysql-19_6.0-2PGSTY~trixie_amd64.deb pigsty 6.0 22.0MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/i/ivorysql-19/ivorysql-19_6.0-2PGSTY~trixie_amd64.deb
+@ d13.aarch64 19 ivorysql-19 ivorysql-19_6.0-2PGSTY~trixie_arm64.deb pigsty 6.0 21.4MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/i/ivorysql-19/ivorysql-19_6.0-2PGSTY~trixie_arm64.deb
+@ u22.x86_64 19 ivorysql-19 ivorysql-19_6.0-2PGSTY~jammy_amd64.deb pigsty 6.0 26.3MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/i/ivorysql-19/ivorysql-19_6.0-2PGSTY~jammy_amd64.deb
+@ u22.aarch64 19 ivorysql-19 ivorysql-19_6.0-2PGSTY~jammy_arm64.deb pigsty 6.0 26.0MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/i/ivorysql-19/ivorysql-19_6.0-2PGSTY~jammy_arm64.deb
+@ u24.x86_64 19 ivorysql-19 ivorysql-19_6.0-2PGSTY~noble_amd64.deb pigsty 6.0 24.4MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/i/ivorysql-19/ivorysql-19_6.0-2PGSTY~noble_amd64.deb
+@ u24.aarch64 19 ivorysql-19 ivorysql-19_6.0-2PGSTY~noble_arm64.deb pigsty 6.0 24.1MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/i/ivorysql-19/ivorysql-19_6.0-2PGSTY~noble_arm64.deb
+@ u26.x86_64 19 ivorysql-19 ivorysql-19_6.0-2PGSTY~resolute_amd64.deb pigsty 6.0 23.9MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/i/ivorysql-19/ivorysql-19_6.0-2PGSTY~resolute_amd64.deb
+@ u26.aarch64 19 ivorysql-19 ivorysql-19_6.0-2PGSTY~resolute_arm64.deb pigsty 6.0 23.6MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/i/ivorysql-19/ivorysql-19_6.0-2PGSTY~resolute_arm64.deb
+@ el8.x86_64 18 ivorysql-18 ivorysql-18-5.6-1PGSTY.el8.x86_64.rpm pigsty 5.6 24.1MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/ivorysql-18-5.6-1PGSTY.el8.x86_64.rpm
+@ el8.aarch64 18 ivorysql-18 ivorysql-18-5.6-1PGSTY.el8.aarch64.rpm pigsty 5.6 23.6MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/ivorysql-18-5.6-1PGSTY.el8.aarch64.rpm
+@ el9.x86_64 18 ivorysql-18 ivorysql-18-5.6-2PGSTY.el9.x86_64.rpm pigsty 5.6 23.0MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/ivorysql-18-5.6-2PGSTY.el9.x86_64.rpm
+@ el9.aarch64 18 ivorysql-18 ivorysql-18-5.6-2PGSTY.el9.aarch64.rpm pigsty 5.6 22.7MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/ivorysql-18-5.6-2PGSTY.el9.aarch64.rpm
+@ el10.x86_64 18 ivorysql-18 ivorysql-18-5.6-2PGSTY.el10.x86_64.rpm pigsty 5.6 23.1MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/ivorysql-18-5.6-2PGSTY.el10.x86_64.rpm
+@ el10.aarch64 18 ivorysql-18 ivorysql-18-5.6-2PGSTY.el10.aarch64.rpm pigsty 5.6 22.8MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/ivorysql-18-5.6-2PGSTY.el10.aarch64.rpm
+@ d12.x86_64 18 ivorysql-18 ivorysql-18_5.6-2PGSTY~bookworm_amd64.deb pigsty 5.6 22.7MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/i/ivorysql-18/ivorysql-18_5.6-2PGSTY~bookworm_amd64.deb
+@ d12.aarch64 18 ivorysql-18 ivorysql-18_5.6-2PGSTY~bookworm_arm64.deb pigsty 5.6 22.1MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/i/ivorysql-18/ivorysql-18_5.6-2PGSTY~bookworm_arm64.deb
+@ d13.x86_64 18 ivorysql-18 ivorysql-18_5.6-2PGSTY~trixie_amd64.deb pigsty 5.6 20.7MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/i/ivorysql-18/ivorysql-18_5.6-2PGSTY~trixie_amd64.deb
+@ d13.aarch64 18 ivorysql-18 ivorysql-18_5.6-2PGSTY~trixie_arm64.deb pigsty 5.6 20.1MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/i/ivorysql-18/ivorysql-18_5.6-2PGSTY~trixie_arm64.deb
+@ u22.x86_64 18 ivorysql-18 ivorysql-18_5.6-2PGSTY~jammy_amd64.deb pigsty 5.6 24.8MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/i/ivorysql-18/ivorysql-18_5.6-2PGSTY~jammy_amd64.deb
+@ u22.aarch64 18 ivorysql-18 ivorysql-18_5.6-2PGSTY~jammy_arm64.deb pigsty 5.6 24.5MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/i/ivorysql-18/ivorysql-18_5.6-2PGSTY~jammy_arm64.deb
+@ u24.x86_64 18 ivorysql-18 ivorysql-18_5.6-2PGSTY~noble_amd64.deb pigsty 5.6 22.9MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/i/ivorysql-18/ivorysql-18_5.6-2PGSTY~noble_amd64.deb
+@ u24.aarch64 18 ivorysql-18 ivorysql-18_5.6-2PGSTY~noble_arm64.deb pigsty 5.6 22.7MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/i/ivorysql-18/ivorysql-18_5.6-2PGSTY~noble_arm64.deb
+@ u26.x86_64 18 ivorysql-18 ivorysql-18_5.6-2PGSTY~resolute_amd64.deb pigsty 5.6 22.5MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/i/ivorysql-18/ivorysql-18_5.6-2PGSTY~resolute_amd64.deb
+@ u26.aarch64 18 ivorysql-18 ivorysql-18_5.6-2PGSTY~resolute_arm64.deb pigsty 5.6 22.2MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/i/ivorysql-18/ivorysql-18_5.6-2PGSTY~resolute_arm64.deb
+@ el9.x86_64 17 ivorysql-17 ivorysql-17-4.6-1PGSTY.el9.x86_64.rpm pigsty 4.6 21.7MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/ivorysql-17-4.6-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 17 ivorysql-17 ivorysql-17-4.6-1PGSTY.el9.aarch64.rpm pigsty 4.6 21.3MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/ivorysql-17-4.6-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 17 ivorysql-17 ivorysql-17-4.6-1PGSTY.el10.x86_64.rpm pigsty 4.6 21.7MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/ivorysql-17-4.6-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 17 ivorysql-17 ivorysql-17-4.6-1PGSTY.el10.aarch64.rpm pigsty 4.6 21.4MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/ivorysql-17-4.6-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 17 ivorysql-17 ivorysql-17_4.6-1PGSTY~bookworm_amd64.deb pigsty 4.6 21.5MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/i/ivorysql-17/ivorysql-17_4.6-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 17 ivorysql-17 ivorysql-17_4.6-1PGSTY~bookworm_arm64.deb pigsty 4.6 20.9MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/i/ivorysql-17/ivorysql-17_4.6-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 17 ivorysql-17 ivorysql-17_4.6-1PGSTY~trixie_amd64.deb pigsty 4.6 19.5MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/i/ivorysql-17/ivorysql-17_4.6-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 17 ivorysql-17 ivorysql-17_4.6-1PGSTY~trixie_arm64.deb pigsty 4.6 19.0MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/i/ivorysql-17/ivorysql-17_4.6-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 17 ivorysql-17 ivorysql-17_4.6-1PGSTY~jammy_amd64.deb pigsty 4.6 23.4MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/i/ivorysql-17/ivorysql-17_4.6-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 17 ivorysql-17 ivorysql-17_4.6-1PGSTY~jammy_arm64.deb pigsty 4.6 23.1MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/i/ivorysql-17/ivorysql-17_4.6-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 17 ivorysql-17 ivorysql-17_4.6-1PGSTY~noble_amd64.deb pigsty 4.6 21.6MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/i/ivorysql-17/ivorysql-17_4.6-1PGSTY~noble_amd64.deb
+@ u24.aarch64 17 ivorysql-17 ivorysql-17_4.6-1PGSTY~noble_arm64.deb pigsty 4.6 21.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/i/ivorysql-17/ivorysql-17_4.6-1PGSTY~noble_arm64.deb
+@ u26.x86_64 17 ivorysql-17 ivorysql-17_4.6-1PGSTY~resolute_amd64.deb pigsty 4.6 21.2MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/i/ivorysql-17/ivorysql-17_4.6-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 17 ivorysql-17 ivorysql-17_4.6-1PGSTY~resolute_arm64.deb pigsty 4.6 20.8MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/i/ivorysql-17/ivorysql-17_4.6-1PGSTY~resolute_arm64.deb
+@ el9.x86_64 16 ivorysql-16 ivorysql-16-3.4-1PGSTY.el9.x86_64.rpm pigsty 3.4 20.9MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/ivorysql-16-3.4-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 16 ivorysql-16 ivorysql-16-3.4-1PGSTY.el9.aarch64.rpm pigsty 3.4 20.5MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/ivorysql-16-3.4-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 16 ivorysql-16 ivorysql-16-3.4-1PGSTY.el10.x86_64.rpm pigsty 3.4 20.9MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/ivorysql-16-3.4-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 16 ivorysql-16 ivorysql-16-3.4-1PGSTY.el10.aarch64.rpm pigsty 3.4 20.6MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/ivorysql-16-3.4-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 16 ivorysql-16 ivorysql-16_3.4-1PGSTY~bookworm_amd64.deb pigsty 3.4 20.7MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/i/ivorysql-16/ivorysql-16_3.4-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 16 ivorysql-16 ivorysql-16_3.4-1PGSTY~bookworm_arm64.deb pigsty 3.4 19.9MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/i/ivorysql-16/ivorysql-16_3.4-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 16 ivorysql-16 ivorysql-16_3.4-1PGSTY~trixie_amd64.deb pigsty 3.4 18.7MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/i/ivorysql-16/ivorysql-16_3.4-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 16 ivorysql-16 ivorysql-16_3.4-1PGSTY~trixie_arm64.deb pigsty 3.4 18.1MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/i/ivorysql-16/ivorysql-16_3.4-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 16 ivorysql-16 ivorysql-16_3.4-1PGSTY~jammy_amd64.deb pigsty 3.4 22.4MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/i/ivorysql-16/ivorysql-16_3.4-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 16 ivorysql-16 ivorysql-16_3.4-1PGSTY~jammy_arm64.deb pigsty 3.4 22.1MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/i/ivorysql-16/ivorysql-16_3.4-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 16 ivorysql-16 ivorysql-16_3.4-1PGSTY~noble_amd64.deb pigsty 3.4 20.7MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/i/ivorysql-16/ivorysql-16_3.4-1PGSTY~noble_amd64.deb
+@ u24.aarch64 16 ivorysql-16 ivorysql-16_3.4-1PGSTY~noble_arm64.deb pigsty 3.4 20.5MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/i/ivorysql-16/ivorysql-16_3.4-1PGSTY~noble_arm64.deb
+@ u26.x86_64 16 ivorysql-16 ivorysql-16_3.4-1PGSTY~resolute_amd64.deb pigsty 3.4 20.3MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/i/ivorysql-16/ivorysql-16_3.4-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 16 ivorysql-16 ivorysql-16_3.4-1PGSTY~resolute_arm64.deb pigsty 3.4 20.0MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/i/ivorysql-16/ivorysql-16_3.4-1PGSTY~resolute_arm64.deb
 {{< /pgext_matrix >}}
 
 ## Build
@@ -100,54 +157,53 @@ pig install ivorysql
 ```
 
 ```bash {tab="pig" value="pig"}
+pig ext install -y ivorysql -v 19  # PG 19
 pig ext install -y ivorysql -v 18  # PG 18
+pig ext install -y ivorysql -v 17  # PG 17
+pig ext install -y ivorysql -v 16  # PG 16
 ```
 
 ```bash {tab="dnf" value="dnf"}
+dnf install -y ivorysql-19       # PG 19
 dnf install -y ivorysql-18       # PG 18
+dnf install -y ivorysql-17       # PG 17
+dnf install -y ivorysql-16       # PG 16
 ```
 
 ```bash {tab="apt" value="apt"}
+apt install -y ivorysql-19   # PG 19
 apt install -y ivorysql-18   # PG 18
+apt install -y ivorysql-17   # PG 17
+apt install -y ivorysql-16   # PG 16
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION ora_btree_gist CASCADE;  -- requires: ivorysql_ora
+CREATE EXTENSION "ora_btree_gist" CASCADE;  -- requires: ivorysql_ora
 ```
-
-
-
 
 ## Usage
 
-> [ora_btree_gist: Support for oracle indexing common datatypes in GiST](https://github.com/IvorySQL/IvorySQL/tree/master/contrib/ora_btree_gist)
+Sources:
 
-The `ora_btree_gist` extension adds GiST (Generalized Search Tree) operator class support for Oracle-compatible data types provided by IvorySQL.
+- [IvorySQL 6.0](https://github.com/IvorySQL/IvorySQL/releases/tag/IvorySQL_6.0)
+- [ora_btree_gist.control](https://github.com/IvorySQL/IvorySQL/blob/IvorySQL_6.0/contrib/ora_btree_gist/ora_btree_gist.control)
+- [ora_btree_gist--1.0.sql](https://github.com/IvorySQL/IvorySQL/blob/IvorySQL_6.0/contrib/ora_btree_gist/ora_btree_gist--1.0.sql)
+- [number.sql](https://github.com/IvorySQL/IvorySQL/blob/IvorySQL_6.0/contrib/ora_btree_gist/sql/number.sql)
 
-### Enabling
+The extension adds GiST operator classes for IvorySQL types, including `sys.number`. The number operator class supports range and equality predicates. A GiST index can also use it alongside another type in an exclusion constraint.
+
+IvorySQL 6.0 is based on PostgreSQL 19.0 and ships `ora_btree_gist` at SQL version `1.0`. The PG18 package uses IvorySQL 5.6.
+
+Install `ivorysql_ora` in the database first. This example indexes a numeric column with `sys.gist_number_ops`.
 
 ```sql
-CREATE EXTENSION ora_btree_gist;
+CREATE EXTENSION IF NOT EXISTS ora_btree_gist;
+CREATE TEMP TABLE gist_amounts (amount sys.number);
+CREATE INDEX ON gist_amounts USING gist (amount sys.gist_number_ops);
+SELECT amount FROM gist_amounts WHERE amount >= 100;
 ```
 
-### Creating GiST Indexes on Oracle Types
-
-This extension allows you to create GiST indexes on Oracle-compatible data types such as `NUMBER`, `VARCHAR2`, and Oracle-style `DATE`, similar to how the standard `btree_gist` extension works for native PostgreSQL types.
-
-```sql
-CREATE TABLE t (val NUMBER);
-CREATE INDEX t_val_gist_idx ON t USING gist (val);
-```
-
-### Use Cases
-
-GiST indexes with Oracle-compatible types enable:
-
-- Exclusion constraints using Oracle data types
-- Nearest-neighbor searches on Oracle-type columns
-- Range queries with GiST optimizations for Oracle-compatible types
-
-This extension is part of the IvorySQL Oracle compatibility suite and requires `ivorysql_ora` to be available.
+The control file marks the extension as trusted and fixes the operator classes in `sys`. Creating the index requires ownership of the table.

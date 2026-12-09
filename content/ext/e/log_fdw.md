@@ -200,7 +200,7 @@ apt install -y postgresql-15-log-fdw   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION log_fdw;
+CREATE EXTENSION "log_fdw";
 ```
 
 

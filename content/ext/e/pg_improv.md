@@ -196,7 +196,7 @@ apt install -y postgresql-15-pg-improv   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_improv;
+CREATE EXTENSION "pg_improv";
 ```
 
 ## Usage

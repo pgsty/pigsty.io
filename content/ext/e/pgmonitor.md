@@ -200,14 +200,14 @@ apt install -y postgresql-15-pgmonitor   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pgmonitor_bgw';
+shared_preload_libraries = 'pgmonitor_bgw'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pgmonitor;
+CREATE EXTENSION "pgmonitor";
 ```
 
 ## Usage

@@ -11,10 +11,10 @@ weight: 1000
     <div class="ext-card__title">timescale/timescaledb</div>
     <div class="ext-card__desc">https://github.com/timescale/timescaledb</div>
   </a>
-  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/timescaledb-2.32.1.tar.gz">
+  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/timescaledb-2.32.2.tar.gz">
     <div class="ext-card__kicker">Source</div>
-    <div class="ext-card__title">timescaledb-2.32.1.tar.gz</div>
-    <div class="ext-card__desc">timescaledb-2.32.1.tar.gz</div>
+    <div class="ext-card__title">timescaledb-2.32.2.tar.gz</div>
+    <div class="ext-card__desc">timescaledb-2.32.2.tar.gz</div>
   </a>
 </div>
 
@@ -25,7 +25,7 @@ weight: 1000
 
 | **Package** | **Version** | **Category** | **License** | **Language** |
 |:---------------------------------------------------:|:-------:|:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| [**`timescaledb`**](/ext/e/timescaledb) | `2.32.1` | <a class="ext-badge ext-badge--cate time" href="/ext/cate/time">TIME</a> | <a class="ext-badge ext-badge--license timescale" href="/ext/license#timescale">Timescale</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
+| [**`timescaledb`**](/ext/e/timescaledb) | `2.32.2` | <a class="ext-badge ext-badge--cate time" href="/ext/cate/time">TIME</a> | <a class="ext-badge ext-badge--license timescale" href="/ext/license#timescale">Timescale</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
 {.ext-table .wide .expand}
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
@@ -45,31 +45,32 @@ weight: 1000
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.32.1` | {{< pgvers "18,17,16" >}} | `timescaledb` | - |
-| [**RPM**](/ext/rpm#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.32.1` | {{< pgvers "18,17,16,15" >}} | `timescaledb-tsl_$v` | - |
-| [**DEB**](/ext/deb#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.32.1` | {{< pgvers "18,17,16,15" >}} | `postgresql-$v-timescaledb-tsl` | - |
+| [**EXT**](/ext/list#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.32.2` | {{< pgvers "18,17,16" >}} | `timescaledb` | - |
+| [**RPM**](/ext/rpm#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.32.2` | {{< pgvers "18,17,16,15" >}} | `timescaledb-tsl_$v` | - |
+| [**DEB**](/ext/deb#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.32.2` | {{< pgvers "18,17,16,15" >}} | `postgresql-$v-timescaledb-tsl` | - |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
 | **OS / PG** | **PG19** | **PG18** | **PG17** | **PG16** | **PG15** |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.1 27 | AVAIL PIGSTY 2.32.1 46 | AVAIL PIGSTY 2.32.1 52 | AVAIL PIGSTY 2.28.3 42 |
-| el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.28.3 1 |
-| el9.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.1 3 | AVAIL PIGSTY 2.32.1 3 | AVAIL PIGSTY 2.32.1 3 | AVAIL PIGSTY 2.28.3 1 |
-| el9.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.28.3 1 |
-| el10.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.1 3 | AVAIL PIGSTY 2.32.1 3 | AVAIL PIGSTY 2.32.1 3 | AVAIL PIGSTY 2.28.3 1 |
-| el10.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.28.3 1 |
-| d12.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.28.3 1 |
-| d12.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.28.3 1 |
-| d13.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.28.3 1 |
-| d13.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.28.3 1 |
-| u22.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.28.3 1 |
-| u22.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.28.3 1 |
-| u24.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.28.3 1 |
-| u24.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.28.3 1 |
-| u26.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.28.3 1 |
-| u26.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.32.1 1 | AVAIL PIGSTY 2.28.3 1 |
-@ el8.x86_64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.1-1PGSTY.el8.x86_64.rpm pigsty 2.32.1 1.4MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/timescaledb-tsl_18-2.32.1-1PGSTY.el8.x86_64.rpm
+| el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.2 28 | AVAIL PIGSTY 2.32.2 47 | AVAIL PIGSTY 2.32.2 53 | AVAIL PIGSTY 2.28.3 42 |
+| el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.28.3 1 |
+| el9.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.2 4 | AVAIL PIGSTY 2.32.2 4 | AVAIL PIGSTY 2.32.2 4 | AVAIL PIGSTY 2.28.3 1 |
+| el9.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.28.3 1 |
+| el10.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.2 4 | AVAIL PIGSTY 2.32.2 4 | AVAIL PIGSTY 2.32.2 4 | AVAIL PIGSTY 2.28.3 1 |
+| el10.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.28.3 1 |
+| d12.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.28.3 1 |
+| d12.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.28.3 1 |
+| d13.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.28.3 1 |
+| d13.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.28.3 1 |
+| u22.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.28.3 1 |
+| u22.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.28.3 1 |
+| u24.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.28.3 1 |
+| u24.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.28.3 1 |
+| u26.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.28.3 1 |
+| u26.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.32.2 1 | AVAIL PIGSTY 2.28.3 1 |
+@ el8.x86_64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.2-1PGSTY.el8.x86_64.rpm pigsty 2.32.2 1.4MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/timescaledb-tsl_18-2.32.2-1PGSTY.el8.x86_64.rpm
+@ el8.x86_64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.2-1PGDG.rhel8.10.x86_64.rpm pgdg 2.32.2 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-8-x86_64/timescaledb-tsl_18-2.32.2-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.1-1PGDG.rhel8.10.x86_64.rpm pgdg 2.32.1 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-8-x86_64/timescaledb-tsl_18-2.32.1-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.0-1PGDG.rhel8.10.x86_64.rpm pgdg 2.32.0 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-8-x86_64/timescaledb-tsl_18-2.32.0-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.31.0-1PGDG.rhel8.10.x86_64.rpm pgdg 2.31.0 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-8-x86_64/timescaledb-tsl_18-2.31.0-1PGDG.rhel8.10.x86_64.rpm
@@ -96,26 +97,29 @@ weight: 1000
 @ el8.x86_64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.25.0-1PGDG.rhel8.10.x86_64.rpm pgdg 2.25.0 726.5KiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-8-x86_64/timescaledb-tsl_18-2.25.0-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.23.1-1PGDG.rhel8.x86_64.rpm pgdg 2.23.1 733.6KiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-8-x86_64/timescaledb-tsl_18-2.23.1-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.23.0-1PGDG.rhel8.x86_64.rpm pgdg 2.23.0 733.3KiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-8-x86_64/timescaledb-tsl_18-2.23.0-1PGDG.rhel8.x86_64.rpm
-@ el8.aarch64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.1-1PGSTY.el8.aarch64.rpm pigsty 2.32.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/timescaledb-tsl_18-2.32.1-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.1-1PGSTY.el9.x86_64.rpm pigsty 2.32.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/timescaledb-tsl_18-2.32.1-1PGSTY.el9.x86_64.rpm
+@ el8.aarch64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.2-1PGSTY.el8.aarch64.rpm pigsty 2.32.2 1.6MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/timescaledb-tsl_18-2.32.2-1PGSTY.el8.aarch64.rpm
+@ el9.x86_64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.2-1PGSTY.el9.x86_64.rpm pigsty 2.32.2 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/timescaledb-tsl_18-2.32.2-1PGSTY.el9.x86_64.rpm
+@ el9.x86_64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.2-1PGDG.rhel9.9.x86_64.rpm pgdg 2.32.2 1.5MiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-9-x86_64/timescaledb-tsl_18-2.32.2-1PGDG.rhel9.9.x86_64.rpm
 @ el9.x86_64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.1-1PGDG.rhel9.x86_64.rpm pgdg 2.32.1 1.5MiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-9-x86_64/timescaledb-tsl_18-2.32.1-1PGDG.rhel9.x86_64.rpm
 @ el9.x86_64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.0-1PGDG.rhel9.x86_64.rpm pgdg 2.32.0 1.5MiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-9-x86_64/timescaledb-tsl_18-2.32.0-1PGDG.rhel9.x86_64.rpm
-@ el9.aarch64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.1-1PGSTY.el9.aarch64.rpm pigsty 2.32.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/timescaledb-tsl_18-2.32.1-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.1-1PGSTY.el10.x86_64.rpm pigsty 2.32.1 1.4MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/timescaledb-tsl_18-2.32.1-1PGSTY.el10.x86_64.rpm
+@ el9.aarch64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.2-1PGSTY.el9.aarch64.rpm pigsty 2.32.2 1.6MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/timescaledb-tsl_18-2.32.2-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.2-1PGSTY.el10.x86_64.rpm pigsty 2.32.2 1.4MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/timescaledb-tsl_18-2.32.2-1PGSTY.el10.x86_64.rpm
+@ el10.x86_64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.2-1PGDG.rhel10.3.x86_64.rpm pgdg 2.32.2 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-10-x86_64/timescaledb-tsl_18-2.32.2-1PGDG.rhel10.3.x86_64.rpm
 @ el10.x86_64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.1-1PGDG.rhel10.x86_64.rpm pgdg 2.32.1 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-10-x86_64/timescaledb-tsl_18-2.32.1-1PGDG.rhel10.x86_64.rpm
 @ el10.x86_64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.0-1PGDG.rhel10.x86_64.rpm pgdg 2.32.0 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-10-x86_64/timescaledb-tsl_18-2.32.0-1PGDG.rhel10.x86_64.rpm
-@ el10.aarch64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.1-1PGSTY.el10.aarch64.rpm pigsty 2.32.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/timescaledb-tsl_18-2.32.1-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~bookworm_amd64.deb pigsty 2.32.1 1.2MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~bookworm_arm64.deb pigsty 2.32.1 1.4MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~trixie_amd64.deb pigsty 2.32.1 1.3MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~trixie_arm64.deb pigsty 2.32.1 1.4MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~jammy_amd64.deb pigsty 2.32.1 1.5MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~jammy_arm64.deb pigsty 2.32.1 1.6MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~noble_amd64.deb pigsty 2.32.1 1.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~noble_amd64.deb
-@ u24.aarch64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~noble_arm64.deb pigsty 2.32.1 1.6MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~noble_arm64.deb
-@ u26.x86_64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~resolute_amd64.deb pigsty 2.32.1 1.3MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~resolute_arm64.deb pigsty 2.32.1 1.6MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.1-1PGSTY~resolute_arm64.deb
-@ el8.x86_64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.1-1PGSTY.el8.x86_64.rpm pigsty 2.32.1 1.4MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/timescaledb-tsl_17-2.32.1-1PGSTY.el8.x86_64.rpm
+@ el10.aarch64 18 timescaledb-tsl_18 timescaledb-tsl_18-2.32.2-1PGSTY.el10.aarch64.rpm pigsty 2.32.2 1.6MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/timescaledb-tsl_18-2.32.2-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~bookworm_amd64.deb pigsty 2.32.2 1.2MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~bookworm_arm64.deb pigsty 2.32.2 1.4MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~trixie_amd64.deb pigsty 2.32.2 1.3MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~trixie_arm64.deb pigsty 2.32.2 1.3MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~jammy_amd64.deb pigsty 2.32.2 1.5MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~jammy_arm64.deb pigsty 2.32.2 1.6MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~noble_amd64.deb pigsty 2.32.2 1.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~noble_amd64.deb
+@ u24.aarch64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~noble_arm64.deb pigsty 2.32.2 1.6MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~noble_arm64.deb
+@ u26.x86_64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~resolute_amd64.deb pigsty 2.32.2 1.3MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 18 postgresql-18-timescaledb-tsl postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~resolute_arm64.deb pigsty 2.32.2 1.6MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/timescaledb-tsl/postgresql-18-timescaledb-tsl_2.32.2-1PGSTY~resolute_arm64.deb
+@ el8.x86_64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.2-1PGSTY.el8.x86_64.rpm pigsty 2.32.2 1.4MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/timescaledb-tsl_17-2.32.2-1PGSTY.el8.x86_64.rpm
+@ el8.x86_64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.2-1PGDG.rhel8.10.x86_64.rpm pgdg 2.32.2 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-8-x86_64/timescaledb-tsl_17-2.32.2-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.1-1PGDG.rhel8.10.x86_64.rpm pgdg 2.32.1 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-8-x86_64/timescaledb-tsl_17-2.32.1-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.0-1PGDG.rhel8.10.x86_64.rpm pgdg 2.32.0 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-8-x86_64/timescaledb-tsl_17-2.32.0-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.31.0-1PGDG.rhel8.10.x86_64.rpm pgdg 2.31.0 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-8-x86_64/timescaledb-tsl_17-2.31.0-1PGDG.rhel8.10.x86_64.rpm
@@ -161,26 +165,29 @@ weight: 1000
 @ el8.x86_64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.17.2-1PGDG.rhel8.x86_64.rpm pgdg 2.17.2 686.4KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-8-x86_64/timescaledb-tsl_17-2.17.2-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.17.1-1PGDG.rhel8.x86_64.rpm pgdg 2.17.1 685.9KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-8-x86_64/timescaledb-tsl_17-2.17.1-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.17.0-1PGDG.rhel8.x86_64.rpm pgdg 2.17.0 683.4KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-8-x86_64/timescaledb-tsl_17-2.17.0-1PGDG.rhel8.x86_64.rpm
-@ el8.aarch64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.1-1PGSTY.el8.aarch64.rpm pigsty 2.32.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/timescaledb-tsl_17-2.32.1-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.1-1PGSTY.el9.x86_64.rpm pigsty 2.32.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/timescaledb-tsl_17-2.32.1-1PGSTY.el9.x86_64.rpm
+@ el8.aarch64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.2-1PGSTY.el8.aarch64.rpm pigsty 2.32.2 1.6MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/timescaledb-tsl_17-2.32.2-1PGSTY.el8.aarch64.rpm
+@ el9.x86_64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.2-1PGSTY.el9.x86_64.rpm pigsty 2.32.2 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/timescaledb-tsl_17-2.32.2-1PGSTY.el9.x86_64.rpm
+@ el9.x86_64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.2-1PGDG.rhel9.9.x86_64.rpm pgdg 2.32.2 1.5MiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-9-x86_64/timescaledb-tsl_17-2.32.2-1PGDG.rhel9.9.x86_64.rpm
 @ el9.x86_64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.1-1PGDG.rhel9.x86_64.rpm pgdg 2.32.1 1.5MiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-9-x86_64/timescaledb-tsl_17-2.32.1-1PGDG.rhel9.x86_64.rpm
 @ el9.x86_64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.0-1PGDG.rhel9.x86_64.rpm pgdg 2.32.0 1.5MiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-9-x86_64/timescaledb-tsl_17-2.32.0-1PGDG.rhel9.x86_64.rpm
-@ el9.aarch64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.1-1PGSTY.el9.aarch64.rpm pigsty 2.32.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/timescaledb-tsl_17-2.32.1-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.1-1PGSTY.el10.x86_64.rpm pigsty 2.32.1 1.4MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/timescaledb-tsl_17-2.32.1-1PGSTY.el10.x86_64.rpm
+@ el9.aarch64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.2-1PGSTY.el9.aarch64.rpm pigsty 2.32.2 1.6MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/timescaledb-tsl_17-2.32.2-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.2-1PGSTY.el10.x86_64.rpm pigsty 2.32.2 1.4MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/timescaledb-tsl_17-2.32.2-1PGSTY.el10.x86_64.rpm
+@ el10.x86_64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.2-1PGDG.rhel10.3.x86_64.rpm pgdg 2.32.2 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-10-x86_64/timescaledb-tsl_17-2.32.2-1PGDG.rhel10.3.x86_64.rpm
 @ el10.x86_64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.1-1PGDG.rhel10.x86_64.rpm pgdg 2.32.1 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-10-x86_64/timescaledb-tsl_17-2.32.1-1PGDG.rhel10.x86_64.rpm
 @ el10.x86_64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.0-1PGDG.rhel10.x86_64.rpm pgdg 2.32.0 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-10-x86_64/timescaledb-tsl_17-2.32.0-1PGDG.rhel10.x86_64.rpm
-@ el10.aarch64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.1-1PGSTY.el10.aarch64.rpm pigsty 2.32.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/timescaledb-tsl_17-2.32.1-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~bookworm_amd64.deb pigsty 2.32.1 1.2MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~bookworm_arm64.deb pigsty 2.32.1 1.4MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~trixie_amd64.deb pigsty 2.32.1 1.2MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~trixie_arm64.deb pigsty 2.32.1 1.4MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~jammy_amd64.deb pigsty 2.32.1 1.5MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~jammy_arm64.deb pigsty 2.32.1 1.6MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~noble_amd64.deb pigsty 2.32.1 1.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~noble_amd64.deb
-@ u24.aarch64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~noble_arm64.deb pigsty 2.32.1 1.6MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~noble_arm64.deb
-@ u26.x86_64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~resolute_amd64.deb pigsty 2.32.1 1.3MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~resolute_arm64.deb pigsty 2.32.1 1.6MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.1-1PGSTY~resolute_arm64.deb
-@ el8.x86_64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.1-1PGSTY.el8.x86_64.rpm pigsty 2.32.1 1.4MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/timescaledb-tsl_16-2.32.1-1PGSTY.el8.x86_64.rpm
+@ el10.aarch64 17 timescaledb-tsl_17 timescaledb-tsl_17-2.32.2-1PGSTY.el10.aarch64.rpm pigsty 2.32.2 1.6MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/timescaledb-tsl_17-2.32.2-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~bookworm_amd64.deb pigsty 2.32.2 1.2MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~bookworm_arm64.deb pigsty 2.32.2 1.4MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~trixie_amd64.deb pigsty 2.32.2 1.3MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~trixie_arm64.deb pigsty 2.32.2 1.3MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~jammy_amd64.deb pigsty 2.32.2 1.5MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~jammy_arm64.deb pigsty 2.32.2 1.6MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~noble_amd64.deb pigsty 2.32.2 1.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~noble_amd64.deb
+@ u24.aarch64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~noble_arm64.deb pigsty 2.32.2 1.6MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~noble_arm64.deb
+@ u26.x86_64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~resolute_amd64.deb pigsty 2.32.2 1.3MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 17 postgresql-17-timescaledb-tsl postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~resolute_arm64.deb pigsty 2.32.2 1.6MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/timescaledb-tsl/postgresql-17-timescaledb-tsl_2.32.2-1PGSTY~resolute_arm64.deb
+@ el8.x86_64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.2-1PGSTY.el8.x86_64.rpm pigsty 2.32.2 1.4MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/timescaledb-tsl_16-2.32.2-1PGSTY.el8.x86_64.rpm
+@ el8.x86_64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.2-1PGDG.rhel8.10.x86_64.rpm pgdg 2.32.2 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/timescaledb-tsl_16-2.32.2-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.1-1PGDG.rhel8.10.x86_64.rpm pgdg 2.32.1 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/timescaledb-tsl_16-2.32.1-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.0-1PGDG.rhel8.10.x86_64.rpm pgdg 2.32.0 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/timescaledb-tsl_16-2.32.0-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.31.0-1PGDG.rhel8.10.x86_64.rpm pgdg 2.31.0 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/timescaledb-tsl_16-2.31.0-1PGDG.rhel8.10.x86_64.rpm
@@ -232,25 +239,27 @@ weight: 1000
 @ el8.x86_64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.15.0-1PGDG.rhel8.x86_64.rpm pgdg 2.15.0 635.3KiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/timescaledb-tsl_16-2.15.0-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.13.1-1PGDG.rhel8.x86_64.rpm pgdg 2.13.1 758.6KiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/timescaledb-tsl_16-2.13.1-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.13.0-1PGDG.rhel8.x86_64.rpm pgdg 2.13.0 757.4KiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/timescaledb-tsl_16-2.13.0-1PGDG.rhel8.x86_64.rpm
-@ el8.aarch64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.1-1PGSTY.el8.aarch64.rpm pigsty 2.32.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/timescaledb-tsl_16-2.32.1-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.1-1PGSTY.el9.x86_64.rpm pigsty 2.32.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/timescaledb-tsl_16-2.32.1-1PGSTY.el9.x86_64.rpm
+@ el8.aarch64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.2-1PGSTY.el8.aarch64.rpm pigsty 2.32.2 1.6MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/timescaledb-tsl_16-2.32.2-1PGSTY.el8.aarch64.rpm
+@ el9.x86_64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.2-1PGSTY.el9.x86_64.rpm pigsty 2.32.2 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/timescaledb-tsl_16-2.32.2-1PGSTY.el9.x86_64.rpm
+@ el9.x86_64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.2-1PGDG.rhel9.9.x86_64.rpm pgdg 2.32.2 1.5MiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-9-x86_64/timescaledb-tsl_16-2.32.2-1PGDG.rhel9.9.x86_64.rpm
 @ el9.x86_64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.1-1PGDG.rhel9.x86_64.rpm pgdg 2.32.1 1.5MiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-9-x86_64/timescaledb-tsl_16-2.32.1-1PGDG.rhel9.x86_64.rpm
 @ el9.x86_64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.0-1PGDG.rhel9.x86_64.rpm pgdg 2.32.0 1.5MiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-9-x86_64/timescaledb-tsl_16-2.32.0-1PGDG.rhel9.x86_64.rpm
-@ el9.aarch64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.1-1PGSTY.el9.aarch64.rpm pigsty 2.32.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/timescaledb-tsl_16-2.32.1-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.1-1PGSTY.el10.x86_64.rpm pigsty 2.32.1 1.4MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/timescaledb-tsl_16-2.32.1-1PGSTY.el10.x86_64.rpm
+@ el9.aarch64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.2-1PGSTY.el9.aarch64.rpm pigsty 2.32.2 1.6MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/timescaledb-tsl_16-2.32.2-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.2-1PGSTY.el10.x86_64.rpm pigsty 2.32.2 1.4MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/timescaledb-tsl_16-2.32.2-1PGSTY.el10.x86_64.rpm
+@ el10.x86_64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.2-1PGDG.rhel10.3.x86_64.rpm pgdg 2.32.2 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-10-x86_64/timescaledb-tsl_16-2.32.2-1PGDG.rhel10.3.x86_64.rpm
 @ el10.x86_64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.1-1PGDG.rhel10.x86_64.rpm pgdg 2.32.1 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-10-x86_64/timescaledb-tsl_16-2.32.1-1PGDG.rhel10.x86_64.rpm
 @ el10.x86_64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.0-1PGDG.rhel10.x86_64.rpm pgdg 2.32.0 1.4MiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-10-x86_64/timescaledb-tsl_16-2.32.0-1PGDG.rhel10.x86_64.rpm
-@ el10.aarch64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.1-1PGSTY.el10.aarch64.rpm pigsty 2.32.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/timescaledb-tsl_16-2.32.1-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~bookworm_amd64.deb pigsty 2.32.1 1.2MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~bookworm_arm64.deb pigsty 2.32.1 1.4MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~trixie_amd64.deb pigsty 2.32.1 1.2MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~trixie_arm64.deb pigsty 2.32.1 1.3MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~jammy_amd64.deb pigsty 2.32.1 1.4MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~jammy_arm64.deb pigsty 2.32.1 1.6MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~noble_amd64.deb pigsty 2.32.1 1.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~noble_amd64.deb
-@ u24.aarch64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~noble_arm64.deb pigsty 2.32.1 1.6MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~noble_arm64.deb
-@ u26.x86_64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~resolute_amd64.deb pigsty 2.32.1 1.3MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~resolute_arm64.deb pigsty 2.32.1 1.6MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.1-1PGSTY~resolute_arm64.deb
+@ el10.aarch64 16 timescaledb-tsl_16 timescaledb-tsl_16-2.32.2-1PGSTY.el10.aarch64.rpm pigsty 2.32.2 1.6MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/timescaledb-tsl_16-2.32.2-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~bookworm_amd64.deb pigsty 2.32.2 1.2MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~bookworm_arm64.deb pigsty 2.32.2 1.4MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~trixie_amd64.deb pigsty 2.32.2 1.2MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~trixie_arm64.deb pigsty 2.32.2 1.3MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~jammy_amd64.deb pigsty 2.32.2 1.5MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~jammy_arm64.deb pigsty 2.32.2 1.6MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~noble_amd64.deb pigsty 2.32.2 1.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~noble_amd64.deb
+@ u24.aarch64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~noble_arm64.deb pigsty 2.32.2 1.6MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~noble_arm64.deb
+@ u26.x86_64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~resolute_amd64.deb pigsty 2.32.2 1.3MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 16 postgresql-16-timescaledb-tsl postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~resolute_arm64.deb pigsty 2.32.2 1.6MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/t/timescaledb-tsl/postgresql-16-timescaledb-tsl_2.32.2-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 15 timescaledb-tsl_15 timescaledb-tsl_15-2.28.3-1PIGSTY.el8.x86_64.rpm pigsty 2.28.3 1.4MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/timescaledb-tsl_15-2.28.3-1PIGSTY.el8.x86_64.rpm
 @ el8.x86_64 15 timescaledb-tsl_15 timescaledb-tsl_15-2.28.3-1PGDG.rhel8.10.x86_64.rpm pgdg 2.28.3 1.3MiB https://download.postgresql.org/pub/repos/yum/non-free/15/redhat/rhel-8-x86_64/timescaledb-tsl_15-2.28.3-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 15 timescaledb-tsl_15 timescaledb-tsl_15-2.28.2-1PGDG.rhel8.10.x86_64.rpm pgdg 2.28.2 1.3MiB https://download.postgresql.org/pub/repos/yum/non-free/15/redhat/rhel-8-x86_64/timescaledb-tsl_15-2.28.2-1PGDG.rhel8.10.x86_64.rpm
@@ -337,41 +346,47 @@ pig install timescaledb
 pig ext install -y timescaledb -v 18  # PG 18
 pig ext install -y timescaledb -v 17  # PG 17
 pig ext install -y timescaledb -v 16  # PG 16
+pig ext install -y timescaledb -v 15  # PG 15
 ```
 
 ```bash {tab="dnf" value="dnf"}
 dnf install -y timescaledb-tsl_18       # PG 18
 dnf install -y timescaledb-tsl_17       # PG 17
 dnf install -y timescaledb-tsl_16       # PG 16
+dnf install -y timescaledb-tsl_15       # PG 15
 ```
 
 ```bash {tab="apt" value="apt"}
 apt install -y postgresql-18-timescaledb-tsl   # PG 18
 apt install -y postgresql-17-timescaledb-tsl   # PG 17
 apt install -y postgresql-16-timescaledb-tsl   # PG 16
+apt install -y postgresql-15-timescaledb-tsl   # PG 15
 ```
 
 
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'timescaledb';
+shared_preload_libraries = 'timescaledb'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION timescaledb;
+CREATE EXTENSION "timescaledb";
 ```
 
 ## Usage
 
 Sources:
 
-- [Official source](https://github.com/timescale/timescaledb/releases/tag/2.32.1)
-- [Official source](https://github.com/timescale/timescaledb/blob/2.32.1/version.config)
-- [Official source](https://github.com/timescale/timescaledb/blob/2.32.1/CHANGELOG.md)
+- [2.32.1 historical release](https://github.com/timescale/timescaledb/releases/tag/2.32.1)
+
+
+- [Official source](https://github.com/timescale/timescaledb/releases/tag/2.32.2)
+- [Official source](https://github.com/timescale/timescaledb/blob/2.32.2/version.config)
+- [Official source](https://github.com/timescale/timescaledb/blob/2.32.2/CHANGELOG.md)
 
 - [TimescaleDB v2.30.2 README](https://github.com/timescale/timescaledb/blob/2.30.2/README.md)
 - [TimescaleDB 2.29.0 release](https://github.com/timescale/timescaledb/releases/tag/2.29.0)
@@ -521,3 +536,9 @@ Install matching files, follow the preload-library restart procedure, and use a 
 ALTER EXTENSION timescaledb UPDATE TO '2.32.1';
 SELECT extversion FROM pg_extension WHERE extname = 'timescaledb';
 ```
+
+### Version 2.32.2
+
+Version 2.32.2 fixes snapshot races, scheduler bookkeeping, trigger-related chunk creation and vectorized aggregation crashes. `create_hypertable` now requires table ownership. Background jobs owned by a superuser are blocked when the database owner is not a superuser; review job/database ownership after upgrading. Chunk constraint operators no longer depend on the caller's search path.
+
+Use matching binaries, the existing preload/restart procedure and a fresh psql session, then run `ALTER EXTENSION timescaledb UPDATE TO '2.32.2'`. PostgreSQL 16–18 support and the older minor-version migration warnings above still apply.

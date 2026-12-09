@@ -200,14 +200,14 @@ apt install -y postgresql-15-pgactive   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pgactive';
+shared_preload_libraries = 'pgactive'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pgactive;
+CREATE EXTENSION "pgactive";
 ```
 
 ## Usage

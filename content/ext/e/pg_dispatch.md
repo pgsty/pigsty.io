@@ -200,7 +200,7 @@ apt install -y postgresql-15-pg-dispatch   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_dispatch CASCADE;  -- requires: pgcrypto, pg_cron
+CREATE EXTENSION "pg_dispatch" CASCADE;  -- requires: pgcrypto, pg_cron
 ```
 
 

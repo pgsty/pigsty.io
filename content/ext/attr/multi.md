@@ -72,8 +72,8 @@ Package [`mobilitydb`](/ext/e/mobilitydb) contains **2** extensions:
 
 | **ID** | **Extension** | **Version** | **Attr** | **Schema** | **Description** |
 |:------:|:-----------|:--------:|:--------:|:---------|:---------|
-| 1650 | [**`mobilitydb`**](/ext/e/mobilitydb) | `1.3.2` | `--sLd--` | - | MobilityDB geospatial trajectory data management & analysis platform |
-| 1651 | [`mobilitydb_datagen`](/ext/e/mobilitydb_datagen) | `1.3.2` | `----d-r` | - | MobilityDB random data generator functions |
+| 1650 | [**`mobilitydb`**](/ext/e/mobilitydb) | `1.3.3` | `--sLd--` | - | MobilityDB geospatial trajectory data management & analysis platform |
+| 1651 | [`mobilitydb_datagen`](/ext/e/mobilitydb_datagen) | `1.3.3` | `----d-r` | - | MobilityDB random data generator functions |
 {.ext-table .wide .expand}
 
 ## qdgc
@@ -120,8 +120,8 @@ Package [`citus`](/ext/e/citus) contains **2** extensions:
 
 | **ID** | **Extension** | **Version** | **Attr** | **Schema** | **Description** |
 |:------:|:-----------|:--------:|:--------:|:---------|:---------|
-| 2400 | [**`citus`**](/ext/e/citus) | `14.3.0` | `--sLd--` | `pg_catalog` | Distributed PostgreSQL as an extension |
-| 2401 | [`citus_columnar`](/ext/e/citus_columnar) | `14.3.0` | `--s-d--` | `pg_catalog` | Citus columnar storage engine |
+| 2400 | [**`citus`**](/ext/e/citus) | `15.0.0` | `--sLd--` | `pg_catalog` | Distributed PostgreSQL as an extension |
+| 2401 | [`citus_columnar`](/ext/e/citus_columnar) | `15.0.0` | `--s-d--` | `pg_catalog` | Citus columnar storage engine |
 {.ext-table .wide .expand}
 
 ## pg_lake
@@ -347,7 +347,7 @@ Package [`ivorysql`](/ext/e/ivorysql_ora) contains **6** extensions:
 
 | **ID** | **Extension** | **Version** | **Attr** | **Schema** | **Description** |
 |:------:|:-----------|:--------:|:--------:|:---------|:---------|
-| 9140 | [**`ivorysql_ora`**](/ext/e/ivorysql_ora) | `1.0` | `--s-d--` | `sys` | Oracle Compatible extension on Postgres Database |
+| 9140 | [**`ivorysql_ora`**](/ext/e/ivorysql_ora) | `1.1` | `--s-d--` | `sys` | Oracle Compatible extension on Postgres Database |
 | 9150 | [`ora_btree_gin`](/ext/e/ora_btree_gin) | `1.0` | `--s-dt-` | `sys` | Support for indexing oracle datatypes in GIN |
 | 9160 | [`ora_btree_gist`](/ext/e/ora_btree_gist) | `1.0` | `--s-dt-` | `sys` | Support for oracle indexing common datatypes in GiST |
 | 9170 | [`pg_get_functiondef`](/ext/e/pg_get_functiondef) | `1.0` | `--s-dt-` | - | Get function's definition |
@@ -361,8 +361,8 @@ Package [`babelfish`](/ext/e/babelfishpg_common) contains **4** extensions:
 
 | **ID** | **Extension** | **Version** | **Attr** | **Schema** | **Description** |
 |:------:|:-----------|:--------:|:--------:|:---------|:---------|
-| 9300 | [**`babelfishpg_common`**](/ext/e/babelfishpg_common) | `6.2.0` | `--s-d-r` | - | SQL Server Transact SQL Datatype Support |
-| 9310 | [`babelfishpg_tsql`](/ext/e/babelfishpg_tsql) | `6.2.0` | `--s-d-r` | - | SQL Server Transact SQL compatibility |
+| 9300 | [**`babelfishpg_common`**](/ext/e/babelfishpg_common) | `7.0.0` | `--s-d-r` | - | SQL Server Transact SQL Datatype Support |
+| 9310 | [`babelfishpg_tsql`](/ext/e/babelfishpg_tsql) | `7.0.0` | `--s-d-r` | - | SQL Server Transact SQL compatibility |
 | 9320 | [`babelfishpg_tds`](/ext/e/babelfishpg_tds) | `1.0.0` | `--sLd-r` | - | SQL Server TDS protocol extension |
 | 9330 | [`babelfishpg_money`](/ext/e/babelfishpg_money) | `1.1.0` | `--s-d--` | - | SQL Server Money Data Type |
 {.ext-table .wide .expand}

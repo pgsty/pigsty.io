@@ -137,7 +137,7 @@ dnf install -y codesystem_15       # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION codesystem;
+CREATE EXTENSION "codesystem";
 ```
 
 ## Usage

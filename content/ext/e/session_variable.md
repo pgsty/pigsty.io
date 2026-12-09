@@ -197,7 +197,7 @@ apt install -y postgresql-15-session-variable   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION session_variable;
+CREATE EXTENSION "session_variable";
 ```
 
 ## Usage

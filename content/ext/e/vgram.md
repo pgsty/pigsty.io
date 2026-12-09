@@ -200,7 +200,7 @@ apt install -y postgresql-15-vgram   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION vgram;
+CREATE EXTENSION "vgram";
 ```
 
 ## Usage

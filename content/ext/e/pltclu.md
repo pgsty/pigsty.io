@@ -47,7 +47,7 @@ weight: 3250
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION pltclu;
+CREATE EXTENSION "pltclu";
 ```
 
 

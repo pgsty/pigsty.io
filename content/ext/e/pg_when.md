@@ -197,7 +197,7 @@ apt install -y postgresql-15-pg-when   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_when;
+CREATE EXTENSION "pg_when";
 ```
 
 ## Usage

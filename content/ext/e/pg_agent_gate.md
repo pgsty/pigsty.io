@@ -11,10 +11,10 @@ weight: 7470
     <div class="ext-card__title">Manuelreyesbravo/pg_agent_gate</div>
     <div class="ext-card__desc">https://github.com/Manuelreyesbravo/pg_agent_gate</div>
   </a>
-  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pg_agent_gate-0.4.4.tar.gz">
+  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pg_agent_gate-0.4.5.tar.gz">
     <div class="ext-card__kicker">Source</div>
-    <div class="ext-card__title">pg_agent_gate-0.4.4.tar.gz</div>
-    <div class="ext-card__desc">pg_agent_gate-0.4.4.tar.gz</div>
+    <div class="ext-card__title">pg_agent_gate-0.4.5.tar.gz</div>
+    <div class="ext-card__desc">pg_agent_gate-0.4.5.tar.gz</div>
   </a>
 </div>
 
@@ -25,7 +25,7 @@ weight: 7470
 
 | **Package** | **Version** | **Category** | **License** | **Language** |
 |:---------------------------------------------------:|:-------:|:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| [**`pg_agent_gate`**](/ext/e/pg_agent_gate) | `0.4.4` | <a class="ext-badge ext-badge--cate sec" href="/ext/cate/sec">SEC</a> | <a class="ext-badge ext-badge--license apache20" href="/ext/license#apache20">Apache-2.0</a> | <a class="ext-badge ext-badge--lang rust" href="/ext/language#rust">Rust</a> |
+| [**`pg_agent_gate`**](/ext/e/pg_agent_gate) | `0.4.5` | <a class="ext-badge ext-badge--cate sec" href="/ext/cate/sec">SEC</a> | <a class="ext-badge ext-badge--license apache20" href="/ext/license#apache20">Apache-2.0</a> | <a class="ext-badge ext-badge--lang rust" href="/ext/language#rust">Rust</a> |
 {.ext-table .wide .expand}
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
@@ -45,60 +45,60 @@ weight: 7470
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#sec) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.4.4` | {{< pgvers "19,18" >}} | `pg_agent_gate` | - |
-| [**RPM**](/ext/rpm#sec) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.4.4` | {{< pgvers "19,18" >}} | `pg_agent_gate_$v` | - |
-| [**DEB**](/ext/deb#sec) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.4.4` | {{< pgvers "19,18" >}} | `postgresql-$v-pg-agent-gate` | - |
+| [**EXT**](/ext/list#sec) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.4.5` | {{< pgvers "19,18" >}} | `pg_agent_gate` | - |
+| [**RPM**](/ext/rpm#sec) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.4.5` | {{< pgvers "19,18" >}} | `pg_agent_gate_$v` | - |
+| [**DEB**](/ext/deb#sec) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `0.4.5` | {{< pgvers "19,18" >}} | `postgresql-$v-pg-agent-gate` | - |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
 | **OS / PG** | **PG19** | **PG18** | **PG17** | **PG16** | **PG15** |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 0.4.1 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 0.4.1 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el9.x86_64 | AVAIL PIGSTY 0.4.4 1 | AVAIL PIGSTY 0.4.4 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el9.aarch64 | AVAIL PIGSTY 0.4.4 1 | AVAIL PIGSTY 0.4.4 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el10.x86_64 | AVAIL PIGSTY 0.4.4 1 | AVAIL PIGSTY 0.4.4 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el10.aarch64 | AVAIL PIGSTY 0.4.4 1 | AVAIL PIGSTY 0.4.4 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d12.x86_64 | AVAIL PIGSTY 0.4.4 1 | AVAIL PIGSTY 0.4.4 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d12.aarch64 | AVAIL PIGSTY 0.4.4 1 | AVAIL PIGSTY 0.4.4 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d13.x86_64 | AVAIL PIGSTY 0.4.4 1 | AVAIL PIGSTY 0.4.4 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d13.aarch64 | AVAIL PIGSTY 0.4.4 1 | AVAIL PIGSTY 0.4.4 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u22.x86_64 | AVAIL PIGSTY 0.4.4 1 | AVAIL PIGSTY 0.4.4 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u22.aarch64 | AVAIL PIGSTY 0.4.4 1 | AVAIL PIGSTY 0.4.4 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u24.x86_64 | AVAIL PIGSTY 0.4.4 1 | AVAIL PIGSTY 0.4.4 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u24.aarch64 | AVAIL PIGSTY 0.4.4 1 | AVAIL PIGSTY 0.4.4 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u26.x86_64 | AVAIL PIGSTY 0.4.4 1 | AVAIL PIGSTY 0.4.4 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u26.aarch64 | AVAIL PIGSTY 0.4.4 1 | AVAIL PIGSTY 0.4.4 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-@ el9.x86_64 19 pg_agent_gate_19 pg_agent_gate_19-0.4.4-1PGSTY.el9.x86_64.rpm pigsty 0.4.4 500.4KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_agent_gate_19-0.4.4-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 19 pg_agent_gate_19 pg_agent_gate_19-0.4.4-1PGSTY.el9.aarch64.rpm pigsty 0.4.4 479.6KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_agent_gate_19-0.4.4-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 19 pg_agent_gate_19 pg_agent_gate_19-0.4.4-1PGSTY.el10.x86_64.rpm pigsty 0.4.4 500.9KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_agent_gate_19-0.4.4-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 19 pg_agent_gate_19 pg_agent_gate_19-0.4.4-1PGSTY.el10.aarch64.rpm pigsty 0.4.4 480.4KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_agent_gate_19-0.4.4-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.4-1PGSTY~bookworm_amd64.deb pigsty 0.4.4 412.2KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.4-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.4-1PGSTY~bookworm_arm64.deb pigsty 0.4.4 365.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.4-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.4-1PGSTY~trixie_amd64.deb pigsty 0.4.4 412.3KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.4-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.4-1PGSTY~trixie_arm64.deb pigsty 0.4.4 367.3KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.4-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.4-1PGSTY~jammy_amd64.deb pigsty 0.4.4 420.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.4-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.4-1PGSTY~jammy_arm64.deb pigsty 0.4.4 396.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.4-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.4-1PGSTY~noble_amd64.deb pigsty 0.4.4 466.6KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.4-1PGSTY~noble_amd64.deb
-@ u24.aarch64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.4-1PGSTY~noble_arm64.deb pigsty 0.4.4 391.9KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.4-1PGSTY~noble_arm64.deb
-@ u26.x86_64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.4-1PGSTY~resolute_amd64.deb pigsty 0.4.4 414.7KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.4-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.4-1PGSTY~resolute_arm64.deb pigsty 0.4.4 391.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.4-1PGSTY~resolute_arm64.deb
-@ el8.x86_64 18 pg_agent_gate_18 pg_agent_gate_18-0.4.1-1PGSTY.el8.x86_64.rpm pigsty 0.4.1 538.8KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_agent_gate_18-0.4.1-1PGSTY.el8.x86_64.rpm
-@ el8.aarch64 18 pg_agent_gate_18 pg_agent_gate_18-0.4.1-1PGSTY.el8.aarch64.rpm pigsty 0.4.1 470.2KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_agent_gate_18-0.4.1-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 18 pg_agent_gate_18 pg_agent_gate_18-0.4.4-1PGSTY.el9.x86_64.rpm pigsty 0.4.4 496.9KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_agent_gate_18-0.4.4-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 18 pg_agent_gate_18 pg_agent_gate_18-0.4.4-1PGSTY.el9.aarch64.rpm pigsty 0.4.4 476.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_agent_gate_18-0.4.4-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 18 pg_agent_gate_18 pg_agent_gate_18-0.4.4-1PGSTY.el10.x86_64.rpm pigsty 0.4.4 497.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_agent_gate_18-0.4.4-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 18 pg_agent_gate_18 pg_agent_gate_18-0.4.4-1PGSTY.el10.aarch64.rpm pigsty 0.4.4 476.9KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_agent_gate_18-0.4.4-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.4-1PGSTY~bookworm_amd64.deb pigsty 0.4.4 436.8KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.4-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.4-1PGSTY~bookworm_arm64.deb pigsty 0.4.4 391.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.4-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.4-1PGSTY~trixie_amd64.deb pigsty 0.4.4 436.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.4-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.4-1PGSTY~trixie_arm64.deb pigsty 0.4.4 392.3KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.4-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.4-1PGSTY~jammy_amd64.deb pigsty 0.4.4 469.0KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.4-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.4-1PGSTY~jammy_arm64.deb pigsty 0.4.4 446.3KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.4-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.4-1PGSTY~noble_amd64.deb pigsty 0.4.4 463.3KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.4-1PGSTY~noble_amd64.deb
-@ u24.aarch64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.4-1PGSTY~noble_arm64.deb pigsty 0.4.4 440.1KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.4-1PGSTY~noble_arm64.deb
-@ u26.x86_64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.4-1PGSTY~resolute_amd64.deb pigsty 0.4.4 462.7KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.4-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.4-1PGSTY~resolute_arm64.deb pigsty 0.4.4 438.7KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.4-1PGSTY~resolute_arm64.deb
+| el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 0.4.5 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 0.4.5 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| el9.x86_64 | AVAIL PIGSTY 0.4.5 1 | AVAIL PIGSTY 0.4.5 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| el9.aarch64 | AVAIL PIGSTY 0.4.5 1 | AVAIL PIGSTY 0.4.5 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| el10.x86_64 | AVAIL PIGSTY 0.4.5 1 | AVAIL PIGSTY 0.4.5 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| el10.aarch64 | AVAIL PIGSTY 0.4.5 1 | AVAIL PIGSTY 0.4.5 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| d12.x86_64 | AVAIL PIGSTY 0.4.5 1 | AVAIL PIGSTY 0.4.5 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| d12.aarch64 | AVAIL PIGSTY 0.4.5 1 | AVAIL PIGSTY 0.4.5 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| d13.x86_64 | AVAIL PIGSTY 0.4.5 1 | AVAIL PIGSTY 0.4.5 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| d13.aarch64 | AVAIL PIGSTY 0.4.5 1 | AVAIL PIGSTY 0.4.5 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u22.x86_64 | AVAIL PIGSTY 0.4.5 1 | AVAIL PIGSTY 0.4.5 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u22.aarch64 | AVAIL PIGSTY 0.4.5 1 | AVAIL PIGSTY 0.4.5 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u24.x86_64 | AVAIL PIGSTY 0.4.5 1 | AVAIL PIGSTY 0.4.5 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u24.aarch64 | AVAIL PIGSTY 0.4.5 1 | AVAIL PIGSTY 0.4.5 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u26.x86_64 | AVAIL PIGSTY 0.4.5 1 | AVAIL PIGSTY 0.4.5 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u26.aarch64 | AVAIL PIGSTY 0.4.5 1 | AVAIL PIGSTY 0.4.5 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+@ el9.x86_64 19 pg_agent_gate_19 pg_agent_gate_19-0.4.5-1PGSTY.el9.x86_64.rpm pigsty 0.4.5 492.1KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_agent_gate_19-0.4.5-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 19 pg_agent_gate_19 pg_agent_gate_19-0.4.5-1PGSTY.el9.aarch64.rpm pigsty 0.4.5 470.4KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_agent_gate_19-0.4.5-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 19 pg_agent_gate_19 pg_agent_gate_19-0.4.5-1PGSTY.el10.x86_64.rpm pigsty 0.4.5 492.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_agent_gate_19-0.4.5-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 19 pg_agent_gate_19 pg_agent_gate_19-0.4.5-1PGSTY.el10.aarch64.rpm pigsty 0.4.5 471.5KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_agent_gate_19-0.4.5-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.5-1PGSTY~bookworm_amd64.deb pigsty 0.4.5 421.7KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.5-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.5-1PGSTY~bookworm_arm64.deb pigsty 0.4.5 373.8KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.5-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.5-1PGSTY~trixie_amd64.deb pigsty 0.4.5 421.8KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.5-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.5-1PGSTY~trixie_arm64.deb pigsty 0.4.5 375.3KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.5-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.5-1PGSTY~jammy_amd64.deb pigsty 0.4.5 428.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.5-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.5-1PGSTY~jammy_arm64.deb pigsty 0.4.5 404.1KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.5-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.5-1PGSTY~noble_amd64.deb pigsty 0.4.5 423.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.5-1PGSTY~noble_amd64.deb
+@ u24.aarch64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.5-1PGSTY~noble_arm64.deb pigsty 0.4.5 399.4KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.5-1PGSTY~noble_arm64.deb
+@ u26.x86_64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.5-1PGSTY~resolute_amd64.deb pigsty 0.4.5 422.3KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.5-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 19 postgresql-19-pg-agent-gate postgresql-19-pg-agent-gate_0.4.5-1PGSTY~resolute_arm64.deb pigsty 0.4.5 399.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-agent-gate/postgresql-19-pg-agent-gate_0.4.5-1PGSTY~resolute_arm64.deb
+@ el8.x86_64 18 pg_agent_gate_18 pg_agent_gate_18-0.4.5-1PGSTY.el8.x86_64.rpm pigsty 0.4.5 487.4KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_agent_gate_18-0.4.5-1PGSTY.el8.x86_64.rpm
+@ el8.aarch64 18 pg_agent_gate_18 pg_agent_gate_18-0.4.5-1PGSTY.el8.aarch64.rpm pigsty 0.4.5 442.4KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_agent_gate_18-0.4.5-1PGSTY.el8.aarch64.rpm
+@ el9.x86_64 18 pg_agent_gate_18 pg_agent_gate_18-0.4.5-1PGSTY.el9.x86_64.rpm pigsty 0.4.5 488.4KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_agent_gate_18-0.4.5-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 18 pg_agent_gate_18 pg_agent_gate_18-0.4.5-1PGSTY.el9.aarch64.rpm pigsty 0.4.5 466.9KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_agent_gate_18-0.4.5-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 18 pg_agent_gate_18 pg_agent_gate_18-0.4.5-1PGSTY.el10.x86_64.rpm pigsty 0.4.5 489.0KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_agent_gate_18-0.4.5-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 18 pg_agent_gate_18 pg_agent_gate_18-0.4.5-1PGSTY.el10.aarch64.rpm pigsty 0.4.5 467.2KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_agent_gate_18-0.4.5-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.5-1PGSTY~bookworm_amd64.deb pigsty 0.4.5 421.4KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.5-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.5-1PGSTY~bookworm_arm64.deb pigsty 0.4.5 375.1KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.5-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.5-1PGSTY~trixie_amd64.deb pigsty 0.4.5 421.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.5-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.5-1PGSTY~trixie_arm64.deb pigsty 0.4.5 375.1KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.5-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.5-1PGSTY~jammy_amd64.deb pigsty 0.4.5 454.1KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.5-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.5-1PGSTY~jammy_arm64.deb pigsty 0.4.5 430.4KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.5-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.5-1PGSTY~noble_amd64.deb pigsty 0.4.5 448.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.5-1PGSTY~noble_amd64.deb
+@ u24.aarch64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.5-1PGSTY~noble_arm64.deb pigsty 0.4.5 425.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.5-1PGSTY~noble_arm64.deb
+@ u26.x86_64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.5-1PGSTY~resolute_amd64.deb pigsty 0.4.5 448.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.5-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 18 postgresql-18-pg-agent-gate postgresql-18-pg-agent-gate_0.4.5-1PGSTY~resolute_arm64.deb pigsty 0.4.5 424.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-agent-gate/postgresql-18-pg-agent-gate_0.4.5-1PGSTY~resolute_arm64.deb
 {{< /pgext_matrix >}}
 
 ## Build
@@ -143,20 +143,22 @@ apt install -y postgresql-18-pg-agent-gate   # PG 18
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_agent_gate';
+shared_preload_libraries = 'pg_agent_gate'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_agent_gate;
+CREATE EXTENSION "pg_agent_gate";
 ```
 
 ## Usage
 
 Sources:
 
+- [CHANGELOG 0.4.5](https://github.com/Manuelreyesbravo/pg_agent_gate/blob/v0.4.5/CHANGELOG.md)
+- [pg_agent_gate--0.4.4--0.4.5.sql](https://github.com/Manuelreyesbravo/pg_agent_gate/blob/v0.4.5/sql/pg_agent_gate--0.4.4--0.4.5.sql)
 - [README](https://github.com/Manuelreyesbravo/pg_agent_gate/blob/v0.4.4/README.md)
 - [Control](https://github.com/Manuelreyesbravo/pg_agent_gate/blob/v0.4.4/pg_agent_gate.control)
 - [CHANGELOG](https://github.com/Manuelreyesbravo/pg_agent_gate/blob/v0.4.4/CHANGELOG.md)
@@ -211,3 +213,11 @@ The 0.4.1 to 0.4.3 migration changes no schema objects. Older upgrade paths stil
 ### Version 0.4.4
 
 Release 0.4.4 changes the recorded version without changing the 0.4.3 library behavior or SQL objects. Its release review qualifies PostgreSQL 18.7 and 19.0. The protection against later role membership changes requires `shared_preload_libraries`; role-level session preload alone does not enforce that guarantee across other sessions.
+
+### Upgrading to 0.4.5
+
+Upstream 0.4.5 fixes enforcement of agent privileges across sessions and accounting for write budgets. After installing the new library, restart PostgreSQL if it is in `shared_preload_libraries`, then apply the SQL update in each database. Review maintenance jobs that run functions owned by an agent role.
+
+```sql
+ALTER EXTENSION pg_agent_gate UPDATE TO '0.4.5';
+```

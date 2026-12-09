@@ -200,7 +200,7 @@ apt install -y postgresql-15-pg-disorder   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_disorder';
+shared_preload_libraries = 'pg_disorder'
 ```
 
 

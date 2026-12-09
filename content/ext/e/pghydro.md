@@ -207,7 +207,7 @@ apt install -y postgresql-15-pghydro   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pghydro CASCADE;  -- requires: plpgsql, postgis
+CREATE EXTENSION "pghydro" CASCADE;  -- requires: plpgsql, postgis
 ```
 
 

@@ -197,7 +197,7 @@ apt install -y postgresql-15-pg-cooldown   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_cooldown;
+CREATE EXTENSION "pg_cooldown";
 ```
 
 

@@ -49,7 +49,7 @@ weight: 6950
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION pg_freespacemap;
+CREATE EXTENSION "pg_freespacemap";
 ```
 
 

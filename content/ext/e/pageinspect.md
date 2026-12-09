@@ -49,7 +49,7 @@ weight: 6900
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION pageinspect;
+CREATE EXTENSION "pageinspect";
 ```
 
 

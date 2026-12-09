@@ -201,14 +201,14 @@ apt install -y postgresql-15-pg-duckdb   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_duckdb';
+shared_preload_libraries = 'pg_duckdb'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_duckdb;
+CREATE EXTENSION "pg_duckdb";
 ```
 
 ## Usage

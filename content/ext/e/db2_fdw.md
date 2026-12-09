@@ -20,7 +20,7 @@ weight: 8630
 
 | **Package** | **Version** | **Category** | **License** | **Language** |
 |:---------------------------------------------------:|:-------:|:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| [**`db2_fdw`**](/ext/e/db2_fdw) | `18.2.0` | <a class="ext-badge ext-badge--cate fdw" href="/ext/cate/fdw">FDW</a> | <a class="ext-badge ext-badge--license postgresql" href="/ext/license#postgresql">PostgreSQL</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
+| [**`db2_fdw`**](/ext/e/db2_fdw) | `19.0.0` | <a class="ext-badge ext-badge--cate fdw" href="/ext/cate/fdw">FDW</a> | <a class="ext-badge ext-badge--license postgresql" href="/ext/license#postgresql">PostgreSQL</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
 {.ext-table .wide .expand}
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
@@ -33,15 +33,15 @@ weight: 8630
 {.ext-table .ext-table--rel}
 
 
-> Latest PGDG RPM/catalog version is 18.2.0; no DEB package is available.
+> Requires IBM Db2 client.
 
 
 ## Version
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#fdw) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `18.2.0` | {{< pgvers "18,17,16,15" >}} | `db2_fdw` | - |
-| [**RPM**](/ext/rpm#fdw) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `18.2.0` | {{< pgvers "18,17,16,15" >}} | `db2_fdw_$v` | - |
+| [**EXT**](/ext/list#fdw) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `19.0.0` | {{< pgvers "19,18,17,16,15" >}} | `db2_fdw` | - |
+| [**RPM**](/ext/rpm#fdw) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `19.0.0` | {{< pgvers "19,18,17,16,15" >}} | `db2_fdw_$v` | - |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
@@ -49,9 +49,9 @@ weight: 8630
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | el8.x86_64 | N/A PGDG - 0 | AVAIL PGDG 18.2.0 5 | AVAIL PGDG 18.2.0 6 | AVAIL PGDG 18.2.0 7 | AVAIL PGDG 18.2.0 7 |
 | el8.aarch64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
-| el9.x86_64 | N/A PGDG - 0 | AVAIL PGDG 18.2.0 1 | AVAIL PGDG 18.2.0 1 | AVAIL PGDG 18.2.0 1 | AVAIL PGDG 18.2.0 1 |
+| el9.x86_64 | AVAIL PGDG 19.0.0 1 | AVAIL PGDG 19.0.0 2 | AVAIL PGDG 19.0.0 2 | AVAIL PGDG 19.0.0 2 | AVAIL PGDG 19.0.0 2 |
 | el9.aarch64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
-| el10.x86_64 | N/A PGDG - 0 | AVAIL PGDG 18.2.0 1 | AVAIL PGDG 18.2.0 1 | AVAIL PGDG 18.2.0 1 | AVAIL PGDG 18.2.0 1 |
+| el10.x86_64 | AVAIL PGDG 19.0.0 1 | AVAIL PGDG 19.0.0 2 | AVAIL PGDG 19.0.0 2 | AVAIL PGDG 19.0.0 2 | AVAIL PGDG 19.0.0 2 |
 | el10.aarch64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
 | d12.x86_64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
 | d12.aarch64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
@@ -63,12 +63,16 @@ weight: 8630
 | u24.aarch64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
 | u26.x86_64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
 | u26.aarch64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
+@ el9.x86_64 19 db2_fdw_19 db2_fdw_19-19.0.0-1PGDG.rhel9.9.x86_64.rpm pgdg 19.0.0 120.5KiB https://download.postgresql.org/pub/repos/yum/non-free/19/redhat/rhel-9.9-x86_64/db2_fdw_19-19.0.0-1PGDG.rhel9.9.x86_64.rpm
+@ el10.x86_64 19 db2_fdw_19 db2_fdw_19-19.0.0-1PGDG.rhel10.3.x86_64.rpm pgdg 19.0.0 123.2KiB https://download.postgresql.org/pub/repos/yum/non-free/19/redhat/rhel-10.3-x86_64/db2_fdw_19-19.0.0-1PGDG.rhel10.3.x86_64.rpm
 @ el8.x86_64 18 db2_fdw_18 db2_fdw_18-18.2.0-1PGDG.rhel8.10.x86_64.rpm pgdg 18.2.0 124.1KiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-8-x86_64/db2_fdw_18-18.2.0-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 db2_fdw_18 db2_fdw_18-18.1.2-1PGDG.rhel8.10.x86_64.rpm pgdg 18.1.2 79.3KiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-8-x86_64/db2_fdw_18-18.1.2-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 db2_fdw_18 db2_fdw_18-18.1.1-1PGDG.rhel8.10.x86_64.rpm pgdg 18.1.1 79.1KiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-8-x86_64/db2_fdw_18-18.1.1-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 db2_fdw_18 db2_fdw_18-18.0.1-2PGDG.rhel8.x86_64.rpm pgdg 18.0.1 70.6KiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-8-x86_64/db2_fdw_18-18.0.1-2PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 18 db2_fdw_18 db2_fdw_18-18.0.1-1PGDG.rhel8.x86_64.rpm pgdg 18.0.1 70.6KiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-8-x86_64/db2_fdw_18-18.0.1-1PGDG.rhel8.x86_64.rpm
+@ el9.x86_64 18 db2_fdw_18 db2_fdw_18-19.0.0-1PGDG.rhel9.9.x86_64.rpm pgdg 19.0.0 120.4KiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-9-x86_64/db2_fdw_18-19.0.0-1PGDG.rhel9.9.x86_64.rpm
 @ el9.x86_64 18 db2_fdw_18 db2_fdw_18-18.2.0-3PGDG.rhel9.x86_64.rpm pgdg 18.2.0 115.6KiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-9-x86_64/db2_fdw_18-18.2.0-3PGDG.rhel9.x86_64.rpm
+@ el10.x86_64 18 db2_fdw_18 db2_fdw_18-19.0.0-1PGDG.rhel10.3.x86_64.rpm pgdg 19.0.0 123.7KiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-10-x86_64/db2_fdw_18-19.0.0-1PGDG.rhel10.3.x86_64.rpm
 @ el10.x86_64 18 db2_fdw_18 db2_fdw_18-18.2.0-3PGDG.rhel10.x86_64.rpm pgdg 18.2.0 117.7KiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-10-x86_64/db2_fdw_18-18.2.0-3PGDG.rhel10.x86_64.rpm
 @ el8.x86_64 17 db2_fdw_17 db2_fdw_17-18.2.0-1PGDG.rhel8.10.x86_64.rpm pgdg 18.2.0 124.0KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-8-x86_64/db2_fdw_17-18.2.0-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 17 db2_fdw_17 db2_fdw_17-18.1.2-1PGDG.rhel8.10.x86_64.rpm pgdg 18.1.2 79.2KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-8-x86_64/db2_fdw_17-18.1.2-1PGDG.rhel8.10.x86_64.rpm
@@ -76,7 +80,9 @@ weight: 8630
 @ el8.x86_64 17 db2_fdw_17 db2_fdw_17-18.0.1-2PGDG.rhel8.x86_64.rpm pgdg 18.0.1 70.6KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-8-x86_64/db2_fdw_17-18.0.1-2PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 17 db2_fdw_17 db2_fdw_17-18.0.1-1PGDG.rhel8.x86_64.rpm pgdg 18.0.1 70.5KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-8-x86_64/db2_fdw_17-18.0.1-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 17 db2_fdw_17 db2_fdw_17-7.0.0-1PGDG.rhel8.x86_64.rpm pgdg 7.0.0 59.6KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-8-x86_64/db2_fdw_17-7.0.0-1PGDG.rhel8.x86_64.rpm
+@ el9.x86_64 17 db2_fdw_17 db2_fdw_17-19.0.0-1PGDG.rhel9.9.x86_64.rpm pgdg 19.0.0 120.1KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-9-x86_64/db2_fdw_17-19.0.0-1PGDG.rhel9.9.x86_64.rpm
 @ el9.x86_64 17 db2_fdw_17 db2_fdw_17-18.2.0-3PGDG.rhel9.x86_64.rpm pgdg 18.2.0 115.4KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-9-x86_64/db2_fdw_17-18.2.0-3PGDG.rhel9.x86_64.rpm
+@ el10.x86_64 17 db2_fdw_17 db2_fdw_17-19.0.0-1PGDG.rhel10.3.x86_64.rpm pgdg 19.0.0 123.1KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-10-x86_64/db2_fdw_17-19.0.0-1PGDG.rhel10.3.x86_64.rpm
 @ el10.x86_64 17 db2_fdw_17 db2_fdw_17-18.2.0-3PGDG.rhel10.x86_64.rpm pgdg 18.2.0 117.7KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-10-x86_64/db2_fdw_17-18.2.0-3PGDG.rhel10.x86_64.rpm
 @ el8.x86_64 16 db2_fdw_16 db2_fdw_16-18.2.0-1PGDG.rhel8.10.x86_64.rpm pgdg 18.2.0 124.0KiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/db2_fdw_16-18.2.0-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 16 db2_fdw_16 db2_fdw_16-18.1.2-1PGDG.rhel8.10.x86_64.rpm pgdg 18.1.2 79.4KiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/db2_fdw_16-18.1.2-1PGDG.rhel8.10.x86_64.rpm
@@ -85,7 +91,9 @@ weight: 8630
 @ el8.x86_64 16 db2_fdw_16 db2_fdw_16-18.0.1-1PGDG.rhel8.x86_64.rpm pgdg 18.0.1 70.5KiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/db2_fdw_16-18.0.1-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 16 db2_fdw_16 db2_fdw_16-7.0.0-1PGDG.rhel8.x86_64.rpm pgdg 7.0.0 59.6KiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/db2_fdw_16-7.0.0-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 16 db2_fdw_16 db2_fdw_16-6.0.1-1PGDG.rhel8.x86_64.rpm pgdg 6.0.1 59.4KiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/db2_fdw_16-6.0.1-1PGDG.rhel8.x86_64.rpm
+@ el9.x86_64 16 db2_fdw_16 db2_fdw_16-19.0.0-1PGDG.rhel9.9.x86_64.rpm pgdg 19.0.0 120.2KiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-9-x86_64/db2_fdw_16-19.0.0-1PGDG.rhel9.9.x86_64.rpm
 @ el9.x86_64 16 db2_fdw_16 db2_fdw_16-18.2.0-3PGDG.rhel9.x86_64.rpm pgdg 18.2.0 115.3KiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-9-x86_64/db2_fdw_16-18.2.0-3PGDG.rhel9.x86_64.rpm
+@ el10.x86_64 16 db2_fdw_16 db2_fdw_16-19.0.0-1PGDG.rhel10.3.x86_64.rpm pgdg 19.0.0 123.1KiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-10-x86_64/db2_fdw_16-19.0.0-1PGDG.rhel10.3.x86_64.rpm
 @ el10.x86_64 16 db2_fdw_16 db2_fdw_16-18.2.0-3PGDG.rhel10.x86_64.rpm pgdg 18.2.0 117.8KiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-10-x86_64/db2_fdw_16-18.2.0-3PGDG.rhel10.x86_64.rpm
 @ el8.x86_64 15 db2_fdw_15 db2_fdw_15-18.2.0-1PGDG.rhel8.10.x86_64.rpm pgdg 18.2.0 126.3KiB https://download.postgresql.org/pub/repos/yum/non-free/15/redhat/rhel-8-x86_64/db2_fdw_15-18.2.0-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 15 db2_fdw_15 db2_fdw_15-18.1.2-1PGDG.rhel8.10.x86_64.rpm pgdg 18.1.2 82.0KiB https://download.postgresql.org/pub/repos/yum/non-free/15/redhat/rhel-8-x86_64/db2_fdw_15-18.1.2-1PGDG.rhel8.10.x86_64.rpm
@@ -94,7 +102,9 @@ weight: 8630
 @ el8.x86_64 15 db2_fdw_15 db2_fdw_15-18.0.1-1PGDG.rhel8.x86_64.rpm pgdg 18.0.1 73.0KiB https://download.postgresql.org/pub/repos/yum/non-free/15/redhat/rhel-8-x86_64/db2_fdw_15-18.0.1-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 15 db2_fdw_15 db2_fdw_15-7.0.0-1PGDG.rhel8.x86_64.rpm pgdg 7.0.0 60.7KiB https://download.postgresql.org/pub/repos/yum/non-free/15/redhat/rhel-8-x86_64/db2_fdw_15-7.0.0-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 15 db2_fdw_15 db2_fdw_15-6.0.1-1PGDG.rhel8.x86_64.rpm pgdg 6.0.1 60.4KiB https://download.postgresql.org/pub/repos/yum/non-free/15/redhat/rhel-8-x86_64/db2_fdw_15-6.0.1-1PGDG.rhel8.x86_64.rpm
+@ el9.x86_64 15 db2_fdw_15 db2_fdw_15-19.0.0-1PGDG.rhel9.9.x86_64.rpm pgdg 19.0.0 125.8KiB https://download.postgresql.org/pub/repos/yum/non-free/15/redhat/rhel-9-x86_64/db2_fdw_15-19.0.0-1PGDG.rhel9.9.x86_64.rpm
 @ el9.x86_64 15 db2_fdw_15 db2_fdw_15-18.2.0-3PGDG.rhel9.x86_64.rpm pgdg 18.2.0 120.1KiB https://download.postgresql.org/pub/repos/yum/non-free/15/redhat/rhel-9-x86_64/db2_fdw_15-18.2.0-3PGDG.rhel9.x86_64.rpm
+@ el10.x86_64 15 db2_fdw_15 db2_fdw_15-19.0.0-1PGDG.rhel10.3.x86_64.rpm pgdg 19.0.0 127.5KiB https://download.postgresql.org/pub/repos/yum/non-free/15/redhat/rhel-10-x86_64/db2_fdw_15-19.0.0-1PGDG.rhel10.3.x86_64.rpm
 @ el10.x86_64 15 db2_fdw_15 db2_fdw_15-18.2.0-3PGDG.rhel10.x86_64.rpm pgdg 18.2.0 122.2KiB https://download.postgresql.org/pub/repos/yum/non-free/15/redhat/rhel-10-x86_64/db2_fdw_15-18.2.0-3PGDG.rhel10.x86_64.rpm
 {{< /pgext_matrix >}}
 
@@ -114,6 +124,7 @@ pig install db2_fdw
 ```
 
 ```bash {tab="pig" value="pig"}
+pig ext install -y db2_fdw -v 19  # PG 19
 pig ext install -y db2_fdw -v 18  # PG 18
 pig ext install -y db2_fdw -v 17  # PG 17
 pig ext install -y db2_fdw -v 16  # PG 16
@@ -121,6 +132,7 @@ pig ext install -y db2_fdw -v 15  # PG 15
 ```
 
 ```bash {tab="dnf" value="dnf"}
+dnf install -y db2_fdw_19       # PG 19
 dnf install -y db2_fdw_18       # PG 18
 dnf install -y db2_fdw_17       # PG 17
 dnf install -y db2_fdw_16       # PG 16
@@ -131,18 +143,22 @@ dnf install -y db2_fdw_15       # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION db2_fdw;
+CREATE EXTENSION "db2_fdw";
 ```
 
 ## Usage
 
 Sources:
 
+- [README.md](https://api.pgxn.org/src/db2_fdw/db2_fdw-19.0.0/README.md)
+- [db2_fdw.control](https://api.pgxn.org/src/db2_fdw/db2_fdw-19.0.0/db2_fdw.control)
+- [db2_fdw.md](https://api.pgxn.org/src/db2_fdw/db2_fdw-19.0.0/doc/db2_fdw.md)
+- [19.0.0 release](https://github.com/pg-fdw/db2_fdw/releases/tag/19.0.0)
 - [18.2.0 README](https://github.com/pg-fdw/db2_fdw/blob/18.2.0/README.md)
 - [18.2.0 control file](https://github.com/pg-fdw/db2_fdw/blob/18.2.0/db2_fdw.control)
 - [18.2.0 SQL API](https://github.com/pg-fdw/db2_fdw/blob/18.2.0/sql/db2_fdw--18.2.0.sql)
 
-`db2_fdw` 18.2.0 queries and modifies IBM Db2 tables through PostgreSQL foreign tables. It pushes down supported filters and only the required columns. Upstream requires PostgreSQL 10.1 or later and an IBM Db2 client 11.1 or later with the same architecture as PostgreSQL. The server process must be able to load that client and access the configured database; installing this extension does not supply the external client or a Db2 server.
+`db2_fdw` 19.0.0 queries and modifies IBM Db2 tables through PostgreSQL foreign tables. It pushes down supported filters and only the required columns. The current source supports PostgreSQL 14–19 and an IBM Db2 client 11.1 or later with the same architecture as PostgreSQL. The server process must be able to load that client and access the configured database; installing this extension does not supply the external client or a Db2 server.
 
 ### Connect and Import Tables
 
@@ -186,3 +202,7 @@ SELECT db2_close_connections();
 ### Types and Maintenance
 
 Common mappings include character types to text/character, BLOB to bytea, integer types to PostgreSQL integer types, and DATE/TIMESTAMP/TIME to their corresponding types. The declared PostgreSQL type and width must accommodate the remote values; failed conversions surface at query time. The control version is 18.2.0 and is relocatable. Normal use requires no shared preload. Follow the versioned README for IBM client environment and connectivity requirements, and distinguish a package upgrade from validation against the actual external database.
+
+### Upgrade to 19.0.0
+
+The release adds PostgreSQL 19 support. The upstream line removed PostgreSQL 13 support in 18.3.0. Test imports with Db2 names that differ only in case and queries that relied on lossy floating-point conversions. The release includes fixes for large objects and cached connections.

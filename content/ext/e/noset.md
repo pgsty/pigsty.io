@@ -197,14 +197,14 @@ apt install -y postgresql-15-noset   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'noset';
+shared_preload_libraries = 'noset'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION noset;
+CREATE EXTENSION "noset";
 ```
 
 

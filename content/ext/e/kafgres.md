@@ -196,14 +196,14 @@ apt install -y postgresql-15-kafgres   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'kafgres';
+shared_preload_libraries = 'kafgres'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION kafgres;
+CREATE EXTENSION "kafgres";
 ```
 
 ## Usage

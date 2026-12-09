@@ -55,10 +55,10 @@ weight: 3800
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | el8.x86_64 | N/A PGDG - 0 | AVAIL PGDG 1.20251029 4 | AVAIL PGDG 1.20251029 4 | AVAIL PGDG 1.20251029 4 | AVAIL PGDG 1.20251029 5 |
 | el8.aarch64 | N/A PGDG - 0 | AVAIL PGDG 1.20251029 4 | AVAIL PGDG 1.20251029 4 | AVAIL PGDG 1.20251029 4 | AVAIL PGDG 1.20251029 4 |
-| el9.x86_64 | AVAIL PGDG 1.20251029 1 | AVAIL PGDG 1.20251029 2 | AVAIL PGDG 1.20251029 2 | AVAIL PGDG 1.20251029 2 | AVAIL PGDG 1.20251029 2 |
-| el9.aarch64 | AVAIL PGDG 1.20251029 1 | AVAIL PGDG 1.20251029 2 | AVAIL PGDG 1.20251029 2 | AVAIL PGDG 1.20251029 2 | AVAIL PGDG 1.20251029 2 |
-| el10.x86_64 | AVAIL PGDG 1.20251029 1 | AVAIL PGDG 1.20251029 2 | AVAIL PGDG 1.20251029 2 | AVAIL PGDG 1.20251029 2 | AVAIL PGDG 1.20251029 2 |
-| el10.aarch64 | AVAIL PGDG 1.20251029 1 | AVAIL PGDG 1.20251029 7 | AVAIL PGDG 1.20251029 7 | AVAIL PGDG 1.20251029 7 | AVAIL PGDG 1.20251029 7 |
+| el9.x86_64 | AVAIL PGDG 1.20251029 3 | AVAIL PGDG 1.20251029 8 | AVAIL PGDG 1.20251029 8 | AVAIL PGDG 1.20251029 8 | AVAIL PGDG 1.20251029 8 |
+| el9.aarch64 | AVAIL PGDG 1.20251029 3 | AVAIL PGDG 1.20251029 8 | AVAIL PGDG 1.20251029 8 | AVAIL PGDG 1.20251029 8 | AVAIL PGDG 1.20251029 8 |
+| el10.x86_64 | AVAIL PGDG 1.20251029 3 | AVAIL PGDG 1.20251029 9 | AVAIL PGDG 1.20251029 9 | AVAIL PGDG 1.20251029 9 | AVAIL PGDG 1.20251029 9 |
+| el10.aarch64 | AVAIL PGDG 1.20251029 3 | AVAIL PGDG 1.20251029 9 | AVAIL PGDG 1.20251029 9 | AVAIL PGDG 1.20251029 9 | AVAIL PGDG 1.20251029 9 |
 | d12.x86_64 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 |
 | d12.aarch64 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 |
 | d13.x86_64 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 |
@@ -70,9 +70,17 @@ weight: 3800
 | u26.x86_64 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 |
 | u26.aarch64 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 | AVAIL PIGSTY 1.20251029 1 |
 @ el9.x86_64 19 pguri_19 pguri_19-1.20251029-6PGDG.rhel9.9.x86_64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-x86_64/pguri_19-1.20251029-6PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 19 pguri_19 pguri_19-1.20251029-6PGDG.rhel9.8.x86_64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-x86_64/pguri_19-1.20251029-6PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 19 pguri_19 pguri_19-1.20251029-6PGDG.rhel9.7.x86_64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-x86_64/pguri_19-1.20251029-6PGDG.rhel9.7.x86_64.rpm
 @ el9.aarch64 19 pguri_19 pguri_19-1.20251029-6PGDG.rhel9.9.aarch64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-aarch64/pguri_19-1.20251029-6PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 19 pguri_19 pguri_19-1.20251029-6PGDG.rhel9.8.aarch64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-aarch64/pguri_19-1.20251029-6PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 19 pguri_19 pguri_19-1.20251029-6PGDG.rhel9.7.aarch64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-aarch64/pguri_19-1.20251029-6PGDG.rhel9.7.aarch64.rpm
 @ el10.x86_64 19 pguri_19 pguri_19-1.20251029-6PGDG.rhel10.3.x86_64.rpm pgdg 1.20251029 21.7KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/pguri_19-1.20251029-6PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 19 pguri_19 pguri_19-1.20251029-6PGDG.rhel10.2.x86_64.rpm pgdg 1.20251029 21.7KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/pguri_19-1.20251029-6PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 19 pguri_19 pguri_19-1.20251029-6PGDG.rhel10.1.x86_64.rpm pgdg 1.20251029 21.7KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/pguri_19-1.20251029-6PGDG.rhel10.1.x86_64.rpm
 @ el10.aarch64 19 pguri_19 pguri_19-1.20251029-6PGDG.rhel10.3.aarch64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/pguri_19-1.20251029-6PGDG.rhel10.3.aarch64.rpm
+@ el10.aarch64 19 pguri_19 pguri_19-1.20251029-6PGDG.rhel10.2.aarch64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/pguri_19-1.20251029-6PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 19 pguri_19 pguri_19-1.20251029-6PGDG.rhel10.1.aarch64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/pguri_19-1.20251029-6PGDG.rhel10.1.aarch64.rpm
 @ d12.x86_64 19 postgresql-19-pg-uri postgresql-19-pg-uri_1.20251029-1PGSTY~bookworm_amd64.deb pigsty 1.20251029 21.7KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-uri/postgresql-19-pg-uri_1.20251029-1PGSTY~bookworm_amd64.deb
 @ d12.aarch64 19 postgresql-19-pg-uri postgresql-19-pg-uri_1.20251029-1PGSTY~bookworm_arm64.deb pigsty 1.20251029 21.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-uri/postgresql-19-pg-uri_1.20251029-1PGSTY~bookworm_arm64.deb
 @ d13.x86_64 19 postgresql-19-pg-uri postgresql-19-pg-uri_1.20251029-1PGSTY~trixie_amd64.deb pigsty 1.20251029 21.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-uri/postgresql-19-pg-uri_1.20251029-1PGSTY~trixie_amd64.deb
@@ -92,14 +100,35 @@ weight: 3800
 @ el8.aarch64 18 pguri_18 pguri_18-1.20251029-2PIGSTY.el8.aarch64.rpm pigsty 1.20251029 19.3KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pguri_18-1.20251029-2PIGSTY.el8.aarch64.rpm
 @ el8.aarch64 18 pguri_18 pguri_18-1.20251029-1PGDG.rhel8.aarch64.rpm pgdg 1.20251029 20.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/pguri_18-1.20251029-1PGDG.rhel8.aarch64.rpm
 @ el9.x86_64 18 pguri_18 pguri_18-1.20251029-6PGDG.rhel9.9.x86_64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pguri_18-1.20251029-6PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 18 pguri_18 pguri_18-1.20251029-6PGDG.rhel9.8.x86_64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pguri_18-1.20251029-6PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 18 pguri_18 pguri_18-1.20251029-6PGDG.rhel9.7.x86_64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pguri_18-1.20251029-6PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 18 pguri_18 pguri_18-1.20251029-4PGDG.rhel9.8.x86_64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pguri_18-1.20251029-4PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 18 pguri_18 pguri_18-1.20251029-4PGDG.rhel9.7.x86_64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pguri_18-1.20251029-4PGDG.rhel9.7.x86_64.rpm
 @ el9.x86_64 18 pguri_18 pguri_18-1.20251029-2PIGSTY.el9.x86_64.rpm pigsty 1.20251029 19.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pguri_18-1.20251029-2PIGSTY.el9.x86_64.rpm
+@ el9.x86_64 18 pguri_18 pguri_18-1.20251029-1PGDG.rhel9.8.x86_64.rpm pgdg 1.20251029 20.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pguri_18-1.20251029-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 18 pguri_18 pguri_18-1.20251029-1PGDG.rhel9.x86_64.rpm pgdg 1.20251029 20.6KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pguri_18-1.20251029-1PGDG.rhel9.x86_64.rpm
 @ el9.aarch64 18 pguri_18 pguri_18-1.20251029-6PGDG.rhel9.9.aarch64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pguri_18-1.20251029-6PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 18 pguri_18 pguri_18-1.20251029-6PGDG.rhel9.8.aarch64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pguri_18-1.20251029-6PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 18 pguri_18 pguri_18-1.20251029-6PGDG.rhel9.7.aarch64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pguri_18-1.20251029-6PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 18 pguri_18 pguri_18-1.20251029-4PGDG.rhel9.8.aarch64.rpm pgdg 1.20251029 20.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pguri_18-1.20251029-4PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 18 pguri_18 pguri_18-1.20251029-4PGDG.rhel9.7.aarch64.rpm pgdg 1.20251029 20.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pguri_18-1.20251029-4PGDG.rhel9.7.aarch64.rpm
 @ el9.aarch64 18 pguri_18 pguri_18-1.20251029-2PIGSTY.el9.aarch64.rpm pigsty 1.20251029 18.9KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pguri_18-1.20251029-2PIGSTY.el9.aarch64.rpm
+@ el9.aarch64 18 pguri_18 pguri_18-1.20251029-1PGDG.rhel9.8.aarch64.rpm pgdg 1.20251029 20.1KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pguri_18-1.20251029-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 18 pguri_18 pguri_18-1.20251029-1PGDG.rhel9.aarch64.rpm pgdg 1.20251029 20.1KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pguri_18-1.20251029-1PGDG.rhel9.aarch64.rpm
 @ el10.x86_64 18 pguri_18 pguri_18-1.20251029-6PGDG.rhel10.3.x86_64.rpm pgdg 1.20251029 21.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pguri_18-1.20251029-6PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 18 pguri_18 pguri_18-1.20251029-6PGDG.rhel10.2.x86_64.rpm pgdg 1.20251029 21.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pguri_18-1.20251029-6PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 pguri_18 pguri_18-1.20251029-6PGDG.rhel10.1.x86_64.rpm pgdg 1.20251029 21.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pguri_18-1.20251029-6PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 18 pguri_18 pguri_18-1.20251029-4PGDG.rhel10.2.x86_64.rpm pgdg 1.20251029 21.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pguri_18-1.20251029-4PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 pguri_18 pguri_18-1.20251029-4PGDG.rhel10.1.x86_64.rpm pgdg 1.20251029 21.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pguri_18-1.20251029-4PGDG.rhel10.1.x86_64.rpm
 @ el10.x86_64 18 pguri_18 pguri_18-1.20251029-2PIGSTY.el10.x86_64.rpm pigsty 1.20251029 19.3KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pguri_18-1.20251029-2PIGSTY.el10.x86_64.rpm
+@ el10.x86_64 18 pguri_18 pguri_18-1.20251029-1PGDG.rhel10.2.x86_64.rpm pgdg 1.20251029 20.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pguri_18-1.20251029-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 pguri_18 pguri_18-1.20251029-1PGDG.rhel10.x86_64.rpm pgdg 1.20251029 21.1KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pguri_18-1.20251029-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 18 pguri_18 pguri_18-1.20151224-7PGDG.rhel10.x86_64.rpm pgdg 1.20151224 20.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pguri_18-1.20151224-7PGDG.rhel10.x86_64.rpm
 @ el10.aarch64 18 pguri_18 pguri_18-1.20251029-6PGDG.rhel10.3.aarch64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pguri_18-1.20251029-6PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 18 pguri_18 pguri_18-1.20251029-6PGDG.rhel10.2.aarch64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pguri_18-1.20251029-6PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 18 pguri_18 pguri_18-1.20251029-6PGDG.rhel10.1.aarch64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pguri_18-1.20251029-6PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 18 pguri_18 pguri_18-1.20251029-4PGDG.rhel10.2.aarch64.rpm pgdg 1.20251029 20.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pguri_18-1.20251029-4PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 18 pguri_18 pguri_18-1.20251029-4PGDG.rhel10.1.aarch64.rpm pgdg 1.20251029 20.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pguri_18-1.20251029-4PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 18 pguri_18 pguri_18-1.20251029-2PIGSTY.el10.aarch64.rpm pigsty 1.20251029 19.2KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pguri_18-1.20251029-2PIGSTY.el10.aarch64.rpm
 @ el10.aarch64 18 pguri_18 pguri_18-1.20251029-1PGDG.rhel10.2.aarch64.rpm pgdg 1.20251029 20.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pguri_18-1.20251029-1PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 18 pguri_18 pguri_18-1.20251029-1PGDG.rhel10.aarch64.rpm pgdg 1.20251029 20.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pguri_18-1.20251029-1PGDG.rhel10.aarch64.rpm
@@ -123,14 +152,35 @@ weight: 3800
 @ el8.aarch64 17 pguri_17 pguri_17-1.20251029-2PIGSTY.el8.aarch64.rpm pigsty 1.20251029 19.3KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pguri_17-1.20251029-2PIGSTY.el8.aarch64.rpm
 @ el8.aarch64 17 pguri_17 pguri_17-1.20251029-1PGDG.rhel8.aarch64.rpm pgdg 1.20251029 20.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/pguri_17-1.20251029-1PGDG.rhel8.aarch64.rpm
 @ el9.x86_64 17 pguri_17 pguri_17-1.20251029-6PGDG.rhel9.9.x86_64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pguri_17-1.20251029-6PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 17 pguri_17 pguri_17-1.20251029-6PGDG.rhel9.8.x86_64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pguri_17-1.20251029-6PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 17 pguri_17 pguri_17-1.20251029-6PGDG.rhel9.7.x86_64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pguri_17-1.20251029-6PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 17 pguri_17 pguri_17-1.20251029-4PGDG.rhel9.8.x86_64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pguri_17-1.20251029-4PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 17 pguri_17 pguri_17-1.20251029-4PGDG.rhel9.7.x86_64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pguri_17-1.20251029-4PGDG.rhel9.7.x86_64.rpm
 @ el9.x86_64 17 pguri_17 pguri_17-1.20251029-2PIGSTY.el9.x86_64.rpm pigsty 1.20251029 19.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pguri_17-1.20251029-2PIGSTY.el9.x86_64.rpm
+@ el9.x86_64 17 pguri_17 pguri_17-1.20251029-1PGDG.rhel9.8.x86_64.rpm pgdg 1.20251029 20.5KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pguri_17-1.20251029-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 17 pguri_17 pguri_17-1.20251029-1PGDG.rhel9.x86_64.rpm pgdg 1.20251029 20.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pguri_17-1.20251029-1PGDG.rhel9.x86_64.rpm
 @ el9.aarch64 17 pguri_17 pguri_17-1.20251029-6PGDG.rhel9.9.aarch64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pguri_17-1.20251029-6PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 17 pguri_17 pguri_17-1.20251029-6PGDG.rhel9.8.aarch64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pguri_17-1.20251029-6PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 17 pguri_17 pguri_17-1.20251029-6PGDG.rhel9.7.aarch64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pguri_17-1.20251029-6PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 17 pguri_17 pguri_17-1.20251029-4PGDG.rhel9.8.aarch64.rpm pgdg 1.20251029 20.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pguri_17-1.20251029-4PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 17 pguri_17 pguri_17-1.20251029-4PGDG.rhel9.7.aarch64.rpm pgdg 1.20251029 20.5KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pguri_17-1.20251029-4PGDG.rhel9.7.aarch64.rpm
 @ el9.aarch64 17 pguri_17 pguri_17-1.20251029-2PIGSTY.el9.aarch64.rpm pigsty 1.20251029 18.9KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pguri_17-1.20251029-2PIGSTY.el9.aarch64.rpm
+@ el9.aarch64 17 pguri_17 pguri_17-1.20251029-1PGDG.rhel9.8.aarch64.rpm pgdg 1.20251029 20.1KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pguri_17-1.20251029-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 17 pguri_17 pguri_17-1.20251029-1PGDG.rhel9.aarch64.rpm pgdg 1.20251029 20.1KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pguri_17-1.20251029-1PGDG.rhel9.aarch64.rpm
 @ el10.x86_64 17 pguri_17 pguri_17-1.20251029-6PGDG.rhel10.3.x86_64.rpm pgdg 1.20251029 21.7KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pguri_17-1.20251029-6PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 17 pguri_17 pguri_17-1.20251029-6PGDG.rhel10.2.x86_64.rpm pgdg 1.20251029 21.7KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pguri_17-1.20251029-6PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 pguri_17 pguri_17-1.20251029-6PGDG.rhel10.1.x86_64.rpm pgdg 1.20251029 21.7KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pguri_17-1.20251029-6PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 17 pguri_17 pguri_17-1.20251029-4PGDG.rhel10.2.x86_64.rpm pgdg 1.20251029 21.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pguri_17-1.20251029-4PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 pguri_17 pguri_17-1.20251029-4PGDG.rhel10.1.x86_64.rpm pgdg 1.20251029 21.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pguri_17-1.20251029-4PGDG.rhel10.1.x86_64.rpm
 @ el10.x86_64 17 pguri_17 pguri_17-1.20251029-2PIGSTY.el10.x86_64.rpm pigsty 1.20251029 19.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pguri_17-1.20251029-2PIGSTY.el10.x86_64.rpm
+@ el10.x86_64 17 pguri_17 pguri_17-1.20251029-1PGDG.rhel10.2.x86_64.rpm pgdg 1.20251029 20.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pguri_17-1.20251029-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 pguri_17 pguri_17-1.20251029-1PGDG.rhel10.x86_64.rpm pgdg 1.20251029 21.1KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pguri_17-1.20251029-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 17 pguri_17 pguri_17-1.20151224-7PGDG.rhel10.x86_64.rpm pgdg 1.20151224 20.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pguri_17-1.20151224-7PGDG.rhel10.x86_64.rpm
 @ el10.aarch64 17 pguri_17 pguri_17-1.20251029-6PGDG.rhel10.3.aarch64.rpm pgdg 1.20251029 21.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pguri_17-1.20251029-6PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 17 pguri_17 pguri_17-1.20251029-6PGDG.rhel10.2.aarch64.rpm pgdg 1.20251029 21.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pguri_17-1.20251029-6PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 17 pguri_17 pguri_17-1.20251029-6PGDG.rhel10.1.aarch64.rpm pgdg 1.20251029 21.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pguri_17-1.20251029-6PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 17 pguri_17 pguri_17-1.20251029-4PGDG.rhel10.2.aarch64.rpm pgdg 1.20251029 20.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pguri_17-1.20251029-4PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 17 pguri_17 pguri_17-1.20251029-4PGDG.rhel10.1.aarch64.rpm pgdg 1.20251029 20.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pguri_17-1.20251029-4PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 17 pguri_17 pguri_17-1.20251029-2PIGSTY.el10.aarch64.rpm pigsty 1.20251029 19.2KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pguri_17-1.20251029-2PIGSTY.el10.aarch64.rpm
 @ el10.aarch64 17 pguri_17 pguri_17-1.20251029-1PGDG.rhel10.2.aarch64.rpm pgdg 1.20251029 20.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pguri_17-1.20251029-1PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 17 pguri_17 pguri_17-1.20251029-1PGDG.rhel10.aarch64.rpm pgdg 1.20251029 20.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pguri_17-1.20251029-1PGDG.rhel10.aarch64.rpm
@@ -154,14 +204,35 @@ weight: 3800
 @ el8.aarch64 16 pguri_16 pguri_16-1.20251029-2PIGSTY.el8.aarch64.rpm pigsty 1.20251029 19.3KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pguri_16-1.20251029-2PIGSTY.el8.aarch64.rpm
 @ el8.aarch64 16 pguri_16 pguri_16-1.20251029-1PGDG.rhel8.aarch64.rpm pgdg 1.20251029 20.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/pguri_16-1.20251029-1PGDG.rhel8.aarch64.rpm
 @ el9.x86_64 16 pguri_16 pguri_16-1.20251029-6PGDG.rhel9.9.x86_64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pguri_16-1.20251029-6PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 16 pguri_16 pguri_16-1.20251029-6PGDG.rhel9.8.x86_64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pguri_16-1.20251029-6PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 16 pguri_16 pguri_16-1.20251029-6PGDG.rhel9.7.x86_64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pguri_16-1.20251029-6PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 16 pguri_16 pguri_16-1.20251029-4PGDG.rhel9.8.x86_64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pguri_16-1.20251029-4PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 16 pguri_16 pguri_16-1.20251029-4PGDG.rhel9.7.x86_64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pguri_16-1.20251029-4PGDG.rhel9.7.x86_64.rpm
 @ el9.x86_64 16 pguri_16 pguri_16-1.20251029-2PIGSTY.el9.x86_64.rpm pigsty 1.20251029 19.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pguri_16-1.20251029-2PIGSTY.el9.x86_64.rpm
+@ el9.x86_64 16 pguri_16 pguri_16-1.20251029-1PGDG.rhel9.8.x86_64.rpm pgdg 1.20251029 20.5KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pguri_16-1.20251029-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 16 pguri_16 pguri_16-1.20251029-1PGDG.rhel9.x86_64.rpm pgdg 1.20251029 20.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pguri_16-1.20251029-1PGDG.rhel9.x86_64.rpm
 @ el9.aarch64 16 pguri_16 pguri_16-1.20251029-6PGDG.rhel9.9.aarch64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pguri_16-1.20251029-6PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 16 pguri_16 pguri_16-1.20251029-6PGDG.rhel9.8.aarch64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pguri_16-1.20251029-6PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 16 pguri_16 pguri_16-1.20251029-6PGDG.rhel9.7.aarch64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pguri_16-1.20251029-6PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 16 pguri_16 pguri_16-1.20251029-4PGDG.rhel9.8.aarch64.rpm pgdg 1.20251029 20.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pguri_16-1.20251029-4PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 16 pguri_16 pguri_16-1.20251029-4PGDG.rhel9.7.aarch64.rpm pgdg 1.20251029 20.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pguri_16-1.20251029-4PGDG.rhel9.7.aarch64.rpm
 @ el9.aarch64 16 pguri_16 pguri_16-1.20251029-2PIGSTY.el9.aarch64.rpm pigsty 1.20251029 18.9KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pguri_16-1.20251029-2PIGSTY.el9.aarch64.rpm
+@ el9.aarch64 16 pguri_16 pguri_16-1.20251029-1PGDG.rhel9.8.aarch64.rpm pgdg 1.20251029 20.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pguri_16-1.20251029-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 16 pguri_16 pguri_16-1.20251029-1PGDG.rhel9.aarch64.rpm pgdg 1.20251029 20.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pguri_16-1.20251029-1PGDG.rhel9.aarch64.rpm
 @ el10.x86_64 16 pguri_16 pguri_16-1.20251029-6PGDG.rhel10.3.x86_64.rpm pgdg 1.20251029 21.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pguri_16-1.20251029-6PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 16 pguri_16 pguri_16-1.20251029-6PGDG.rhel10.2.x86_64.rpm pgdg 1.20251029 21.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pguri_16-1.20251029-6PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 pguri_16 pguri_16-1.20251029-6PGDG.rhel10.1.x86_64.rpm pgdg 1.20251029 21.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pguri_16-1.20251029-6PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 16 pguri_16 pguri_16-1.20251029-4PGDG.rhel10.2.x86_64.rpm pgdg 1.20251029 21.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pguri_16-1.20251029-4PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 pguri_16 pguri_16-1.20251029-4PGDG.rhel10.1.x86_64.rpm pgdg 1.20251029 21.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pguri_16-1.20251029-4PGDG.rhel10.1.x86_64.rpm
 @ el10.x86_64 16 pguri_16 pguri_16-1.20251029-2PIGSTY.el10.x86_64.rpm pigsty 1.20251029 19.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pguri_16-1.20251029-2PIGSTY.el10.x86_64.rpm
+@ el10.x86_64 16 pguri_16 pguri_16-1.20251029-1PGDG.rhel10.2.x86_64.rpm pgdg 1.20251029 20.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pguri_16-1.20251029-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 pguri_16 pguri_16-1.20251029-1PGDG.rhel10.x86_64.rpm pgdg 1.20251029 21.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pguri_16-1.20251029-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 16 pguri_16 pguri_16-1.20151224-7PGDG.rhel10.x86_64.rpm pgdg 1.20151224 20.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pguri_16-1.20151224-7PGDG.rhel10.x86_64.rpm
 @ el10.aarch64 16 pguri_16 pguri_16-1.20251029-6PGDG.rhel10.3.aarch64.rpm pgdg 1.20251029 21.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pguri_16-1.20251029-6PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 16 pguri_16 pguri_16-1.20251029-6PGDG.rhel10.2.aarch64.rpm pgdg 1.20251029 21.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pguri_16-1.20251029-6PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 16 pguri_16 pguri_16-1.20251029-6PGDG.rhel10.1.aarch64.rpm pgdg 1.20251029 21.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pguri_16-1.20251029-6PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 16 pguri_16 pguri_16-1.20251029-4PGDG.rhel10.2.aarch64.rpm pgdg 1.20251029 20.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pguri_16-1.20251029-4PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 16 pguri_16 pguri_16-1.20251029-4PGDG.rhel10.1.aarch64.rpm pgdg 1.20251029 20.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pguri_16-1.20251029-4PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 16 pguri_16 pguri_16-1.20251029-2PIGSTY.el10.aarch64.rpm pigsty 1.20251029 19.2KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pguri_16-1.20251029-2PIGSTY.el10.aarch64.rpm
 @ el10.aarch64 16 pguri_16 pguri_16-1.20251029-1PGDG.rhel10.2.aarch64.rpm pgdg 1.20251029 20.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pguri_16-1.20251029-1PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 16 pguri_16 pguri_16-1.20251029-1PGDG.rhel10.aarch64.rpm pgdg 1.20251029 20.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pguri_16-1.20251029-1PGDG.rhel10.aarch64.rpm
@@ -186,14 +257,35 @@ weight: 3800
 @ el8.aarch64 15 pguri_15 pguri_15-1.20251029-2PIGSTY.el8.aarch64.rpm pigsty 1.20251029 19.3KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pguri_15-1.20251029-2PIGSTY.el8.aarch64.rpm
 @ el8.aarch64 15 pguri_15 pguri_15-1.20251029-1PGDG.rhel8.aarch64.rpm pgdg 1.20251029 20.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/pguri_15-1.20251029-1PGDG.rhel8.aarch64.rpm
 @ el9.x86_64 15 pguri_15 pguri_15-1.20251029-6PGDG.rhel9.9.x86_64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pguri_15-1.20251029-6PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 15 pguri_15 pguri_15-1.20251029-6PGDG.rhel9.8.x86_64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pguri_15-1.20251029-6PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 15 pguri_15 pguri_15-1.20251029-6PGDG.rhel9.7.x86_64.rpm pgdg 1.20251029 21.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pguri_15-1.20251029-6PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 15 pguri_15 pguri_15-1.20251029-4PGDG.rhel9.8.x86_64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pguri_15-1.20251029-4PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 15 pguri_15 pguri_15-1.20251029-4PGDG.rhel9.7.x86_64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pguri_15-1.20251029-4PGDG.rhel9.7.x86_64.rpm
 @ el9.x86_64 15 pguri_15 pguri_15-1.20251029-2PIGSTY.el9.x86_64.rpm pigsty 1.20251029 19.1KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pguri_15-1.20251029-2PIGSTY.el9.x86_64.rpm
+@ el9.x86_64 15 pguri_15 pguri_15-1.20251029-1PGDG.rhel9.8.x86_64.rpm pgdg 1.20251029 20.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pguri_15-1.20251029-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 15 pguri_15 pguri_15-1.20251029-1PGDG.rhel9.x86_64.rpm pgdg 1.20251029 20.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pguri_15-1.20251029-1PGDG.rhel9.x86_64.rpm
 @ el9.aarch64 15 pguri_15 pguri_15-1.20251029-6PGDG.rhel9.9.aarch64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pguri_15-1.20251029-6PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 15 pguri_15 pguri_15-1.20251029-6PGDG.rhel9.8.aarch64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pguri_15-1.20251029-6PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 15 pguri_15 pguri_15-1.20251029-6PGDG.rhel9.7.aarch64.rpm pgdg 1.20251029 21.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pguri_15-1.20251029-6PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 15 pguri_15 pguri_15-1.20251029-4PGDG.rhel9.8.aarch64.rpm pgdg 1.20251029 20.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pguri_15-1.20251029-4PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 15 pguri_15 pguri_15-1.20251029-4PGDG.rhel9.7.aarch64.rpm pgdg 1.20251029 20.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pguri_15-1.20251029-4PGDG.rhel9.7.aarch64.rpm
 @ el9.aarch64 15 pguri_15 pguri_15-1.20251029-2PIGSTY.el9.aarch64.rpm pigsty 1.20251029 18.9KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pguri_15-1.20251029-2PIGSTY.el9.aarch64.rpm
+@ el9.aarch64 15 pguri_15 pguri_15-1.20251029-1PGDG.rhel9.8.aarch64.rpm pgdg 1.20251029 20.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pguri_15-1.20251029-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 15 pguri_15 pguri_15-1.20251029-1PGDG.rhel9.aarch64.rpm pgdg 1.20251029 20.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pguri_15-1.20251029-1PGDG.rhel9.aarch64.rpm
 @ el10.x86_64 15 pguri_15 pguri_15-1.20251029-6PGDG.rhel10.3.x86_64.rpm pgdg 1.20251029 21.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pguri_15-1.20251029-6PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 15 pguri_15 pguri_15-1.20251029-6PGDG.rhel10.2.x86_64.rpm pgdg 1.20251029 21.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pguri_15-1.20251029-6PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 pguri_15 pguri_15-1.20251029-6PGDG.rhel10.1.x86_64.rpm pgdg 1.20251029 21.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pguri_15-1.20251029-6PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 15 pguri_15 pguri_15-1.20251029-4PGDG.rhel10.2.x86_64.rpm pgdg 1.20251029 21.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pguri_15-1.20251029-4PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 pguri_15 pguri_15-1.20251029-4PGDG.rhel10.1.x86_64.rpm pgdg 1.20251029 21.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pguri_15-1.20251029-4PGDG.rhel10.1.x86_64.rpm
 @ el10.x86_64 15 pguri_15 pguri_15-1.20251029-2PIGSTY.el10.x86_64.rpm pigsty 1.20251029 19.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pguri_15-1.20251029-2PIGSTY.el10.x86_64.rpm
+@ el10.x86_64 15 pguri_15 pguri_15-1.20251029-1PGDG.rhel10.2.x86_64.rpm pgdg 1.20251029 20.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pguri_15-1.20251029-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 pguri_15 pguri_15-1.20251029-1PGDG.rhel10.x86_64.rpm pgdg 1.20251029 21.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pguri_15-1.20251029-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 15 pguri_15 pguri_15-1.20151224-7PGDG.rhel10.x86_64.rpm pgdg 1.20151224 20.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pguri_15-1.20151224-7PGDG.rhel10.x86_64.rpm
 @ el10.aarch64 15 pguri_15 pguri_15-1.20251029-6PGDG.rhel10.3.aarch64.rpm pgdg 1.20251029 21.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pguri_15-1.20251029-6PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 15 pguri_15 pguri_15-1.20251029-6PGDG.rhel10.2.aarch64.rpm pgdg 1.20251029 21.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pguri_15-1.20251029-6PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 15 pguri_15 pguri_15-1.20251029-6PGDG.rhel10.1.aarch64.rpm pgdg 1.20251029 21.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pguri_15-1.20251029-6PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 15 pguri_15 pguri_15-1.20251029-4PGDG.rhel10.2.aarch64.rpm pgdg 1.20251029 20.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pguri_15-1.20251029-4PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 15 pguri_15 pguri_15-1.20251029-4PGDG.rhel10.1.aarch64.rpm pgdg 1.20251029 20.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pguri_15-1.20251029-4PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 15 pguri_15 pguri_15-1.20251029-2PIGSTY.el10.aarch64.rpm pigsty 1.20251029 19.2KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pguri_15-1.20251029-2PIGSTY.el10.aarch64.rpm
 @ el10.aarch64 15 pguri_15 pguri_15-1.20251029-1PGDG.rhel10.2.aarch64.rpm pgdg 1.20251029 20.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pguri_15-1.20251029-1PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 15 pguri_15 pguri_15-1.20251029-1PGDG.rhel10.aarch64.rpm pgdg 1.20251029 20.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pguri_15-1.20251029-1PGDG.rhel10.aarch64.rpm
@@ -261,7 +353,7 @@ apt install -y postgresql-15-pg-uri   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION uri;
+CREATE EXTENSION "uri";
 ```
 
 

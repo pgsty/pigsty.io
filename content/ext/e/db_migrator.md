@@ -197,7 +197,7 @@ apt install -y postgresql-15-db-migrator   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION db_migrator;
+CREATE EXTENSION "db_migrator";
 ```
 
 

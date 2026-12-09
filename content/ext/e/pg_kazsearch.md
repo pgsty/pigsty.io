@@ -178,7 +178,7 @@ apt install -y postgresql-16-pg-kazsearch   # PG 16
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_kazsearch;
+CREATE EXTENSION "pg_kazsearch";
 ```
 
 ## Usage

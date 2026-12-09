@@ -49,7 +49,7 @@ weight: 5980
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION amcheck;
+CREATE EXTENSION "amcheck";
 ```
 
 

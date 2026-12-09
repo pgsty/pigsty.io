@@ -50,7 +50,7 @@ weight: 4940
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION btree_gist;
+CREATE EXTENSION "btree_gist";
 ```
 
 

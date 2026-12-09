@@ -200,14 +200,14 @@ apt install -y postgresql-15-pgmqtt   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pgmqtt';
+shared_preload_libraries = 'pgmqtt'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pgmqtt;
+CREATE EXTENSION "pgmqtt";
 ```
 
 ## Usage

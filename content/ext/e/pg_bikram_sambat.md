@@ -200,7 +200,7 @@ apt install -y postgresql-15-pg-bikram-sambat   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_bikram_sambat;
+CREATE EXTENSION "pg_bikram_sambat";
 ```
 
 

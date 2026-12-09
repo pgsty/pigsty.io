@@ -197,7 +197,7 @@ apt install -y postgresql-15-ddsketch   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION ddsketch;
+CREATE EXTENSION "ddsketch";
 ```
 
 

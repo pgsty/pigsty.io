@@ -197,7 +197,7 @@ apt install -y postgresql-15-first-last-agg   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION first_last_agg;
+CREATE EXTENSION "first_last_agg";
 ```
 
 

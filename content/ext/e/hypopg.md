@@ -46,12 +46,12 @@ weight: 2790
 {{< pgext_matrix >}}
 | **OS / PG** | **PG19** | **PG18** | **PG17** | **PG16** | **PG15** |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| el8.x86_64 | N/A PGDG - 0 | AVAIL PGDG 1.4.5 5 | AVAIL PGDG 1.4.5 5 | AVAIL PGDG 1.4.5 6 | AVAIL PGDG 1.4.5 7 |
-| el8.aarch64 | N/A PGDG - 0 | AVAIL PGDG 1.4.5 5 | AVAIL PGDG 1.4.5 5 | AVAIL PGDG 1.4.5 6 | AVAIL PGDG 1.4.5 7 |
-| el9.x86_64 | AVAIL PGDG 1.4.5 1 | AVAIL PGDG 1.4.5 1 | AVAIL PGDG 1.4.5 1 | AVAIL PGDG 1.4.5 1 | AVAIL PGDG 1.4.5 1 |
-| el9.aarch64 | AVAIL PGDG 1.4.5 1 | AVAIL PGDG 1.4.5 1 | AVAIL PGDG 1.4.5 1 | AVAIL PGDG 1.4.5 1 | AVAIL PGDG 1.4.5 1 |
-| el10.x86_64 | AVAIL PGDG 1.4.5 1 | AVAIL PGDG 1.4.5 1 | AVAIL PGDG 1.4.5 1 | AVAIL PGDG 1.4.5 1 | AVAIL PGDG 1.4.5 1 |
-| el10.aarch64 | AVAIL PGDG 1.4.5 1 | AVAIL PGDG 1.4.5 7 | AVAIL PGDG 1.4.5 7 | AVAIL PGDG 1.4.5 7 | AVAIL PGDG 1.4.5 7 |
+| el8.x86_64 | N/A PGDG - 0 | AVAIL PGDG 1.4.6 6 | AVAIL PGDG 1.4.6 6 | AVAIL PGDG 1.4.6 7 | AVAIL PGDG 1.4.6 8 |
+| el8.aarch64 | N/A PGDG - 0 | AVAIL PGDG 1.4.6 6 | AVAIL PGDG 1.4.6 6 | AVAIL PGDG 1.4.6 7 | AVAIL PGDG 1.4.6 8 |
+| el9.x86_64 | AVAIL PGDG 1.4.6 4 | AVAIL PGDG 1.4.6 12 | AVAIL PGDG 1.4.6 12 | AVAIL PGDG 1.4.6 13 | AVAIL PGDG 1.4.6 14 |
+| el9.aarch64 | AVAIL PGDG 1.4.6 4 | AVAIL PGDG 1.4.6 12 | AVAIL PGDG 1.4.6 12 | AVAIL PGDG 1.4.6 13 | AVAIL PGDG 1.4.6 14 |
+| el10.x86_64 | AVAIL PGDG 1.4.6 4 | AVAIL PGDG 1.4.6 12 | AVAIL PGDG 1.4.6 12 | AVAIL PGDG 1.4.6 12 | AVAIL PGDG 1.4.6 12 |
+| el10.aarch64 | AVAIL PGDG 1.4.6 4 | AVAIL PGDG 1.4.6 12 | AVAIL PGDG 1.4.6 12 | AVAIL PGDG 1.4.6 12 | AVAIL PGDG 1.4.6 12 |
 | d12.x86_64 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 |
 | d12.aarch64 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 |
 | d13.x86_64 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 |
@@ -62,10 +62,22 @@ weight: 2790
 | u24.aarch64 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 |
 | u26.x86_64 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 |
 | u26.aarch64 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 | AVAIL PGDG 1.4.5 3 |
+@ el9.x86_64 19 hypopg_19 hypopg_19-1.4.6-1PGDG.rhel9.9.x86_64.rpm pgdg 1.4.6 34.8KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-x86_64/hypopg_19-1.4.6-1PGDG.rhel9.9.x86_64.rpm
 @ el9.x86_64 19 hypopg_19 hypopg_19-1.4.5-2PGDG.rhel9.9.x86_64.rpm pgdg 1.4.5 33.9KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-x86_64/hypopg_19-1.4.5-2PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 19 hypopg_19 hypopg_19-1.4.5-2PGDG.rhel9.8.x86_64.rpm pgdg 1.4.5 33.9KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-x86_64/hypopg_19-1.4.5-2PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 19 hypopg_19 hypopg_19-1.4.5-2PGDG.rhel9.7.x86_64.rpm pgdg 1.4.5 33.9KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-x86_64/hypopg_19-1.4.5-2PGDG.rhel9.7.x86_64.rpm
+@ el9.aarch64 19 hypopg_19 hypopg_19-1.4.6-1PGDG.rhel9.9.aarch64.rpm pgdg 1.4.6 36.0KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-aarch64/hypopg_19-1.4.6-1PGDG.rhel9.9.aarch64.rpm
 @ el9.aarch64 19 hypopg_19 hypopg_19-1.4.5-2PGDG.rhel9.9.aarch64.rpm pgdg 1.4.5 35.2KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-aarch64/hypopg_19-1.4.5-2PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 19 hypopg_19 hypopg_19-1.4.5-2PGDG.rhel9.8.aarch64.rpm pgdg 1.4.5 35.2KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-aarch64/hypopg_19-1.4.5-2PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 19 hypopg_19 hypopg_19-1.4.5-2PGDG.rhel9.7.aarch64.rpm pgdg 1.4.5 35.2KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-aarch64/hypopg_19-1.4.5-2PGDG.rhel9.7.aarch64.rpm
+@ el10.x86_64 19 hypopg_19 hypopg_19-1.4.6-1PGDG.rhel10.3.x86_64.rpm pgdg 1.4.6 35.1KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/hypopg_19-1.4.6-1PGDG.rhel10.3.x86_64.rpm
 @ el10.x86_64 19 hypopg_19 hypopg_19-1.4.5-2PGDG.rhel10.3.x86_64.rpm pgdg 1.4.5 34.2KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/hypopg_19-1.4.5-2PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 19 hypopg_19 hypopg_19-1.4.5-2PGDG.rhel10.2.x86_64.rpm pgdg 1.4.5 34.3KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/hypopg_19-1.4.5-2PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 19 hypopg_19 hypopg_19-1.4.5-2PGDG.rhel10.1.x86_64.rpm pgdg 1.4.5 34.3KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/hypopg_19-1.4.5-2PGDG.rhel10.1.x86_64.rpm
+@ el10.aarch64 19 hypopg_19 hypopg_19-1.4.6-1PGDG.rhel10.3.aarch64.rpm pgdg 1.4.6 36.8KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/hypopg_19-1.4.6-1PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 19 hypopg_19 hypopg_19-1.4.5-2PGDG.rhel10.3.aarch64.rpm pgdg 1.4.5 35.9KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/hypopg_19-1.4.5-2PGDG.rhel10.3.aarch64.rpm
+@ el10.aarch64 19 hypopg_19 hypopg_19-1.4.5-2PGDG.rhel10.2.aarch64.rpm pgdg 1.4.5 35.9KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/hypopg_19-1.4.5-2PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 19 hypopg_19 hypopg_19-1.4.5-2PGDG.rhel10.1.aarch64.rpm pgdg 1.4.5 35.9KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/hypopg_19-1.4.5-2PGDG.rhel10.1.aarch64.rpm
 @ d12.x86_64 19 postgresql-19-hypopg postgresql-19-hypopg_1.4.5-2.pgdg12+1_amd64.deb pgdg 1.4.5 63.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/h/hypopg/postgresql-19-hypopg_1.4.5-2.pgdg12+1_amd64.deb
 @ d12.x86_64 19 postgresql-19-hypopg postgresql-19-hypopg_1.4.5-1.pgdg12+2_amd64.deb pgdg 1.4.5 63.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/h/hypopg/postgresql-19-hypopg_1.4.5-1.pgdg12+2_amd64.deb
 @ d12.x86_64 19 postgresql-19-hypopg postgresql-19-hypopg_1.4.5-1.pgdg12+1_amd64.deb pgdg 1.4.5 63.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/h/hypopg/postgresql-19-hypopg_1.4.5-1.pgdg12+1_amd64.deb
@@ -96,24 +108,64 @@ weight: 2790
 @ u26.aarch64 19 postgresql-19-hypopg postgresql-19-hypopg_1.4.5-2.pgdg26.04+1_arm64.deb pgdg 1.4.5 62.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/h/hypopg/postgresql-19-hypopg_1.4.5-2.pgdg26.04+1_arm64.deb
 @ u26.aarch64 19 postgresql-19-hypopg postgresql-19-hypopg_1.4.5-1.pgdg26.04+2_arm64.deb pgdg 1.4.5 62.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/h/hypopg/postgresql-19-hypopg_1.4.5-1.pgdg26.04+2_arm64.deb
 @ u26.aarch64 19 postgresql-19-hypopg postgresql-19-hypopg_1.4.5-1.pgdg26.04+1_arm64.deb pgdg 1.4.5 62.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/h/hypopg/postgresql-19-hypopg_1.4.5-1.pgdg26.04+1_arm64.deb
+@ el8.x86_64 18 hypopg_18 hypopg_18-1.4.6-1PGDG.rhel8.10.x86_64.rpm pgdg 1.4.6 36.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/hypopg_18-1.4.6-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 hypopg_18 hypopg_18-1.4.5-2PGDG.rhel8.10.x86_64.rpm pgdg 1.4.5 35.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/hypopg_18-1.4.5-2PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 hypopg_18 hypopg_18-1.4.5-1PGDG.rhel8.10.x86_64.rpm pgdg 1.4.5 35.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/hypopg_18-1.4.5-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 hypopg_18 hypopg_18-1.4.4-1PGDG.rhel8.10.x86_64.rpm pgdg 1.4.4 34.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/hypopg_18-1.4.4-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 hypopg_18 hypopg_18-1.4.3-1PGDG.rhel8.10.x86_64.rpm pgdg 1.4.3 31.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/hypopg_18-1.4.3-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 hypopg_18 hypopg_18-1.4.2-1PGDG.rhel8.x86_64.rpm pgdg 1.4.2 31.1KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/hypopg_18-1.4.2-1PGDG.rhel8.x86_64.rpm
+@ el8.aarch64 18 hypopg_18 hypopg_18-1.4.6-1PGDG.rhel8.10.aarch64.rpm pgdg 1.4.6 36.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/hypopg_18-1.4.6-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 18 hypopg_18 hypopg_18-1.4.5-2PGDG.rhel8.10.aarch64.rpm pgdg 1.4.5 36.1KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/hypopg_18-1.4.5-2PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 18 hypopg_18 hypopg_18-1.4.5-1PGDG.rhel8.10.aarch64.rpm pgdg 1.4.5 35.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/hypopg_18-1.4.5-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 18 hypopg_18 hypopg_18-1.4.4-1PGDG.rhel8.10.aarch64.rpm pgdg 1.4.4 35.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/hypopg_18-1.4.4-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 18 hypopg_18 hypopg_18-1.4.3-1PGDG.rhel8.10.aarch64.rpm pgdg 1.4.3 32.6KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/hypopg_18-1.4.3-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 18 hypopg_18 hypopg_18-1.4.2-1PGDG.rhel8.aarch64.rpm pgdg 1.4.2 31.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/hypopg_18-1.4.2-1PGDG.rhel8.aarch64.rpm
+@ el9.x86_64 18 hypopg_18 hypopg_18-1.4.6-1PGDG.rhel9.9.x86_64.rpm pgdg 1.4.6 34.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/hypopg_18-1.4.6-1PGDG.rhel9.9.x86_64.rpm
 @ el9.x86_64 18 hypopg_18 hypopg_18-1.4.5-2PGDG.rhel9.9.x86_64.rpm pgdg 1.4.5 33.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/hypopg_18-1.4.5-2PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 18 hypopg_18 hypopg_18-1.4.5-2PGDG.rhel9.8.x86_64.rpm pgdg 1.4.5 33.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/hypopg_18-1.4.5-2PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 18 hypopg_18 hypopg_18-1.4.5-2PGDG.rhel9.7.x86_64.rpm pgdg 1.4.5 34.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/hypopg_18-1.4.5-2PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 18 hypopg_18 hypopg_18-1.4.5-1PGDG.rhel9.8.x86_64.rpm pgdg 1.4.5 33.6KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/hypopg_18-1.4.5-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 18 hypopg_18 hypopg_18-1.4.5-1PGDG.rhel9.7.x86_64.rpm pgdg 1.4.5 33.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/hypopg_18-1.4.5-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 18 hypopg_18 hypopg_18-1.4.4-1PGDG.rhel9.8.x86_64.rpm pgdg 1.4.4 33.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/hypopg_18-1.4.4-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 18 hypopg_18 hypopg_18-1.4.4-1PGDG.rhel9.7.x86_64.rpm pgdg 1.4.4 33.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/hypopg_18-1.4.4-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 18 hypopg_18 hypopg_18-1.4.3-1PGDG.rhel9.8.x86_64.rpm pgdg 1.4.3 30.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/hypopg_18-1.4.3-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 18 hypopg_18 hypopg_18-1.4.3-1PGDG.rhel9.7.x86_64.rpm pgdg 1.4.3 30.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/hypopg_18-1.4.3-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 18 hypopg_18 hypopg_18-1.4.2-3PGDG.rhel9.8.x86_64.rpm pgdg 1.4.2 29.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/hypopg_18-1.4.2-3PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 18 hypopg_18 hypopg_18-1.4.2-1PGDG.rhel9.x86_64.rpm pgdg 1.4.2 29.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/hypopg_18-1.4.2-1PGDG.rhel9.x86_64.rpm
+@ el9.aarch64 18 hypopg_18 hypopg_18-1.4.6-1PGDG.rhel9.9.aarch64.rpm pgdg 1.4.6 36.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/hypopg_18-1.4.6-1PGDG.rhel9.9.aarch64.rpm
 @ el9.aarch64 18 hypopg_18 hypopg_18-1.4.5-2PGDG.rhel9.9.aarch64.rpm pgdg 1.4.5 35.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/hypopg_18-1.4.5-2PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 18 hypopg_18 hypopg_18-1.4.5-2PGDG.rhel9.8.aarch64.rpm pgdg 1.4.5 35.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/hypopg_18-1.4.5-2PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 18 hypopg_18 hypopg_18-1.4.5-2PGDG.rhel9.7.aarch64.rpm pgdg 1.4.5 35.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/hypopg_18-1.4.5-2PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 18 hypopg_18 hypopg_18-1.4.5-1PGDG.rhel9.8.aarch64.rpm pgdg 1.4.5 35.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/hypopg_18-1.4.5-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 18 hypopg_18 hypopg_18-1.4.5-1PGDG.rhel9.7.aarch64.rpm pgdg 1.4.5 35.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/hypopg_18-1.4.5-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 18 hypopg_18 hypopg_18-1.4.4-1PGDG.rhel9.8.aarch64.rpm pgdg 1.4.4 34.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/hypopg_18-1.4.4-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 18 hypopg_18 hypopg_18-1.4.4-1PGDG.rhel9.7.aarch64.rpm pgdg 1.4.4 34.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/hypopg_18-1.4.4-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 18 hypopg_18 hypopg_18-1.4.3-1PGDG.rhel9.8.aarch64.rpm pgdg 1.4.3 31.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/hypopg_18-1.4.3-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 18 hypopg_18 hypopg_18-1.4.3-1PGDG.rhel9.7.aarch64.rpm pgdg 1.4.3 31.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/hypopg_18-1.4.3-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 18 hypopg_18 hypopg_18-1.4.2-3PGDG.rhel9.8.aarch64.rpm pgdg 1.4.2 31.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/hypopg_18-1.4.2-3PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 18 hypopg_18 hypopg_18-1.4.2-1PGDG.rhel9.aarch64.rpm pgdg 1.4.2 31.1KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/hypopg_18-1.4.2-1PGDG.rhel9.aarch64.rpm
+@ el10.x86_64 18 hypopg_18 hypopg_18-1.4.6-1PGDG.rhel10.3.x86_64.rpm pgdg 1.4.6 35.1KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/hypopg_18-1.4.6-1PGDG.rhel10.3.x86_64.rpm
 @ el10.x86_64 18 hypopg_18 hypopg_18-1.4.5-2PGDG.rhel10.3.x86_64.rpm pgdg 1.4.5 34.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/hypopg_18-1.4.5-2PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 18 hypopg_18 hypopg_18-1.4.5-2PGDG.rhel10.2.x86_64.rpm pgdg 1.4.5 34.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/hypopg_18-1.4.5-2PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 hypopg_18 hypopg_18-1.4.5-2PGDG.rhel10.1.x86_64.rpm pgdg 1.4.5 34.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/hypopg_18-1.4.5-2PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 18 hypopg_18 hypopg_18-1.4.5-1PGDG.rhel10.2.x86_64.rpm pgdg 1.4.5 33.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/hypopg_18-1.4.5-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 hypopg_18 hypopg_18-1.4.5-1PGDG.rhel10.1.x86_64.rpm pgdg 1.4.5 34.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/hypopg_18-1.4.5-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 18 hypopg_18 hypopg_18-1.4.4-1PGDG.rhel10.2.x86_64.rpm pgdg 1.4.4 33.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/hypopg_18-1.4.4-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 hypopg_18 hypopg_18-1.4.4-1PGDG.rhel10.1.x86_64.rpm pgdg 1.4.4 33.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/hypopg_18-1.4.4-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 18 hypopg_18 hypopg_18-1.4.3-1PGDG.rhel10.2.x86_64.rpm pgdg 1.4.3 30.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/hypopg_18-1.4.3-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 hypopg_18 hypopg_18-1.4.3-1PGDG.rhel10.1.x86_64.rpm pgdg 1.4.3 30.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/hypopg_18-1.4.3-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 18 hypopg_18 hypopg_18-1.4.2-3PGDG.rhel10.2.x86_64.rpm pgdg 1.4.2 30.1KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/hypopg_18-1.4.2-3PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 hypopg_18 hypopg_18-1.4.2-1PGDG.rhel10.x86_64.rpm pgdg 1.4.2 30.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/hypopg_18-1.4.2-1PGDG.rhel10.x86_64.rpm
+@ el10.aarch64 18 hypopg_18 hypopg_18-1.4.6-1PGDG.rhel10.3.aarch64.rpm pgdg 1.4.6 36.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/hypopg_18-1.4.6-1PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 18 hypopg_18 hypopg_18-1.4.5-2PGDG.rhel10.3.aarch64.rpm pgdg 1.4.5 36.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/hypopg_18-1.4.5-2PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 18 hypopg_18 hypopg_18-1.4.5-2PGDG.rhel10.2.aarch64.rpm pgdg 1.4.5 36.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/hypopg_18-1.4.5-2PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 18 hypopg_18 hypopg_18-1.4.5-2PGDG.rhel10.1.aarch64.rpm pgdg 1.4.5 35.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/hypopg_18-1.4.5-2PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 18 hypopg_18 hypopg_18-1.4.5-1PGDG.rhel10.2.aarch64.rpm pgdg 1.4.5 35.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/hypopg_18-1.4.5-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 18 hypopg_18 hypopg_18-1.4.5-1PGDG.rhel10.1.aarch64.rpm pgdg 1.4.5 35.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/hypopg_18-1.4.5-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 18 hypopg_18 hypopg_18-1.4.4-1PGDG.rhel10.2.aarch64.rpm pgdg 1.4.4 35.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/hypopg_18-1.4.4-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 18 hypopg_18 hypopg_18-1.4.4-1PGDG.rhel10.1.aarch64.rpm pgdg 1.4.4 35.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/hypopg_18-1.4.4-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 18 hypopg_18 hypopg_18-1.4.3-1PGDG.rhel10.2.aarch64.rpm pgdg 1.4.3 32.1KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/hypopg_18-1.4.3-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 18 hypopg_18 hypopg_18-1.4.3-1PGDG.rhel10.1.aarch64.rpm pgdg 1.4.3 32.1KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/hypopg_18-1.4.3-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 18 hypopg_18 hypopg_18-1.4.2-3PGDG.rhel10.2.aarch64.rpm pgdg 1.4.2 31.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/hypopg_18-1.4.2-3PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 18 hypopg_18 hypopg_18-1.4.2-1PGDG.rhel10.aarch64.rpm pgdg 1.4.2 32.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/hypopg_18-1.4.2-1PGDG.rhel10.aarch64.rpm
 @ d12.x86_64 18 postgresql-18-hypopg postgresql-18-hypopg_1.4.5-2.pgdg12+1_amd64.deb pgdg 1.4.5 63.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/h/hypopg/postgresql-18-hypopg_1.4.5-2.pgdg12+1_amd64.deb
@@ -146,24 +198,64 @@ weight: 2790
 @ u26.aarch64 18 postgresql-18-hypopg postgresql-18-hypopg_1.4.5-2.pgdg26.04+1_arm64.deb pgdg 1.4.5 62.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/h/hypopg/postgresql-18-hypopg_1.4.5-2.pgdg26.04+1_arm64.deb
 @ u26.aarch64 18 postgresql-18-hypopg postgresql-18-hypopg_1.4.5-1.pgdg26.04+2_arm64.deb pgdg 1.4.5 62.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/h/hypopg/postgresql-18-hypopg_1.4.5-1.pgdg26.04+2_arm64.deb
 @ u26.aarch64 18 postgresql-18-hypopg postgresql-18-hypopg_1.4.5-1.pgdg26.04+1_arm64.deb pgdg 1.4.5 62.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/h/hypopg/postgresql-18-hypopg_1.4.5-1.pgdg26.04+1_arm64.deb
+@ el8.x86_64 17 hypopg_17 hypopg_17-1.4.6-1PGDG.rhel8.10.x86_64.rpm pgdg 1.4.6 36.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-x86_64/hypopg_17-1.4.6-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 17 hypopg_17 hypopg_17-1.4.5-2PGDG.rhel8.10.x86_64.rpm pgdg 1.4.5 35.5KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-x86_64/hypopg_17-1.4.5-2PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 17 hypopg_17 hypopg_17-1.4.5-1PGDG.rhel8.10.x86_64.rpm pgdg 1.4.5 35.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-x86_64/hypopg_17-1.4.5-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 17 hypopg_17 hypopg_17-1.4.4-1PGDG.rhel8.10.x86_64.rpm pgdg 1.4.4 34.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-x86_64/hypopg_17-1.4.4-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 17 hypopg_17 hypopg_17-1.4.3-1PGDG.rhel8.10.x86_64.rpm pgdg 1.4.3 31.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-x86_64/hypopg_17-1.4.3-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 17 hypopg_17 hypopg_17-1.4.1-2PGDG.rhel8.x86_64.rpm pgdg 1.4.1 30.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-x86_64/hypopg_17-1.4.1-2PGDG.rhel8.x86_64.rpm
+@ el8.aarch64 17 hypopg_17 hypopg_17-1.4.6-1PGDG.rhel8.10.aarch64.rpm pgdg 1.4.6 36.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/hypopg_17-1.4.6-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 17 hypopg_17 hypopg_17-1.4.5-2PGDG.rhel8.10.aarch64.rpm pgdg 1.4.5 36.1KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/hypopg_17-1.4.5-2PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 17 hypopg_17 hypopg_17-1.4.5-1PGDG.rhel8.10.aarch64.rpm pgdg 1.4.5 35.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/hypopg_17-1.4.5-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 17 hypopg_17 hypopg_17-1.4.4-1PGDG.rhel8.10.aarch64.rpm pgdg 1.4.4 35.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/hypopg_17-1.4.4-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 17 hypopg_17 hypopg_17-1.4.3-1PGDG.rhel8.10.aarch64.rpm pgdg 1.4.3 32.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/hypopg_17-1.4.3-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 17 hypopg_17 hypopg_17-1.4.1-2PGDG.rhel8.aarch64.rpm pgdg 1.4.1 30.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/hypopg_17-1.4.1-2PGDG.rhel8.aarch64.rpm
+@ el9.x86_64 17 hypopg_17 hypopg_17-1.4.6-1PGDG.rhel9.9.x86_64.rpm pgdg 1.4.6 34.7KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/hypopg_17-1.4.6-1PGDG.rhel9.9.x86_64.rpm
 @ el9.x86_64 17 hypopg_17 hypopg_17-1.4.5-2PGDG.rhel9.9.x86_64.rpm pgdg 1.4.5 34.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/hypopg_17-1.4.5-2PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 17 hypopg_17 hypopg_17-1.4.5-2PGDG.rhel9.8.x86_64.rpm pgdg 1.4.5 33.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/hypopg_17-1.4.5-2PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 17 hypopg_17 hypopg_17-1.4.5-2PGDG.rhel9.7.x86_64.rpm pgdg 1.4.5 34.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/hypopg_17-1.4.5-2PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 17 hypopg_17 hypopg_17-1.4.5-1PGDG.rhel9.8.x86_64.rpm pgdg 1.4.5 33.7KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/hypopg_17-1.4.5-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 17 hypopg_17 hypopg_17-1.4.5-1PGDG.rhel9.7.x86_64.rpm pgdg 1.4.5 33.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/hypopg_17-1.4.5-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 17 hypopg_17 hypopg_17-1.4.4-1PGDG.rhel9.8.x86_64.rpm pgdg 1.4.4 33.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/hypopg_17-1.4.4-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 17 hypopg_17 hypopg_17-1.4.4-1PGDG.rhel9.7.x86_64.rpm pgdg 1.4.4 33.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/hypopg_17-1.4.4-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 17 hypopg_17 hypopg_17-1.4.3-1PGDG.rhel9.8.x86_64.rpm pgdg 1.4.3 30.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/hypopg_17-1.4.3-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 17 hypopg_17 hypopg_17-1.4.3-1PGDG.rhel9.7.x86_64.rpm pgdg 1.4.3 30.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/hypopg_17-1.4.3-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 17 hypopg_17 hypopg_17-1.4.2-3PGDG.rhel9.8.x86_64.rpm pgdg 1.4.2 29.7KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/hypopg_17-1.4.2-3PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 17 hypopg_17 hypopg_17-1.4.1-2PGDG.rhel9.x86_64.rpm pgdg 1.4.1 29.1KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/hypopg_17-1.4.1-2PGDG.rhel9.x86_64.rpm
+@ el9.aarch64 17 hypopg_17 hypopg_17-1.4.6-1PGDG.rhel9.9.aarch64.rpm pgdg 1.4.6 36.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/hypopg_17-1.4.6-1PGDG.rhel9.9.aarch64.rpm
 @ el9.aarch64 17 hypopg_17 hypopg_17-1.4.5-2PGDG.rhel9.9.aarch64.rpm pgdg 1.4.5 35.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/hypopg_17-1.4.5-2PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 17 hypopg_17 hypopg_17-1.4.5-2PGDG.rhel9.8.aarch64.rpm pgdg 1.4.5 35.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/hypopg_17-1.4.5-2PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 17 hypopg_17 hypopg_17-1.4.5-2PGDG.rhel9.7.aarch64.rpm pgdg 1.4.5 35.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/hypopg_17-1.4.5-2PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 17 hypopg_17 hypopg_17-1.4.5-1PGDG.rhel9.8.aarch64.rpm pgdg 1.4.5 34.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/hypopg_17-1.4.5-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 17 hypopg_17 hypopg_17-1.4.5-1PGDG.rhel9.7.aarch64.rpm pgdg 1.4.5 34.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/hypopg_17-1.4.5-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 17 hypopg_17 hypopg_17-1.4.4-1PGDG.rhel9.8.aarch64.rpm pgdg 1.4.4 34.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/hypopg_17-1.4.4-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 17 hypopg_17 hypopg_17-1.4.4-1PGDG.rhel9.7.aarch64.rpm pgdg 1.4.4 34.5KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/hypopg_17-1.4.4-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 17 hypopg_17 hypopg_17-1.4.3-1PGDG.rhel9.8.aarch64.rpm pgdg 1.4.3 31.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/hypopg_17-1.4.3-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 17 hypopg_17 hypopg_17-1.4.3-1PGDG.rhel9.7.aarch64.rpm pgdg 1.4.3 31.5KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/hypopg_17-1.4.3-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 17 hypopg_17 hypopg_17-1.4.2-3PGDG.rhel9.8.aarch64.rpm pgdg 1.4.2 31.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/hypopg_17-1.4.2-3PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 17 hypopg_17 hypopg_17-1.4.1-2PGDG.rhel9.aarch64.rpm pgdg 1.4.1 30.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/hypopg_17-1.4.1-2PGDG.rhel9.aarch64.rpm
+@ el10.x86_64 17 hypopg_17 hypopg_17-1.4.6-1PGDG.rhel10.3.x86_64.rpm pgdg 1.4.6 35.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/hypopg_17-1.4.6-1PGDG.rhel10.3.x86_64.rpm
 @ el10.x86_64 17 hypopg_17 hypopg_17-1.4.5-2PGDG.rhel10.3.x86_64.rpm pgdg 1.4.5 34.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/hypopg_17-1.4.5-2PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 17 hypopg_17 hypopg_17-1.4.5-2PGDG.rhel10.2.x86_64.rpm pgdg 1.4.5 34.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/hypopg_17-1.4.5-2PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 hypopg_17 hypopg_17-1.4.5-2PGDG.rhel10.1.x86_64.rpm pgdg 1.4.5 34.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/hypopg_17-1.4.5-2PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 17 hypopg_17 hypopg_17-1.4.5-1PGDG.rhel10.2.x86_64.rpm pgdg 1.4.5 33.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/hypopg_17-1.4.5-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 hypopg_17 hypopg_17-1.4.5-1PGDG.rhel10.1.x86_64.rpm pgdg 1.4.5 33.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/hypopg_17-1.4.5-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 17 hypopg_17 hypopg_17-1.4.4-1PGDG.rhel10.2.x86_64.rpm pgdg 1.4.4 33.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/hypopg_17-1.4.4-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 hypopg_17 hypopg_17-1.4.4-1PGDG.rhel10.1.x86_64.rpm pgdg 1.4.4 33.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/hypopg_17-1.4.4-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 17 hypopg_17 hypopg_17-1.4.3-1PGDG.rhel10.2.x86_64.rpm pgdg 1.4.3 30.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/hypopg_17-1.4.3-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 hypopg_17 hypopg_17-1.4.3-1PGDG.rhel10.1.x86_64.rpm pgdg 1.4.3 30.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/hypopg_17-1.4.3-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 17 hypopg_17 hypopg_17-1.4.2-3PGDG.rhel10.2.x86_64.rpm pgdg 1.4.2 30.1KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/hypopg_17-1.4.2-3PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 hypopg_17 hypopg_17-1.4.1-3PGDG.rhel10.x86_64.rpm pgdg 1.4.1 30.1KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/hypopg_17-1.4.1-3PGDG.rhel10.x86_64.rpm
+@ el10.aarch64 17 hypopg_17 hypopg_17-1.4.6-1PGDG.rhel10.3.aarch64.rpm pgdg 1.4.6 36.7KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/hypopg_17-1.4.6-1PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 17 hypopg_17 hypopg_17-1.4.5-2PGDG.rhel10.3.aarch64.rpm pgdg 1.4.5 35.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/hypopg_17-1.4.5-2PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 17 hypopg_17 hypopg_17-1.4.5-2PGDG.rhel10.2.aarch64.rpm pgdg 1.4.5 35.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/hypopg_17-1.4.5-2PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 17 hypopg_17 hypopg_17-1.4.5-2PGDG.rhel10.1.aarch64.rpm pgdg 1.4.5 35.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/hypopg_17-1.4.5-2PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 17 hypopg_17 hypopg_17-1.4.5-1PGDG.rhel10.2.aarch64.rpm pgdg 1.4.5 35.5KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/hypopg_17-1.4.5-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 17 hypopg_17 hypopg_17-1.4.5-1PGDG.rhel10.1.aarch64.rpm pgdg 1.4.5 35.5KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/hypopg_17-1.4.5-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 17 hypopg_17 hypopg_17-1.4.4-1PGDG.rhel10.2.aarch64.rpm pgdg 1.4.4 35.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/hypopg_17-1.4.4-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 17 hypopg_17 hypopg_17-1.4.4-1PGDG.rhel10.1.aarch64.rpm pgdg 1.4.4 35.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/hypopg_17-1.4.4-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 17 hypopg_17 hypopg_17-1.4.3-1PGDG.rhel10.2.aarch64.rpm pgdg 1.4.3 32.1KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/hypopg_17-1.4.3-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 17 hypopg_17 hypopg_17-1.4.3-1PGDG.rhel10.1.aarch64.rpm pgdg 1.4.3 32.1KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/hypopg_17-1.4.3-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 17 hypopg_17 hypopg_17-1.4.2-3PGDG.rhel10.2.aarch64.rpm pgdg 1.4.2 31.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/hypopg_17-1.4.2-3PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 17 hypopg_17 hypopg_17-1.4.1-3PGDG.rhel10.aarch64.rpm pgdg 1.4.1 31.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/hypopg_17-1.4.1-3PGDG.rhel10.aarch64.rpm
 @ d12.x86_64 17 postgresql-17-hypopg postgresql-17-hypopg_1.4.5-2.pgdg12+1_amd64.deb pgdg 1.4.5 63.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/h/hypopg/postgresql-17-hypopg_1.4.5-2.pgdg12+1_amd64.deb
@@ -196,26 +288,68 @@ weight: 2790
 @ u26.aarch64 17 postgresql-17-hypopg postgresql-17-hypopg_1.4.5-2.pgdg26.04+1_arm64.deb pgdg 1.4.5 62.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/h/hypopg/postgresql-17-hypopg_1.4.5-2.pgdg26.04+1_arm64.deb
 @ u26.aarch64 17 postgresql-17-hypopg postgresql-17-hypopg_1.4.5-1.pgdg26.04+2_arm64.deb pgdg 1.4.5 62.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/h/hypopg/postgresql-17-hypopg_1.4.5-1.pgdg26.04+2_arm64.deb
 @ u26.aarch64 17 postgresql-17-hypopg postgresql-17-hypopg_1.4.5-1.pgdg26.04+1_arm64.deb pgdg 1.4.5 62.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/h/hypopg/postgresql-17-hypopg_1.4.5-1.pgdg26.04+1_arm64.deb
+@ el8.x86_64 16 hypopg_16 hypopg_16-1.4.6-1PGDG.rhel8.10.x86_64.rpm pgdg 1.4.6 36.5KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/hypopg_16-1.4.6-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 16 hypopg_16 hypopg_16-1.4.5-2PGDG.rhel8.10.x86_64.rpm pgdg 1.4.5 35.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/hypopg_16-1.4.5-2PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 16 hypopg_16 hypopg_16-1.4.5-1PGDG.rhel8.10.x86_64.rpm pgdg 1.4.5 35.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/hypopg_16-1.4.5-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 16 hypopg_16 hypopg_16-1.4.4-1PGDG.rhel8.10.x86_64.rpm pgdg 1.4.4 35.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/hypopg_16-1.4.4-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 16 hypopg_16 hypopg_16-1.4.3-1PGDG.rhel8.10.x86_64.rpm pgdg 1.4.3 31.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/hypopg_16-1.4.3-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 16 hypopg_16 hypopg_16-1.4.1-1PGDG.rhel8.x86_64.rpm pgdg 1.4.1 30.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/hypopg_16-1.4.1-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 16 hypopg_16 hypopg_16-1.4.0-2PGDG.rhel8.x86_64.rpm pgdg 1.4.0 29.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/hypopg_16-1.4.0-2PGDG.rhel8.x86_64.rpm
+@ el8.aarch64 16 hypopg_16 hypopg_16-1.4.6-1PGDG.rhel8.10.aarch64.rpm pgdg 1.4.6 36.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/hypopg_16-1.4.6-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 16 hypopg_16 hypopg_16-1.4.5-2PGDG.rhel8.10.aarch64.rpm pgdg 1.4.5 36.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/hypopg_16-1.4.5-2PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 16 hypopg_16 hypopg_16-1.4.5-1PGDG.rhel8.10.aarch64.rpm pgdg 1.4.5 35.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/hypopg_16-1.4.5-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 16 hypopg_16 hypopg_16-1.4.4-1PGDG.rhel8.10.aarch64.rpm pgdg 1.4.4 35.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/hypopg_16-1.4.4-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 16 hypopg_16 hypopg_16-1.4.3-1PGDG.rhel8.10.aarch64.rpm pgdg 1.4.3 32.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/hypopg_16-1.4.3-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 16 hypopg_16 hypopg_16-1.4.1-1PGDG.rhel8.aarch64.rpm pgdg 1.4.1 30.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/hypopg_16-1.4.1-1PGDG.rhel8.aarch64.rpm
 @ el8.aarch64 16 hypopg_16 hypopg_16-1.4.0-2PGDG.rhel8.aarch64.rpm pgdg 1.4.0 30.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/hypopg_16-1.4.0-2PGDG.rhel8.aarch64.rpm
+@ el9.x86_64 16 hypopg_16 hypopg_16-1.4.6-1PGDG.rhel9.9.x86_64.rpm pgdg 1.4.6 34.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/hypopg_16-1.4.6-1PGDG.rhel9.9.x86_64.rpm
 @ el9.x86_64 16 hypopg_16 hypopg_16-1.4.5-2PGDG.rhel9.9.x86_64.rpm pgdg 1.4.5 33.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/hypopg_16-1.4.5-2PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 16 hypopg_16 hypopg_16-1.4.5-2PGDG.rhel9.8.x86_64.rpm pgdg 1.4.5 33.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/hypopg_16-1.4.5-2PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 16 hypopg_16 hypopg_16-1.4.5-2PGDG.rhel9.7.x86_64.rpm pgdg 1.4.5 33.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/hypopg_16-1.4.5-2PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 16 hypopg_16 hypopg_16-1.4.5-1PGDG.rhel9.8.x86_64.rpm pgdg 1.4.5 33.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/hypopg_16-1.4.5-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 16 hypopg_16 hypopg_16-1.4.5-1PGDG.rhel9.7.x86_64.rpm pgdg 1.4.5 33.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/hypopg_16-1.4.5-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 16 hypopg_16 hypopg_16-1.4.4-1PGDG.rhel9.8.x86_64.rpm pgdg 1.4.4 33.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/hypopg_16-1.4.4-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 16 hypopg_16 hypopg_16-1.4.4-1PGDG.rhel9.7.x86_64.rpm pgdg 1.4.4 33.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/hypopg_16-1.4.4-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 16 hypopg_16 hypopg_16-1.4.3-1PGDG.rhel9.8.x86_64.rpm pgdg 1.4.3 30.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/hypopg_16-1.4.3-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 16 hypopg_16 hypopg_16-1.4.3-1PGDG.rhel9.7.x86_64.rpm pgdg 1.4.3 30.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/hypopg_16-1.4.3-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 16 hypopg_16 hypopg_16-1.4.2-3PGDG.rhel9.8.x86_64.rpm pgdg 1.4.2 29.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/hypopg_16-1.4.2-3PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 16 hypopg_16 hypopg_16-1.4.1-1PGDG.rhel9.x86_64.rpm pgdg 1.4.1 28.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/hypopg_16-1.4.1-1PGDG.rhel9.x86_64.rpm
+@ el9.x86_64 16 hypopg_16 hypopg_16-1.4.0-2PGDG.rhel9.x86_64.rpm pgdg 1.4.0 28.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/hypopg_16-1.4.0-2PGDG.rhel9.x86_64.rpm
+@ el9.aarch64 16 hypopg_16 hypopg_16-1.4.6-1PGDG.rhel9.9.aarch64.rpm pgdg 1.4.6 36.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/hypopg_16-1.4.6-1PGDG.rhel9.9.aarch64.rpm
 @ el9.aarch64 16 hypopg_16 hypopg_16-1.4.5-2PGDG.rhel9.9.aarch64.rpm pgdg 1.4.5 35.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/hypopg_16-1.4.5-2PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 16 hypopg_16 hypopg_16-1.4.5-2PGDG.rhel9.8.aarch64.rpm pgdg 1.4.5 35.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/hypopg_16-1.4.5-2PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 16 hypopg_16 hypopg_16-1.4.5-2PGDG.rhel9.7.aarch64.rpm pgdg 1.4.5 35.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/hypopg_16-1.4.5-2PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 16 hypopg_16 hypopg_16-1.4.5-1PGDG.rhel9.8.aarch64.rpm pgdg 1.4.5 34.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/hypopg_16-1.4.5-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 16 hypopg_16 hypopg_16-1.4.5-1PGDG.rhel9.7.aarch64.rpm pgdg 1.4.5 34.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/hypopg_16-1.4.5-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 16 hypopg_16 hypopg_16-1.4.4-1PGDG.rhel9.8.aarch64.rpm pgdg 1.4.4 34.5KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/hypopg_16-1.4.4-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 16 hypopg_16 hypopg_16-1.4.4-1PGDG.rhel9.7.aarch64.rpm pgdg 1.4.4 34.5KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/hypopg_16-1.4.4-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 16 hypopg_16 hypopg_16-1.4.3-1PGDG.rhel9.8.aarch64.rpm pgdg 1.4.3 31.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/hypopg_16-1.4.3-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 16 hypopg_16 hypopg_16-1.4.3-1PGDG.rhel9.7.aarch64.rpm pgdg 1.4.3 31.5KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/hypopg_16-1.4.3-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 16 hypopg_16 hypopg_16-1.4.2-3PGDG.rhel9.8.aarch64.rpm pgdg 1.4.2 31.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/hypopg_16-1.4.2-3PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 16 hypopg_16 hypopg_16-1.4.1-1PGDG.rhel9.aarch64.rpm pgdg 1.4.1 30.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/hypopg_16-1.4.1-1PGDG.rhel9.aarch64.rpm
+@ el9.aarch64 16 hypopg_16 hypopg_16-1.4.0-2PGDG.rhel9.aarch64.rpm pgdg 1.4.0 29.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/hypopg_16-1.4.0-2PGDG.rhel9.aarch64.rpm
+@ el10.x86_64 16 hypopg_16 hypopg_16-1.4.6-1PGDG.rhel10.3.x86_64.rpm pgdg 1.4.6 35.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/hypopg_16-1.4.6-1PGDG.rhel10.3.x86_64.rpm
 @ el10.x86_64 16 hypopg_16 hypopg_16-1.4.5-2PGDG.rhel10.3.x86_64.rpm pgdg 1.4.5 34.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/hypopg_16-1.4.5-2PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 16 hypopg_16 hypopg_16-1.4.5-2PGDG.rhel10.2.x86_64.rpm pgdg 1.4.5 34.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/hypopg_16-1.4.5-2PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 hypopg_16 hypopg_16-1.4.5-2PGDG.rhel10.1.x86_64.rpm pgdg 1.4.5 34.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/hypopg_16-1.4.5-2PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 16 hypopg_16 hypopg_16-1.4.5-1PGDG.rhel10.2.x86_64.rpm pgdg 1.4.5 34.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/hypopg_16-1.4.5-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 hypopg_16 hypopg_16-1.4.5-1PGDG.rhel10.1.x86_64.rpm pgdg 1.4.5 34.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/hypopg_16-1.4.5-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 16 hypopg_16 hypopg_16-1.4.4-1PGDG.rhel10.2.x86_64.rpm pgdg 1.4.4 33.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/hypopg_16-1.4.4-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 hypopg_16 hypopg_16-1.4.4-1PGDG.rhel10.1.x86_64.rpm pgdg 1.4.4 33.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/hypopg_16-1.4.4-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 16 hypopg_16 hypopg_16-1.4.3-1PGDG.rhel10.2.x86_64.rpm pgdg 1.4.3 30.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/hypopg_16-1.4.3-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 hypopg_16 hypopg_16-1.4.3-1PGDG.rhel10.1.x86_64.rpm pgdg 1.4.3 30.5KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/hypopg_16-1.4.3-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 16 hypopg_16 hypopg_16-1.4.2-3PGDG.rhel10.2.x86_64.rpm pgdg 1.4.2 30.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/hypopg_16-1.4.2-3PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 hypopg_16 hypopg_16-1.4.1-3PGDG.rhel10.x86_64.rpm pgdg 1.4.1 30.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/hypopg_16-1.4.1-3PGDG.rhel10.x86_64.rpm
+@ el10.aarch64 16 hypopg_16 hypopg_16-1.4.6-1PGDG.rhel10.3.aarch64.rpm pgdg 1.4.6 36.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/hypopg_16-1.4.6-1PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 16 hypopg_16 hypopg_16-1.4.5-2PGDG.rhel10.3.aarch64.rpm pgdg 1.4.5 35.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/hypopg_16-1.4.5-2PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 16 hypopg_16 hypopg_16-1.4.5-2PGDG.rhel10.2.aarch64.rpm pgdg 1.4.5 35.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/hypopg_16-1.4.5-2PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 16 hypopg_16 hypopg_16-1.4.5-2PGDG.rhel10.1.aarch64.rpm pgdg 1.4.5 35.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/hypopg_16-1.4.5-2PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 16 hypopg_16 hypopg_16-1.4.5-1PGDG.rhel10.2.aarch64.rpm pgdg 1.4.5 35.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/hypopg_16-1.4.5-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 16 hypopg_16 hypopg_16-1.4.5-1PGDG.rhel10.1.aarch64.rpm pgdg 1.4.5 35.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/hypopg_16-1.4.5-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 16 hypopg_16 hypopg_16-1.4.4-1PGDG.rhel10.2.aarch64.rpm pgdg 1.4.4 35.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/hypopg_16-1.4.4-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 16 hypopg_16 hypopg_16-1.4.4-1PGDG.rhel10.1.aarch64.rpm pgdg 1.4.4 35.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/hypopg_16-1.4.4-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 16 hypopg_16 hypopg_16-1.4.3-1PGDG.rhel10.2.aarch64.rpm pgdg 1.4.3 32.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/hypopg_16-1.4.3-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 16 hypopg_16 hypopg_16-1.4.3-1PGDG.rhel10.1.aarch64.rpm pgdg 1.4.3 32.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/hypopg_16-1.4.3-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 16 hypopg_16 hypopg_16-1.4.2-3PGDG.rhel10.2.aarch64.rpm pgdg 1.4.2 31.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/hypopg_16-1.4.2-3PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 16 hypopg_16 hypopg_16-1.4.1-3PGDG.rhel10.aarch64.rpm pgdg 1.4.1 31.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/hypopg_16-1.4.1-3PGDG.rhel10.aarch64.rpm
 @ d12.x86_64 16 postgresql-16-hypopg postgresql-16-hypopg_1.4.5-2.pgdg12+1_amd64.deb pgdg 1.4.5 64.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/h/hypopg/postgresql-16-hypopg_1.4.5-2.pgdg12+1_amd64.deb
@@ -248,6 +382,7 @@ weight: 2790
 @ u26.aarch64 16 postgresql-16-hypopg postgresql-16-hypopg_1.4.5-2.pgdg26.04+1_arm64.deb pgdg 1.4.5 62.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/h/hypopg/postgresql-16-hypopg_1.4.5-2.pgdg26.04+1_arm64.deb
 @ u26.aarch64 16 postgresql-16-hypopg postgresql-16-hypopg_1.4.5-1.pgdg26.04+2_arm64.deb pgdg 1.4.5 62.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/h/hypopg/postgresql-16-hypopg_1.4.5-1.pgdg26.04+2_arm64.deb
 @ u26.aarch64 16 postgresql-16-hypopg postgresql-16-hypopg_1.4.5-1.pgdg26.04+1_arm64.deb pgdg 1.4.5 62.6KiB https://apt.postgresql.org/pub/repos/apt/pool/main/h/hypopg/postgresql-16-hypopg_1.4.5-1.pgdg26.04+1_arm64.deb
+@ el8.x86_64 15 hypopg_15 hypopg_15-1.4.6-1PGDG.rhel8.10.x86_64.rpm pgdg 1.4.6 36.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/hypopg_15-1.4.6-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 15 hypopg_15 hypopg_15-1.4.5-2PGDG.rhel8.10.x86_64.rpm pgdg 1.4.5 36.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/hypopg_15-1.4.5-2PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 15 hypopg_15 hypopg_15-1.4.5-1PGDG.rhel8.10.x86_64.rpm pgdg 1.4.5 35.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/hypopg_15-1.4.5-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 15 hypopg_15 hypopg_15-1.4.4-1PGDG.rhel8.10.x86_64.rpm pgdg 1.4.4 35.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/hypopg_15-1.4.4-1PGDG.rhel8.10.x86_64.rpm
@@ -255,6 +390,7 @@ weight: 2790
 @ el8.x86_64 15 hypopg_15 hypopg_15-1.4.1-1PGDG.rhel8.x86_64.rpm pgdg 1.4.1 30.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/hypopg_15-1.4.1-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 15 hypopg_15 hypopg_15-1.4.0-1.rhel8.x86_64.rpm pgdg 1.4.0 29.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/hypopg_15-1.4.0-1.rhel8.x86_64.rpm
 @ el8.x86_64 15 hypopg_15 hypopg_15-1.3.1-1.rhel8.x86_64.rpm pgdg 1.3.1 74.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/hypopg_15-1.3.1-1.rhel8.x86_64.rpm
+@ el8.aarch64 15 hypopg_15 hypopg_15-1.4.6-1PGDG.rhel8.10.aarch64.rpm pgdg 1.4.6 37.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/hypopg_15-1.4.6-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 15 hypopg_15 hypopg_15-1.4.5-2PGDG.rhel8.10.aarch64.rpm pgdg 1.4.5 36.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/hypopg_15-1.4.5-2PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 15 hypopg_15 hypopg_15-1.4.5-1PGDG.rhel8.10.aarch64.rpm pgdg 1.4.5 36.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/hypopg_15-1.4.5-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 15 hypopg_15 hypopg_15-1.4.4-1PGDG.rhel8.10.aarch64.rpm pgdg 1.4.4 35.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/hypopg_15-1.4.4-1PGDG.rhel8.10.aarch64.rpm
@@ -262,14 +398,56 @@ weight: 2790
 @ el8.aarch64 15 hypopg_15 hypopg_15-1.4.1-1PGDG.rhel8.aarch64.rpm pgdg 1.4.1 31.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/hypopg_15-1.4.1-1PGDG.rhel8.aarch64.rpm
 @ el8.aarch64 15 hypopg_15 hypopg_15-1.4.0-1.rhel8.aarch64.rpm pgdg 1.4.0 30.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/hypopg_15-1.4.0-1.rhel8.aarch64.rpm
 @ el8.aarch64 15 hypopg_15 hypopg_15-1.3.1-1.rhel8.aarch64.rpm pgdg 1.3.1 74.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/hypopg_15-1.3.1-1.rhel8.aarch64.rpm
+@ el9.x86_64 15 hypopg_15 hypopg_15-1.4.6-1PGDG.rhel9.9.x86_64.rpm pgdg 1.4.6 35.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/hypopg_15-1.4.6-1PGDG.rhel9.9.x86_64.rpm
 @ el9.x86_64 15 hypopg_15 hypopg_15-1.4.5-2PGDG.rhel9.9.x86_64.rpm pgdg 1.4.5 34.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/hypopg_15-1.4.5-2PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 15 hypopg_15 hypopg_15-1.4.5-2PGDG.rhel9.8.x86_64.rpm pgdg 1.4.5 34.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/hypopg_15-1.4.5-2PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 15 hypopg_15 hypopg_15-1.4.5-2PGDG.rhel9.7.x86_64.rpm pgdg 1.4.5 34.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/hypopg_15-1.4.5-2PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 15 hypopg_15 hypopg_15-1.4.5-1PGDG.rhel9.8.x86_64.rpm pgdg 1.4.5 34.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/hypopg_15-1.4.5-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 15 hypopg_15 hypopg_15-1.4.5-1PGDG.rhel9.7.x86_64.rpm pgdg 1.4.5 34.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/hypopg_15-1.4.5-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 15 hypopg_15 hypopg_15-1.4.4-1PGDG.rhel9.8.x86_64.rpm pgdg 1.4.4 34.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/hypopg_15-1.4.4-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 15 hypopg_15 hypopg_15-1.4.4-1PGDG.rhel9.7.x86_64.rpm pgdg 1.4.4 34.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/hypopg_15-1.4.4-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 15 hypopg_15 hypopg_15-1.4.3-1PGDG.rhel9.8.x86_64.rpm pgdg 1.4.3 30.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/hypopg_15-1.4.3-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 15 hypopg_15 hypopg_15-1.4.3-1PGDG.rhel9.7.x86_64.rpm pgdg 1.4.3 30.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/hypopg_15-1.4.3-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 15 hypopg_15 hypopg_15-1.4.2-3PGDG.rhel9.8.x86_64.rpm pgdg 1.4.2 30.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/hypopg_15-1.4.2-3PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 15 hypopg_15 hypopg_15-1.4.1-1PGDG.rhel9.x86_64.rpm pgdg 1.4.1 29.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/hypopg_15-1.4.1-1PGDG.rhel9.x86_64.rpm
+@ el9.x86_64 15 hypopg_15 hypopg_15-1.4.0-1.rhel9.x86_64.rpm pgdg 1.4.0 29.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/hypopg_15-1.4.0-1.rhel9.x86_64.rpm
+@ el9.x86_64 15 hypopg_15 hypopg_15-1.3.1-1.rhel9.x86_64.rpm pgdg 1.3.1 75.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/hypopg_15-1.3.1-1.rhel9.x86_64.rpm
+@ el9.aarch64 15 hypopg_15 hypopg_15-1.4.6-1PGDG.rhel9.9.aarch64.rpm pgdg 1.4.6 37.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/hypopg_15-1.4.6-1PGDG.rhel9.9.aarch64.rpm
 @ el9.aarch64 15 hypopg_15 hypopg_15-1.4.5-2PGDG.rhel9.9.aarch64.rpm pgdg 1.4.5 36.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/hypopg_15-1.4.5-2PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 15 hypopg_15 hypopg_15-1.4.5-2PGDG.rhel9.8.aarch64.rpm pgdg 1.4.5 36.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/hypopg_15-1.4.5-2PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 15 hypopg_15 hypopg_15-1.4.5-2PGDG.rhel9.7.aarch64.rpm pgdg 1.4.5 36.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/hypopg_15-1.4.5-2PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 15 hypopg_15 hypopg_15-1.4.5-1PGDG.rhel9.8.aarch64.rpm pgdg 1.4.5 36.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/hypopg_15-1.4.5-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 15 hypopg_15 hypopg_15-1.4.5-1PGDG.rhel9.7.aarch64.rpm pgdg 1.4.5 36.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/hypopg_15-1.4.5-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 15 hypopg_15 hypopg_15-1.4.4-1PGDG.rhel9.8.aarch64.rpm pgdg 1.4.4 35.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/hypopg_15-1.4.4-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 15 hypopg_15 hypopg_15-1.4.4-1PGDG.rhel9.7.aarch64.rpm pgdg 1.4.4 35.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/hypopg_15-1.4.4-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 15 hypopg_15 hypopg_15-1.4.3-1PGDG.rhel9.8.aarch64.rpm pgdg 1.4.3 32.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/hypopg_15-1.4.3-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 15 hypopg_15 hypopg_15-1.4.3-1PGDG.rhel9.7.aarch64.rpm pgdg 1.4.3 32.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/hypopg_15-1.4.3-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 15 hypopg_15 hypopg_15-1.4.2-3PGDG.rhel9.8.aarch64.rpm pgdg 1.4.2 32.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/hypopg_15-1.4.2-3PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 15 hypopg_15 hypopg_15-1.4.1-1PGDG.rhel9.aarch64.rpm pgdg 1.4.1 31.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/hypopg_15-1.4.1-1PGDG.rhel9.aarch64.rpm
+@ el9.aarch64 15 hypopg_15 hypopg_15-1.4.0-1.rhel9.aarch64.rpm pgdg 1.4.0 30.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/hypopg_15-1.4.0-1.rhel9.aarch64.rpm
+@ el9.aarch64 15 hypopg_15 hypopg_15-1.3.1-1.rhel9.aarch64.rpm pgdg 1.3.1 76.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/hypopg_15-1.3.1-1.rhel9.aarch64.rpm
+@ el10.x86_64 15 hypopg_15 hypopg_15-1.4.6-1PGDG.rhel10.3.x86_64.rpm pgdg 1.4.6 36.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/hypopg_15-1.4.6-1PGDG.rhel10.3.x86_64.rpm
 @ el10.x86_64 15 hypopg_15 hypopg_15-1.4.5-2PGDG.rhel10.3.x86_64.rpm pgdg 1.4.5 35.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/hypopg_15-1.4.5-2PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 15 hypopg_15 hypopg_15-1.4.5-2PGDG.rhel10.2.x86_64.rpm pgdg 1.4.5 35.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/hypopg_15-1.4.5-2PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 hypopg_15 hypopg_15-1.4.5-2PGDG.rhel10.1.x86_64.rpm pgdg 1.4.5 35.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/hypopg_15-1.4.5-2PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 15 hypopg_15 hypopg_15-1.4.5-1PGDG.rhel10.2.x86_64.rpm pgdg 1.4.5 35.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/hypopg_15-1.4.5-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 hypopg_15 hypopg_15-1.4.5-1PGDG.rhel10.1.x86_64.rpm pgdg 1.4.5 35.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/hypopg_15-1.4.5-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 15 hypopg_15 hypopg_15-1.4.4-1PGDG.rhel10.2.x86_64.rpm pgdg 1.4.4 34.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/hypopg_15-1.4.4-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 hypopg_15 hypopg_15-1.4.4-1PGDG.rhel10.1.x86_64.rpm pgdg 1.4.4 34.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/hypopg_15-1.4.4-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 15 hypopg_15 hypopg_15-1.4.3-1PGDG.rhel10.2.x86_64.rpm pgdg 1.4.3 31.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/hypopg_15-1.4.3-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 hypopg_15 hypopg_15-1.4.3-1PGDG.rhel10.1.x86_64.rpm pgdg 1.4.3 31.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/hypopg_15-1.4.3-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 15 hypopg_15 hypopg_15-1.4.2-3PGDG.rhel10.2.x86_64.rpm pgdg 1.4.2 31.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/hypopg_15-1.4.2-3PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 hypopg_15 hypopg_15-1.4.1-3PGDG.rhel10.x86_64.rpm pgdg 1.4.1 31.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/hypopg_15-1.4.1-3PGDG.rhel10.x86_64.rpm
+@ el10.aarch64 15 hypopg_15 hypopg_15-1.4.6-1PGDG.rhel10.3.aarch64.rpm pgdg 1.4.6 37.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/hypopg_15-1.4.6-1PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 15 hypopg_15 hypopg_15-1.4.5-2PGDG.rhel10.3.aarch64.rpm pgdg 1.4.5 36.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/hypopg_15-1.4.5-2PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 15 hypopg_15 hypopg_15-1.4.5-2PGDG.rhel10.2.aarch64.rpm pgdg 1.4.5 36.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/hypopg_15-1.4.5-2PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 15 hypopg_15 hypopg_15-1.4.5-2PGDG.rhel10.1.aarch64.rpm pgdg 1.4.5 37.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/hypopg_15-1.4.5-2PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 15 hypopg_15 hypopg_15-1.4.5-1PGDG.rhel10.2.aarch64.rpm pgdg 1.4.5 36.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/hypopg_15-1.4.5-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 15 hypopg_15 hypopg_15-1.4.5-1PGDG.rhel10.1.aarch64.rpm pgdg 1.4.5 36.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/hypopg_15-1.4.5-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 15 hypopg_15 hypopg_15-1.4.4-1PGDG.rhel10.2.aarch64.rpm pgdg 1.4.4 36.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/hypopg_15-1.4.4-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 15 hypopg_15 hypopg_15-1.4.4-1PGDG.rhel10.1.aarch64.rpm pgdg 1.4.4 36.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/hypopg_15-1.4.4-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 15 hypopg_15 hypopg_15-1.4.3-1PGDG.rhel10.2.aarch64.rpm pgdg 1.4.3 33.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/hypopg_15-1.4.3-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 15 hypopg_15 hypopg_15-1.4.3-1PGDG.rhel10.1.aarch64.rpm pgdg 1.4.3 33.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/hypopg_15-1.4.3-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 15 hypopg_15 hypopg_15-1.4.2-3PGDG.rhel10.2.aarch64.rpm pgdg 1.4.2 32.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/hypopg_15-1.4.2-3PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 15 hypopg_15 hypopg_15-1.4.1-3PGDG.rhel10.aarch64.rpm pgdg 1.4.1 32.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/hypopg_15-1.4.1-3PGDG.rhel10.aarch64.rpm
 @ d12.x86_64 15 postgresql-15-hypopg postgresql-15-hypopg_1.4.5-2.pgdg12+1_amd64.deb pgdg 1.4.5 64.4KiB https://apt.postgresql.org/pub/repos/apt/pool/main/h/hypopg/postgresql-15-hypopg_1.4.5-2.pgdg12+1_amd64.deb
@@ -347,16 +525,18 @@ apt install -y postgresql-15-hypopg   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION hypopg;
+CREATE EXTENSION "hypopg";
 ```
 
 ## Usage
 
 Sources:
 
-- [README.md](https://api.pgxn.org/src/hypopg/hypopg-1.4.5/README.md)
-- [hypopg.control](https://api.pgxn.org/src/hypopg/hypopg-1.4.5/hypopg.control)
-- [CHANGELOG.md](https://api.pgxn.org/src/hypopg/hypopg-1.4.5/CHANGELOG.md)
+- [hypopg--1.4.5--1.4.6.sql](https://api.pgxn.org/src/hypopg/hypopg-1.4.6/hypopg--1.4.5--1.4.6.sql)
+- [HypoPG SQL](https://api.pgxn.org/src/hypopg/hypopg-1.4.6/hypopg--1.4.6.sql)
+- [README.md](https://api.pgxn.org/src/hypopg/hypopg-1.4.6/README.md)
+- [hypopg.control](https://api.pgxn.org/src/hypopg/hypopg-1.4.6/hypopg.control)
+- [CHANGELOG.md](https://api.pgxn.org/src/hypopg/hypopg-1.4.6/CHANGELOG.md)
 
 
 HypoPG lets you create hypothetical (virtual) indexes that exist only in the current session and are considered by `EXPLAIN` (without `ANALYZE`) for query planning. This enables testing the impact of indexes without the cost of actually creating them.
@@ -417,8 +597,12 @@ SELECT * FROM hypopg_reset();
 
 ### 1.4.4 and Upgrade Boundaries
 
-Upstream 1.4.4 fixes hypothetical index naming for large OIDs, dependent-object invalidation, INCLUDE-column limits and failed EXPLAIN state, with additional PostgreSQL 19 compatibility fixes. Hypothetical indexes remain local to one backend and affect EXPLAIN without ANALYZE. No extension update scripts are provided: after installing matching files, drop and recreate the extension in each database. Reconnect or reset the backend to discard hypothetical state. This upstream release does not assert a matching packaged build.
+Upstream 1.4.4 fixes hypothetical index naming for large OIDs, dependent-object invalidation, INCLUDE-column limits and failed EXPLAIN state, with additional PostgreSQL 19 compatibility fixes. Hypothetical indexes remain local to one backend and affect EXPLAIN without ANALYZE. Use the versioned SQL upgrade path for the installed version. Reconnect or reset the backend to discard hypothetical state. This upstream release does not assert a matching packaged build.
 
 ### 1.4.5 Fixes
 
-HypoPG 1.4.5 fixes hypothetical-index estimates and crashes involving relation identifiers. The upstream replacement procedure above still applies: the project provides no extension update scripts. Keep hypothetical state and EXPLAIN tests in one backend, without ANALYZE.
+HypoPG 1.4.5 fixes hypothetical-index estimates and crashes involving relation identifiers. The distribution contains a SQL upgrade path from 1.4.4. Keep hypothetical state and EXPLAIN tests in one backend, without ANALYZE.
+
+### Upgrade to 1.4.6
+
+With 1.4.6, `DISCARD ALL` also clears the current session's hypothetical indexes. The release fixes size estimation and access checks. Install matching library and SQL files, reconnect sessions using the previous library and apply `ALTER EXTENSION hypopg UPDATE TO '1.4.6'` from 1.4.5. Confirm the packaged version before using this path.

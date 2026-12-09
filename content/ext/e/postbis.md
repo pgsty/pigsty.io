@@ -200,7 +200,7 @@ apt install -y postgresql-15-postbis   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION postbis;
+CREATE EXTENSION "postbis";
 ```
 
 ## Usage

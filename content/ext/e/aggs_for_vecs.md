@@ -197,7 +197,7 @@ apt install -y postgresql-15-aggs-for-vecs   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION aggs_for_vecs;
+CREATE EXTENSION "aggs_for_vecs";
 ```
 
 

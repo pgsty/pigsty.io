@@ -200,7 +200,7 @@ apt install -y postgresql-15-pg-relusage   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_relusage';
+shared_preload_libraries = 'pg_relusage'
 ```
 
 

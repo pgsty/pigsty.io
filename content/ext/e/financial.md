@@ -197,7 +197,7 @@ apt install -y postgresql-15-pg-financial   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION financial;
+CREATE EXTENSION "financial";
 ```
 
 

@@ -55,10 +55,10 @@ weight: 4080
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 0.9.2 1 | AVAIL PIGSTY 0.9.2 1 | AVAIL PIGSTY 0.9.2 3 | AVAIL PIGSTY 0.9.2 3 |
 | el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 0.9.2 1 | AVAIL PIGSTY 0.9.2 1 | AVAIL PIGSTY 0.9.2 3 | AVAIL PIGSTY 0.9.2 3 |
-| el9.x86_64 | AVAIL PIGSTY 0.9.2 1 | AVAIL PIGSTY 0.9.2 1 | AVAIL PIGSTY 0.9.2 1 | AVAIL PIGSTY 0.9.2 1 | AVAIL PIGSTY 0.9.2 1 |
-| el9.aarch64 | AVAIL PIGSTY 0.9.2 1 | AVAIL PIGSTY 0.9.2 1 | AVAIL PIGSTY 0.9.2 1 | AVAIL PIGSTY 0.9.2 1 | AVAIL PIGSTY 0.9.2 1 |
-| el10.x86_64 | AVAIL PGDG 0.20.5 1 | AVAIL PGDG 0.20.5 2 | AVAIL PGDG 0.20.5 2 | AVAIL PGDG 0.20.5 2 | AVAIL PGDG 0.20.5 2 |
-| el10.aarch64 | AVAIL PGDG 0.20.5 1 | AVAIL PGDG 0.20.5 9 | AVAIL PGDG 0.20.5 17 | AVAIL PGDG 0.20.5 17 | AVAIL PGDG 0.20.5 17 |
+| el9.x86_64 | AVAIL PIGSTY 0.9.2 1 | AVAIL PIGSTY 0.9.2 1 | AVAIL PIGSTY 0.9.2 1 | AVAIL PIGSTY 0.9.2 3 | AVAIL PIGSTY 0.9.2 3 |
+| el9.aarch64 | AVAIL PIGSTY 0.9.2 1 | AVAIL PIGSTY 0.9.2 1 | AVAIL PIGSTY 0.9.2 1 | AVAIL PIGSTY 0.9.2 3 | AVAIL PIGSTY 0.9.2 3 |
+| el10.x86_64 | AVAIL PGDG 0.20.5 3 | AVAIL PGDG 0.20.5 13 | AVAIL PGDG 0.20.5 21 | AVAIL PGDG 0.20.5 21 | AVAIL PGDG 0.20.5 21 |
+| el10.aarch64 | AVAIL PGDG 0.20.5 3 | AVAIL PGDG 0.20.5 12 | AVAIL PGDG 0.20.5 20 | AVAIL PGDG 0.20.5 20 | AVAIL PGDG 0.20.5 20 |
 | d12.x86_64 | AVAIL PIGSTY 0.20.5 1 | AVAIL PIGSTY 0.20.5 1 | AVAIL PIGSTY 0.20.5 1 | AVAIL PIGSTY 0.20.5 1 | AVAIL PIGSTY 0.20.5 1 |
 | d12.aarch64 | AVAIL PIGSTY 0.20.5 1 | AVAIL PIGSTY 0.20.5 1 | AVAIL PIGSTY 0.20.5 1 | AVAIL PIGSTY 0.20.5 1 | AVAIL PIGSTY 0.20.5 1 |
 | d13.x86_64 | AVAIL PIGSTY 0.20.5 1 | AVAIL PIGSTY 0.20.5 1 | AVAIL PIGSTY 0.20.5 1 | AVAIL PIGSTY 0.20.5 1 | AVAIL PIGSTY 0.20.5 1 |
@@ -72,7 +72,11 @@ weight: 4080
 @ el9.x86_64 19 pg_net_19 pg_net_19-0.9.2-1PGSTY.el9.x86_64.rpm pigsty 0.9.2 46.5KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_net_19-0.9.2-1PGSTY.el9.x86_64.rpm
 @ el9.aarch64 19 pg_net_19 pg_net_19-0.9.2-1PGSTY.el9.aarch64.rpm pigsty 0.9.2 45.8KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_net_19-0.9.2-1PGSTY.el9.aarch64.rpm
 @ el10.x86_64 19 pg_net_19 pg_net_19-0.20.5-4PGDG.rhel10.3.x86_64.rpm pgdg 0.20.5 34.7KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/pg_net_19-0.20.5-4PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 19 pg_net_19 pg_net_19-0.20.5-4PGDG.rhel10.2.x86_64.rpm pgdg 0.20.5 34.7KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/pg_net_19-0.20.5-4PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 19 pg_net_19 pg_net_19-0.20.5-4PGDG.rhel10.1.x86_64.rpm pgdg 0.20.5 34.7KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/pg_net_19-0.20.5-4PGDG.rhel10.1.x86_64.rpm
 @ el10.aarch64 19 pg_net_19 pg_net_19-0.20.5-4PGDG.rhel10.3.aarch64.rpm pgdg 0.20.5 34.4KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/pg_net_19-0.20.5-4PGDG.rhel10.3.aarch64.rpm
+@ el10.aarch64 19 pg_net_19 pg_net_19-0.20.5-4PGDG.rhel10.2.aarch64.rpm pgdg 0.20.5 34.4KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/pg_net_19-0.20.5-4PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 19 pg_net_19 pg_net_19-0.20.5-4PGDG.rhel10.1.aarch64.rpm pgdg 0.20.5 34.4KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/pg_net_19-0.20.5-4PGDG.rhel10.1.aarch64.rpm
 @ d12.x86_64 19 postgresql-19-pg-net postgresql-19-pg-net_0.20.5-1PGSTY~bookworm_amd64.deb pigsty 0.20.5 64.3KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-net/postgresql-19-pg-net_0.20.5-1PGSTY~bookworm_amd64.deb
 @ d12.aarch64 19 postgresql-19-pg-net postgresql-19-pg-net_0.20.5-1PGSTY~bookworm_arm64.deb pigsty 0.20.5 62.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-net/postgresql-19-pg-net_0.20.5-1PGSTY~bookworm_arm64.deb
 @ d13.x86_64 19 postgresql-19-pg-net postgresql-19-pg-net_0.20.5-1PGSTY~trixie_amd64.deb pigsty 0.20.5 64.4KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-net/postgresql-19-pg-net_0.20.5-1PGSTY~trixie_amd64.deb
@@ -88,12 +92,26 @@ weight: 4080
 @ el9.x86_64 18 pg_net_18 pg_net_18-0.9.2-1PGSTY.el9.x86_64.rpm pigsty 0.9.2 46.4KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_net_18-0.9.2-1PGSTY.el9.x86_64.rpm
 @ el9.aarch64 18 pg_net_18 pg_net_18-0.9.2-1PGSTY.el9.aarch64.rpm pigsty 0.9.2 45.7KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_net_18-0.9.2-1PGSTY.el9.aarch64.rpm
 @ el10.x86_64 18 pg_net_18 pg_net_18-0.20.5-4PGDG.rhel10.3.x86_64.rpm pgdg 0.20.5 34.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pg_net_18-0.20.5-4PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 18 pg_net_18 pg_net_18-0.20.5-4PGDG.rhel10.2.x86_64.rpm pgdg 0.20.5 34.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pg_net_18-0.20.5-4PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 pg_net_18 pg_net_18-0.20.5-4PGDG.rhel10.1.x86_64.rpm pgdg 0.20.5 34.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pg_net_18-0.20.5-4PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 18 pg_net_18 pg_net_18-0.20.5-3PGDG.rhel10.2.x86_64.rpm pgdg 0.20.5 34.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pg_net_18-0.20.5-3PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 pg_net_18 pg_net_18-0.20.5-3PGDG.rhel10.1.x86_64.rpm pgdg 0.20.5 34.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pg_net_18-0.20.5-3PGDG.rhel10.1.x86_64.rpm
 @ el10.x86_64 18 pg_net_18 pg_net_18-0.20.5-1PGSTY.el10.x86_64.rpm pigsty 0.20.5 75.8KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_net_18-0.20.5-1PGSTY.el10.x86_64.rpm
+@ el10.x86_64 18 pg_net_18 pg_net_18-0.20.4-1PGDG.rhel10.2.x86_64.rpm pgdg 0.20.4 34.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pg_net_18-0.20.4-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 pg_net_18 pg_net_18-0.20.4-1PGDG.rhel10.1.x86_64.rpm pgdg 0.20.4 34.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pg_net_18-0.20.4-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 18 pg_net_18 pg_net_18-0.20.3-1PGDG.rhel10.2.x86_64.rpm pgdg 0.20.3 34.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pg_net_18-0.20.3-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 pg_net_18 pg_net_18-0.20.3-1PGDG.rhel10.1.x86_64.rpm pgdg 0.20.3 34.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pg_net_18-0.20.3-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 18 pg_net_18 pg_net_18-0.20.3-1PGDG.rhel10.0.x86_64.rpm pgdg 0.20.3 34.6KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pg_net_18-0.20.3-1PGDG.rhel10.0.x86_64.rpm
+@ el10.x86_64 18 pg_net_18 pg_net_18-0.20.0-1PGDG.rhel10.x86_64.rpm pgdg 0.20.0 33.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pg_net_18-0.20.0-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 18 pg_net_18 pg_net_18-0.19.7-1PGDG.rhel10.x86_64.rpm pgdg 0.19.7 33.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pg_net_18-0.19.7-1PGDG.rhel10.x86_64.rpm
 @ el10.aarch64 18 pg_net_18 pg_net_18-0.20.5-4PGDG.rhel10.3.aarch64.rpm pgdg 0.20.5 34.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pg_net_18-0.20.5-4PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 18 pg_net_18 pg_net_18-0.20.5-4PGDG.rhel10.2.aarch64.rpm pgdg 0.20.5 34.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pg_net_18-0.20.5-4PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 18 pg_net_18 pg_net_18-0.20.5-4PGDG.rhel10.1.aarch64.rpm pgdg 0.20.5 34.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pg_net_18-0.20.5-4PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 18 pg_net_18 pg_net_18-0.20.5-3PGDG.rhel10.2.aarch64.rpm pgdg 0.20.5 34.6KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pg_net_18-0.20.5-3PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 18 pg_net_18 pg_net_18-0.20.5-3PGDG.rhel10.1.aarch64.rpm pgdg 0.20.5 34.6KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pg_net_18-0.20.5-3PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 18 pg_net_18 pg_net_18-0.20.5-1PGSTY.el10.aarch64.rpm pigsty 0.20.5 75.1KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_net_18-0.20.5-1PGSTY.el10.aarch64.rpm
 @ el10.aarch64 18 pg_net_18 pg_net_18-0.20.4-1PGDG.rhel10.2.aarch64.rpm pgdg 0.20.4 34.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pg_net_18-0.20.4-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 18 pg_net_18 pg_net_18-0.20.4-1PGDG.rhel10.1.aarch64.rpm pgdg 0.20.4 34.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pg_net_18-0.20.4-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 18 pg_net_18 pg_net_18-0.20.3-1PGDG.rhel10.1.aarch64.rpm pgdg 0.20.3 33.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pg_net_18-0.20.3-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 18 pg_net_18 pg_net_18-0.20.3-1PGDG.rhel10.0.aarch64.rpm pgdg 0.20.3 33.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pg_net_18-0.20.3-1PGDG.rhel10.0.aarch64.rpm
 @ el10.aarch64 18 pg_net_18 pg_net_18-0.20.0-1PGDG.rhel10.aarch64.rpm pgdg 0.20.0 33.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pg_net_18-0.20.0-1PGDG.rhel10.aarch64.rpm
@@ -113,12 +131,34 @@ weight: 4080
 @ el9.x86_64 17 pg_net_17 pg_net_17-0.9.2-1PGSTY.el9.x86_64.rpm pigsty 0.9.2 46.4KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_net_17-0.9.2-1PGSTY.el9.x86_64.rpm
 @ el9.aarch64 17 pg_net_17 pg_net_17-0.9.2-1PGSTY.el9.aarch64.rpm pigsty 0.9.2 45.6KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_net_17-0.9.2-1PGSTY.el9.aarch64.rpm
 @ el10.x86_64 17 pg_net_17 pg_net_17-0.20.5-4PGDG.rhel10.3.x86_64.rpm pgdg 0.20.5 34.7KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.20.5-4PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 17 pg_net_17 pg_net_17-0.20.5-4PGDG.rhel10.2.x86_64.rpm pgdg 0.20.5 34.7KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.20.5-4PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 pg_net_17 pg_net_17-0.20.5-4PGDG.rhel10.1.x86_64.rpm pgdg 0.20.5 34.7KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.20.5-4PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 17 pg_net_17 pg_net_17-0.20.5-3PGDG.rhel10.2.x86_64.rpm pgdg 0.20.5 34.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.20.5-3PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 pg_net_17 pg_net_17-0.20.5-3PGDG.rhel10.1.x86_64.rpm pgdg 0.20.5 35.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.20.5-3PGDG.rhel10.1.x86_64.rpm
 @ el10.x86_64 17 pg_net_17 pg_net_17-0.20.5-1PGSTY.el10.x86_64.rpm pigsty 0.20.5 75.8KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_net_17-0.20.5-1PGSTY.el10.x86_64.rpm
+@ el10.x86_64 17 pg_net_17 pg_net_17-0.20.4-1PGDG.rhel10.2.x86_64.rpm pgdg 0.20.4 34.7KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.20.4-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 pg_net_17 pg_net_17-0.20.4-1PGDG.rhel10.1.x86_64.rpm pgdg 0.20.4 34.7KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.20.4-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 17 pg_net_17 pg_net_17-0.20.3-1PGDG.rhel10.2.x86_64.rpm pgdg 0.20.3 34.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.20.3-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 pg_net_17 pg_net_17-0.20.3-1PGDG.rhel10.1.x86_64.rpm pgdg 0.20.3 34.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.20.3-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 17 pg_net_17 pg_net_17-0.20.3-1PGDG.rhel10.0.x86_64.rpm pgdg 0.20.3 34.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.20.3-1PGDG.rhel10.0.x86_64.rpm
+@ el10.x86_64 17 pg_net_17 pg_net_17-0.20.0-1PGDG.rhel10.x86_64.rpm pgdg 0.20.0 33.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.20.0-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 17 pg_net_17 pg_net_17-0.19.7-1PGDG.rhel10.x86_64.rpm pgdg 0.19.7 33.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.19.7-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 17 pg_net_17 pg_net_17-0.19.6-1PGDG.rhel10.x86_64.rpm pgdg 0.19.6 32.7KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.19.6-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 17 pg_net_17 pg_net_17-0.19.5-1PGDG.rhel10.x86_64.rpm pgdg 0.19.5 32.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.19.5-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 17 pg_net_17 pg_net_17-0.19.4-1PGDG.rhel10.x86_64.rpm pgdg 0.19.4 31.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.19.4-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 17 pg_net_17 pg_net_17-0.19.3-1PGDG.rhel10.x86_64.rpm pgdg 0.19.3 31.5KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.19.3-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 17 pg_net_17 pg_net_17-0.19.1-1PGDG.rhel10.x86_64.rpm pgdg 0.19.1 31.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.19.1-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 17 pg_net_17 pg_net_17-0.19.0-1PGDG.rhel10.x86_64.rpm pgdg 0.19.0 30.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.19.0-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 17 pg_net_17 pg_net_17-0.16.0-1PGDG.rhel10.x86_64.rpm pgdg 0.16.0 28.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.16.0-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 17 pg_net_17 pg_net_17-0.15.1-1PGDG.rhel10.x86_64.rpm pgdg 0.15.1 28.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_net_17-0.15.1-1PGDG.rhel10.x86_64.rpm
 @ el10.aarch64 17 pg_net_17 pg_net_17-0.20.5-4PGDG.rhel10.3.aarch64.rpm pgdg 0.20.5 34.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pg_net_17-0.20.5-4PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 17 pg_net_17 pg_net_17-0.20.5-4PGDG.rhel10.2.aarch64.rpm pgdg 0.20.5 34.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pg_net_17-0.20.5-4PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 17 pg_net_17 pg_net_17-0.20.5-4PGDG.rhel10.1.aarch64.rpm pgdg 0.20.5 34.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pg_net_17-0.20.5-4PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 17 pg_net_17 pg_net_17-0.20.5-3PGDG.rhel10.2.aarch64.rpm pgdg 0.20.5 34.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pg_net_17-0.20.5-3PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 17 pg_net_17 pg_net_17-0.20.5-3PGDG.rhel10.1.aarch64.rpm pgdg 0.20.5 34.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pg_net_17-0.20.5-3PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 17 pg_net_17 pg_net_17-0.20.5-1PGSTY.el10.aarch64.rpm pigsty 0.20.5 75.1KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_net_17-0.20.5-1PGSTY.el10.aarch64.rpm
 @ el10.aarch64 17 pg_net_17 pg_net_17-0.20.4-1PGDG.rhel10.2.aarch64.rpm pgdg 0.20.4 34.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pg_net_17-0.20.4-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 17 pg_net_17 pg_net_17-0.20.4-1PGDG.rhel10.1.aarch64.rpm pgdg 0.20.4 34.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pg_net_17-0.20.4-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 17 pg_net_17 pg_net_17-0.20.3-1PGDG.rhel10.1.aarch64.rpm pgdg 0.20.3 33.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pg_net_17-0.20.3-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 17 pg_net_17 pg_net_17-0.20.3-1PGDG.rhel10.0.aarch64.rpm pgdg 0.20.3 33.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pg_net_17-0.20.3-1PGDG.rhel10.0.aarch64.rpm
 @ el10.aarch64 17 pg_net_17 pg_net_17-0.20.0-1PGDG.rhel10.aarch64.rpm pgdg 0.20.0 33.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pg_net_17-0.20.0-1PGDG.rhel10.aarch64.rpm
@@ -148,14 +188,40 @@ weight: 4080
 @ el8.aarch64 16 pg_net_16 pg_net_16-0.9.2-1PGDG.rhel8.aarch64.rpm pgdg 0.9.2 21.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/pg_net_16-0.9.2-1PGDG.rhel8.aarch64.rpm
 @ el8.aarch64 16 pg_net_16 pg_net_16-0.9.1-1PGDG.rhel8.aarch64.rpm pgdg 0.9.1 20.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/pg_net_16-0.9.1-1PGDG.rhel8.aarch64.rpm
 @ el9.x86_64 16 pg_net_16 pg_net_16-0.9.2-1PGSTY.el9.x86_64.rpm pigsty 0.9.2 46.4KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_net_16-0.9.2-1PGSTY.el9.x86_64.rpm
+@ el9.x86_64 16 pg_net_16 pg_net_16-0.9.2-1PGDG.rhel9.x86_64.rpm pgdg 0.9.2 21.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pg_net_16-0.9.2-1PGDG.rhel9.x86_64.rpm
+@ el9.x86_64 16 pg_net_16 pg_net_16-0.9.1-1PGDG.rhel9.x86_64.rpm pgdg 0.9.1 20.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pg_net_16-0.9.1-1PGDG.rhel9.x86_64.rpm
 @ el9.aarch64 16 pg_net_16 pg_net_16-0.9.2-1PGSTY.el9.aarch64.rpm pigsty 0.9.2 45.6KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_net_16-0.9.2-1PGSTY.el9.aarch64.rpm
+@ el9.aarch64 16 pg_net_16 pg_net_16-0.9.2-1PGDG.rhel9.aarch64.rpm pgdg 0.9.2 21.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pg_net_16-0.9.2-1PGDG.rhel9.aarch64.rpm
+@ el9.aarch64 16 pg_net_16 pg_net_16-0.9.1-1PGDG.rhel9.aarch64.rpm pgdg 0.9.1 20.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pg_net_16-0.9.1-1PGDG.rhel9.aarch64.rpm
 @ el10.x86_64 16 pg_net_16 pg_net_16-0.20.5-4PGDG.rhel10.3.x86_64.rpm pgdg 0.20.5 34.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.20.5-4PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 16 pg_net_16 pg_net_16-0.20.5-4PGDG.rhel10.2.x86_64.rpm pgdg 0.20.5 34.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.20.5-4PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 pg_net_16 pg_net_16-0.20.5-4PGDG.rhel10.1.x86_64.rpm pgdg 0.20.5 34.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.20.5-4PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 16 pg_net_16 pg_net_16-0.20.5-3PGDG.rhel10.2.x86_64.rpm pgdg 0.20.5 34.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.20.5-3PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 pg_net_16 pg_net_16-0.20.5-3PGDG.rhel10.1.x86_64.rpm pgdg 0.20.5 34.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.20.5-3PGDG.rhel10.1.x86_64.rpm
 @ el10.x86_64 16 pg_net_16 pg_net_16-0.20.5-1PGSTY.el10.x86_64.rpm pigsty 0.20.5 76.0KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_net_16-0.20.5-1PGSTY.el10.x86_64.rpm
+@ el10.x86_64 16 pg_net_16 pg_net_16-0.20.4-1PGDG.rhel10.2.x86_64.rpm pgdg 0.20.4 34.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.20.4-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 pg_net_16 pg_net_16-0.20.4-1PGDG.rhel10.1.x86_64.rpm pgdg 0.20.4 34.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.20.4-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 16 pg_net_16 pg_net_16-0.20.3-1PGDG.rhel10.2.x86_64.rpm pgdg 0.20.3 34.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.20.3-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 pg_net_16 pg_net_16-0.20.3-1PGDG.rhel10.1.x86_64.rpm pgdg 0.20.3 34.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.20.3-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 16 pg_net_16 pg_net_16-0.20.3-1PGDG.rhel10.0.x86_64.rpm pgdg 0.20.3 34.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.20.3-1PGDG.rhel10.0.x86_64.rpm
+@ el10.x86_64 16 pg_net_16 pg_net_16-0.20.0-1PGDG.rhel10.x86_64.rpm pgdg 0.20.0 33.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.20.0-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 16 pg_net_16 pg_net_16-0.19.7-1PGDG.rhel10.x86_64.rpm pgdg 0.19.7 33.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.19.7-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 16 pg_net_16 pg_net_16-0.19.6-1PGDG.rhel10.x86_64.rpm pgdg 0.19.6 32.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.19.6-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 16 pg_net_16 pg_net_16-0.19.5-1PGDG.rhel10.x86_64.rpm pgdg 0.19.5 32.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.19.5-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 16 pg_net_16 pg_net_16-0.19.4-1PGDG.rhel10.x86_64.rpm pgdg 0.19.4 31.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.19.4-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 16 pg_net_16 pg_net_16-0.19.3-1PGDG.rhel10.x86_64.rpm pgdg 0.19.3 31.5KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.19.3-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 16 pg_net_16 pg_net_16-0.19.1-1PGDG.rhel10.x86_64.rpm pgdg 0.19.1 31.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.19.1-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 16 pg_net_16 pg_net_16-0.19.0-1PGDG.rhel10.x86_64.rpm pgdg 0.19.0 30.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.19.0-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 16 pg_net_16 pg_net_16-0.16.0-1PGDG.rhel10.x86_64.rpm pgdg 0.16.0 28.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.16.0-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 16 pg_net_16 pg_net_16-0.15.1-1PGDG.rhel10.x86_64.rpm pgdg 0.15.1 28.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_net_16-0.15.1-1PGDG.rhel10.x86_64.rpm
 @ el10.aarch64 16 pg_net_16 pg_net_16-0.20.5-4PGDG.rhel10.3.aarch64.rpm pgdg 0.20.5 34.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pg_net_16-0.20.5-4PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 16 pg_net_16 pg_net_16-0.20.5-4PGDG.rhel10.2.aarch64.rpm pgdg 0.20.5 34.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pg_net_16-0.20.5-4PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 16 pg_net_16 pg_net_16-0.20.5-4PGDG.rhel10.1.aarch64.rpm pgdg 0.20.5 34.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pg_net_16-0.20.5-4PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 16 pg_net_16 pg_net_16-0.20.5-3PGDG.rhel10.2.aarch64.rpm pgdg 0.20.5 34.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pg_net_16-0.20.5-3PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 16 pg_net_16 pg_net_16-0.20.5-3PGDG.rhel10.1.aarch64.rpm pgdg 0.20.5 34.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pg_net_16-0.20.5-3PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 16 pg_net_16 pg_net_16-0.20.5-1PGSTY.el10.aarch64.rpm pigsty 0.20.5 75.1KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_net_16-0.20.5-1PGSTY.el10.aarch64.rpm
 @ el10.aarch64 16 pg_net_16 pg_net_16-0.20.4-1PGDG.rhel10.2.aarch64.rpm pgdg 0.20.4 34.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pg_net_16-0.20.4-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 16 pg_net_16 pg_net_16-0.20.4-1PGDG.rhel10.1.aarch64.rpm pgdg 0.20.4 34.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pg_net_16-0.20.4-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 16 pg_net_16 pg_net_16-0.20.3-1PGDG.rhel10.1.aarch64.rpm pgdg 0.20.3 33.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pg_net_16-0.20.3-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 16 pg_net_16 pg_net_16-0.20.3-1PGDG.rhel10.0.aarch64.rpm pgdg 0.20.3 33.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pg_net_16-0.20.3-1PGDG.rhel10.0.aarch64.rpm
 @ el10.aarch64 16 pg_net_16 pg_net_16-0.20.0-1PGDG.rhel10.aarch64.rpm pgdg 0.20.0 33.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pg_net_16-0.20.0-1PGDG.rhel10.aarch64.rpm
@@ -185,14 +251,40 @@ weight: 4080
 @ el8.aarch64 15 pg_net_15 pg_net_15-0.9.2-1PGDG.rhel8.aarch64.rpm pgdg 0.9.2 21.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/pg_net_15-0.9.2-1PGDG.rhel8.aarch64.rpm
 @ el8.aarch64 15 pg_net_15 pg_net_15-0.9.1-1PGDG.rhel8.aarch64.rpm pgdg 0.9.1 20.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/pg_net_15-0.9.1-1PGDG.rhel8.aarch64.rpm
 @ el9.x86_64 15 pg_net_15 pg_net_15-0.9.2-1PGSTY.el9.x86_64.rpm pigsty 0.9.2 46.6KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_net_15-0.9.2-1PGSTY.el9.x86_64.rpm
+@ el9.x86_64 15 pg_net_15 pg_net_15-0.9.2-1PGDG.rhel9.x86_64.rpm pgdg 0.9.2 22.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pg_net_15-0.9.2-1PGDG.rhel9.x86_64.rpm
+@ el9.x86_64 15 pg_net_15 pg_net_15-0.9.1-1PGDG.rhel9.x86_64.rpm pgdg 0.9.1 21.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pg_net_15-0.9.1-1PGDG.rhel9.x86_64.rpm
 @ el9.aarch64 15 pg_net_15 pg_net_15-0.9.2-1PGSTY.el9.aarch64.rpm pigsty 0.9.2 45.8KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_net_15-0.9.2-1PGSTY.el9.aarch64.rpm
+@ el9.aarch64 15 pg_net_15 pg_net_15-0.9.2-1PGDG.rhel9.aarch64.rpm pgdg 0.9.2 21.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pg_net_15-0.9.2-1PGDG.rhel9.aarch64.rpm
+@ el9.aarch64 15 pg_net_15 pg_net_15-0.9.1-1PGDG.rhel9.aarch64.rpm pgdg 0.9.1 20.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pg_net_15-0.9.1-1PGDG.rhel9.aarch64.rpm
 @ el10.x86_64 15 pg_net_15 pg_net_15-0.20.5-4PGDG.rhel10.3.x86_64.rpm pgdg 0.20.5 36.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.20.5-4PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 15 pg_net_15 pg_net_15-0.20.5-4PGDG.rhel10.2.x86_64.rpm pgdg 0.20.5 36.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.20.5-4PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 pg_net_15 pg_net_15-0.20.5-4PGDG.rhel10.1.x86_64.rpm pgdg 0.20.5 36.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.20.5-4PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 15 pg_net_15 pg_net_15-0.20.5-3PGDG.rhel10.2.x86_64.rpm pgdg 0.20.5 36.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.20.5-3PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 pg_net_15 pg_net_15-0.20.5-3PGDG.rhel10.1.x86_64.rpm pgdg 0.20.5 36.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.20.5-3PGDG.rhel10.1.x86_64.rpm
 @ el10.x86_64 15 pg_net_15 pg_net_15-0.20.5-1PGSTY.el10.x86_64.rpm pigsty 0.20.5 77.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_net_15-0.20.5-1PGSTY.el10.x86_64.rpm
+@ el10.x86_64 15 pg_net_15 pg_net_15-0.20.4-1PGDG.rhel10.2.x86_64.rpm pgdg 0.20.4 36.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.20.4-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 pg_net_15 pg_net_15-0.20.4-1PGDG.rhel10.1.x86_64.rpm pgdg 0.20.4 36.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.20.4-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 15 pg_net_15 pg_net_15-0.20.3-1PGDG.rhel10.2.x86_64.rpm pgdg 0.20.3 35.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.20.3-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 pg_net_15 pg_net_15-0.20.3-1PGDG.rhel10.1.x86_64.rpm pgdg 0.20.3 35.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.20.3-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 15 pg_net_15 pg_net_15-0.20.3-1PGDG.rhel10.0.x86_64.rpm pgdg 0.20.3 36.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.20.3-1PGDG.rhel10.0.x86_64.rpm
+@ el10.x86_64 15 pg_net_15 pg_net_15-0.20.0-1PGDG.rhel10.x86_64.rpm pgdg 0.20.0 35.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.20.0-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 15 pg_net_15 pg_net_15-0.19.7-1PGDG.rhel10.x86_64.rpm pgdg 0.19.7 33.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.19.7-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 15 pg_net_15 pg_net_15-0.19.6-1PGDG.rhel10.x86_64.rpm pgdg 0.19.6 33.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.19.6-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 15 pg_net_15 pg_net_15-0.19.5-1PGDG.rhel10.x86_64.rpm pgdg 0.19.5 33.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.19.5-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 15 pg_net_15 pg_net_15-0.19.4-1PGDG.rhel10.x86_64.rpm pgdg 0.19.4 32.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.19.4-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 15 pg_net_15 pg_net_15-0.19.3-1PGDG.rhel10.x86_64.rpm pgdg 0.19.3 32.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.19.3-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 15 pg_net_15 pg_net_15-0.19.1-1PGDG.rhel10.x86_64.rpm pgdg 0.19.1 32.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.19.1-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 15 pg_net_15 pg_net_15-0.19.0-1PGDG.rhel10.x86_64.rpm pgdg 0.19.0 31.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.19.0-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 15 pg_net_15 pg_net_15-0.16.0-1PGDG.rhel10.x86_64.rpm pgdg 0.16.0 29.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.16.0-1PGDG.rhel10.x86_64.rpm
+@ el10.x86_64 15 pg_net_15 pg_net_15-0.15.1-1PGDG.rhel10.x86_64.rpm pgdg 0.15.1 29.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_net_15-0.15.1-1PGDG.rhel10.x86_64.rpm
 @ el10.aarch64 15 pg_net_15 pg_net_15-0.20.5-4PGDG.rhel10.3.aarch64.rpm pgdg 0.20.5 35.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pg_net_15-0.20.5-4PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 15 pg_net_15 pg_net_15-0.20.5-4PGDG.rhel10.2.aarch64.rpm pgdg 0.20.5 35.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pg_net_15-0.20.5-4PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 15 pg_net_15 pg_net_15-0.20.5-4PGDG.rhel10.1.aarch64.rpm pgdg 0.20.5 35.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pg_net_15-0.20.5-4PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 15 pg_net_15 pg_net_15-0.20.5-3PGDG.rhel10.2.aarch64.rpm pgdg 0.20.5 35.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pg_net_15-0.20.5-3PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 15 pg_net_15 pg_net_15-0.20.5-3PGDG.rhel10.1.aarch64.rpm pgdg 0.20.5 35.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pg_net_15-0.20.5-3PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 15 pg_net_15 pg_net_15-0.20.5-1PGSTY.el10.aarch64.rpm pigsty 0.20.5 76.2KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_net_15-0.20.5-1PGSTY.el10.aarch64.rpm
 @ el10.aarch64 15 pg_net_15 pg_net_15-0.20.4-1PGDG.rhel10.2.aarch64.rpm pgdg 0.20.4 35.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pg_net_15-0.20.4-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 15 pg_net_15 pg_net_15-0.20.4-1PGDG.rhel10.1.aarch64.rpm pgdg 0.20.4 35.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pg_net_15-0.20.4-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 15 pg_net_15 pg_net_15-0.20.3-1PGDG.rhel10.1.aarch64.rpm pgdg 0.20.3 35.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pg_net_15-0.20.3-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 15 pg_net_15 pg_net_15-0.20.3-1PGDG.rhel10.0.aarch64.rpm pgdg 0.20.3 35.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pg_net_15-0.20.3-1PGDG.rhel10.0.aarch64.rpm
 @ el10.aarch64 15 pg_net_15 pg_net_15-0.20.0-1PGDG.rhel10.aarch64.rpm pgdg 0.20.0 34.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pg_net_15-0.20.0-1PGDG.rhel10.aarch64.rpm
@@ -268,14 +360,14 @@ apt install -y postgresql-15-pg-net   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_net';
+shared_preload_libraries = 'pg_net'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_net;
+CREATE EXTENSION "pg_net";
 ```
 
 ## Usage
@@ -380,7 +472,7 @@ SELECT net.worker_restart();
 
 ### Caveats
 
-- The package matrix carries `pg_net` 0.20.5 for PostgreSQL 14-18 on EL10 RPM and D12/D13/U24/U26 DEB; EL8, EL9, and U22 remain on 0.9.2 because of older `libcurl`.
-- Upstream documents PostgreSQL 12+ compatibility, but this catalog row is packaged for PostgreSQL 14-18.
+- The package matrix carries `pg_net` 0.20.5 for PostgreSQL 15–19 on EL10 RPM and D12/D13/U24/U26 DEB; EL8, EL9, and U22 remain on 0.9.2 because of older `libcurl`.
+- Upstream documents support for PostgreSQL 12 and later.
 - `pg_net` supports only one database per cluster through `pg_net.database_name`.
 - v0.20.5 adds PostgreSQL 19 beta 1 compatibility and fixes a macOS worker segfault; no new request API is documented.

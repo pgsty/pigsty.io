@@ -49,7 +49,7 @@ weight: 3261
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION bool_plperl;
+CREATE EXTENSION "bool_plperl";
 ```
 
 

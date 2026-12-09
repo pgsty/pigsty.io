@@ -200,14 +200,14 @@ apt install -y postgresql-15-pg-mooncake   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_duckdb, pg_mooncake';
+shared_preload_libraries = 'pg_duckdb, pg_mooncake'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_mooncake CASCADE;  -- requires: pg_duckdb
+CREATE EXTENSION "pg_mooncake" CASCADE;  -- requires: pg_duckdb
 ```
 
 ## Usage

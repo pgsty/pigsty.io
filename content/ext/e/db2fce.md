@@ -240,7 +240,7 @@ apt install -y postgresql-15-db2fce   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION db2fce CASCADE;  -- requires: plpgsql
+CREATE EXTENSION "db2fce" CASCADE;  -- requires: plpgsql
 ```
 
 

@@ -200,7 +200,7 @@ apt install -y postgresql-15-pggraph   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION graph;
+CREATE EXTENSION "graph";
 ```
 
 ## Usage

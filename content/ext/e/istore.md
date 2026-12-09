@@ -200,7 +200,7 @@ apt install -y postgresql-15-istore   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION istore;
+CREATE EXTENSION "istore";
 ```
 
 ## Usage

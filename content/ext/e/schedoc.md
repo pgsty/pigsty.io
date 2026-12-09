@@ -197,7 +197,7 @@ apt install -y postgresql-15-pg-schedoc   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION schedoc CASCADE;  -- requires: ddl_historization
+CREATE EXTENSION "schedoc" CASCADE;  -- requires: ddl_historization
 ```
 
 

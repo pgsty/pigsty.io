@@ -159,7 +159,7 @@ apt install -y postgresql-17-pg-duration   # PG 17
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_duration;
+CREATE EXTENSION "pg_duration";
 ```
 
 

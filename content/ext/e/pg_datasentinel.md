@@ -183,14 +183,14 @@ apt install -y postgresql-15-pg-datasentinel   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_datasentinel';
+shared_preload_libraries = 'pg_datasentinel'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_datasentinel;
+CREATE EXTENSION "pg_datasentinel";
 ```
 
 

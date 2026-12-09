@@ -200,7 +200,7 @@ apt install -y postgresql-15-pg-explain-ui   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION explain_ui;
+CREATE EXTENSION "explain_ui";
 ```
 
 

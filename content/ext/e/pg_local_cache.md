@@ -11,10 +11,10 @@ weight: 2890
     <div class="ext-card__title">profundium/pg_local_cache</div>
     <div class="ext-card__desc">https://github.com/profundium/pg_local_cache</div>
   </a>
-  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pg_local_cache-3.1.0.tar.gz">
+  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pg_local_cache-3.1.1.tar.gz">
     <div class="ext-card__kicker">Source</div>
-    <div class="ext-card__title">pg_local_cache-3.1.0.tar.gz</div>
-    <div class="ext-card__desc">pg_local_cache-3.1.0.tar.gz</div>
+    <div class="ext-card__title">pg_local_cache-3.1.1.tar.gz</div>
+    <div class="ext-card__desc">pg_local_cache-3.1.1.tar.gz</div>
   </a>
 </div>
 
@@ -25,7 +25,7 @@ weight: 2890
 
 | **Package** | **Version** | **Category** | **License** | **Language** |
 |:---------------------------------------------------:|:-------:|:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| [**`pg_local_cache`**](/ext/e/pg_local_cache) | `3.1.0` | <a class="ext-badge ext-badge--cate feat" href="/ext/cate/feat">FEAT</a> | <a class="ext-badge ext-badge--license mit" href="/ext/license#mit">MIT</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
+| [**`pg_local_cache`**](/ext/e/pg_local_cache) | `3.1.1` | <a class="ext-badge ext-badge--cate feat" href="/ext/cate/feat">FEAT</a> | <a class="ext-badge ext-badge--license mit" href="/ext/license#mit">MIT</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
 {.ext-table .wide .expand}
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
@@ -41,108 +41,108 @@ weight: 2890
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#feat) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `3.1.0` | {{< pgvers "19,18,17,16,15" >}} | `pg_local_cache` | - |
-| [**RPM**](/ext/rpm#feat) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `3.1.0` | {{< pgvers "19,18,17,16,15" >}} | `pg_local_cache_$v` | `openssl-libs` |
-| [**DEB**](/ext/deb#feat) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `3.1.0` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-pg-local-cache` | `libssl3 | libssl3t64` |
+| [**EXT**](/ext/list#feat) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `3.1.1` | {{< pgvers "19,18,17,16,15" >}} | `pg_local_cache` | - |
+| [**RPM**](/ext/rpm#feat) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `3.1.1` | {{< pgvers "19,18,17,16,15" >}} | `pg_local_cache_$v` | `openssl-libs` |
+| [**DEB**](/ext/deb#feat) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `3.1.1` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-pg-local-cache` | `libssl3 | libssl3t64` |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
 | **OS / PG** | **PG19** | **PG18** | **PG17** | **PG16** | **PG15** |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 |
-| el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 |
-| el9.x86_64 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 |
-| el9.aarch64 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 |
-| el10.x86_64 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 |
-| el10.aarch64 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 |
-| d12.x86_64 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 |
-| d12.aarch64 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 |
-| d13.x86_64 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 |
-| d13.aarch64 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 |
-| u22.x86_64 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 |
-| u22.aarch64 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 |
-| u24.x86_64 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 |
-| u24.aarch64 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 |
-| u26.x86_64 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 |
-| u26.aarch64 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 | AVAIL PIGSTY 3.1.0 1 |
-@ el9.x86_64 19 pg_local_cache_19 pg_local_cache_19-3.1.0-1PGSTY.el9.x86_64.rpm pigsty 3.1.0 257.8KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_local_cache_19-3.1.0-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 19 pg_local_cache_19 pg_local_cache_19-3.1.0-1PGSTY.el9.aarch64.rpm pigsty 3.1.0 255.1KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_local_cache_19-3.1.0-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 19 pg_local_cache_19 pg_local_cache_19-3.1.0-1PGSTY.el10.x86_64.rpm pigsty 3.1.0 260.5KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_local_cache_19-3.1.0-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 19 pg_local_cache_19 pg_local_cache_19-3.1.0-1PGSTY.el10.aarch64.rpm pigsty 3.1.0 257.5KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_local_cache_19-3.1.0-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.0-1PGSTY~bookworm_amd64.deb pigsty 3.1.0 242.4KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.0-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.0-1PGSTY~bookworm_arm64.deb pigsty 3.1.0 236.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.0-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.0-1PGSTY~trixie_amd64.deb pigsty 3.1.0 242.4KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.0-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.0-1PGSTY~trixie_arm64.deb pigsty 3.1.0 237.0KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.0-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.0-1PGSTY~jammy_amd64.deb pigsty 3.1.0 264.4KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.0-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.0-1PGSTY~jammy_arm64.deb pigsty 3.1.0 262.1KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.0-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.0-1PGSTY~noble_amd64.deb pigsty 3.1.0 250.6KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.0-1PGSTY~noble_amd64.deb
-@ u24.aarch64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.0-1PGSTY~noble_arm64.deb pigsty 3.1.0 249.3KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.0-1PGSTY~noble_arm64.deb
-@ u26.x86_64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.0-1PGSTY~resolute_amd64.deb pigsty 3.1.0 247.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.0-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.0-1PGSTY~resolute_arm64.deb pigsty 3.1.0 245.3KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.0-1PGSTY~resolute_arm64.deb
-@ el8.x86_64 18 pg_local_cache_18 pg_local_cache_18-3.1.0-1PGSTY.el8.x86_64.rpm pigsty 3.1.0 255.8KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_local_cache_18-3.1.0-1PGSTY.el8.x86_64.rpm
-@ el8.aarch64 18 pg_local_cache_18 pg_local_cache_18-3.1.0-1PGSTY.el8.aarch64.rpm pigsty 3.1.0 249.0KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_local_cache_18-3.1.0-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 18 pg_local_cache_18 pg_local_cache_18-3.1.0-1PGSTY.el9.x86_64.rpm pigsty 3.1.0 257.8KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_local_cache_18-3.1.0-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 18 pg_local_cache_18 pg_local_cache_18-3.1.0-1PGSTY.el9.aarch64.rpm pigsty 3.1.0 255.1KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_local_cache_18-3.1.0-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 18 pg_local_cache_18 pg_local_cache_18-3.1.0-1PGSTY.el10.x86_64.rpm pigsty 3.1.0 260.6KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_local_cache_18-3.1.0-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 18 pg_local_cache_18 pg_local_cache_18-3.1.0-1PGSTY.el10.aarch64.rpm pigsty 3.1.0 257.5KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_local_cache_18-3.1.0-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.0-1PGSTY~bookworm_amd64.deb pigsty 3.1.0 242.4KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.0-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.0-1PGSTY~bookworm_arm64.deb pigsty 3.1.0 236.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.0-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.0-1PGSTY~trixie_amd64.deb pigsty 3.1.0 242.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.0-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.0-1PGSTY~trixie_arm64.deb pigsty 3.1.0 236.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.0-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.0-1PGSTY~jammy_amd64.deb pigsty 3.1.0 264.5KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.0-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.0-1PGSTY~jammy_arm64.deb pigsty 3.1.0 262.1KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.0-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.0-1PGSTY~noble_amd64.deb pigsty 3.1.0 250.6KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.0-1PGSTY~noble_amd64.deb
-@ u24.aarch64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.0-1PGSTY~noble_arm64.deb pigsty 3.1.0 249.4KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.0-1PGSTY~noble_arm64.deb
-@ u26.x86_64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.0-1PGSTY~resolute_amd64.deb pigsty 3.1.0 247.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.0-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.0-1PGSTY~resolute_arm64.deb pigsty 3.1.0 245.3KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.0-1PGSTY~resolute_arm64.deb
-@ el8.x86_64 17 pg_local_cache_17 pg_local_cache_17-3.1.0-1PGSTY.el8.x86_64.rpm pigsty 3.1.0 255.7KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_local_cache_17-3.1.0-1PGSTY.el8.x86_64.rpm
-@ el8.aarch64 17 pg_local_cache_17 pg_local_cache_17-3.1.0-1PGSTY.el8.aarch64.rpm pigsty 3.1.0 248.8KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_local_cache_17-3.1.0-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 17 pg_local_cache_17 pg_local_cache_17-3.1.0-1PGSTY.el9.x86_64.rpm pigsty 3.1.0 257.0KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_local_cache_17-3.1.0-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 17 pg_local_cache_17 pg_local_cache_17-3.1.0-1PGSTY.el9.aarch64.rpm pigsty 3.1.0 255.0KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_local_cache_17-3.1.0-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 17 pg_local_cache_17 pg_local_cache_17-3.1.0-1PGSTY.el10.x86_64.rpm pigsty 3.1.0 260.2KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_local_cache_17-3.1.0-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 17 pg_local_cache_17 pg_local_cache_17-3.1.0-1PGSTY.el10.aarch64.rpm pigsty 3.1.0 257.3KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_local_cache_17-3.1.0-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.0-1PGSTY~bookworm_amd64.deb pigsty 3.1.0 242.2KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.0-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.0-1PGSTY~bookworm_arm64.deb pigsty 3.1.0 236.7KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.0-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.0-1PGSTY~trixie_amd64.deb pigsty 3.1.0 242.4KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.0-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.0-1PGSTY~trixie_arm64.deb pigsty 3.1.0 236.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.0-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.0-1PGSTY~jammy_amd64.deb pigsty 3.1.0 284.0KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.0-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.0-1PGSTY~jammy_arm64.deb pigsty 3.1.0 281.4KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.0-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.0-1PGSTY~noble_amd64.deb pigsty 3.1.0 250.4KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.0-1PGSTY~noble_amd64.deb
-@ u24.aarch64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.0-1PGSTY~noble_arm64.deb pigsty 3.1.0 249.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.0-1PGSTY~noble_arm64.deb
-@ u26.x86_64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.0-1PGSTY~resolute_amd64.deb pigsty 3.1.0 247.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.0-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.0-1PGSTY~resolute_arm64.deb pigsty 3.1.0 245.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.0-1PGSTY~resolute_arm64.deb
-@ el8.x86_64 16 pg_local_cache_16 pg_local_cache_16-3.1.0-1PGSTY.el8.x86_64.rpm pigsty 3.1.0 255.8KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_local_cache_16-3.1.0-1PGSTY.el8.x86_64.rpm
-@ el8.aarch64 16 pg_local_cache_16 pg_local_cache_16-3.1.0-1PGSTY.el8.aarch64.rpm pigsty 3.1.0 248.8KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_local_cache_16-3.1.0-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 16 pg_local_cache_16 pg_local_cache_16-3.1.0-1PGSTY.el9.x86_64.rpm pigsty 3.1.0 257.3KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_local_cache_16-3.1.0-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 16 pg_local_cache_16 pg_local_cache_16-3.1.0-1PGSTY.el9.aarch64.rpm pigsty 3.1.0 255.0KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_local_cache_16-3.1.0-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 16 pg_local_cache_16 pg_local_cache_16-3.1.0-1PGSTY.el10.x86_64.rpm pigsty 3.1.0 260.2KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_local_cache_16-3.1.0-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 16 pg_local_cache_16 pg_local_cache_16-3.1.0-1PGSTY.el10.aarch64.rpm pigsty 3.1.0 257.2KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_local_cache_16-3.1.0-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.0-1PGSTY~bookworm_amd64.deb pigsty 3.1.0 242.3KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.0-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.0-1PGSTY~bookworm_arm64.deb pigsty 3.1.0 236.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.0-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.0-1PGSTY~trixie_amd64.deb pigsty 3.1.0 242.4KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.0-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.0-1PGSTY~trixie_arm64.deb pigsty 3.1.0 236.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.0-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.0-1PGSTY~jammy_amd64.deb pigsty 3.1.0 282.5KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.0-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.0-1PGSTY~jammy_arm64.deb pigsty 3.1.0 280.3KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.0-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.0-1PGSTY~noble_amd64.deb pigsty 3.1.0 250.5KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.0-1PGSTY~noble_amd64.deb
-@ u24.aarch64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.0-1PGSTY~noble_arm64.deb pigsty 3.1.0 249.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.0-1PGSTY~noble_arm64.deb
-@ u26.x86_64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.0-1PGSTY~resolute_amd64.deb pigsty 3.1.0 247.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.0-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.0-1PGSTY~resolute_arm64.deb pigsty 3.1.0 245.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.0-1PGSTY~resolute_arm64.deb
-@ el8.x86_64 15 pg_local_cache_15 pg_local_cache_15-3.1.0-1PGSTY.el8.x86_64.rpm pigsty 3.1.0 257.1KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_local_cache_15-3.1.0-1PGSTY.el8.x86_64.rpm
-@ el8.aarch64 15 pg_local_cache_15 pg_local_cache_15-3.1.0-1PGSTY.el8.aarch64.rpm pigsty 3.1.0 250.0KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_local_cache_15-3.1.0-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 15 pg_local_cache_15 pg_local_cache_15-3.1.0-1PGSTY.el9.x86_64.rpm pigsty 3.1.0 259.5KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_local_cache_15-3.1.0-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 15 pg_local_cache_15 pg_local_cache_15-3.1.0-1PGSTY.el9.aarch64.rpm pigsty 3.1.0 256.7KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_local_cache_15-3.1.0-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 15 pg_local_cache_15 pg_local_cache_15-3.1.0-1PGSTY.el10.x86_64.rpm pigsty 3.1.0 262.2KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_local_cache_15-3.1.0-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 15 pg_local_cache_15 pg_local_cache_15-3.1.0-1PGSTY.el10.aarch64.rpm pigsty 3.1.0 258.7KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_local_cache_15-3.1.0-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.0-1PGSTY~bookworm_amd64.deb pigsty 3.1.0 243.8KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.0-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.0-1PGSTY~bookworm_arm64.deb pigsty 3.1.0 238.2KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.0-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.0-1PGSTY~trixie_amd64.deb pigsty 3.1.0 244.4KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.0-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.0-1PGSTY~trixie_arm64.deb pigsty 3.1.0 238.0KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.0-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.0-1PGSTY~jammy_amd64.deb pigsty 3.1.0 285.1KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.0-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.0-1PGSTY~jammy_arm64.deb pigsty 3.1.0 282.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.0-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.0-1PGSTY~noble_amd64.deb pigsty 3.1.0 252.5KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.0-1PGSTY~noble_amd64.deb
-@ u24.aarch64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.0-1PGSTY~noble_arm64.deb pigsty 3.1.0 251.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.0-1PGSTY~noble_arm64.deb
-@ u26.x86_64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.0-1PGSTY~resolute_amd64.deb pigsty 3.1.0 249.6KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.0-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.0-1PGSTY~resolute_arm64.deb pigsty 3.1.0 247.5KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.0-1PGSTY~resolute_arm64.deb
+| el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 |
+| el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 |
+| el9.x86_64 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 |
+| el9.aarch64 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 |
+| el10.x86_64 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 |
+| el10.aarch64 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 |
+| d12.x86_64 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 |
+| d12.aarch64 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 |
+| d13.x86_64 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 |
+| d13.aarch64 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 |
+| u22.x86_64 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 |
+| u22.aarch64 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 |
+| u24.x86_64 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 |
+| u24.aarch64 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 |
+| u26.x86_64 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 |
+| u26.aarch64 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 | AVAIL PIGSTY 3.1.1 1 |
+@ el9.x86_64 19 pg_local_cache_19 pg_local_cache_19-3.1.1-1PGSTY.el9.x86_64.rpm pigsty 3.1.1 258.3KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_local_cache_19-3.1.1-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 19 pg_local_cache_19 pg_local_cache_19-3.1.1-1PGSTY.el9.aarch64.rpm pigsty 3.1.1 255.8KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_local_cache_19-3.1.1-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 19 pg_local_cache_19 pg_local_cache_19-3.1.1-1PGSTY.el10.x86_64.rpm pigsty 3.1.1 259.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_local_cache_19-3.1.1-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 19 pg_local_cache_19 pg_local_cache_19-3.1.1-1PGSTY.el10.aarch64.rpm pigsty 3.1.1 256.8KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_local_cache_19-3.1.1-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.1-1PGSTY~bookworm_amd64.deb pigsty 3.1.1 243.3KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.1-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.1-1PGSTY~bookworm_arm64.deb pigsty 3.1.1 237.7KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.1-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.1-1PGSTY~trixie_amd64.deb pigsty 3.1.1 243.2KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.1-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.1-1PGSTY~trixie_arm64.deb pigsty 3.1.1 237.8KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.1-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.1-1PGSTY~jammy_amd64.deb pigsty 3.1.1 265.0KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.1-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.1-1PGSTY~jammy_arm64.deb pigsty 3.1.1 262.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.1-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.1-1PGSTY~noble_amd64.deb pigsty 3.1.1 251.1KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.1-1PGSTY~noble_amd64.deb
+@ u24.aarch64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.1-1PGSTY~noble_arm64.deb pigsty 3.1.1 250.0KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.1-1PGSTY~noble_arm64.deb
+@ u26.x86_64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.1-1PGSTY~resolute_amd64.deb pigsty 3.1.1 247.8KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.1-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 19 postgresql-19-pg-local-cache postgresql-19-pg-local-cache_3.1.1-1PGSTY~resolute_arm64.deb pigsty 3.1.1 245.9KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-19-pg-local-cache_3.1.1-1PGSTY~resolute_arm64.deb
+@ el8.x86_64 18 pg_local_cache_18 pg_local_cache_18-3.1.1-1PGSTY.el8.x86_64.rpm pigsty 3.1.1 254.8KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_local_cache_18-3.1.1-1PGSTY.el8.x86_64.rpm
+@ el8.aarch64 18 pg_local_cache_18 pg_local_cache_18-3.1.1-1PGSTY.el8.aarch64.rpm pigsty 3.1.1 249.6KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_local_cache_18-3.1.1-1PGSTY.el8.aarch64.rpm
+@ el9.x86_64 18 pg_local_cache_18 pg_local_cache_18-3.1.1-1PGSTY.el9.x86_64.rpm pigsty 3.1.1 258.3KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_local_cache_18-3.1.1-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 18 pg_local_cache_18 pg_local_cache_18-3.1.1-1PGSTY.el9.aarch64.rpm pigsty 3.1.1 255.8KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_local_cache_18-3.1.1-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 18 pg_local_cache_18 pg_local_cache_18-3.1.1-1PGSTY.el10.x86_64.rpm pigsty 3.1.1 259.4KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_local_cache_18-3.1.1-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 18 pg_local_cache_18 pg_local_cache_18-3.1.1-1PGSTY.el10.aarch64.rpm pigsty 3.1.1 256.8KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_local_cache_18-3.1.1-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.1-1PGSTY~bookworm_amd64.deb pigsty 3.1.1 243.4KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.1-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.1-1PGSTY~bookworm_arm64.deb pigsty 3.1.1 237.8KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.1-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.1-1PGSTY~trixie_amd64.deb pigsty 3.1.1 243.4KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.1-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.1-1PGSTY~trixie_arm64.deb pigsty 3.1.1 237.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.1-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.1-1PGSTY~jammy_amd64.deb pigsty 3.1.1 265.1KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.1-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.1-1PGSTY~jammy_arm64.deb pigsty 3.1.1 262.7KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.1-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.1-1PGSTY~noble_amd64.deb pigsty 3.1.1 251.0KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.1-1PGSTY~noble_amd64.deb
+@ u24.aarch64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.1-1PGSTY~noble_arm64.deb pigsty 3.1.1 250.1KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.1-1PGSTY~noble_arm64.deb
+@ u26.x86_64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.1-1PGSTY~resolute_amd64.deb pigsty 3.1.1 247.6KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.1-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 18 postgresql-18-pg-local-cache postgresql-18-pg-local-cache_3.1.1-1PGSTY~resolute_arm64.deb pigsty 3.1.1 245.9KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-18-pg-local-cache_3.1.1-1PGSTY~resolute_arm64.deb
+@ el8.x86_64 17 pg_local_cache_17 pg_local_cache_17-3.1.1-1PGSTY.el8.x86_64.rpm pigsty 3.1.1 254.6KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_local_cache_17-3.1.1-1PGSTY.el8.x86_64.rpm
+@ el8.aarch64 17 pg_local_cache_17 pg_local_cache_17-3.1.1-1PGSTY.el8.aarch64.rpm pigsty 3.1.1 249.4KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_local_cache_17-3.1.1-1PGSTY.el8.aarch64.rpm
+@ el9.x86_64 17 pg_local_cache_17 pg_local_cache_17-3.1.1-1PGSTY.el9.x86_64.rpm pigsty 3.1.1 258.0KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_local_cache_17-3.1.1-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 17 pg_local_cache_17 pg_local_cache_17-3.1.1-1PGSTY.el9.aarch64.rpm pigsty 3.1.1 255.6KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_local_cache_17-3.1.1-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 17 pg_local_cache_17 pg_local_cache_17-3.1.1-1PGSTY.el10.x86_64.rpm pigsty 3.1.1 259.0KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_local_cache_17-3.1.1-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 17 pg_local_cache_17 pg_local_cache_17-3.1.1-1PGSTY.el10.aarch64.rpm pigsty 3.1.1 256.4KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_local_cache_17-3.1.1-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.1-1PGSTY~bookworm_amd64.deb pigsty 3.1.1 243.0KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.1-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.1-1PGSTY~bookworm_arm64.deb pigsty 3.1.1 237.4KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.1-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.1-1PGSTY~trixie_amd64.deb pigsty 3.1.1 243.1KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.1-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.1-1PGSTY~trixie_arm64.deb pigsty 3.1.1 237.7KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.1-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.1-1PGSTY~jammy_amd64.deb pigsty 3.1.1 284.6KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.1-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.1-1PGSTY~jammy_arm64.deb pigsty 3.1.1 282.1KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.1-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.1-1PGSTY~noble_amd64.deb pigsty 3.1.1 250.8KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.1-1PGSTY~noble_amd64.deb
+@ u24.aarch64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.1-1PGSTY~noble_arm64.deb pigsty 3.1.1 249.8KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.1-1PGSTY~noble_arm64.deb
+@ u26.x86_64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.1-1PGSTY~resolute_amd64.deb pigsty 3.1.1 247.7KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.1-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 17 postgresql-17-pg-local-cache postgresql-17-pg-local-cache_3.1.1-1PGSTY~resolute_arm64.deb pigsty 3.1.1 245.8KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-17-pg-local-cache_3.1.1-1PGSTY~resolute_arm64.deb
+@ el8.x86_64 16 pg_local_cache_16 pg_local_cache_16-3.1.1-1PGSTY.el8.x86_64.rpm pigsty 3.1.1 254.6KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_local_cache_16-3.1.1-1PGSTY.el8.x86_64.rpm
+@ el8.aarch64 16 pg_local_cache_16 pg_local_cache_16-3.1.1-1PGSTY.el8.aarch64.rpm pigsty 3.1.1 249.3KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_local_cache_16-3.1.1-1PGSTY.el8.aarch64.rpm
+@ el9.x86_64 16 pg_local_cache_16 pg_local_cache_16-3.1.1-1PGSTY.el9.x86_64.rpm pigsty 3.1.1 257.9KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_local_cache_16-3.1.1-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 16 pg_local_cache_16 pg_local_cache_16-3.1.1-1PGSTY.el9.aarch64.rpm pigsty 3.1.1 255.5KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_local_cache_16-3.1.1-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 16 pg_local_cache_16 pg_local_cache_16-3.1.1-1PGSTY.el10.x86_64.rpm pigsty 3.1.1 258.9KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_local_cache_16-3.1.1-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 16 pg_local_cache_16 pg_local_cache_16-3.1.1-1PGSTY.el10.aarch64.rpm pigsty 3.1.1 256.5KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_local_cache_16-3.1.1-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.1-1PGSTY~bookworm_amd64.deb pigsty 3.1.1 243.1KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.1-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.1-1PGSTY~bookworm_arm64.deb pigsty 3.1.1 237.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.1-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.1-1PGSTY~trixie_amd64.deb pigsty 3.1.1 243.1KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.1-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.1-1PGSTY~trixie_arm64.deb pigsty 3.1.1 237.3KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.1-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.1-1PGSTY~jammy_amd64.deb pigsty 3.1.1 283.2KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.1-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.1-1PGSTY~jammy_arm64.deb pigsty 3.1.1 280.9KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.1-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.1-1PGSTY~noble_amd64.deb pigsty 3.1.1 250.9KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.1-1PGSTY~noble_amd64.deb
+@ u24.aarch64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.1-1PGSTY~noble_arm64.deb pigsty 3.1.1 249.9KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.1-1PGSTY~noble_arm64.deb
+@ u26.x86_64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.1-1PGSTY~resolute_amd64.deb pigsty 3.1.1 247.6KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.1-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 16 postgresql-16-pg-local-cache postgresql-16-pg-local-cache_3.1.1-1PGSTY~resolute_arm64.deb pigsty 3.1.1 245.8KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-16-pg-local-cache_3.1.1-1PGSTY~resolute_arm64.deb
+@ el8.x86_64 15 pg_local_cache_15 pg_local_cache_15-3.1.1-1PGSTY.el8.x86_64.rpm pigsty 3.1.1 256.0KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_local_cache_15-3.1.1-1PGSTY.el8.x86_64.rpm
+@ el8.aarch64 15 pg_local_cache_15 pg_local_cache_15-3.1.1-1PGSTY.el8.aarch64.rpm pigsty 3.1.1 250.5KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_local_cache_15-3.1.1-1PGSTY.el8.aarch64.rpm
+@ el9.x86_64 15 pg_local_cache_15 pg_local_cache_15-3.1.1-1PGSTY.el9.x86_64.rpm pigsty 3.1.1 260.1KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_local_cache_15-3.1.1-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 15 pg_local_cache_15 pg_local_cache_15-3.1.1-1PGSTY.el9.aarch64.rpm pigsty 3.1.1 257.4KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_local_cache_15-3.1.1-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 15 pg_local_cache_15 pg_local_cache_15-3.1.1-1PGSTY.el10.x86_64.rpm pigsty 3.1.1 261.3KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_local_cache_15-3.1.1-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 15 pg_local_cache_15 pg_local_cache_15-3.1.1-1PGSTY.el10.aarch64.rpm pigsty 3.1.1 257.8KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_local_cache_15-3.1.1-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.1-1PGSTY~bookworm_amd64.deb pigsty 3.1.1 244.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.1-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.1-1PGSTY~bookworm_arm64.deb pigsty 3.1.1 238.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.1-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.1-1PGSTY~trixie_amd64.deb pigsty 3.1.1 245.0KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.1-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.1-1PGSTY~trixie_arm64.deb pigsty 3.1.1 239.0KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.1-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.1-1PGSTY~jammy_amd64.deb pigsty 3.1.1 285.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.1-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.1-1PGSTY~jammy_arm64.deb pigsty 3.1.1 283.5KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.1-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.1-1PGSTY~noble_amd64.deb pigsty 3.1.1 253.0KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.1-1PGSTY~noble_amd64.deb
+@ u24.aarch64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.1-1PGSTY~noble_arm64.deb pigsty 3.1.1 251.9KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.1-1PGSTY~noble_arm64.deb
+@ u26.x86_64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.1-1PGSTY~resolute_amd64.deb pigsty 3.1.1 250.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.1-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 15 postgresql-15-pg-local-cache postgresql-15-pg-local-cache_3.1.1-1PGSTY~resolute_arm64.deb pigsty 3.1.1 248.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-local-cache/postgresql-15-pg-local-cache_3.1.1-1PGSTY~resolute_arm64.deb
 {{< /pgext_matrix >}}
 
 ## Build
@@ -196,20 +196,23 @@ apt install -y postgresql-15-pg-local-cache   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_local_cache';
+shared_preload_libraries = 'pg_local_cache'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_local_cache;
+CREATE EXTENSION "pg_local_cache";
 ```
 
 ## Usage
 
 Sources:
 
+- [CHANGELOG.md](https://api.pgxn.org/src/pg_local_cache/pg_local_cache-3.1.1/CHANGELOG.md)
+- [pg_local_cache.control](https://api.pgxn.org/src/pg_local_cache/pg_local_cache-3.1.1/pg_local_cache.control)
+- [pg_local_cache--3.1.0--3.1.1.sql](https://api.pgxn.org/src/pg_local_cache/pg_local_cache-3.1.1/sql/pg_local_cache--3.1.0--3.1.1.sql)
 - [README.md](https://api.pgxn.org/src/pg_local_cache/pg_local_cache-3.1.0/README.md)
 - [pg_local_cache.control](https://api.pgxn.org/src/pg_local_cache/pg_local_cache-3.1.0/pg_local_cache.control)
 - [sql/pg_local_cache--3.1.0.sql](https://api.pgxn.org/src/pg_local_cache/pg_local_cache-3.1.0/sql/pg_local_cache--3.1.0.sql)
@@ -218,7 +221,7 @@ Sources:
 - [CHANGELOG.md](https://api.pgxn.org/src/pg_local_cache/pg_local_cache-3.1.0/CHANGELOG.md)
 - [3.0.0 to 3.1.0 upgrade](https://api.pgxn.org/src/pg_local_cache/pg_local_cache-3.1.0/sql/pg_local_cache--3.0.0--3.1.0.sql)
 
-`pg_local_cache` 3.1.0 caches whole rows by their complete primary key in bounded shared memory. Cached reads now use authenticated RESP MGET; SQL `local_cache.mget` is removed and ordinary SELECT queries are not rewritten. PostgreSQL remains the durable source of truth.
+`pg_local_cache` 3.1.1 caches whole rows by their complete primary key in bounded shared memory. Cached reads now use authenticated RESP MGET; SQL `local_cache.mget` is removed and ordinary SELECT queries are not rewritten. PostgreSQL remains the durable source of truth.
 
 ### Core Workflow
 
@@ -260,3 +263,7 @@ Before upgrading from 2.x, move SQL MGET callers to the RESP authorization model
 Version 3.1.0 changes the shared-memory layout and fixes stale-read races and worker memory leaks. Restart PostgreSQL after installing the matching library, then update the extension in each database; the SQL migration itself changes no objects or attached-table mappings. Verify `pg_local_cache.binary_version` and `local_cache.health()` afterward.
 
 `pg_local_cache.cache_entries` now counts descriptors, while byte capacity comes from slab storage. Review `pg_local_cache.lock_partitions`, dirty-marker limits, the new `pg_local_cache.max_deferred_misses`, client slots and the process file-descriptor limit before restarting. MGET deduplicates misses, but single-flight waiters can use later transactions; a complete response is not guaranteed to share one snapshot.
+
+### Upgrade to 3.1.1
+
+The 3.1.1 source and CI cover PostgreSQL 14–19. Install the matching shared library and SQL, restart PostgreSQL to load the new library, and run `ALTER EXTENSION pg_local_cache UPDATE TO '3.1.1'` in each database using it. The update script does not change SQL objects or attached mappings.

@@ -200,7 +200,7 @@ apt install -y postgresql-15-pg-statvfs   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_statvfs;
+CREATE EXTENSION "pg_statvfs";
 ```
 
 ## Usage

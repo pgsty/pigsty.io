@@ -197,7 +197,7 @@ apt install -y postgresql-15-md5hash   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION md5hash;
+CREATE EXTENSION "md5hash";
 ```
 
 

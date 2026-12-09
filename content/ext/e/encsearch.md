@@ -137,14 +137,14 @@ dnf install -y encsearch_15       # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'encsearch';
+shared_preload_libraries = 'encsearch'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION encsearch;
+CREATE EXTENSION "encsearch";
 ```
 
 ## Usage

@@ -50,7 +50,7 @@ weight: 3260
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION plperl;
+CREATE EXTENSION "plperl";
 ```
 
 

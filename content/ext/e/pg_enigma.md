@@ -197,7 +197,7 @@ apt install -y postgresql-15-enigma   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_enigma;
+CREATE EXTENSION "pg_enigma";
 ```
 
 

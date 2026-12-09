@@ -38,7 +38,7 @@ weight: 1080
 {.ext-table .ext-table--rel}
 
 
-> Headless scheduled SQL worker; preload pg_task. PG14-18.
+> Preload worker without a control file.
 
 
 ## Version
@@ -55,10 +55,10 @@ weight: 1080
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 3.0.0 2 | AVAIL PIGSTY 3.0.0 2 | AVAIL PIGSTY 3.0.0 3 | AVAIL PIGSTY 3.0.0 3 |
 | el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 3.0.0 2 | AVAIL PIGSTY 3.0.0 2 | AVAIL PIGSTY 3.0.0 3 | AVAIL PIGSTY 3.0.0 3 |
-| el9.x86_64 | AVAIL PIGSTY 3.0.0 1 | AVAIL PGDG 3.0.0 2 | AVAIL PGDG 3.0.0 2 | AVAIL PGDG 3.0.0 2 | AVAIL PGDG 3.0.0 2 |
-| el9.aarch64 | AVAIL PIGSTY 3.0.0 1 | AVAIL PGDG 3.0.0 2 | AVAIL PGDG 3.0.0 2 | AVAIL PGDG 3.0.0 2 | AVAIL PGDG 3.0.0 2 |
-| el10.x86_64 | AVAIL PIGSTY 3.0.0 1 | AVAIL PGDG 3.0.0 2 | AVAIL PGDG 3.0.0 2 | AVAIL PGDG 3.0.0 2 | AVAIL PGDG 3.0.0 2 |
-| el10.aarch64 | AVAIL PIGSTY 3.0.0 1 | AVAIL PGDG 3.0.0 5 | AVAIL PGDG 3.0.0 5 | AVAIL PGDG 3.0.0 5 | AVAIL PGDG 3.0.0 5 |
+| el9.x86_64 | AVAIL PIGSTY 3.0.0 1 | AVAIL PGDG 3.0.0 7 | AVAIL PGDG 3.0.0 7 | AVAIL PGDG 3.0.0 8 | AVAIL PGDG 3.0.0 8 |
+| el9.aarch64 | AVAIL PIGSTY 3.0.0 1 | AVAIL PGDG 3.0.0 7 | AVAIL PGDG 3.0.0 7 | AVAIL PGDG 3.0.0 8 | AVAIL PGDG 3.0.0 8 |
+| el10.x86_64 | AVAIL PIGSTY 3.0.0 1 | AVAIL PGDG 3.0.0 7 | AVAIL PGDG 3.0.0 7 | AVAIL PGDG 3.0.0 7 | AVAIL PGDG 3.0.0 7 |
+| el10.aarch64 | AVAIL PIGSTY 3.0.0 1 | AVAIL PGDG 3.0.0 7 | AVAIL PGDG 3.0.0 7 | AVAIL PGDG 3.0.0 7 | AVAIL PGDG 3.0.0 7 |
 | d12.x86_64 | AVAIL PIGSTY 3.0.0 1 | AVAIL PIGSTY 3.0.0 1 | AVAIL PIGSTY 3.0.0 1 | AVAIL PIGSTY 3.0.0 1 | AVAIL PIGSTY 3.0.0 1 |
 | d12.aarch64 | AVAIL PIGSTY 3.0.0 1 | AVAIL PIGSTY 3.0.0 1 | AVAIL PIGSTY 3.0.0 1 | AVAIL PIGSTY 3.0.0 1 | AVAIL PIGSTY 3.0.0 1 |
 | d13.x86_64 | AVAIL PIGSTY 3.0.0 1 | AVAIL PIGSTY 3.0.0 1 | AVAIL PIGSTY 3.0.0 1 | AVAIL PIGSTY 3.0.0 1 | AVAIL PIGSTY 3.0.0 1 |
@@ -88,15 +88,32 @@ weight: 1080
 @ el8.aarch64 18 pg_task_18 pg_task_18-3.0.0-1PGSTY.el8.aarch64.rpm pigsty 3.0.0 184.8KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_task_18-3.0.0-1PGSTY.el8.aarch64.rpm
 @ el8.aarch64 18 pg_task_18 pg_task_18-2.1.7-3PGDG.rhel8.aarch64.rpm pgdg 2.1.7 63.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/pg_task_18-2.1.7-3PGDG.rhel8.aarch64.rpm
 @ el9.x86_64 18 pg_task_18 pg_task_18-3.0.0-3PGDG.rhel9.9.x86_64.rpm pgdg 3.0.0 73.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pg_task_18-3.0.0-3PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 18 pg_task_18 pg_task_18-3.0.0-3PGDG.rhel9.8.x86_64.rpm pgdg 3.0.0 74.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pg_task_18-3.0.0-3PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 18 pg_task_18 pg_task_18-3.0.0-3PGDG.rhel9.7.x86_64.rpm pgdg 3.0.0 73.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pg_task_18-3.0.0-3PGDG.rhel9.7.x86_64.rpm
 @ el9.x86_64 18 pg_task_18 pg_task_18-3.0.0-1PGSTY.el9.x86_64.rpm pigsty 3.0.0 192.0KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_task_18-3.0.0-1PGSTY.el9.x86_64.rpm
+@ el9.x86_64 18 pg_task_18 pg_task_18-3.0.0-1PGDG.rhel9.8.x86_64.rpm pgdg 3.0.0 73.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pg_task_18-3.0.0-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 18 pg_task_18 pg_task_18-3.0.0-1PGDG.rhel9.7.x86_64.rpm pgdg 3.0.0 73.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pg_task_18-3.0.0-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 18 pg_task_18 pg_task_18-2.1.7-3PGDG.rhel9.x86_64.rpm pgdg 2.1.7 63.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pg_task_18-2.1.7-3PGDG.rhel9.x86_64.rpm
 @ el9.aarch64 18 pg_task_18 pg_task_18-3.0.0-3PGDG.rhel9.9.aarch64.rpm pgdg 3.0.0 72.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pg_task_18-3.0.0-3PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 18 pg_task_18 pg_task_18-3.0.0-3PGDG.rhel9.8.aarch64.rpm pgdg 3.0.0 72.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pg_task_18-3.0.0-3PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 18 pg_task_18 pg_task_18-3.0.0-3PGDG.rhel9.7.aarch64.rpm pgdg 3.0.0 72.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pg_task_18-3.0.0-3PGDG.rhel9.7.aarch64.rpm
 @ el9.aarch64 18 pg_task_18 pg_task_18-3.0.0-1PGSTY.el9.aarch64.rpm pigsty 3.0.0 189.7KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_task_18-3.0.0-1PGSTY.el9.aarch64.rpm
+@ el9.aarch64 18 pg_task_18 pg_task_18-3.0.0-1PGDG.rhel9.8.aarch64.rpm pgdg 3.0.0 71.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pg_task_18-3.0.0-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 18 pg_task_18 pg_task_18-3.0.0-1PGDG.rhel9.7.aarch64.rpm pgdg 3.0.0 71.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pg_task_18-3.0.0-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 18 pg_task_18 pg_task_18-2.1.7-3PGDG.rhel9.aarch64.rpm pgdg 2.1.7 54.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pg_task_18-2.1.7-3PGDG.rhel9.aarch64.rpm
 @ el10.x86_64 18 pg_task_18 pg_task_18-3.0.0-3PGDG.rhel10.3.x86_64.rpm pgdg 3.0.0 74.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pg_task_18-3.0.0-3PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 18 pg_task_18 pg_task_18-3.0.0-3PGDG.rhel10.2.x86_64.rpm pgdg 3.0.0 74.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pg_task_18-3.0.0-3PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 pg_task_18 pg_task_18-3.0.0-3PGDG.rhel10.1.x86_64.rpm pgdg 3.0.0 74.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pg_task_18-3.0.0-3PGDG.rhel10.1.x86_64.rpm
 @ el10.x86_64 18 pg_task_18 pg_task_18-3.0.0-1PGSTY.el10.x86_64.rpm pigsty 3.0.0 192.9KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_task_18-3.0.0-1PGSTY.el10.x86_64.rpm
+@ el10.x86_64 18 pg_task_18 pg_task_18-3.0.0-1PGDG.rhel10.2.x86_64.rpm pgdg 3.0.0 73.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pg_task_18-3.0.0-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 pg_task_18 pg_task_18-3.0.0-1PGDG.rhel10.1.x86_64.rpm pgdg 3.0.0 73.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pg_task_18-3.0.0-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 18 pg_task_18 pg_task_18-2.1.7-3PGDG.rhel10.x86_64.rpm pgdg 2.1.7 59.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pg_task_18-2.1.7-3PGDG.rhel10.x86_64.rpm
 @ el10.aarch64 18 pg_task_18 pg_task_18-3.0.0-3PGDG.rhel10.3.aarch64.rpm pgdg 3.0.0 72.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pg_task_18-3.0.0-3PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 18 pg_task_18 pg_task_18-3.0.0-3PGDG.rhel10.2.aarch64.rpm pgdg 3.0.0 72.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pg_task_18-3.0.0-3PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 18 pg_task_18 pg_task_18-3.0.0-3PGDG.rhel10.1.aarch64.rpm pgdg 3.0.0 72.6KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pg_task_18-3.0.0-3PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 18 pg_task_18 pg_task_18-3.0.0-1PGSTY.el10.aarch64.rpm pigsty 3.0.0 190.1KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_task_18-3.0.0-1PGSTY.el10.aarch64.rpm
 @ el10.aarch64 18 pg_task_18 pg_task_18-3.0.0-1PGDG.rhel10.2.aarch64.rpm pgdg 3.0.0 71.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pg_task_18-3.0.0-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 18 pg_task_18 pg_task_18-3.0.0-1PGDG.rhel10.1.aarch64.rpm pgdg 3.0.0 71.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pg_task_18-3.0.0-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 18 pg_task_18 pg_task_18-2.1.7-3PGDG.rhel10.aarch64.rpm pgdg 2.1.7 56.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pg_task_18-2.1.7-3PGDG.rhel10.aarch64.rpm
 @ d12.x86_64 18 postgresql-18-pg-task postgresql-18-pg-task_3.0.0-1PGSTY~bookworm_amd64.deb pigsty 3.0.0 158.2KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-task/postgresql-18-pg-task_3.0.0-1PGSTY~bookworm_amd64.deb
 @ d12.aarch64 18 postgresql-18-pg-task postgresql-18-pg-task_3.0.0-1PGSTY~bookworm_arm64.deb pigsty 3.0.0 153.3KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-task/postgresql-18-pg-task_3.0.0-1PGSTY~bookworm_arm64.deb
@@ -113,15 +130,32 @@ weight: 1080
 @ el8.aarch64 17 pg_task_17 pg_task_17-3.0.0-1PGSTY.el8.aarch64.rpm pigsty 3.0.0 184.8KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_task_17-3.0.0-1PGSTY.el8.aarch64.rpm
 @ el8.aarch64 17 pg_task_17 pg_task_17-2.1.7-1PGDG.rhel8.aarch64.rpm pgdg 2.1.7 63.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/pg_task_17-2.1.7-1PGDG.rhel8.aarch64.rpm
 @ el9.x86_64 17 pg_task_17 pg_task_17-3.0.0-3PGDG.rhel9.9.x86_64.rpm pgdg 3.0.0 73.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pg_task_17-3.0.0-3PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 17 pg_task_17 pg_task_17-3.0.0-3PGDG.rhel9.8.x86_64.rpm pgdg 3.0.0 73.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pg_task_17-3.0.0-3PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 17 pg_task_17 pg_task_17-3.0.0-3PGDG.rhel9.7.x86_64.rpm pgdg 3.0.0 73.7KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pg_task_17-3.0.0-3PGDG.rhel9.7.x86_64.rpm
 @ el9.x86_64 17 pg_task_17 pg_task_17-3.0.0-1PGSTY.el9.x86_64.rpm pigsty 3.0.0 191.8KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_task_17-3.0.0-1PGSTY.el9.x86_64.rpm
+@ el9.x86_64 17 pg_task_17 pg_task_17-3.0.0-1PGDG.rhel9.8.x86_64.rpm pgdg 3.0.0 73.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pg_task_17-3.0.0-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 17 pg_task_17 pg_task_17-3.0.0-1PGDG.rhel9.7.x86_64.rpm pgdg 3.0.0 73.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pg_task_17-3.0.0-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 17 pg_task_17 pg_task_17-2.1.7-1PGDG.rhel9.x86_64.rpm pgdg 2.1.7 63.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pg_task_17-2.1.7-1PGDG.rhel9.x86_64.rpm
 @ el9.aarch64 17 pg_task_17 pg_task_17-3.0.0-3PGDG.rhel9.9.aarch64.rpm pgdg 3.0.0 72.5KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pg_task_17-3.0.0-3PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 17 pg_task_17 pg_task_17-3.0.0-3PGDG.rhel9.8.aarch64.rpm pgdg 3.0.0 72.5KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pg_task_17-3.0.0-3PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 17 pg_task_17 pg_task_17-3.0.0-3PGDG.rhel9.7.aarch64.rpm pgdg 3.0.0 72.5KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pg_task_17-3.0.0-3PGDG.rhel9.7.aarch64.rpm
 @ el9.aarch64 17 pg_task_17 pg_task_17-3.0.0-1PGSTY.el9.aarch64.rpm pigsty 3.0.0 189.7KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_task_17-3.0.0-1PGSTY.el9.aarch64.rpm
+@ el9.aarch64 17 pg_task_17 pg_task_17-3.0.0-1PGDG.rhel9.8.aarch64.rpm pgdg 3.0.0 71.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pg_task_17-3.0.0-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 17 pg_task_17 pg_task_17-3.0.0-1PGDG.rhel9.7.aarch64.rpm pgdg 3.0.0 71.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pg_task_17-3.0.0-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 17 pg_task_17 pg_task_17-2.1.7-1PGDG.rhel9.aarch64.rpm pgdg 2.1.7 54.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pg_task_17-2.1.7-1PGDG.rhel9.aarch64.rpm
 @ el10.x86_64 17 pg_task_17 pg_task_17-3.0.0-3PGDG.rhel10.3.x86_64.rpm pgdg 3.0.0 74.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_task_17-3.0.0-3PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 17 pg_task_17 pg_task_17-3.0.0-3PGDG.rhel10.2.x86_64.rpm pgdg 3.0.0 74.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_task_17-3.0.0-3PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 pg_task_17 pg_task_17-3.0.0-3PGDG.rhel10.1.x86_64.rpm pgdg 3.0.0 74.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_task_17-3.0.0-3PGDG.rhel10.1.x86_64.rpm
 @ el10.x86_64 17 pg_task_17 pg_task_17-3.0.0-1PGSTY.el10.x86_64.rpm pigsty 3.0.0 192.8KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_task_17-3.0.0-1PGSTY.el10.x86_64.rpm
+@ el10.x86_64 17 pg_task_17 pg_task_17-3.0.0-1PGDG.rhel10.2.x86_64.rpm pgdg 3.0.0 73.7KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_task_17-3.0.0-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 pg_task_17 pg_task_17-3.0.0-1PGDG.rhel10.1.x86_64.rpm pgdg 3.0.0 73.7KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_task_17-3.0.0-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 17 pg_task_17 pg_task_17-2.1.7-3PGDG.rhel10.x86_64.rpm pgdg 2.1.7 59.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pg_task_17-2.1.7-3PGDG.rhel10.x86_64.rpm
 @ el10.aarch64 17 pg_task_17 pg_task_17-3.0.0-3PGDG.rhel10.3.aarch64.rpm pgdg 3.0.0 72.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pg_task_17-3.0.0-3PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 17 pg_task_17 pg_task_17-3.0.0-3PGDG.rhel10.2.aarch64.rpm pgdg 3.0.0 72.5KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pg_task_17-3.0.0-3PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 17 pg_task_17 pg_task_17-3.0.0-3PGDG.rhel10.1.aarch64.rpm pgdg 3.0.0 72.5KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pg_task_17-3.0.0-3PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 17 pg_task_17 pg_task_17-3.0.0-1PGSTY.el10.aarch64.rpm pigsty 3.0.0 189.9KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_task_17-3.0.0-1PGSTY.el10.aarch64.rpm
 @ el10.aarch64 17 pg_task_17 pg_task_17-3.0.0-1PGDG.rhel10.2.aarch64.rpm pgdg 3.0.0 71.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pg_task_17-3.0.0-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 17 pg_task_17 pg_task_17-3.0.0-1PGDG.rhel10.1.aarch64.rpm pgdg 3.0.0 71.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pg_task_17-3.0.0-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 17 pg_task_17 pg_task_17-2.1.7-3PGDG.rhel10.aarch64.rpm pgdg 2.1.7 56.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pg_task_17-2.1.7-3PGDG.rhel10.aarch64.rpm
 @ d12.x86_64 17 postgresql-17-pg-task postgresql-17-pg-task_3.0.0-1PGSTY~bookworm_amd64.deb pigsty 3.0.0 157.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-task/postgresql-17-pg-task_3.0.0-1PGSTY~bookworm_amd64.deb
 @ d12.aarch64 17 postgresql-17-pg-task postgresql-17-pg-task_3.0.0-1PGSTY~bookworm_arm64.deb pigsty 3.0.0 153.0KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-task/postgresql-17-pg-task_3.0.0-1PGSTY~bookworm_arm64.deb
@@ -140,15 +174,34 @@ weight: 1080
 @ el8.aarch64 16 pg_task_16 pg_task_16-2.1.7-1PGDG.rhel8.aarch64.rpm pgdg 2.1.7 63.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/pg_task_16-2.1.7-1PGDG.rhel8.aarch64.rpm
 @ el8.aarch64 16 pg_task_16 pg_task_16-2.1.5-1PGDG.rhel8.aarch64.rpm pgdg 2.1.5 63.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/pg_task_16-2.1.5-1PGDG.rhel8.aarch64.rpm
 @ el9.x86_64 16 pg_task_16 pg_task_16-3.0.0-3PGDG.rhel9.9.x86_64.rpm pgdg 3.0.0 73.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pg_task_16-3.0.0-3PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 16 pg_task_16 pg_task_16-3.0.0-3PGDG.rhel9.8.x86_64.rpm pgdg 3.0.0 73.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pg_task_16-3.0.0-3PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 16 pg_task_16 pg_task_16-3.0.0-3PGDG.rhel9.7.x86_64.rpm pgdg 3.0.0 73.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pg_task_16-3.0.0-3PGDG.rhel9.7.x86_64.rpm
 @ el9.x86_64 16 pg_task_16 pg_task_16-3.0.0-1PGSTY.el9.x86_64.rpm pigsty 3.0.0 191.7KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_task_16-3.0.0-1PGSTY.el9.x86_64.rpm
+@ el9.x86_64 16 pg_task_16 pg_task_16-3.0.0-1PGDG.rhel9.8.x86_64.rpm pgdg 3.0.0 73.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pg_task_16-3.0.0-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 16 pg_task_16 pg_task_16-3.0.0-1PGDG.rhel9.7.x86_64.rpm pgdg 3.0.0 73.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pg_task_16-3.0.0-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 16 pg_task_16 pg_task_16-2.1.7-1PGDG.rhel9.x86_64.rpm pgdg 2.1.7 62.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pg_task_16-2.1.7-1PGDG.rhel9.x86_64.rpm
+@ el9.x86_64 16 pg_task_16 pg_task_16-2.1.5-1PGDG.rhel9.x86_64.rpm pgdg 2.1.5 62.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pg_task_16-2.1.5-1PGDG.rhel9.x86_64.rpm
 @ el9.aarch64 16 pg_task_16 pg_task_16-3.0.0-3PGDG.rhel9.9.aarch64.rpm pgdg 3.0.0 72.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pg_task_16-3.0.0-3PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 16 pg_task_16 pg_task_16-3.0.0-3PGDG.rhel9.8.aarch64.rpm pgdg 3.0.0 72.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pg_task_16-3.0.0-3PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 16 pg_task_16 pg_task_16-3.0.0-3PGDG.rhel9.7.aarch64.rpm pgdg 3.0.0 72.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pg_task_16-3.0.0-3PGDG.rhel9.7.aarch64.rpm
 @ el9.aarch64 16 pg_task_16 pg_task_16-3.0.0-1PGSTY.el9.aarch64.rpm pigsty 3.0.0 189.7KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_task_16-3.0.0-1PGSTY.el9.aarch64.rpm
+@ el9.aarch64 16 pg_task_16 pg_task_16-3.0.0-1PGDG.rhel9.8.aarch64.rpm pgdg 3.0.0 71.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pg_task_16-3.0.0-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 16 pg_task_16 pg_task_16-3.0.0-1PGDG.rhel9.7.aarch64.rpm pgdg 3.0.0 71.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pg_task_16-3.0.0-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 16 pg_task_16 pg_task_16-2.1.7-1PGDG.rhel9.aarch64.rpm pgdg 2.1.7 53.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pg_task_16-2.1.7-1PGDG.rhel9.aarch64.rpm
+@ el9.aarch64 16 pg_task_16 pg_task_16-2.1.5-1PGDG.rhel9.aarch64.rpm pgdg 2.1.5 53.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pg_task_16-2.1.5-1PGDG.rhel9.aarch64.rpm
 @ el10.x86_64 16 pg_task_16 pg_task_16-3.0.0-3PGDG.rhel10.3.x86_64.rpm pgdg 3.0.0 74.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_task_16-3.0.0-3PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 16 pg_task_16 pg_task_16-3.0.0-3PGDG.rhel10.2.x86_64.rpm pgdg 3.0.0 74.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_task_16-3.0.0-3PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 pg_task_16 pg_task_16-3.0.0-3PGDG.rhel10.1.x86_64.rpm pgdg 3.0.0 74.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_task_16-3.0.0-3PGDG.rhel10.1.x86_64.rpm
 @ el10.x86_64 16 pg_task_16 pg_task_16-3.0.0-1PGSTY.el10.x86_64.rpm pigsty 3.0.0 192.7KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_task_16-3.0.0-1PGSTY.el10.x86_64.rpm
+@ el10.x86_64 16 pg_task_16 pg_task_16-3.0.0-1PGDG.rhel10.2.x86_64.rpm pgdg 3.0.0 73.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_task_16-3.0.0-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 pg_task_16 pg_task_16-3.0.0-1PGDG.rhel10.1.x86_64.rpm pgdg 3.0.0 73.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_task_16-3.0.0-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 16 pg_task_16 pg_task_16-2.1.7-3PGDG.rhel10.x86_64.rpm pgdg 2.1.7 58.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pg_task_16-2.1.7-3PGDG.rhel10.x86_64.rpm
 @ el10.aarch64 16 pg_task_16 pg_task_16-3.0.0-3PGDG.rhel10.3.aarch64.rpm pgdg 3.0.0 72.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pg_task_16-3.0.0-3PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 16 pg_task_16 pg_task_16-3.0.0-3PGDG.rhel10.2.aarch64.rpm pgdg 3.0.0 72.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pg_task_16-3.0.0-3PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 16 pg_task_16 pg_task_16-3.0.0-3PGDG.rhel10.1.aarch64.rpm pgdg 3.0.0 72.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pg_task_16-3.0.0-3PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 16 pg_task_16 pg_task_16-3.0.0-1PGSTY.el10.aarch64.rpm pigsty 3.0.0 189.9KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_task_16-3.0.0-1PGSTY.el10.aarch64.rpm
 @ el10.aarch64 16 pg_task_16 pg_task_16-3.0.0-1PGDG.rhel10.2.aarch64.rpm pgdg 3.0.0 71.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pg_task_16-3.0.0-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 16 pg_task_16 pg_task_16-3.0.0-1PGDG.rhel10.1.aarch64.rpm pgdg 3.0.0 71.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pg_task_16-3.0.0-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 16 pg_task_16 pg_task_16-2.1.7-3PGDG.rhel10.aarch64.rpm pgdg 2.1.7 55.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pg_task_16-2.1.7-3PGDG.rhel10.aarch64.rpm
 @ d12.x86_64 16 postgresql-16-pg-task postgresql-16-pg-task_3.0.0-1PGSTY~bookworm_amd64.deb pigsty 3.0.0 157.8KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-task/postgresql-16-pg-task_3.0.0-1PGSTY~bookworm_amd64.deb
 @ d12.aarch64 16 postgresql-16-pg-task postgresql-16-pg-task_3.0.0-1PGSTY~bookworm_arm64.deb pigsty 3.0.0 153.0KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-task/postgresql-16-pg-task_3.0.0-1PGSTY~bookworm_arm64.deb
@@ -167,15 +220,34 @@ weight: 1080
 @ el8.aarch64 15 pg_task_15 pg_task_15-2.1.7-1PGDG.rhel8.aarch64.rpm pgdg 2.1.7 64.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/pg_task_15-2.1.7-1PGDG.rhel8.aarch64.rpm
 @ el8.aarch64 15 pg_task_15 pg_task_15-2.1.5-1PGDG.rhel8.aarch64.rpm pgdg 2.1.5 63.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/pg_task_15-2.1.5-1PGDG.rhel8.aarch64.rpm
 @ el9.x86_64 15 pg_task_15 pg_task_15-3.0.0-3PGDG.rhel9.9.x86_64.rpm pgdg 3.0.0 75.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pg_task_15-3.0.0-3PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 15 pg_task_15 pg_task_15-3.0.0-3PGDG.rhel9.8.x86_64.rpm pgdg 3.0.0 75.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pg_task_15-3.0.0-3PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 15 pg_task_15 pg_task_15-3.0.0-3PGDG.rhel9.7.x86_64.rpm pgdg 3.0.0 75.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pg_task_15-3.0.0-3PGDG.rhel9.7.x86_64.rpm
 @ el9.x86_64 15 pg_task_15 pg_task_15-3.0.0-1PGSTY.el9.x86_64.rpm pigsty 3.0.0 193.6KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_task_15-3.0.0-1PGSTY.el9.x86_64.rpm
+@ el9.x86_64 15 pg_task_15 pg_task_15-3.0.0-1PGDG.rhel9.8.x86_64.rpm pgdg 3.0.0 74.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pg_task_15-3.0.0-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 15 pg_task_15 pg_task_15-3.0.0-1PGDG.rhel9.7.x86_64.rpm pgdg 3.0.0 74.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pg_task_15-3.0.0-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 15 pg_task_15 pg_task_15-2.1.7-1PGDG.rhel9.x86_64.rpm pgdg 2.1.7 75.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pg_task_15-2.1.7-1PGDG.rhel9.x86_64.rpm
+@ el9.x86_64 15 pg_task_15 pg_task_15-2.1.5-1PGDG.rhel9.x86_64.rpm pgdg 2.1.5 75.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pg_task_15-2.1.5-1PGDG.rhel9.x86_64.rpm
 @ el9.aarch64 15 pg_task_15 pg_task_15-3.0.0-3PGDG.rhel9.9.aarch64.rpm pgdg 3.0.0 73.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pg_task_15-3.0.0-3PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 15 pg_task_15 pg_task_15-3.0.0-3PGDG.rhel9.8.aarch64.rpm pgdg 3.0.0 73.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pg_task_15-3.0.0-3PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 15 pg_task_15 pg_task_15-3.0.0-3PGDG.rhel9.7.aarch64.rpm pgdg 3.0.0 73.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pg_task_15-3.0.0-3PGDG.rhel9.7.aarch64.rpm
 @ el9.aarch64 15 pg_task_15 pg_task_15-3.0.0-1PGSTY.el9.aarch64.rpm pigsty 3.0.0 190.8KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_task_15-3.0.0-1PGSTY.el9.aarch64.rpm
+@ el9.aarch64 15 pg_task_15 pg_task_15-3.0.0-1PGDG.rhel9.8.aarch64.rpm pgdg 3.0.0 73.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pg_task_15-3.0.0-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 15 pg_task_15 pg_task_15-3.0.0-1PGDG.rhel9.7.aarch64.rpm pgdg 3.0.0 72.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pg_task_15-3.0.0-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 15 pg_task_15 pg_task_15-2.1.7-1PGDG.rhel9.aarch64.rpm pgdg 2.1.7 68.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pg_task_15-2.1.7-1PGDG.rhel9.aarch64.rpm
+@ el9.aarch64 15 pg_task_15 pg_task_15-2.1.5-1PGDG.rhel9.aarch64.rpm pgdg 2.1.5 68.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pg_task_15-2.1.5-1PGDG.rhel9.aarch64.rpm
 @ el10.x86_64 15 pg_task_15 pg_task_15-3.0.0-3PGDG.rhel10.3.x86_64.rpm pgdg 3.0.0 75.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_task_15-3.0.0-3PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 15 pg_task_15 pg_task_15-3.0.0-3PGDG.rhel10.2.x86_64.rpm pgdg 3.0.0 75.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_task_15-3.0.0-3PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 pg_task_15 pg_task_15-3.0.0-3PGDG.rhel10.1.x86_64.rpm pgdg 3.0.0 75.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_task_15-3.0.0-3PGDG.rhel10.1.x86_64.rpm
 @ el10.x86_64 15 pg_task_15 pg_task_15-3.0.0-1PGSTY.el10.x86_64.rpm pigsty 3.0.0 194.1KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_task_15-3.0.0-1PGSTY.el10.x86_64.rpm
+@ el10.x86_64 15 pg_task_15 pg_task_15-3.0.0-1PGDG.rhel10.2.x86_64.rpm pgdg 3.0.0 75.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_task_15-3.0.0-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 pg_task_15 pg_task_15-3.0.0-1PGDG.rhel10.1.x86_64.rpm pgdg 3.0.0 75.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_task_15-3.0.0-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 15 pg_task_15 pg_task_15-2.1.7-3PGDG.rhel10.x86_64.rpm pgdg 2.1.7 72.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pg_task_15-2.1.7-3PGDG.rhel10.x86_64.rpm
 @ el10.aarch64 15 pg_task_15 pg_task_15-3.0.0-3PGDG.rhel10.3.aarch64.rpm pgdg 3.0.0 73.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pg_task_15-3.0.0-3PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 15 pg_task_15 pg_task_15-3.0.0-3PGDG.rhel10.2.aarch64.rpm pgdg 3.0.0 73.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pg_task_15-3.0.0-3PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 15 pg_task_15 pg_task_15-3.0.0-3PGDG.rhel10.1.aarch64.rpm pgdg 3.0.0 73.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pg_task_15-3.0.0-3PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 15 pg_task_15 pg_task_15-3.0.0-1PGSTY.el10.aarch64.rpm pigsty 3.0.0 191.1KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_task_15-3.0.0-1PGSTY.el10.aarch64.rpm
 @ el10.aarch64 15 pg_task_15 pg_task_15-3.0.0-1PGDG.rhel10.2.aarch64.rpm pgdg 3.0.0 73.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pg_task_15-3.0.0-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 15 pg_task_15 pg_task_15-3.0.0-1PGDG.rhel10.1.aarch64.rpm pgdg 3.0.0 73.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pg_task_15-3.0.0-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 15 pg_task_15 pg_task_15-2.1.7-3PGDG.rhel10.aarch64.rpm pgdg 2.1.7 69.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pg_task_15-2.1.7-3PGDG.rhel10.aarch64.rpm
 @ d12.x86_64 15 postgresql-15-pg-task postgresql-15-pg-task_3.0.0-1PGSTY~bookworm_amd64.deb pigsty 3.0.0 159.1KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-task/postgresql-15-pg-task_3.0.0-1PGSTY~bookworm_amd64.deb
 @ d12.aarch64 15 postgresql-15-pg-task postgresql-15-pg-task_3.0.0-1PGSTY~bookworm_arm64.deb pigsty 3.0.0 153.8KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-task/postgresql-15-pg-task_3.0.0-1PGSTY~bookworm_arm64.deb
@@ -240,27 +312,23 @@ apt install -y postgresql-15-pg-task   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_task';
+shared_preload_libraries = 'pg_task'
 ```
-
-
-
 
 
 ## Usage
 
-> Sources: [pg_task upstream README](https://github.com/RekGRpth/pg_task), [PGXN pg_task](https://pgxn.org/dist/pg_task/).
+Sources:
+
+- [3.0.0 usage guide](https://api.pgxn.org/src/pg_task/pg_task-3.0.0/README.md)
+- [3.0.0 release metadata](https://api.pgxn.org/dist/pg_task/3.0.0/META.json)
 
 `pg_task` is a background-worker scheduler for running SQL asynchronously at a planned time. Upstream documents PostgreSQL, Greenplum, and Greengage support.
 
-Enable the worker at server start, then create the extension in the database that will own the task table:
+Add `pg_task` to the existing `shared_preload_libraries` setting and restart PostgreSQL. On its first connection the worker creates the schema and task table it needs.
 
 ```conf
 shared_preload_libraries = 'pg_task'
-```
-
-```sql
-CREATE EXTENSION pg_task;
 ```
 
 ### Schedule Tasks
@@ -284,8 +352,8 @@ INSERT INTO task (repeat, input) VALUES ('5 min', 'SELECT now()');
 INSERT INTO task (input) VALUES ('SELECT 1/0');
 
 -- Limit concurrent tasks in a group.
--- max = 1 means one task at a time for this group.
-INSERT INTO task ("group", max, input) VALUES ('billing', 1, 'SELECT refresh_billing_cache()');
+-- max = 0 runs one task at a time in this group.
+INSERT INTO task ("group", max, input) VALUES ('billing', 0, 'SELECT refresh_billing_cache()');
 
 -- Run SQL on a remote database
 INSERT INTO task (input, remote) VALUES ('SELECT now()', 'user=user host=host');
@@ -309,9 +377,9 @@ Key columns:
 | repeat | interval | 0 sec | Auto repeat interval |
 | timeout | interval | 0 sec | Allowed time for task run |
 | count | int | 0 | Max task count before worker exit |
-| max | int | 0 | Max concurrent tasks in group; negative values mean pause between tasks in milliseconds |
+| max | int | 0 | Additional concurrent tasks in the group. Zero runs tasks serially. A negative value sets a delay in milliseconds |
 | pid | int | | Process id executing task |
-| state | enum | PLAN | PLAN, TAKE, WORK, DONE, STOP |
+| state | enum | PLAN | PLAN, GONE, TAKE, WORK, DONE, FAIL, STOP |
 | delete | bool | true | Auto delete when output and error are null |
 | drift | bool | false | Compute next repeat by stop time |
 | header | bool | true | Show column headers in output |
@@ -335,7 +403,7 @@ Key settings:
 | pg_task.count | int | 0 | Default maximum number of tasks per worker before exit |
 | pg_task.fetch | int | 100 | Number of task rows fetched at once |
 | pg_task.limit | int | 1000 | Limit task rows at once |
-| pg_task.max | int | 0 | Default max concurrent tasks in group |
+| pg_task.max | int | 0 | Default number of additional concurrent tasks in a group |
 | pg_task.run | int | 2147483647 | Maximum concurrently executing tasks in work |
 | pg_task.sleep | int | 1000 | Check tasks every N milliseconds |
 | pg_task.active | interval | 1 hour | Period after plan time when a task remains active for execution |
@@ -360,4 +428,4 @@ pg_task.json = '[{"data":"database1"},{"data":"database2","user":"username2"},{"
 
 If the specified database, user, schema or table does not exist, `pg_task` will create them.
 
-The local metadata marks this package as `headless`, so it needs `shared_preload_libraries` rather than a user-facing SQL-only install path. Validate background scheduling behavior on the target PostgreSQL version before relying on it for critical jobs.
+Local tasks run with the privileges of the role that inserted the row. Grant write access to the task table accordingly and restrict access to stored remote connection parameters.

@@ -47,7 +47,7 @@ weight: 4910
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION tsm_system_rows;
+CREATE EXTENSION "tsm_system_rows";
 ```
 
 

@@ -47,7 +47,7 @@ weight: 4990
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION unaccent;
+CREATE EXTENSION "unaccent";
 ```
 
 

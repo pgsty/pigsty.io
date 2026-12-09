@@ -200,7 +200,7 @@ apt install -y postgresql-15-pgmb   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pgmb CASCADE;  -- requires: pg_cron, http
+CREATE EXTENSION "pgmb" CASCADE;  -- requires: pg_cron, http
 ```
 
 ## Usage

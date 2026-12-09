@@ -6,15 +6,15 @@ weight: 1130
 ---
 
 <div class="ext-cards">
-  <a class="ext-card ext-card--repo" href="https://github.com/monumental-archive/edtf/tree/v2.0.0/crates/edtf-postgres">
+  <a class="ext-card ext-card--repo" href="https://github.com/monumental-archive/edtf/tree/v2.0.1/crates/edtf-postgres">
     <div class="ext-card__kicker">Repository</div>
     <div class="ext-card__title">crates/edtf-postgres</div>
-    <div class="ext-card__desc">https://github.com/monumental-archive/edtf/tree/v2.0.0/crates/edtf-postgres</div>
+    <div class="ext-card__desc">https://github.com/monumental-archive/edtf/tree/v2.0.1/crates/edtf-postgres</div>
   </a>
-  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/edtf_postgres-2.0.0.tar.gz">
+  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/edtf_postgres-2.0.1.tar.gz">
     <div class="ext-card__kicker">Source</div>
-    <div class="ext-card__title">edtf_postgres-2.0.0.tar.gz</div>
-    <div class="ext-card__desc">edtf_postgres-2.0.0.tar.gz</div>
+    <div class="ext-card__title">edtf_postgres-2.0.1.tar.gz</div>
+    <div class="ext-card__desc">edtf_postgres-2.0.1.tar.gz</div>
   </a>
 </div>
 
@@ -25,7 +25,7 @@ weight: 1130
 
 | **Package** | **Version** | **Category** | **License** | **Language** |
 |:---------------------------------------------------:|:-------:|:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| [**`edtf_postgres`**](/ext/e/edtf_postgres) | `2.0.0` | <a class="ext-badge ext-badge--cate time" href="/ext/cate/time">TIME</a> | <a class="ext-badge ext-badge--license mit" href="/ext/license#mit">MIT</a> | <a class="ext-badge ext-badge--lang rust" href="/ext/language#rust">Rust</a> |
+| [**`edtf_postgres`**](/ext/e/edtf_postgres) | `2.0.1` | <a class="ext-badge ext-badge--cate time" href="/ext/cate/time">TIME</a> | <a class="ext-badge ext-badge--license mit" href="/ext/license#mit">MIT</a> | <a class="ext-badge ext-badge--lang rust" href="/ext/language#rust">Rust</a> |
 {.ext-table .wide .expand}
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
@@ -42,108 +42,108 @@ weight: 1130
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.0.0` | {{< pgvers "19,18,17,16,15" >}} | `edtf_postgres` | - |
-| [**RPM**](/ext/rpm#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.0.0` | {{< pgvers "19,18,17,16,15" >}} | `edtf_postgres_$v` | - |
-| [**DEB**](/ext/deb#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.0.0` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-edtf-postgres` | - |
+| [**EXT**](/ext/list#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.0.1` | {{< pgvers "19,18,17,16,15" >}} | `edtf_postgres` | - |
+| [**RPM**](/ext/rpm#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.0.1` | {{< pgvers "19,18,17,16,15" >}} | `edtf_postgres_$v` | - |
+| [**DEB**](/ext/deb#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.0.1` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-edtf-postgres` | - |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
 | **OS / PG** | **PG19** | **PG18** | **PG17** | **PG16** | **PG15** |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 1.3.2 1 | AVAIL PIGSTY 1.3.2 1 | AVAIL PIGSTY 1.3.2 1 | AVAIL PIGSTY 1.3.2 1 |
-| el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 1.3.2 1 | AVAIL PIGSTY 1.3.2 1 | AVAIL PIGSTY 1.3.2 1 | AVAIL PIGSTY 1.3.2 1 |
-| el9.x86_64 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 |
-| el9.aarch64 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 |
-| el10.x86_64 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 |
-| el10.aarch64 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 |
-| d12.x86_64 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 |
-| d12.aarch64 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 |
-| d13.x86_64 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 |
-| d13.aarch64 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 |
-| u22.x86_64 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 |
-| u22.aarch64 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 |
-| u24.x86_64 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 |
-| u24.aarch64 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 |
-| u26.x86_64 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 |
-| u26.aarch64 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 | AVAIL PIGSTY 2.0.0 1 |
-@ el9.x86_64 19 edtf_postgres_19 edtf_postgres_19-2.0.0-1PGSTY.el9.x86_64.rpm pigsty 2.0.0 1.6MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/edtf_postgres_19-2.0.0-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 19 edtf_postgres_19 edtf_postgres_19-2.0.0-1PGSTY.el9.aarch64.rpm pigsty 2.0.0 1.6MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/edtf_postgres_19-2.0.0-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 19 edtf_postgres_19 edtf_postgres_19-2.0.0-1PGSTY.el10.x86_64.rpm pigsty 2.0.0 1.5MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/edtf_postgres_19-2.0.0-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 19 edtf_postgres_19 edtf_postgres_19-2.0.0-1PGSTY.el10.aarch64.rpm pigsty 2.0.0 1.6MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/edtf_postgres_19-2.0.0-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.0-1PGSTY~bookworm_amd64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.0-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.0-1PGSTY~bookworm_arm64.deb pigsty 2.0.0 1.1MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.0-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.0-1PGSTY~trixie_amd64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.0-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.0-1PGSTY~trixie_arm64.deb pigsty 2.0.0 1.1MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.0-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.0-1PGSTY~jammy_amd64.deb pigsty 2.0.0 1.3MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.0-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.0-1PGSTY~jammy_arm64.deb pigsty 2.0.0 1.3MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.0-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.0-1PGSTY~noble_amd64.deb pigsty 2.0.0 1.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.0-1PGSTY~noble_amd64.deb
-@ u24.aarch64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.0-1PGSTY~noble_arm64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.0-1PGSTY~noble_arm64.deb
-@ u26.x86_64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.0-1PGSTY~resolute_amd64.deb pigsty 2.0.0 1.3MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.0-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.0-1PGSTY~resolute_arm64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.0-1PGSTY~resolute_arm64.deb
-@ el8.x86_64 18 edtf_postgres_18 edtf_postgres_18-1.3.2-1PGSTY.el8.x86_64.rpm pigsty 1.3.2 1.6MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/edtf_postgres_18-1.3.2-1PGSTY.el8.x86_64.rpm
-@ el8.aarch64 18 edtf_postgres_18 edtf_postgres_18-1.3.2-1PGSTY.el8.aarch64.rpm pigsty 1.3.2 1.5MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/edtf_postgres_18-1.3.2-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 18 edtf_postgres_18 edtf_postgres_18-2.0.0-1PGSTY.el9.x86_64.rpm pigsty 2.0.0 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/edtf_postgres_18-2.0.0-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 18 edtf_postgres_18 edtf_postgres_18-2.0.0-1PGSTY.el9.aarch64.rpm pigsty 2.0.0 1.6MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/edtf_postgres_18-2.0.0-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 18 edtf_postgres_18 edtf_postgres_18-2.0.0-1PGSTY.el10.x86_64.rpm pigsty 2.0.0 1.5MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/edtf_postgres_18-2.0.0-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 18 edtf_postgres_18 edtf_postgres_18-2.0.0-1PGSTY.el10.aarch64.rpm pigsty 2.0.0 1.6MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/edtf_postgres_18-2.0.0-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.0-1PGSTY~bookworm_amd64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.0-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.0-1PGSTY~bookworm_arm64.deb pigsty 2.0.0 1.0MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.0-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.0-1PGSTY~trixie_amd64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.0-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.0-1PGSTY~trixie_arm64.deb pigsty 2.0.0 1.1MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.0-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.0-1PGSTY~jammy_amd64.deb pigsty 2.0.0 1.3MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.0-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.0-1PGSTY~jammy_arm64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.0-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.0-1PGSTY~noble_amd64.deb pigsty 2.0.0 1.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.0-1PGSTY~noble_amd64.deb
-@ u24.aarch64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.0-1PGSTY~noble_arm64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.0-1PGSTY~noble_arm64.deb
-@ u26.x86_64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.0-1PGSTY~resolute_amd64.deb pigsty 2.0.0 1.3MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.0-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.0-1PGSTY~resolute_arm64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.0-1PGSTY~resolute_arm64.deb
-@ el8.x86_64 17 edtf_postgres_17 edtf_postgres_17-1.3.2-1PGSTY.el8.x86_64.rpm pigsty 1.3.2 1.6MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/edtf_postgres_17-1.3.2-1PGSTY.el8.x86_64.rpm
-@ el8.aarch64 17 edtf_postgres_17 edtf_postgres_17-1.3.2-1PGSTY.el8.aarch64.rpm pigsty 1.3.2 1.5MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/edtf_postgres_17-1.3.2-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 17 edtf_postgres_17 edtf_postgres_17-2.0.0-1PGSTY.el9.x86_64.rpm pigsty 2.0.0 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/edtf_postgres_17-2.0.0-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 17 edtf_postgres_17 edtf_postgres_17-2.0.0-1PGSTY.el9.aarch64.rpm pigsty 2.0.0 1.6MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/edtf_postgres_17-2.0.0-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 17 edtf_postgres_17 edtf_postgres_17-2.0.0-1PGSTY.el10.x86_64.rpm pigsty 2.0.0 1.5MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/edtf_postgres_17-2.0.0-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 17 edtf_postgres_17 edtf_postgres_17-2.0.0-1PGSTY.el10.aarch64.rpm pigsty 2.0.0 1.6MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/edtf_postgres_17-2.0.0-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.0-1PGSTY~bookworm_amd64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.0-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.0-1PGSTY~bookworm_arm64.deb pigsty 2.0.0 1.0MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.0-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.0-1PGSTY~trixie_amd64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.0-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.0-1PGSTY~trixie_arm64.deb pigsty 2.0.0 1.0MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.0-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.0-1PGSTY~jammy_amd64.deb pigsty 2.0.0 1.3MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.0-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.0-1PGSTY~jammy_arm64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.0-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.0-1PGSTY~noble_amd64.deb pigsty 2.0.0 1.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.0-1PGSTY~noble_amd64.deb
-@ u24.aarch64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.0-1PGSTY~noble_arm64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.0-1PGSTY~noble_arm64.deb
-@ u26.x86_64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.0-1PGSTY~resolute_amd64.deb pigsty 2.0.0 1.3MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.0-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.0-1PGSTY~resolute_arm64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.0-1PGSTY~resolute_arm64.deb
-@ el8.x86_64 16 edtf_postgres_16 edtf_postgres_16-1.3.2-1PGSTY.el8.x86_64.rpm pigsty 1.3.2 1.5MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/edtf_postgres_16-1.3.2-1PGSTY.el8.x86_64.rpm
-@ el8.aarch64 16 edtf_postgres_16 edtf_postgres_16-1.3.2-1PGSTY.el8.aarch64.rpm pigsty 1.3.2 1.5MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/edtf_postgres_16-1.3.2-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 16 edtf_postgres_16 edtf_postgres_16-2.0.0-1PGSTY.el9.x86_64.rpm pigsty 2.0.0 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/edtf_postgres_16-2.0.0-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 16 edtf_postgres_16 edtf_postgres_16-2.0.0-1PGSTY.el9.aarch64.rpm pigsty 2.0.0 1.6MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/edtf_postgres_16-2.0.0-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 16 edtf_postgres_16 edtf_postgres_16-2.0.0-1PGSTY.el10.x86_64.rpm pigsty 2.0.0 1.5MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/edtf_postgres_16-2.0.0-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 16 edtf_postgres_16 edtf_postgres_16-2.0.0-1PGSTY.el10.aarch64.rpm pigsty 2.0.0 1.6MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/edtf_postgres_16-2.0.0-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.0-1PGSTY~bookworm_amd64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.0-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.0-1PGSTY~bookworm_arm64.deb pigsty 2.0.0 1.0MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.0-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.0-1PGSTY~trixie_amd64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.0-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.0-1PGSTY~trixie_arm64.deb pigsty 2.0.0 1.0MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.0-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.0-1PGSTY~jammy_amd64.deb pigsty 2.0.0 1.3MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.0-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.0-1PGSTY~jammy_arm64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.0-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.0-1PGSTY~noble_amd64.deb pigsty 2.0.0 1.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.0-1PGSTY~noble_amd64.deb
-@ u24.aarch64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.0-1PGSTY~noble_arm64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.0-1PGSTY~noble_arm64.deb
-@ u26.x86_64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.0-1PGSTY~resolute_amd64.deb pigsty 2.0.0 1.3MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.0-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.0-1PGSTY~resolute_arm64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.0-1PGSTY~resolute_arm64.deb
-@ el8.x86_64 15 edtf_postgres_15 edtf_postgres_15-1.3.2-1PGSTY.el8.x86_64.rpm pigsty 1.3.2 1.5MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/edtf_postgres_15-1.3.2-1PGSTY.el8.x86_64.rpm
-@ el8.aarch64 15 edtf_postgres_15 edtf_postgres_15-1.3.2-1PGSTY.el8.aarch64.rpm pigsty 1.3.2 1.5MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/edtf_postgres_15-1.3.2-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 15 edtf_postgres_15 edtf_postgres_15-2.0.0-1PGSTY.el9.x86_64.rpm pigsty 2.0.0 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/edtf_postgres_15-2.0.0-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 15 edtf_postgres_15 edtf_postgres_15-2.0.0-1PGSTY.el9.aarch64.rpm pigsty 2.0.0 1.6MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/edtf_postgres_15-2.0.0-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 15 edtf_postgres_15 edtf_postgres_15-2.0.0-1PGSTY.el10.x86_64.rpm pigsty 2.0.0 1.5MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/edtf_postgres_15-2.0.0-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 15 edtf_postgres_15 edtf_postgres_15-2.0.0-1PGSTY.el10.aarch64.rpm pigsty 2.0.0 1.6MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/edtf_postgres_15-2.0.0-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.0-1PGSTY~bookworm_amd64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.0-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.0-1PGSTY~bookworm_arm64.deb pigsty 2.0.0 1.0MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.0-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.0-1PGSTY~trixie_amd64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.0-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.0-1PGSTY~trixie_arm64.deb pigsty 2.0.0 1.0MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.0-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.0-1PGSTY~jammy_amd64.deb pigsty 2.0.0 1.3MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.0-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.0-1PGSTY~jammy_arm64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.0-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.0-1PGSTY~noble_amd64.deb pigsty 2.0.0 1.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.0-1PGSTY~noble_amd64.deb
-@ u24.aarch64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.0-1PGSTY~noble_arm64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.0-1PGSTY~noble_arm64.deb
-@ u26.x86_64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.0-1PGSTY~resolute_amd64.deb pigsty 2.0.0 1.3MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.0-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.0-1PGSTY~resolute_arm64.deb pigsty 2.0.0 1.2MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.0-1PGSTY~resolute_arm64.deb
+| el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 |
+| el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 |
+| el9.x86_64 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 |
+| el9.aarch64 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 |
+| el10.x86_64 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 |
+| el10.aarch64 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 |
+| d12.x86_64 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 |
+| d12.aarch64 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 |
+| d13.x86_64 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 |
+| d13.aarch64 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 |
+| u22.x86_64 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 |
+| u22.aarch64 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 |
+| u24.x86_64 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 |
+| u24.aarch64 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 |
+| u26.x86_64 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 |
+| u26.aarch64 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 | AVAIL PIGSTY 2.0.1 1 |
+@ el9.x86_64 19 edtf_postgres_19 edtf_postgres_19-2.0.1-1PGSTY.el9.x86_64.rpm pigsty 2.0.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/edtf_postgres_19-2.0.1-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 19 edtf_postgres_19 edtf_postgres_19-2.0.1-1PGSTY.el9.aarch64.rpm pigsty 2.0.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/edtf_postgres_19-2.0.1-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 19 edtf_postgres_19 edtf_postgres_19-2.0.1-1PGSTY.el10.x86_64.rpm pigsty 2.0.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/edtf_postgres_19-2.0.1-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 19 edtf_postgres_19 edtf_postgres_19-2.0.1-1PGSTY.el10.aarch64.rpm pigsty 2.0.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/edtf_postgres_19-2.0.1-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.1-1PGSTY~bookworm_amd64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.1-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.1-1PGSTY~bookworm_arm64.deb pigsty 2.0.1 1.1MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.1-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.1-1PGSTY~trixie_amd64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.1-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.1-1PGSTY~trixie_arm64.deb pigsty 2.0.1 1.1MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.1-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.1-1PGSTY~jammy_amd64.deb pigsty 2.0.1 1.3MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.1-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.1-1PGSTY~jammy_arm64.deb pigsty 2.0.1 1.3MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.1-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.1-1PGSTY~noble_amd64.deb pigsty 2.0.1 1.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.1-1PGSTY~noble_amd64.deb
+@ u24.aarch64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.1-1PGSTY~noble_arm64.deb pigsty 2.0.1 1.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.1-1PGSTY~noble_arm64.deb
+@ u26.x86_64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.1-1PGSTY~resolute_amd64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.1-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 19 postgresql-19-edtf-postgres postgresql-19-edtf-postgres_2.0.1-1PGSTY~resolute_arm64.deb pigsty 2.0.1 1.3MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-19-edtf-postgres_2.0.1-1PGSTY~resolute_arm64.deb
+@ el8.x86_64 18 edtf_postgres_18 edtf_postgres_18-2.0.1-1PGSTY.el8.x86_64.rpm pigsty 2.0.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/edtf_postgres_18-2.0.1-1PGSTY.el8.x86_64.rpm
+@ el8.aarch64 18 edtf_postgres_18 edtf_postgres_18-2.0.1-1PGSTY.el8.aarch64.rpm pigsty 2.0.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/edtf_postgres_18-2.0.1-1PGSTY.el8.aarch64.rpm
+@ el9.x86_64 18 edtf_postgres_18 edtf_postgres_18-2.0.1-1PGSTY.el9.x86_64.rpm pigsty 2.0.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/edtf_postgres_18-2.0.1-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 18 edtf_postgres_18 edtf_postgres_18-2.0.1-1PGSTY.el9.aarch64.rpm pigsty 2.0.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/edtf_postgres_18-2.0.1-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 18 edtf_postgres_18 edtf_postgres_18-2.0.1-1PGSTY.el10.x86_64.rpm pigsty 2.0.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/edtf_postgres_18-2.0.1-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 18 edtf_postgres_18 edtf_postgres_18-2.0.1-1PGSTY.el10.aarch64.rpm pigsty 2.0.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/edtf_postgres_18-2.0.1-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.1-1PGSTY~bookworm_amd64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.1-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.1-1PGSTY~bookworm_arm64.deb pigsty 2.0.1 1.1MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.1-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.1-1PGSTY~trixie_amd64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.1-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.1-1PGSTY~trixie_arm64.deb pigsty 2.0.1 1.1MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.1-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.1-1PGSTY~jammy_amd64.deb pigsty 2.0.1 1.3MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.1-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.1-1PGSTY~jammy_arm64.deb pigsty 2.0.1 1.3MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.1-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.1-1PGSTY~noble_amd64.deb pigsty 2.0.1 1.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.1-1PGSTY~noble_amd64.deb
+@ u24.aarch64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.1-1PGSTY~noble_arm64.deb pigsty 2.0.1 1.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.1-1PGSTY~noble_arm64.deb
+@ u26.x86_64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.1-1PGSTY~resolute_amd64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.1-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 18 postgresql-18-edtf-postgres postgresql-18-edtf-postgres_2.0.1-1PGSTY~resolute_arm64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-18-edtf-postgres_2.0.1-1PGSTY~resolute_arm64.deb
+@ el8.x86_64 17 edtf_postgres_17 edtf_postgres_17-2.0.1-1PGSTY.el8.x86_64.rpm pigsty 2.0.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/edtf_postgres_17-2.0.1-1PGSTY.el8.x86_64.rpm
+@ el8.aarch64 17 edtf_postgres_17 edtf_postgres_17-2.0.1-1PGSTY.el8.aarch64.rpm pigsty 2.0.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/edtf_postgres_17-2.0.1-1PGSTY.el8.aarch64.rpm
+@ el9.x86_64 17 edtf_postgres_17 edtf_postgres_17-2.0.1-1PGSTY.el9.x86_64.rpm pigsty 2.0.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/edtf_postgres_17-2.0.1-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 17 edtf_postgres_17 edtf_postgres_17-2.0.1-1PGSTY.el9.aarch64.rpm pigsty 2.0.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/edtf_postgres_17-2.0.1-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 17 edtf_postgres_17 edtf_postgres_17-2.0.1-1PGSTY.el10.x86_64.rpm pigsty 2.0.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/edtf_postgres_17-2.0.1-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 17 edtf_postgres_17 edtf_postgres_17-2.0.1-1PGSTY.el10.aarch64.rpm pigsty 2.0.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/edtf_postgres_17-2.0.1-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.1-1PGSTY~bookworm_amd64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.1-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.1-1PGSTY~bookworm_arm64.deb pigsty 2.0.1 1.1MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.1-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.1-1PGSTY~trixie_amd64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.1-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.1-1PGSTY~trixie_arm64.deb pigsty 2.0.1 1.1MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.1-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.1-1PGSTY~jammy_amd64.deb pigsty 2.0.1 1.3MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.1-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.1-1PGSTY~jammy_arm64.deb pigsty 2.0.1 1.3MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.1-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.1-1PGSTY~noble_amd64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.1-1PGSTY~noble_amd64.deb
+@ u24.aarch64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.1-1PGSTY~noble_arm64.deb pigsty 2.0.1 1.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.1-1PGSTY~noble_arm64.deb
+@ u26.x86_64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.1-1PGSTY~resolute_amd64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.1-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 17 postgresql-17-edtf-postgres postgresql-17-edtf-postgres_2.0.1-1PGSTY~resolute_arm64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-17-edtf-postgres_2.0.1-1PGSTY~resolute_arm64.deb
+@ el8.x86_64 16 edtf_postgres_16 edtf_postgres_16-2.0.1-1PGSTY.el8.x86_64.rpm pigsty 2.0.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/edtf_postgres_16-2.0.1-1PGSTY.el8.x86_64.rpm
+@ el8.aarch64 16 edtf_postgres_16 edtf_postgres_16-2.0.1-1PGSTY.el8.aarch64.rpm pigsty 2.0.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/edtf_postgres_16-2.0.1-1PGSTY.el8.aarch64.rpm
+@ el9.x86_64 16 edtf_postgres_16 edtf_postgres_16-2.0.1-1PGSTY.el9.x86_64.rpm pigsty 2.0.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/edtf_postgres_16-2.0.1-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 16 edtf_postgres_16 edtf_postgres_16-2.0.1-1PGSTY.el9.aarch64.rpm pigsty 2.0.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/edtf_postgres_16-2.0.1-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 16 edtf_postgres_16 edtf_postgres_16-2.0.1-1PGSTY.el10.x86_64.rpm pigsty 2.0.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/edtf_postgres_16-2.0.1-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 16 edtf_postgres_16 edtf_postgres_16-2.0.1-1PGSTY.el10.aarch64.rpm pigsty 2.0.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/edtf_postgres_16-2.0.1-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.1-1PGSTY~bookworm_amd64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.1-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.1-1PGSTY~bookworm_arm64.deb pigsty 2.0.1 1.1MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.1-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.1-1PGSTY~trixie_amd64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.1-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.1-1PGSTY~trixie_arm64.deb pigsty 2.0.1 1.1MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.1-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.1-1PGSTY~jammy_amd64.deb pigsty 2.0.1 1.3MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.1-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.1-1PGSTY~jammy_arm64.deb pigsty 2.0.1 1.3MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.1-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.1-1PGSTY~noble_amd64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.1-1PGSTY~noble_amd64.deb
+@ u24.aarch64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.1-1PGSTY~noble_arm64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.1-1PGSTY~noble_arm64.deb
+@ u26.x86_64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.1-1PGSTY~resolute_amd64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.1-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 16 postgresql-16-edtf-postgres postgresql-16-edtf-postgres_2.0.1-1PGSTY~resolute_arm64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-16-edtf-postgres_2.0.1-1PGSTY~resolute_arm64.deb
+@ el8.x86_64 15 edtf_postgres_15 edtf_postgres_15-2.0.1-1PGSTY.el8.x86_64.rpm pigsty 2.0.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/edtf_postgres_15-2.0.1-1PGSTY.el8.x86_64.rpm
+@ el8.aarch64 15 edtf_postgres_15 edtf_postgres_15-2.0.1-1PGSTY.el8.aarch64.rpm pigsty 2.0.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/edtf_postgres_15-2.0.1-1PGSTY.el8.aarch64.rpm
+@ el9.x86_64 15 edtf_postgres_15 edtf_postgres_15-2.0.1-1PGSTY.el9.x86_64.rpm pigsty 2.0.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/edtf_postgres_15-2.0.1-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 15 edtf_postgres_15 edtf_postgres_15-2.0.1-1PGSTY.el9.aarch64.rpm pigsty 2.0.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/edtf_postgres_15-2.0.1-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 15 edtf_postgres_15 edtf_postgres_15-2.0.1-1PGSTY.el10.x86_64.rpm pigsty 2.0.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/edtf_postgres_15-2.0.1-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 15 edtf_postgres_15 edtf_postgres_15-2.0.1-1PGSTY.el10.aarch64.rpm pigsty 2.0.1 1.6MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/edtf_postgres_15-2.0.1-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.1-1PGSTY~bookworm_amd64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.1-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.1-1PGSTY~bookworm_arm64.deb pigsty 2.0.1 1.1MiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.1-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.1-1PGSTY~trixie_amd64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.1-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.1-1PGSTY~trixie_arm64.deb pigsty 2.0.1 1.1MiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.1-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.1-1PGSTY~jammy_amd64.deb pigsty 2.0.1 1.3MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.1-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.1-1PGSTY~jammy_arm64.deb pigsty 2.0.1 1.3MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.1-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.1-1PGSTY~noble_amd64.deb pigsty 2.0.1 1.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.1-1PGSTY~noble_amd64.deb
+@ u24.aarch64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.1-1PGSTY~noble_arm64.deb pigsty 2.0.1 1.3MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.1-1PGSTY~noble_arm64.deb
+@ u26.x86_64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.1-1PGSTY~resolute_amd64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.1-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 15 postgresql-15-edtf-postgres postgresql-15-edtf-postgres_2.0.1-1PGSTY~resolute_arm64.deb pigsty 2.0.1 1.2MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/e/edtf-postgres/postgresql-15-edtf-postgres_2.0.1-1PGSTY~resolute_arm64.deb
 {{< /pgext_matrix >}}
 
 ## Build
@@ -197,22 +197,22 @@ apt install -y postgresql-15-edtf-postgres   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION edtf_postgres;
+CREATE EXTENSION "edtf_postgres";
 ```
 
 ## Usage
 
 Sources:
 
-- [2.0.0 extension README](https://github.com/monumental-archive/edtf/blob/v2.0.0/crates/edtf-postgres/README.md)
-- [2.0.0 control](https://github.com/monumental-archive/edtf/blob/v2.0.0/crates/edtf-postgres/edtf_postgres.control)
-- [2.0.0 release](https://github.com/monumental-archive/edtf/releases/tag/v2.0.0)
+- [2.0.1 extension README](https://github.com/monumental-archive/edtf/blob/v2.0.1/crates/edtf-postgres/README.md)
+- [2.0.1 control](https://github.com/monumental-archive/edtf/blob/v2.0.1/crates/edtf-postgres/edtf_postgres.control)
+- [2.0.1 changelog](https://github.com/monumental-archive/edtf/blob/v2.0.1/CHANGELOG.md)
 
-`edtf_postgres` 2.0.0 validates and normalizes Extended Date/Time Format expressions, calculates date bounds and compares temporal relations for ISO 8601-2:2019 Annex A.
+`edtf_postgres` 2.0.1 validates and normalizes Extended Date/Time Format expressions, calculates date bounds and compares temporal relations for ISO 8601-2:2019 Annex A.
 
 ### Enable and Query
 
-Release 2.0.0 supports PostgreSQL 15–19. The extension is trusted and relocatable: a role with database `CREATE` privilege can install it. No preload is required.
+Release 2.0.1 supports PostgreSQL 15–19. The extension is trusted and relocatable: a role with database `CREATE` privilege can install it. No preload is required.
 
 ```sql
 CREATE EXTENSION edtf_postgres;
@@ -230,3 +230,5 @@ The SQL interface operates on text and derived dates. It does not introduce a st
 Version 1.3.5 is the final release with PostgreSQL 14 support. In 2.0.0, `edtf_min` and `edtf_max` return negative or positive infinity for bounds outside PostgreSQL's finite date range, replacing the earlier NULL result. Bounds in years at or before zero are corrected. Review application predicates and any stored derived values when adopting the release.
 
 Y-prefixed years with 19 or more digits are rejected. Normalization and interpretation of ambiguous ranges also change in this major release; revalidate representative historical inputs before replacing existing normalized output.
+
+Version 2.0.1 updates the compiled library and preserves the SQL objects from 2.0.0. After installing the package, run `ALTER EXTENSION edtf_postgres UPDATE TO '2.0.1';`.

@@ -200,14 +200,14 @@ apt install -y postgresql-15-column-encrypt   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'column_encrypt';
+shared_preload_libraries = 'column_encrypt'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION column_encrypt CASCADE;  -- requires: pgcrypto
+CREATE EXTENSION "column_encrypt" CASCADE;  -- requires: pgcrypto
 ```
 
 

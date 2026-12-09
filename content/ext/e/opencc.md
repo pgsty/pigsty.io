@@ -196,7 +196,7 @@ apt install -y postgresql-15-opencc   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION opencc;
+CREATE EXTENSION "opencc";
 ```
 
 ## Usage

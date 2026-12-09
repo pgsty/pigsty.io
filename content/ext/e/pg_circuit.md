@@ -160,14 +160,14 @@ apt install -y postgresql-16-pg-circuit   # PG 16
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_circuit';
+shared_preload_libraries = 'pg_circuit'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_circuit;
+CREATE EXTENSION "pg_circuit";
 ```
 
 ## Usage

@@ -197,7 +197,7 @@ apt install -y postgresql-15-cryptint   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION cryptint;
+CREATE EXTENSION "cryptint";
 ```
 
 

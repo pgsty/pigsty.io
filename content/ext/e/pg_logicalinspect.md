@@ -46,7 +46,7 @@ weight: 6890
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION pg_logicalinspect;
+CREATE EXTENSION "pg_logicalinspect";
 ```
 
 

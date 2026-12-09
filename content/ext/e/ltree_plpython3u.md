@@ -49,7 +49,7 @@ weight: 3292
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION ltree_plpython3u;
+CREATE EXTENSION "ltree_plpython3u";
 ```
 
 

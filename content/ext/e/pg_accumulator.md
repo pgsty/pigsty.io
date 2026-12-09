@@ -197,7 +197,7 @@ apt install -y postgresql-15-pg-accumulator   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_accumulator CASCADE;  -- requires: plpgsql
+CREATE EXTENSION "pg_accumulator" CASCADE;  -- requires: plpgsql
 ```
 
 

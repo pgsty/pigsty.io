@@ -197,7 +197,7 @@ apt install -y postgresql-15-pgcozy   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pgcozy CASCADE;  -- requires: pg_buffercache, pg_prewarm
+CREATE EXTENSION "pgcozy" CASCADE;  -- requires: pg_buffercache, pg_prewarm
 ```
 
 

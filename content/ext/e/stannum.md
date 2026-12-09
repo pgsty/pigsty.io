@@ -145,7 +145,7 @@ apt install -y postgresql-17-stannum   # PG 17
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION stannum;
+CREATE EXTENSION "stannum";
 ```
 
 ## Usage

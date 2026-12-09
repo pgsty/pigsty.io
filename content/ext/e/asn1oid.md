@@ -297,7 +297,7 @@ apt install -y postgresql-15-asn1oid   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION asn1oid;
+CREATE EXTENSION "asn1oid";
 ```
 
 

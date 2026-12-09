@@ -200,7 +200,7 @@ apt install -y postgresql-15-index-advisor   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION index_advisor CASCADE;  -- requires: hypopg
+CREATE EXTENSION "index_advisor" CASCADE;  -- requires: hypopg
 ```
 
 ## Usage

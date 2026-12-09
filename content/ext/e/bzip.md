@@ -197,7 +197,7 @@ apt install -y postgresql-15-bzip   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION bzip;
+CREATE EXTENSION "bzip";
 ```
 
 

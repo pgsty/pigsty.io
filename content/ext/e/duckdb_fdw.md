@@ -200,7 +200,7 @@ apt install -y postgresql-15-duckdb-fdw   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION duckdb_fdw;
+CREATE EXTENSION "duckdb_fdw";
 ```
 
 ## Usage

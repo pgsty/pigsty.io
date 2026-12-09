@@ -197,7 +197,7 @@ apt install -y postgresql-15-pg-base58   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_base58;
+CREATE EXTENSION "pg_base58";
 ```
 
 

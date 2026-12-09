@@ -197,7 +197,7 @@ apt install -y postgresql-15-pglinter   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pglinter;
+CREATE EXTENSION "pglinter";
 ```
 
 

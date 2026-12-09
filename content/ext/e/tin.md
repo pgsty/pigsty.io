@@ -162,7 +162,7 @@ apt install -y postgresql-17-lead   # PG 17
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION tin;
+CREATE EXTENSION "tin";
 ```
 
 ## Usage

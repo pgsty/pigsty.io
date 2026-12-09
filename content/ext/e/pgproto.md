@@ -200,7 +200,7 @@ apt install -y postgresql-15-pgproto   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pgproto;
+CREATE EXTENSION "pgproto";
 ```
 
 

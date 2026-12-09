@@ -200,14 +200,14 @@ apt install -y postgresql-15-pg-durable   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_durable';
+shared_preload_libraries = 'pg_durable'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_durable;
+CREATE EXTENSION "pg_durable";
 ```
 
 ## Usage

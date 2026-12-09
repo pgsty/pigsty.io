@@ -46,7 +46,7 @@ weight: 3940
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION seg;
+CREATE EXTENSION "seg";
 ```
 
 

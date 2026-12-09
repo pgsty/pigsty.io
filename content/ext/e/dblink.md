@@ -47,7 +47,7 @@ weight: 8970
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION dblink;
+CREATE EXTENSION "dblink";
 ```
 
 

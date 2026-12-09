@@ -141,14 +141,14 @@ apt install -y postgresql-17-pg-vault-tde   # PG 17
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_vault_tde';
+shared_preload_libraries = 'pg_vault_tde'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_vault_tde;
+CREATE EXTENSION "pg_vault_tde";
 ```
 
 ## Usage

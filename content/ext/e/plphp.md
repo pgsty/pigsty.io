@@ -200,7 +200,7 @@ apt install -y postgresql-15-plphp   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION plphp;
+CREATE EXTENSION "plphp";
 ```
 
 ## Usage

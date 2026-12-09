@@ -143,14 +143,14 @@ apt install -y postgresql-18-onesparse   # PG 18
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'onesparse';
+shared_preload_libraries = 'onesparse'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION onesparse;
+CREATE EXTENSION "onesparse";
 ```
 
 

@@ -297,7 +297,7 @@ apt install -y postgresql-15-rational   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_rational;
+CREATE EXTENSION "pg_rational";
 ```
 
 ## Usage

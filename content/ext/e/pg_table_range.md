@@ -133,7 +133,7 @@ dnf install -y pg_table_range_16       # PG 16
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_table_range;
+CREATE EXTENSION "pg_table_range";
 ```
 
 ## Usage

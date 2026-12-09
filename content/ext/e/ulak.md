@@ -200,14 +200,14 @@ apt install -y postgresql-15-ulak   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'ulak';
+shared_preload_libraries = 'ulak'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION ulak;
+CREATE EXTENSION "ulak";
 ```
 
 ## Usage

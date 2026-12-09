@@ -50,7 +50,7 @@ weight: 6990
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION pg_stat_statements;
+CREATE EXTENSION "pg_stat_statements";
 ```
 
 

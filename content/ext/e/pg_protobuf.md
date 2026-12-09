@@ -197,7 +197,7 @@ apt install -y postgresql-15-pg-protobuf   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_protobuf;
+CREATE EXTENSION "pg_protobuf";
 ```
 
 

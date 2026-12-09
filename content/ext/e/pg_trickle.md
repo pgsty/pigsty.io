@@ -143,14 +143,14 @@ apt install -y postgresql-18-pg-trickle   # PG 18
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_trickle';
+shared_preload_libraries = 'pg_trickle'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_trickle;
+CREATE EXTENSION "pg_trickle";
 ```
 
 ## Usage

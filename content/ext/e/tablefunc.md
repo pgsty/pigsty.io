@@ -47,7 +47,7 @@ weight: 2590
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION tablefunc;
+CREATE EXTENSION "tablefunc";
 ```
 
 

@@ -183,7 +183,7 @@ apt install -y postgresql-15-pgjq   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pgjq;
+CREATE EXTENSION "pgjq";
 ```
 
 

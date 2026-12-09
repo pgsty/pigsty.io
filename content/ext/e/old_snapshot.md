@@ -46,7 +46,7 @@ weight: 5960
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION old_snapshot;
+CREATE EXTENSION "old_snapshot";
 ```
 
 

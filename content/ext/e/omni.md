@@ -222,14 +222,14 @@ apt install -y postgresql-15-omnigres   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'omni--0.2.14.so';
+shared_preload_libraries = 'omni--0.2.14.so'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION omni;
+CREATE EXTENSION "omni";
 ```
 
 

@@ -46,7 +46,7 @@ weight: 1690
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION earthdistance;
+CREATE EXTENSION "earthdistance";
 ```
 
 

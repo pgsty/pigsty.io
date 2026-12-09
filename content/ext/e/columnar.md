@@ -145,7 +145,7 @@ apt install -y postgresql-15-hydra   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION columnar;
+CREATE EXTENSION "columnar";
 ```
 
 ## Usage

@@ -11,10 +11,10 @@ weight: 9710
     <div class="ext-card__title">EnterpriseDB/repmgr</div>
     <div class="ext-card__desc">https://github.com/EnterpriseDB/repmgr</div>
   </a>
-  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/repmgr-5.5.1.tar.gz">
+  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/repmgr-5.5.2.tar.gz">
     <div class="ext-card__kicker">Source</div>
-    <div class="ext-card__title">repmgr-5.5.1.tar.gz</div>
-    <div class="ext-card__desc">repmgr-5.5.1.tar.gz</div>
+    <div class="ext-card__title">repmgr-5.5.2.tar.gz</div>
+    <div class="ext-card__desc">repmgr-5.5.2.tar.gz</div>
   </a>
 </div>
 
@@ -25,7 +25,7 @@ weight: 9710
 
 | **Package** | **Version** | **Category** | **License** | **Language** |
 |:---------------------------------------------------:|:-------:|:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| [**`repmgr`**](/ext/e/repmgr) | `5.5.1` | <a class="ext-badge ext-badge--cate etl" href="/ext/cate/etl">ETL</a> | <a class="ext-badge ext-badge--license gpl30" href="/ext/license#gpl30">GPL-3.0</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
+| [**`repmgr`**](/ext/e/repmgr) | `5.5.2` | <a class="ext-badge ext-badge--cate etl" href="/ext/cate/etl">ETL</a> | <a class="ext-badge ext-badge--license gpl30" href="/ext/license#gpl30">GPL-3.0</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
 {.ext-table .wide .expand}
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
@@ -42,20 +42,20 @@ weight: 9710
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#etl) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `5.5.1` | {{< pgvers "19,18,17,16,15" >}} | `repmgr` | - |
-| [**RPM**](/ext/rpm#etl) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `5.5.1` | {{< pgvers "19,18,17,16,15" >}} | `repmgr_$v` | - |
+| [**EXT**](/ext/list#etl) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `5.5.2` | {{< pgvers "19,18,17,16,15" >}} | `repmgr` | - |
+| [**RPM**](/ext/rpm#etl) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `5.5.2` | {{< pgvers "19,18,17,16,15" >}} | `repmgr_$v` | - |
 | [**DEB**](/ext/deb#etl) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `5.5.1` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-repmgr` | - |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
 | **OS / PG** | **PG19** | **PG18** | **PG17** | **PG16** | **PG15** |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| el8.x86_64 | N/A PGDG - 0 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 4 | AVAIL PGDG 5.5.1 6 |
-| el8.aarch64 | N/A PGDG - 0 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 4 | AVAIL PGDG 5.5.1 6 |
-| el9.x86_64 | AVAIL PIGSTY 5.5.1 1 | AVAIL PGDG 5.5.1 1 | AVAIL PGDG 5.5.1 1 | AVAIL PGDG 5.5.1 1 | AVAIL PGDG 5.5.1 1 |
-| el9.aarch64 | AVAIL PIGSTY 5.5.1 1 | AVAIL PGDG 5.5.1 1 | AVAIL PGDG 5.5.1 1 | AVAIL PGDG 5.5.1 1 | AVAIL PGDG 5.5.1 1 |
-| el10.x86_64 | AVAIL PIGSTY 5.5.1 1 | AVAIL PGDG 5.5.1 1 | AVAIL PGDG 5.5.1 1 | AVAIL PGDG 5.5.1 1 | AVAIL PGDG 5.5.1 1 |
-| el10.aarch64 | AVAIL PIGSTY 5.5.1 1 | AVAIL PGDG 5.5.1 6 | AVAIL PGDG 5.5.1 5 | AVAIL PGDG 5.5.1 5 | AVAIL PGDG 5.5.1 5 |
+| el8.x86_64 | N/A PGDG - 0 | AVAIL PGDG 5.5.2 4 | AVAIL PGDG 5.5.2 4 | AVAIL PGDG 5.5.2 5 | AVAIL PGDG 5.5.2 7 |
+| el8.aarch64 | N/A PGDG - 0 | AVAIL PGDG 5.5.2 4 | AVAIL PGDG 5.5.2 4 | AVAIL PGDG 5.5.2 5 | AVAIL PGDG 5.5.2 7 |
+| el9.x86_64 | AVAIL PGDG 5.5.2 4 | AVAIL PGDG 5.5.2 11 | AVAIL PGDG 5.5.2 10 | AVAIL PGDG 5.5.2 11 | AVAIL PGDG 5.5.2 13 |
+| el9.aarch64 | AVAIL PGDG 5.5.2 4 | AVAIL PGDG 5.5.2 11 | AVAIL PGDG 5.5.2 10 | AVAIL PGDG 5.5.2 11 | AVAIL PGDG 5.5.2 12 |
+| el10.x86_64 | AVAIL PGDG 5.5.2 4 | AVAIL PGDG 5.5.2 11 | AVAIL PGDG 5.5.2 10 | AVAIL PGDG 5.5.2 10 | AVAIL PGDG 5.5.2 10 |
+| el10.aarch64 | AVAIL PGDG 5.5.2 4 | AVAIL PGDG 5.5.2 11 | AVAIL PGDG 5.5.2 10 | AVAIL PGDG 5.5.2 10 | AVAIL PGDG 5.5.2 10 |
 | d12.x86_64 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 |
 | d12.aarch64 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 |
 | d13.x86_64 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 |
@@ -66,9 +66,21 @@ weight: 9710
 | u24.aarch64 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 |
 | u26.x86_64 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 |
 | u26.aarch64 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 | AVAIL PGDG 5.5.1 3 |
+@ el9.x86_64 19 repmgr_19 repmgr_19-5.5.2-1PGDG.rhel9.9.x86_64.rpm pgdg 5.5.2 270.5KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-x86_64/repmgr_19-5.5.2-1PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 19 repmgr_19 repmgr_19-5.5.2-1PGDG.rhel9.8.x86_64.rpm pgdg 5.5.2 270.6KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-x86_64/repmgr_19-5.5.2-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 19 repmgr_19 repmgr_19-5.5.2-1PGDG.rhel9.7.x86_64.rpm pgdg 5.5.2 270.5KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-x86_64/repmgr_19-5.5.2-1PGDG.rhel9.7.x86_64.rpm
 @ el9.x86_64 19 repmgr_19 repmgr_19-5.5.1-1PGSTY.el9.x86_64.rpm pigsty 5.5.1 264.5KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/repmgr_19-5.5.1-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 19 repmgr_19 repmgr_19-5.5.2-1PGDG.rhel9.9.aarch64.rpm pgdg 5.5.2 262.9KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-aarch64/repmgr_19-5.5.2-1PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 19 repmgr_19 repmgr_19-5.5.2-1PGDG.rhel9.8.aarch64.rpm pgdg 5.5.2 262.9KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-aarch64/repmgr_19-5.5.2-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 19 repmgr_19 repmgr_19-5.5.2-1PGDG.rhel9.7.aarch64.rpm pgdg 5.5.2 262.8KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-aarch64/repmgr_19-5.5.2-1PGDG.rhel9.7.aarch64.rpm
 @ el9.aarch64 19 repmgr_19 repmgr_19-5.5.1-1PGSTY.el9.aarch64.rpm pigsty 5.5.1 255.7KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/repmgr_19-5.5.1-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 19 repmgr_19 repmgr_19-5.5.2-1PGDG.rhel10.3.x86_64.rpm pgdg 5.5.2 272.1KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/repmgr_19-5.5.2-1PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 19 repmgr_19 repmgr_19-5.5.2-1PGDG.rhel10.2.x86_64.rpm pgdg 5.5.2 272.1KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/repmgr_19-5.5.2-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 19 repmgr_19 repmgr_19-5.5.2-1PGDG.rhel10.1.x86_64.rpm pgdg 5.5.2 272.0KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/repmgr_19-5.5.2-1PGDG.rhel10.1.x86_64.rpm
 @ el10.x86_64 19 repmgr_19 repmgr_19-5.5.1-1PGSTY.el10.x86_64.rpm pigsty 5.5.1 265.0KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/repmgr_19-5.5.1-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 19 repmgr_19 repmgr_19-5.5.2-1PGDG.rhel10.3.aarch64.rpm pgdg 5.5.2 264.0KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/repmgr_19-5.5.2-1PGDG.rhel10.3.aarch64.rpm
+@ el10.aarch64 19 repmgr_19 repmgr_19-5.5.2-1PGDG.rhel10.2.aarch64.rpm pgdg 5.5.2 264.0KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/repmgr_19-5.5.2-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 19 repmgr_19 repmgr_19-5.5.2-1PGDG.rhel10.1.aarch64.rpm pgdg 5.5.2 264.1KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/repmgr_19-5.5.2-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 19 repmgr_19 repmgr_19-5.5.1-1PGSTY.el10.aarch64.rpm pigsty 5.5.1 256.3KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/repmgr_19-5.5.1-1PGSTY.el10.aarch64.rpm
 @ d12.x86_64 19 postgresql-19-repmgr postgresql-19-repmgr_5.5.1-2.pgdg12+1_amd64.deb pgdg 5.5.1 250.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/r/repmgr/postgresql-19-repmgr_5.5.1-2.pgdg12+1_amd64.deb
 @ d12.x86_64 19 postgresql-19-repmgr postgresql-19-repmgr_5.5.1-1.pgdg12+1_amd64.deb pgdg 5.5.1 250.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/r/repmgr/postgresql-19-repmgr_5.5.1-1.pgdg12+1_amd64.deb
@@ -100,18 +112,55 @@ weight: 9710
 @ u26.aarch64 19 postgresql-19-repmgr postgresql-19-repmgr_5.5.1-2.pgdg26.04+1_arm64.deb pgdg 5.5.1 210.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/r/repmgr/postgresql-19-repmgr_5.5.1-2.pgdg26.04+1_arm64.deb
 @ u26.aarch64 19 postgresql-19-repmgr postgresql-19-repmgr_5.5.1-1.pgdg26.04+1_arm64.deb pgdg 5.5.1 210.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/r/repmgr/postgresql-19-repmgr_5.5.1-1.pgdg26.04+1_arm64.deb
 @ u26.aarch64 19 postgresql-19-repmgr postgresql-19-repmgr_5.5.1-1PGSTY~resolute_arm64.deb pigsty 5.5.1 247.7KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/r/repmgr/postgresql-19-repmgr_5.5.1-1PGSTY~resolute_arm64.deb
+@ el8.x86_64 18 repmgr_18 repmgr_18-5.5.2-1PGDG.rhel8.10.x86_64.rpm pgdg 5.5.2 299.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/repmgr_18-5.5.2-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 repmgr_18 repmgr_18-5.5.1-2PGDG.rhel8.10.x86_64.rpm pgdg 5.5.1 298.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/repmgr_18-5.5.1-2PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 repmgr_18 repmgr_18-5.5.1-1PGDG.rhel8.10.x86_64.rpm pgdg 5.5.1 298.1KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/repmgr_18-5.5.1-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 18 repmgr_18 repmgr_18-5.5.0-6PGDG.rhel8.10.x86_64.rpm pgdg 5.5.0 295.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-x86_64/repmgr_18-5.5.0-6PGDG.rhel8.10.x86_64.rpm
+@ el8.aarch64 18 repmgr_18 repmgr_18-5.5.2-1PGDG.rhel8.10.aarch64.rpm pgdg 5.5.2 289.1KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/repmgr_18-5.5.2-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 18 repmgr_18 repmgr_18-5.5.1-2PGDG.rhel8.10.aarch64.rpm pgdg 5.5.1 288.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/repmgr_18-5.5.1-2PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 18 repmgr_18 repmgr_18-5.5.1-1PGDG.rhel8.10.aarch64.rpm pgdg 5.5.1 288.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/repmgr_18-5.5.1-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 18 repmgr_18 repmgr_18-5.5.0-6PGDG.rhel8.10.aarch64.rpm pgdg 5.5.0 285.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/repmgr_18-5.5.0-6PGDG.rhel8.10.aarch64.rpm
+@ el9.x86_64 18 repmgr_18 repmgr_18-5.5.2-1PGDG.rhel9.9.x86_64.rpm pgdg 5.5.2 269.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/repmgr_18-5.5.2-1PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 18 repmgr_18 repmgr_18-5.5.2-1PGDG.rhel9.8.x86_64.rpm pgdg 5.5.2 269.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/repmgr_18-5.5.2-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 18 repmgr_18 repmgr_18-5.5.2-1PGDG.rhel9.7.x86_64.rpm pgdg 5.5.2 269.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/repmgr_18-5.5.2-1PGDG.rhel9.7.x86_64.rpm
 @ el9.x86_64 18 repmgr_18 repmgr_18-5.5.1-2PGDG.rhel9.9.x86_64.rpm pgdg 5.5.1 268.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/repmgr_18-5.5.1-2PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 18 repmgr_18 repmgr_18-5.5.1-2PGDG.rhel9.8.x86_64.rpm pgdg 5.5.1 268.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/repmgr_18-5.5.1-2PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 18 repmgr_18 repmgr_18-5.5.1-2PGDG.rhel9.7.x86_64.rpm pgdg 5.5.1 268.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/repmgr_18-5.5.1-2PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 18 repmgr_18 repmgr_18-5.5.1-1PGDG.rhel9.8.x86_64.rpm pgdg 5.5.1 268.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/repmgr_18-5.5.1-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 18 repmgr_18 repmgr_18-5.5.1-1PGDG.rhel9.7.x86_64.rpm pgdg 5.5.1 268.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/repmgr_18-5.5.1-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 18 repmgr_18 repmgr_18-5.5.0-7PGDG.rhel9.8.x86_64.rpm pgdg 5.5.0 266.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/repmgr_18-5.5.0-7PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 18 repmgr_18 repmgr_18-5.5.0-6PGDG.rhel9.7.x86_64.rpm pgdg 5.5.0 266.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/repmgr_18-5.5.0-6PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 18 repmgr_18 repmgr_18-5.5.0-6PGDG.rhel9.6.x86_64.rpm pgdg 5.5.0 267.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/repmgr_18-5.5.0-6PGDG.rhel9.6.x86_64.rpm
+@ el9.aarch64 18 repmgr_18 repmgr_18-5.5.2-1PGDG.rhel9.9.aarch64.rpm pgdg 5.5.2 262.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/repmgr_18-5.5.2-1PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 18 repmgr_18 repmgr_18-5.5.2-1PGDG.rhel9.8.aarch64.rpm pgdg 5.5.2 262.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/repmgr_18-5.5.2-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 18 repmgr_18 repmgr_18-5.5.2-1PGDG.rhel9.7.aarch64.rpm pgdg 5.5.2 262.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/repmgr_18-5.5.2-1PGDG.rhel9.7.aarch64.rpm
 @ el9.aarch64 18 repmgr_18 repmgr_18-5.5.1-2PGDG.rhel9.9.aarch64.rpm pgdg 5.5.1 262.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/repmgr_18-5.5.1-2PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 18 repmgr_18 repmgr_18-5.5.1-2PGDG.rhel9.8.aarch64.rpm pgdg 5.5.1 262.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/repmgr_18-5.5.1-2PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 18 repmgr_18 repmgr_18-5.5.1-2PGDG.rhel9.7.aarch64.rpm pgdg 5.5.1 262.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/repmgr_18-5.5.1-2PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 18 repmgr_18 repmgr_18-5.5.1-1PGDG.rhel9.8.aarch64.rpm pgdg 5.5.1 261.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/repmgr_18-5.5.1-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 18 repmgr_18 repmgr_18-5.5.1-1PGDG.rhel9.7.aarch64.rpm pgdg 5.5.1 261.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/repmgr_18-5.5.1-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 18 repmgr_18 repmgr_18-5.5.0-7PGDG.rhel9.8.aarch64.rpm pgdg 5.5.0 260.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/repmgr_18-5.5.0-7PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 18 repmgr_18 repmgr_18-5.5.0-6PGDG.rhel9.7.aarch64.rpm pgdg 5.5.0 260.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/repmgr_18-5.5.0-6PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 18 repmgr_18 repmgr_18-5.5.0-6PGDG.rhel9.6.aarch64.rpm pgdg 5.5.0 260.1KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/repmgr_18-5.5.0-6PGDG.rhel9.6.aarch64.rpm
+@ el10.x86_64 18 repmgr_18 repmgr_18-5.5.2-1PGDG.rhel10.3.x86_64.rpm pgdg 5.5.2 272.6KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/repmgr_18-5.5.2-1PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 18 repmgr_18 repmgr_18-5.5.2-1PGDG.rhel10.2.x86_64.rpm pgdg 5.5.2 272.6KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/repmgr_18-5.5.2-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 repmgr_18 repmgr_18-5.5.2-1PGDG.rhel10.1.x86_64.rpm pgdg 5.5.2 272.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/repmgr_18-5.5.2-1PGDG.rhel10.1.x86_64.rpm
 @ el10.x86_64 18 repmgr_18 repmgr_18-5.5.1-2PGDG.rhel10.3.x86_64.rpm pgdg 5.5.1 271.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/repmgr_18-5.5.1-2PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 18 repmgr_18 repmgr_18-5.5.1-2PGDG.rhel10.2.x86_64.rpm pgdg 5.5.1 271.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/repmgr_18-5.5.1-2PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 repmgr_18 repmgr_18-5.5.1-2PGDG.rhel10.1.x86_64.rpm pgdg 5.5.1 271.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/repmgr_18-5.5.1-2PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 18 repmgr_18 repmgr_18-5.5.1-1PGDG.rhel10.2.x86_64.rpm pgdg 5.5.1 271.6KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/repmgr_18-5.5.1-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 repmgr_18 repmgr_18-5.5.1-1PGDG.rhel10.1.x86_64.rpm pgdg 5.5.1 271.6KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/repmgr_18-5.5.1-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 18 repmgr_18 repmgr_18-5.5.0-7PGDG.rhel10.2.x86_64.rpm pgdg 5.5.0 269.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/repmgr_18-5.5.0-7PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 repmgr_18 repmgr_18-5.5.0-6PGDGrhel10.1.x86_64.rpm pgdg 5.5.0 269.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/repmgr_18-5.5.0-6PGDGrhel10.1.x86_64.rpm
+@ el10.x86_64 18 repmgr_18 repmgr_18-5.5.0-6PGDGrhel10.0.x86_64.rpm pgdg 5.5.0 270.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/repmgr_18-5.5.0-6PGDGrhel10.0.x86_64.rpm
+@ el10.aarch64 18 repmgr_18 repmgr_18-5.5.2-1PGDG.rhel10.3.aarch64.rpm pgdg 5.5.2 263.8KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/repmgr_18-5.5.2-1PGDG.rhel10.3.aarch64.rpm
+@ el10.aarch64 18 repmgr_18 repmgr_18-5.5.2-1PGDG.rhel10.2.aarch64.rpm pgdg 5.5.2 263.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/repmgr_18-5.5.2-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 18 repmgr_18 repmgr_18-5.5.2-1PGDG.rhel10.1.aarch64.rpm pgdg 5.5.2 263.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/repmgr_18-5.5.2-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 18 repmgr_18 repmgr_18-5.5.1-2PGDG.rhel10.3.aarch64.rpm pgdg 5.5.1 262.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/repmgr_18-5.5.1-2PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 18 repmgr_18 repmgr_18-5.5.1-2PGDG.rhel10.2.aarch64.rpm pgdg 5.5.1 262.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/repmgr_18-5.5.1-2PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 18 repmgr_18 repmgr_18-5.5.1-2PGDG.rhel10.1.aarch64.rpm pgdg 5.5.1 262.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/repmgr_18-5.5.1-2PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 18 repmgr_18 repmgr_18-5.5.1-1PGDG.rhel10.2.aarch64.rpm pgdg 5.5.1 262.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/repmgr_18-5.5.1-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 18 repmgr_18 repmgr_18-5.5.1-1PGDG.rhel10.1.aarch64.rpm pgdg 5.5.1 262.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/repmgr_18-5.5.1-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 18 repmgr_18 repmgr_18-5.5.0-7PGDG.rhel10.2.aarch64.rpm pgdg 5.5.0 261.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/repmgr_18-5.5.0-7PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 18 repmgr_18 repmgr_18-5.5.0-6PGDGrhel10.1.aarch64.rpm pgdg 5.5.0 261.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/repmgr_18-5.5.0-6PGDGrhel10.1.aarch64.rpm
 @ el10.aarch64 18 repmgr_18 repmgr_18-5.5.0-6PGDGrhel10.0.aarch64.rpm pgdg 5.5.0 261.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/repmgr_18-5.5.0-6PGDGrhel10.0.aarch64.rpm
@@ -145,18 +194,52 @@ weight: 9710
 @ u26.aarch64 18 postgresql-18-repmgr postgresql-18-repmgr_5.5.1-2.pgdg26.04+1_arm64.deb pgdg 5.5.1 210.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/r/repmgr/postgresql-18-repmgr_5.5.1-2.pgdg26.04+1_arm64.deb
 @ u26.aarch64 18 postgresql-18-repmgr postgresql-18-repmgr_5.5.1-1.pgdg26.04+1_arm64.deb pgdg 5.5.1 209.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/r/repmgr/postgresql-18-repmgr_5.5.1-1.pgdg26.04+1_arm64.deb
 @ u26.aarch64 18 postgresql-18-repmgr postgresql-18-repmgr_5.5.0+debpgdg-3.pgdg26.04+2_arm64.deb pgdg 5.5.0 208.9KiB https://apt.postgresql.org/pub/repos/apt/pool/main/r/repmgr/postgresql-18-repmgr_5.5.0+debpgdg-3.pgdg26.04+2_arm64.deb
+@ el8.x86_64 17 repmgr_17 repmgr_17-5.5.2-1PGDG.rhel8.10.x86_64.rpm pgdg 5.5.2 299.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-x86_64/repmgr_17-5.5.2-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 17 repmgr_17 repmgr_17-5.5.1-2PGDG.rhel8.10.x86_64.rpm pgdg 5.5.1 298.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-x86_64/repmgr_17-5.5.1-2PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 17 repmgr_17 repmgr_17-5.5.1-1PGDG.rhel8.10.x86_64.rpm pgdg 5.5.1 298.1KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-x86_64/repmgr_17-5.5.1-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 17 repmgr_17 repmgr_17-5.5.0-1PGDG.rhel8.x86_64.rpm pgdg 5.5.0 295.1KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-x86_64/repmgr_17-5.5.0-1PGDG.rhel8.x86_64.rpm
+@ el8.aarch64 17 repmgr_17 repmgr_17-5.5.2-1PGDG.rhel8.10.aarch64.rpm pgdg 5.5.2 289.3KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/repmgr_17-5.5.2-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 17 repmgr_17 repmgr_17-5.5.1-2PGDG.rhel8.10.aarch64.rpm pgdg 5.5.1 288.1KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/repmgr_17-5.5.1-2PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 17 repmgr_17 repmgr_17-5.5.1-1PGDG.rhel8.10.aarch64.rpm pgdg 5.5.1 288.1KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/repmgr_17-5.5.1-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 17 repmgr_17 repmgr_17-5.5.0-1PGDG.rhel8.aarch64.rpm pgdg 5.5.0 285.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/repmgr_17-5.5.0-1PGDG.rhel8.aarch64.rpm
+@ el9.x86_64 17 repmgr_17 repmgr_17-5.5.2-1PGDG.rhel9.9.x86_64.rpm pgdg 5.5.2 269.5KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/repmgr_17-5.5.2-1PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 17 repmgr_17 repmgr_17-5.5.2-1PGDG.rhel9.8.x86_64.rpm pgdg 5.5.2 269.5KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/repmgr_17-5.5.2-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 17 repmgr_17 repmgr_17-5.5.2-1PGDG.rhel9.7.x86_64.rpm pgdg 5.5.2 269.5KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/repmgr_17-5.5.2-1PGDG.rhel9.7.x86_64.rpm
 @ el9.x86_64 17 repmgr_17 repmgr_17-5.5.1-2PGDG.rhel9.9.x86_64.rpm pgdg 5.5.1 268.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/repmgr_17-5.5.1-2PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 17 repmgr_17 repmgr_17-5.5.1-2PGDG.rhel9.8.x86_64.rpm pgdg 5.5.1 268.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/repmgr_17-5.5.1-2PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 17 repmgr_17 repmgr_17-5.5.1-2PGDG.rhel9.7.x86_64.rpm pgdg 5.5.1 268.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/repmgr_17-5.5.1-2PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 17 repmgr_17 repmgr_17-5.5.1-1PGDG.rhel9.8.x86_64.rpm pgdg 5.5.1 268.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/repmgr_17-5.5.1-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 17 repmgr_17 repmgr_17-5.5.1-1PGDG.rhel9.7.x86_64.rpm pgdg 5.5.1 268.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/repmgr_17-5.5.1-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 17 repmgr_17 repmgr_17-5.5.0-7PGDG.rhel9.8.x86_64.rpm pgdg 5.5.0 266.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/repmgr_17-5.5.0-7PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 17 repmgr_17 repmgr_17-5.5.0-1PGDG.rhel9.x86_64.rpm pgdg 5.5.0 267.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/repmgr_17-5.5.0-1PGDG.rhel9.x86_64.rpm
+@ el9.aarch64 17 repmgr_17 repmgr_17-5.5.2-1PGDG.rhel9.9.aarch64.rpm pgdg 5.5.2 262.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/repmgr_17-5.5.2-1PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 17 repmgr_17 repmgr_17-5.5.2-1PGDG.rhel9.8.aarch64.rpm pgdg 5.5.2 262.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/repmgr_17-5.5.2-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 17 repmgr_17 repmgr_17-5.5.2-1PGDG.rhel9.7.aarch64.rpm pgdg 5.5.2 262.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/repmgr_17-5.5.2-1PGDG.rhel9.7.aarch64.rpm
 @ el9.aarch64 17 repmgr_17 repmgr_17-5.5.1-2PGDG.rhel9.9.aarch64.rpm pgdg 5.5.1 262.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/repmgr_17-5.5.1-2PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 17 repmgr_17 repmgr_17-5.5.1-2PGDG.rhel9.8.aarch64.rpm pgdg 5.5.1 262.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/repmgr_17-5.5.1-2PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 17 repmgr_17 repmgr_17-5.5.1-2PGDG.rhel9.7.aarch64.rpm pgdg 5.5.1 262.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/repmgr_17-5.5.1-2PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 17 repmgr_17 repmgr_17-5.5.1-1PGDG.rhel9.8.aarch64.rpm pgdg 5.5.1 262.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/repmgr_17-5.5.1-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 17 repmgr_17 repmgr_17-5.5.1-1PGDG.rhel9.7.aarch64.rpm pgdg 5.5.1 261.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/repmgr_17-5.5.1-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 17 repmgr_17 repmgr_17-5.5.0-7PGDG.rhel9.8.aarch64.rpm pgdg 5.5.0 260.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/repmgr_17-5.5.0-7PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 17 repmgr_17 repmgr_17-5.5.0-1PGDG.rhel9.aarch64.rpm pgdg 5.5.0 261.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/repmgr_17-5.5.0-1PGDG.rhel9.aarch64.rpm
+@ el10.x86_64 17 repmgr_17 repmgr_17-5.5.2-1PGDG.rhel10.3.x86_64.rpm pgdg 5.5.2 272.5KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/repmgr_17-5.5.2-1PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 17 repmgr_17 repmgr_17-5.5.2-1PGDG.rhel10.2.x86_64.rpm pgdg 5.5.2 272.5KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/repmgr_17-5.5.2-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 repmgr_17 repmgr_17-5.5.2-1PGDG.rhel10.1.x86_64.rpm pgdg 5.5.2 272.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/repmgr_17-5.5.2-1PGDG.rhel10.1.x86_64.rpm
 @ el10.x86_64 17 repmgr_17 repmgr_17-5.5.1-2PGDG.rhel10.3.x86_64.rpm pgdg 5.5.1 271.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/repmgr_17-5.5.1-2PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 17 repmgr_17 repmgr_17-5.5.1-2PGDG.rhel10.2.x86_64.rpm pgdg 5.5.1 271.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/repmgr_17-5.5.1-2PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 repmgr_17 repmgr_17-5.5.1-2PGDG.rhel10.1.x86_64.rpm pgdg 5.5.1 271.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/repmgr_17-5.5.1-2PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 17 repmgr_17 repmgr_17-5.5.1-1PGDG.rhel10.2.x86_64.rpm pgdg 5.5.1 271.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/repmgr_17-5.5.1-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 repmgr_17 repmgr_17-5.5.1-1PGDG.rhel10.1.x86_64.rpm pgdg 5.5.1 271.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/repmgr_17-5.5.1-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 17 repmgr_17 repmgr_17-5.5.0-7PGDG.rhel10.2.x86_64.rpm pgdg 5.5.0 270.0KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/repmgr_17-5.5.0-7PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 repmgr_17 repmgr_17-5.5.0-3PGDG.rhel10.x86_64.rpm pgdg 5.5.0 270.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/repmgr_17-5.5.0-3PGDG.rhel10.x86_64.rpm
+@ el10.aarch64 17 repmgr_17 repmgr_17-5.5.2-1PGDG.rhel10.3.aarch64.rpm pgdg 5.5.2 264.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/repmgr_17-5.5.2-1PGDG.rhel10.3.aarch64.rpm
+@ el10.aarch64 17 repmgr_17 repmgr_17-5.5.2-1PGDG.rhel10.2.aarch64.rpm pgdg 5.5.2 264.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/repmgr_17-5.5.2-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 17 repmgr_17 repmgr_17-5.5.2-1PGDG.rhel10.1.aarch64.rpm pgdg 5.5.2 264.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/repmgr_17-5.5.2-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 17 repmgr_17 repmgr_17-5.5.1-2PGDG.rhel10.3.aarch64.rpm pgdg 5.5.1 262.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/repmgr_17-5.5.1-2PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 17 repmgr_17 repmgr_17-5.5.1-2PGDG.rhel10.2.aarch64.rpm pgdg 5.5.1 262.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/repmgr_17-5.5.1-2PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 17 repmgr_17 repmgr_17-5.5.1-2PGDG.rhel10.1.aarch64.rpm pgdg 5.5.1 262.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/repmgr_17-5.5.1-2PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 17 repmgr_17 repmgr_17-5.5.1-1PGDG.rhel10.2.aarch64.rpm pgdg 5.5.1 262.7KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/repmgr_17-5.5.1-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 17 repmgr_17 repmgr_17-5.5.1-1PGDG.rhel10.1.aarch64.rpm pgdg 5.5.1 262.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/repmgr_17-5.5.1-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 17 repmgr_17 repmgr_17-5.5.0-7PGDG.rhel10.2.aarch64.rpm pgdg 5.5.0 261.1KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/repmgr_17-5.5.0-7PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 17 repmgr_17 repmgr_17-5.5.0-3PGDG.rhel10.aarch64.rpm pgdg 5.5.0 261.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/repmgr_17-5.5.0-3PGDG.rhel10.aarch64.rpm
 @ d12.x86_64 17 postgresql-17-repmgr postgresql-17-repmgr_5.5.1-2.pgdg12+1_amd64.deb pgdg 5.5.1 248.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/r/repmgr/postgresql-17-repmgr_5.5.1-2.pgdg12+1_amd64.deb
@@ -189,20 +272,56 @@ weight: 9710
 @ u26.aarch64 17 postgresql-17-repmgr postgresql-17-repmgr_5.5.1-2.pgdg26.04+1_arm64.deb pgdg 5.5.1 211.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/r/repmgr/postgresql-17-repmgr_5.5.1-2.pgdg26.04+1_arm64.deb
 @ u26.aarch64 17 postgresql-17-repmgr postgresql-17-repmgr_5.5.1-1.pgdg26.04+1_arm64.deb pgdg 5.5.1 210.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/r/repmgr/postgresql-17-repmgr_5.5.1-1.pgdg26.04+1_arm64.deb
 @ u26.aarch64 17 postgresql-17-repmgr postgresql-17-repmgr_5.5.0+debpgdg-3.pgdg26.04+2_arm64.deb pgdg 5.5.0 209.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/r/repmgr/postgresql-17-repmgr_5.5.0+debpgdg-3.pgdg26.04+2_arm64.deb
+@ el8.x86_64 16 repmgr_16 repmgr_16-5.5.2-1PGDG.rhel8.10.x86_64.rpm pgdg 5.5.2 296.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/repmgr_16-5.5.2-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 16 repmgr_16 repmgr_16-5.5.1-2PGDG.rhel8.10.x86_64.rpm pgdg 5.5.1 295.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/repmgr_16-5.5.1-2PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 16 repmgr_16 repmgr_16-5.5.1-1PGDG.rhel8.10.x86_64.rpm pgdg 5.5.1 295.5KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/repmgr_16-5.5.1-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 16 repmgr_16 repmgr_16-5.5.0-1PGDG.rhel8.x86_64.rpm pgdg 5.5.0 293.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/repmgr_16-5.5.0-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 16 repmgr_16 repmgr_16-5.4.1-1PGDG.rhel8.x86_64.rpm pgdg 5.4.1 291.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-x86_64/repmgr_16-5.4.1-1PGDG.rhel8.x86_64.rpm
+@ el8.aarch64 16 repmgr_16 repmgr_16-5.5.2-1PGDG.rhel8.10.aarch64.rpm pgdg 5.5.2 286.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/repmgr_16-5.5.2-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 16 repmgr_16 repmgr_16-5.5.1-2PGDG.rhel8.10.aarch64.rpm pgdg 5.5.1 285.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/repmgr_16-5.5.1-2PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 16 repmgr_16 repmgr_16-5.5.1-1PGDG.rhel8.10.aarch64.rpm pgdg 5.5.1 285.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/repmgr_16-5.5.1-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 16 repmgr_16 repmgr_16-5.5.0-1PGDG.rhel8.aarch64.rpm pgdg 5.5.0 282.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/repmgr_16-5.5.0-1PGDG.rhel8.aarch64.rpm
 @ el8.aarch64 16 repmgr_16 repmgr_16-5.4.1-1PGDG.rhel8.aarch64.rpm pgdg 5.4.1 280.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/repmgr_16-5.4.1-1PGDG.rhel8.aarch64.rpm
+@ el9.x86_64 16 repmgr_16 repmgr_16-5.5.2-1PGDG.rhel9.9.x86_64.rpm pgdg 5.5.2 269.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/repmgr_16-5.5.2-1PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 16 repmgr_16 repmgr_16-5.5.2-1PGDG.rhel9.8.x86_64.rpm pgdg 5.5.2 269.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/repmgr_16-5.5.2-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 16 repmgr_16 repmgr_16-5.5.2-1PGDG.rhel9.7.x86_64.rpm pgdg 5.5.2 269.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/repmgr_16-5.5.2-1PGDG.rhel9.7.x86_64.rpm
 @ el9.x86_64 16 repmgr_16 repmgr_16-5.5.1-2PGDG.rhel9.9.x86_64.rpm pgdg 5.5.1 268.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/repmgr_16-5.5.1-2PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 16 repmgr_16 repmgr_16-5.5.1-2PGDG.rhel9.8.x86_64.rpm pgdg 5.5.1 268.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/repmgr_16-5.5.1-2PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 16 repmgr_16 repmgr_16-5.5.1-2PGDG.rhel9.7.x86_64.rpm pgdg 5.5.1 268.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/repmgr_16-5.5.1-2PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 16 repmgr_16 repmgr_16-5.5.1-1PGDG.rhel9.8.x86_64.rpm pgdg 5.5.1 268.5KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/repmgr_16-5.5.1-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 16 repmgr_16 repmgr_16-5.5.1-1PGDG.rhel9.7.x86_64.rpm pgdg 5.5.1 268.5KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/repmgr_16-5.5.1-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 16 repmgr_16 repmgr_16-5.5.0-7PGDG.rhel9.8.x86_64.rpm pgdg 5.5.0 266.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/repmgr_16-5.5.0-7PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 16 repmgr_16 repmgr_16-5.5.0-1PGDG.rhel9.x86_64.rpm pgdg 5.5.0 268.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/repmgr_16-5.5.0-1PGDG.rhel9.x86_64.rpm
+@ el9.x86_64 16 repmgr_16 repmgr_16-5.4.1-1PGDG.rhel9.x86_64.rpm pgdg 5.4.1 266.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/repmgr_16-5.4.1-1PGDG.rhel9.x86_64.rpm
+@ el9.aarch64 16 repmgr_16 repmgr_16-5.5.2-1PGDG.rhel9.9.aarch64.rpm pgdg 5.5.2 262.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/repmgr_16-5.5.2-1PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 16 repmgr_16 repmgr_16-5.5.2-1PGDG.rhel9.8.aarch64.rpm pgdg 5.5.2 262.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/repmgr_16-5.5.2-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 16 repmgr_16 repmgr_16-5.5.2-1PGDG.rhel9.7.aarch64.rpm pgdg 5.5.2 262.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/repmgr_16-5.5.2-1PGDG.rhel9.7.aarch64.rpm
 @ el9.aarch64 16 repmgr_16 repmgr_16-5.5.1-2PGDG.rhel9.9.aarch64.rpm pgdg 5.5.1 262.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/repmgr_16-5.5.1-2PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 16 repmgr_16 repmgr_16-5.5.1-2PGDG.rhel9.8.aarch64.rpm pgdg 5.5.1 262.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/repmgr_16-5.5.1-2PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 16 repmgr_16 repmgr_16-5.5.1-2PGDG.rhel9.7.aarch64.rpm pgdg 5.5.1 262.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/repmgr_16-5.5.1-2PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 16 repmgr_16 repmgr_16-5.5.1-1PGDG.rhel9.8.aarch64.rpm pgdg 5.5.1 261.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/repmgr_16-5.5.1-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 16 repmgr_16 repmgr_16-5.5.1-1PGDG.rhel9.7.aarch64.rpm pgdg 5.5.1 262.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/repmgr_16-5.5.1-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 16 repmgr_16 repmgr_16-5.5.0-7PGDG.rhel9.8.aarch64.rpm pgdg 5.5.0 260.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/repmgr_16-5.5.0-7PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 16 repmgr_16 repmgr_16-5.5.0-1PGDG.rhel9.aarch64.rpm pgdg 5.5.0 261.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/repmgr_16-5.5.0-1PGDG.rhel9.aarch64.rpm
+@ el9.aarch64 16 repmgr_16 repmgr_16-5.4.1-1PGDG.rhel9.aarch64.rpm pgdg 5.4.1 261.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/repmgr_16-5.4.1-1PGDG.rhel9.aarch64.rpm
+@ el10.x86_64 16 repmgr_16 repmgr_16-5.5.2-1PGDG.rhel10.3.x86_64.rpm pgdg 5.5.2 272.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/repmgr_16-5.5.2-1PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 16 repmgr_16 repmgr_16-5.5.2-1PGDG.rhel10.2.x86_64.rpm pgdg 5.5.2 272.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/repmgr_16-5.5.2-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 repmgr_16 repmgr_16-5.5.2-1PGDG.rhel10.1.x86_64.rpm pgdg 5.5.2 272.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/repmgr_16-5.5.2-1PGDG.rhel10.1.x86_64.rpm
 @ el10.x86_64 16 repmgr_16 repmgr_16-5.5.1-2PGDG.rhel10.3.x86_64.rpm pgdg 5.5.1 271.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/repmgr_16-5.5.1-2PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 16 repmgr_16 repmgr_16-5.5.1-2PGDG.rhel10.2.x86_64.rpm pgdg 5.5.1 271.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/repmgr_16-5.5.1-2PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 repmgr_16 repmgr_16-5.5.1-2PGDG.rhel10.1.x86_64.rpm pgdg 5.5.1 271.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/repmgr_16-5.5.1-2PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 16 repmgr_16 repmgr_16-5.5.1-1PGDG.rhel10.2.x86_64.rpm pgdg 5.5.1 271.5KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/repmgr_16-5.5.1-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 repmgr_16 repmgr_16-5.5.1-1PGDG.rhel10.1.x86_64.rpm pgdg 5.5.1 271.5KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/repmgr_16-5.5.1-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 16 repmgr_16 repmgr_16-5.5.0-7PGDG.rhel10.2.x86_64.rpm pgdg 5.5.0 269.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/repmgr_16-5.5.0-7PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 repmgr_16 repmgr_16-5.5.0-3PGDG.rhel10.x86_64.rpm pgdg 5.5.0 270.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/repmgr_16-5.5.0-3PGDG.rhel10.x86_64.rpm
+@ el10.aarch64 16 repmgr_16 repmgr_16-5.5.2-1PGDG.rhel10.3.aarch64.rpm pgdg 5.5.2 264.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/repmgr_16-5.5.2-1PGDG.rhel10.3.aarch64.rpm
+@ el10.aarch64 16 repmgr_16 repmgr_16-5.5.2-1PGDG.rhel10.2.aarch64.rpm pgdg 5.5.2 264.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/repmgr_16-5.5.2-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 16 repmgr_16 repmgr_16-5.5.2-1PGDG.rhel10.1.aarch64.rpm pgdg 5.5.2 264.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/repmgr_16-5.5.2-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 16 repmgr_16 repmgr_16-5.5.1-2PGDG.rhel10.3.aarch64.rpm pgdg 5.5.1 263.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/repmgr_16-5.5.1-2PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 16 repmgr_16 repmgr_16-5.5.1-2PGDG.rhel10.2.aarch64.rpm pgdg 5.5.1 262.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/repmgr_16-5.5.1-2PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 16 repmgr_16 repmgr_16-5.5.1-2PGDG.rhel10.1.aarch64.rpm pgdg 5.5.1 262.9KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/repmgr_16-5.5.1-2PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 16 repmgr_16 repmgr_16-5.5.1-1PGDG.rhel10.2.aarch64.rpm pgdg 5.5.1 262.7KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/repmgr_16-5.5.1-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 16 repmgr_16 repmgr_16-5.5.1-1PGDG.rhel10.1.aarch64.rpm pgdg 5.5.1 262.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/repmgr_16-5.5.1-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 16 repmgr_16 repmgr_16-5.5.0-7PGDG.rhel10.2.aarch64.rpm pgdg 5.5.0 261.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/repmgr_16-5.5.0-7PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 16 repmgr_16 repmgr_16-5.5.0-3PGDG.rhel10.aarch64.rpm pgdg 5.5.0 261.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/repmgr_16-5.5.0-3PGDG.rhel10.aarch64.rpm
 @ d12.x86_64 16 postgresql-16-repmgr postgresql-16-repmgr_5.5.1-2.pgdg12+1_amd64.deb pgdg 5.5.1 246.2KiB https://apt.postgresql.org/pub/repos/apt/pool/main/r/repmgr/postgresql-16-repmgr_5.5.1-2.pgdg12+1_amd64.deb
@@ -235,24 +354,63 @@ weight: 9710
 @ u26.aarch64 16 postgresql-16-repmgr postgresql-16-repmgr_5.5.1-2.pgdg26.04+1_arm64.deb pgdg 5.5.1 209.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/r/repmgr/postgresql-16-repmgr_5.5.1-2.pgdg26.04+1_arm64.deb
 @ u26.aarch64 16 postgresql-16-repmgr postgresql-16-repmgr_5.5.1-1.pgdg26.04+1_arm64.deb pgdg 5.5.1 207.7KiB https://apt.postgresql.org/pub/repos/apt/pool/main/r/repmgr/postgresql-16-repmgr_5.5.1-1.pgdg26.04+1_arm64.deb
 @ u26.aarch64 16 postgresql-16-repmgr postgresql-16-repmgr_5.5.0+debpgdg-3.pgdg26.04+2_arm64.deb pgdg 5.5.0 207.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/r/repmgr/postgresql-16-repmgr_5.5.0+debpgdg-3.pgdg26.04+2_arm64.deb
+@ el8.x86_64 15 repmgr_15 repmgr_15-5.5.2-1PGDG.rhel8.10.x86_64.rpm pgdg 5.5.2 295.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/repmgr_15-5.5.2-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 15 repmgr_15 repmgr_15-5.5.1-2PGDG.rhel8.10.x86_64.rpm pgdg 5.5.1 294.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/repmgr_15-5.5.1-2PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 15 repmgr_15 repmgr_15-5.5.1-1PGDG.rhel8.10.x86_64.rpm pgdg 5.5.1 294.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/repmgr_15-5.5.1-1PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 15 repmgr_15 repmgr_15-5.5.0-1PGDG.rhel8.x86_64.rpm pgdg 5.5.0 291.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/repmgr_15-5.5.0-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 15 repmgr_15 repmgr_15-5.4.1-1PGDG.rhel8.x86_64.rpm pgdg 5.4.1 290.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/repmgr_15-5.4.1-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 15 repmgr_15 repmgr_15-5.4.0-1.rhel8.x86_64.rpm pgdg 5.4.0 289.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/repmgr_15-5.4.0-1.rhel8.x86_64.rpm
 @ el8.x86_64 15 repmgr_15 repmgr_15-5.3.3-1.rhel8.x86_64.rpm pgdg 5.3.3 286.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-x86_64/repmgr_15-5.3.3-1.rhel8.x86_64.rpm
+@ el8.aarch64 15 repmgr_15 repmgr_15-5.5.2-1PGDG.rhel8.10.aarch64.rpm pgdg 5.5.2 286.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/repmgr_15-5.5.2-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 15 repmgr_15 repmgr_15-5.5.1-2PGDG.rhel8.10.aarch64.rpm pgdg 5.5.1 285.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/repmgr_15-5.5.1-2PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 15 repmgr_15 repmgr_15-5.5.1-1PGDG.rhel8.10.aarch64.rpm pgdg 5.5.1 284.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/repmgr_15-5.5.1-1PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 15 repmgr_15 repmgr_15-5.5.0-1PGDG.rhel8.aarch64.rpm pgdg 5.5.0 282.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/repmgr_15-5.5.0-1PGDG.rhel8.aarch64.rpm
 @ el8.aarch64 15 repmgr_15 repmgr_15-5.4.1-1PGDG.rhel8.aarch64.rpm pgdg 5.4.1 280.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/repmgr_15-5.4.1-1PGDG.rhel8.aarch64.rpm
 @ el8.aarch64 15 repmgr_15 repmgr_15-5.4.0-1.rhel8.aarch64.rpm pgdg 5.4.0 280.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/repmgr_15-5.4.0-1.rhel8.aarch64.rpm
 @ el8.aarch64 15 repmgr_15 repmgr_15-5.3.3-1.rhel8.aarch64.rpm pgdg 5.3.3 276.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/repmgr_15-5.3.3-1.rhel8.aarch64.rpm
+@ el9.x86_64 15 repmgr_15 repmgr_15-5.5.2-1PGDG.rhel9.9.x86_64.rpm pgdg 5.5.2 271.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/repmgr_15-5.5.2-1PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 15 repmgr_15 repmgr_15-5.5.2-1PGDG.rhel9.8.x86_64.rpm pgdg 5.5.2 271.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/repmgr_15-5.5.2-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 15 repmgr_15 repmgr_15-5.5.2-1PGDG.rhel9.7.x86_64.rpm pgdg 5.5.2 271.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/repmgr_15-5.5.2-1PGDG.rhel9.7.x86_64.rpm
 @ el9.x86_64 15 repmgr_15 repmgr_15-5.5.1-2PGDG.rhel9.9.x86_64.rpm pgdg 5.5.1 270.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/repmgr_15-5.5.1-2PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 15 repmgr_15 repmgr_15-5.5.1-2PGDG.rhel9.8.x86_64.rpm pgdg 5.5.1 270.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/repmgr_15-5.5.1-2PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 15 repmgr_15 repmgr_15-5.5.1-2PGDG.rhel9.7.x86_64.rpm pgdg 5.5.1 270.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/repmgr_15-5.5.1-2PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 15 repmgr_15 repmgr_15-5.5.1-1PGDG.rhel9.8.x86_64.rpm pgdg 5.5.1 270.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/repmgr_15-5.5.1-1PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 15 repmgr_15 repmgr_15-5.5.1-1PGDG.rhel9.7.x86_64.rpm pgdg 5.5.1 270.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/repmgr_15-5.5.1-1PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 15 repmgr_15 repmgr_15-5.5.0-7PGDG.rhel9.8.x86_64.rpm pgdg 5.5.0 268.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/repmgr_15-5.5.0-7PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 15 repmgr_15 repmgr_15-5.5.0-1PGDG.rhel9.x86_64.rpm pgdg 5.5.0 270.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/repmgr_15-5.5.0-1PGDG.rhel9.x86_64.rpm
+@ el9.x86_64 15 repmgr_15 repmgr_15-5.4.1-1PGDG.rhel9.x86_64.rpm pgdg 5.4.1 268.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/repmgr_15-5.4.1-1PGDG.rhel9.x86_64.rpm
+@ el9.x86_64 15 repmgr_15 repmgr_15-5.4.0-1.rhel9.x86_64.rpm pgdg 5.4.0 268.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/repmgr_15-5.4.0-1.rhel9.x86_64.rpm
+@ el9.x86_64 15 repmgr_15 repmgr_15-5.3.3-1.rhel9.x86_64.rpm pgdg 5.3.3 266.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/repmgr_15-5.3.3-1.rhel9.x86_64.rpm
+@ el9.aarch64 15 repmgr_15 repmgr_15-5.5.2-1PGDG.rhel9.9.aarch64.rpm pgdg 5.5.2 264.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/repmgr_15-5.5.2-1PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 15 repmgr_15 repmgr_15-5.5.2-1PGDG.rhel9.8.aarch64.rpm pgdg 5.5.2 264.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/repmgr_15-5.5.2-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 15 repmgr_15 repmgr_15-5.5.2-1PGDG.rhel9.7.aarch64.rpm pgdg 5.5.2 264.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/repmgr_15-5.5.2-1PGDG.rhel9.7.aarch64.rpm
 @ el9.aarch64 15 repmgr_15 repmgr_15-5.5.1-2PGDG.rhel9.9.aarch64.rpm pgdg 5.5.1 263.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/repmgr_15-5.5.1-2PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 15 repmgr_15 repmgr_15-5.5.1-2PGDG.rhel9.8.aarch64.rpm pgdg 5.5.1 263.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/repmgr_15-5.5.1-2PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 15 repmgr_15 repmgr_15-5.5.1-2PGDG.rhel9.7.aarch64.rpm pgdg 5.5.1 263.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/repmgr_15-5.5.1-2PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 15 repmgr_15 repmgr_15-5.5.1-1PGDG.rhel9.8.aarch64.rpm pgdg 5.5.1 263.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/repmgr_15-5.5.1-1PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 15 repmgr_15 repmgr_15-5.5.1-1PGDG.rhel9.7.aarch64.rpm pgdg 5.5.1 263.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/repmgr_15-5.5.1-1PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 15 repmgr_15 repmgr_15-5.5.0-7PGDG.rhel9.8.aarch64.rpm pgdg 5.5.0 261.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/repmgr_15-5.5.0-7PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 15 repmgr_15 repmgr_15-5.5.0-1PGDG.rhel9.aarch64.rpm pgdg 5.5.0 263.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/repmgr_15-5.5.0-1PGDG.rhel9.aarch64.rpm
+@ el9.aarch64 15 repmgr_15 repmgr_15-5.4.1-1PGDG.rhel9.aarch64.rpm pgdg 5.4.1 263.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/repmgr_15-5.4.1-1PGDG.rhel9.aarch64.rpm
+@ el9.aarch64 15 repmgr_15 repmgr_15-5.4.0-1.rhel9.aarch64.rpm pgdg 5.4.0 262.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/repmgr_15-5.4.0-1.rhel9.aarch64.rpm
+@ el10.x86_64 15 repmgr_15 repmgr_15-5.5.2-1PGDG.rhel10.3.x86_64.rpm pgdg 5.5.2 272.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/repmgr_15-5.5.2-1PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 15 repmgr_15 repmgr_15-5.5.2-1PGDG.rhel10.2.x86_64.rpm pgdg 5.5.2 272.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/repmgr_15-5.5.2-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 repmgr_15 repmgr_15-5.5.2-1PGDG.rhel10.1.x86_64.rpm pgdg 5.5.2 272.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/repmgr_15-5.5.2-1PGDG.rhel10.1.x86_64.rpm
 @ el10.x86_64 15 repmgr_15 repmgr_15-5.5.1-2PGDG.rhel10.3.x86_64.rpm pgdg 5.5.1 272.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/repmgr_15-5.5.1-2PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 15 repmgr_15 repmgr_15-5.5.1-2PGDG.rhel10.2.x86_64.rpm pgdg 5.5.1 272.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/repmgr_15-5.5.1-2PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 repmgr_15 repmgr_15-5.5.1-2PGDG.rhel10.1.x86_64.rpm pgdg 5.5.1 272.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/repmgr_15-5.5.1-2PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 15 repmgr_15 repmgr_15-5.5.1-1PGDG.rhel10.2.x86_64.rpm pgdg 5.5.1 271.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/repmgr_15-5.5.1-1PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 repmgr_15 repmgr_15-5.5.1-1PGDG.rhel10.1.x86_64.rpm pgdg 5.5.1 271.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/repmgr_15-5.5.1-1PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 15 repmgr_15 repmgr_15-5.5.0-7PGDG.rhel10.2.x86_64.rpm pgdg 5.5.0 270.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/repmgr_15-5.5.0-7PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 repmgr_15 repmgr_15-5.5.0-3PGDG.rhel10.x86_64.rpm pgdg 5.5.0 270.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/repmgr_15-5.5.0-3PGDG.rhel10.x86_64.rpm
+@ el10.aarch64 15 repmgr_15 repmgr_15-5.5.2-1PGDG.rhel10.3.aarch64.rpm pgdg 5.5.2 264.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/repmgr_15-5.5.2-1PGDG.rhel10.3.aarch64.rpm
+@ el10.aarch64 15 repmgr_15 repmgr_15-5.5.2-1PGDG.rhel10.2.aarch64.rpm pgdg 5.5.2 264.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/repmgr_15-5.5.2-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 15 repmgr_15 repmgr_15-5.5.2-1PGDG.rhel10.1.aarch64.rpm pgdg 5.5.2 264.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/repmgr_15-5.5.2-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 15 repmgr_15 repmgr_15-5.5.1-2PGDG.rhel10.3.aarch64.rpm pgdg 5.5.1 263.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/repmgr_15-5.5.1-2PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 15 repmgr_15 repmgr_15-5.5.1-2PGDG.rhel10.2.aarch64.rpm pgdg 5.5.1 263.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/repmgr_15-5.5.1-2PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 15 repmgr_15 repmgr_15-5.5.1-2PGDG.rhel10.1.aarch64.rpm pgdg 5.5.1 263.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/repmgr_15-5.5.1-2PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 15 repmgr_15 repmgr_15-5.5.1-1PGDG.rhel10.2.aarch64.rpm pgdg 5.5.1 263.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/repmgr_15-5.5.1-1PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 15 repmgr_15 repmgr_15-5.5.1-1PGDG.rhel10.1.aarch64.rpm pgdg 5.5.1 263.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/repmgr_15-5.5.1-1PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 15 repmgr_15 repmgr_15-5.5.0-7PGDG.rhel10.2.aarch64.rpm pgdg 5.5.0 261.8KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/repmgr_15-5.5.0-7PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 15 repmgr_15 repmgr_15-5.5.0-3PGDG.rhel10.aarch64.rpm pgdg 5.5.0 262.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/repmgr_15-5.5.0-3PGDG.rhel10.aarch64.rpm
 @ d12.x86_64 15 postgresql-15-repmgr postgresql-15-repmgr_5.5.1-2.pgdg12+1_amd64.deb pgdg 5.5.1 245.5KiB https://apt.postgresql.org/pub/repos/apt/pool/main/r/repmgr/postgresql-15-repmgr_5.5.1-2.pgdg12+1_amd64.deb
@@ -338,29 +496,29 @@ apt install -y postgresql-15-repmgr   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'repmgr';
+shared_preload_libraries = 'repmgr'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION repmgr;
+CREATE EXTENSION "repmgr";
 ```
 
 ## Usage
 
 Sources:
 
-- [README v5.5.1](https://github.com/EnterpriseDB/repmgr/blob/v5.5.1/README.md)
-- [Control](https://github.com/EnterpriseDB/repmgr/blob/v5.5.1/repmgr.control)
-- [SQL 5.5](https://github.com/EnterpriseDB/repmgr/blob/v5.5.1/repmgr--5.5.sql)
-- [Quickstart](https://github.com/EnterpriseDB/repmgr/blob/v5.5.1/doc/quickstart.xml)
-- [repmgrd configuration](https://github.com/EnterpriseDB/repmgr/blob/v5.5.1/doc/repmgrd-configuration.xml)
-- [Upgrade guide](https://github.com/EnterpriseDB/repmgr/blob/v5.5.1/doc/upgrading-repmgr.xml)
-- [5.5.1 release](https://github.com/EnterpriseDB/repmgr/releases/tag/v5.5.1)
+- [README v5.5.2](https://github.com/EnterpriseDB/repmgr/blob/v5.5.2/README.md)
+- [Control](https://github.com/EnterpriseDB/repmgr/blob/v5.5.2/repmgr.control)
+- [SQL 5.5](https://github.com/EnterpriseDB/repmgr/blob/v5.5.2/repmgr--5.5.sql)
+- [Quickstart](https://github.com/EnterpriseDB/repmgr/blob/v5.5.2/doc/quickstart.xml)
+- [repmgrd configuration](https://github.com/EnterpriseDB/repmgr/blob/v5.5.2/doc/repmgrd-configuration.xml)
+- [Upgrade guide](https://github.com/EnterpriseDB/repmgr/blob/v5.5.2/doc/upgrading-repmgr.xml)
+- [5.5.2 release](https://github.com/EnterpriseDB/repmgr/releases/tag/v5.5.2)
 
-`repmgr` manages PostgreSQL physical replication, monitoring and failover. Release 5.5.1 supports PostgreSQL 13–18 and retains SQL extension version 5.5. It fixes escaping of values substituted into external notification commands. Use the same repmgr release on all cluster nodes.
+`repmgr` manages PostgreSQL physical replication, monitoring and failover. Release 5.5.2 supports PostgreSQL 13–19 and retains SQL extension version 5.5. It further fixes SSH-command and configuration-value escaping; include these command-injection fixes in upgrade planning. Use the same repmgr release on all cluster nodes.
 
 ### Enabling
 
@@ -452,6 +610,6 @@ follow_command='repmgr standby follow -f /etc/repmgr.conf --upstream-node-id=%n'
 - `repmgr cluster event` - show cluster events
 - `repmgr node check` - health check a node
 
-### 5.5.1 Upgrade
+### 5.5.2 Upgrade
 
-Pause or stop automatic failover as directed by the upgrade guide, update the programs on each node, then restart a running `repmgrd` and check cluster status. Both 5.5.0 and 5.5.1 use SQL version `5.5`; do not request a nonexistent SQL version 5.5.1. Follow the appropriate extension upgrade chain when coming from an older SQL version.
+Pause or stop automatic failover as directed by the upgrade guide, update the programs on each node, then restart a running `repmgrd` and check cluster status. Both 5.5.0 and 5.5.2 use SQL version `5.5`; do not request a nonexistent SQL version 5.5.2. Follow the appropriate extension upgrade chain when coming from an older SQL version.

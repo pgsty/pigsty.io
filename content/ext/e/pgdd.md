@@ -197,7 +197,7 @@ apt install -y postgresql-15-pgdd   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pgdd;
+CREATE EXTENSION "pgdd";
 ```
 
 

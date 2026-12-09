@@ -197,7 +197,7 @@ apt install -y postgresql-15-pg-liquid   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_liquid;
+CREATE EXTENSION "pg_liquid";
 ```
 
 

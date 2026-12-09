@@ -46,7 +46,7 @@ weight: 4960
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION intarray;
+CREATE EXTENSION "intarray";
 ```
 
 

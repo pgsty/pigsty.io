@@ -181,7 +181,7 @@ apt install -y postgresql-16-pg-lexo   # PG 16
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_lexo;
+CREATE EXTENSION "pg_lexo";
 ```
 
 ## Usage

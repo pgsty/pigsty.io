@@ -197,7 +197,7 @@ apt install -y postgresql-15-pg-orphaned   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_orphaned;
+CREATE EXTENSION "pg_orphaned";
 ```
 
 

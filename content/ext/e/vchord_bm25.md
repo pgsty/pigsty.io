@@ -200,14 +200,14 @@ apt install -y postgresql-15-vchord-bm25   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'vchord_bm25';
+shared_preload_libraries = 'vchord_bm25'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION vchord_bm25;
+CREATE EXTENSION "vchord_bm25";
 ```
 
 ## Usage

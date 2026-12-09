@@ -1,6 +1,10 @@
 ---
 title: "PIG CLI"
 weight: 110
-manual_link: "/docs/pig"
+layout: pig-redirect
+search_exclude: true
+sitemap:
+  disable: true
+manual_link: "https://pig.pgsty.com/docs/"
 icon: fas fa-piggy-bank
 ---

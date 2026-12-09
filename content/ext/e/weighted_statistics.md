@@ -197,7 +197,7 @@ apt install -y postgresql-15-weighted-statistics   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION weighted_statistics;
+CREATE EXTENSION "weighted_statistics";
 ```
 
 

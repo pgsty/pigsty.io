@@ -200,7 +200,7 @@ apt install -y postgresql-15-pg-jieba   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_jieba;
+CREATE EXTENSION "pg_jieba";
 ```
 
 ## Usage

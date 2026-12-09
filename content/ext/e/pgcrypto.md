@@ -50,7 +50,7 @@ weight: 7980
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION pgcrypto;
+CREATE EXTENSION "pgcrypto";
 ```
 
 

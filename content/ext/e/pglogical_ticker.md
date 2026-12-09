@@ -209,14 +209,14 @@ apt install -y postgresql-15-pglogical-ticker   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pglogical, pglogical_ticker';
+shared_preload_libraries = 'pglogical, pglogical_ticker'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pglogical_ticker CASCADE;  -- requires: pglogical
+CREATE EXTENSION "pglogical_ticker" CASCADE;  -- requires: pglogical
 ```
 
 

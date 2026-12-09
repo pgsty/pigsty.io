@@ -200,7 +200,7 @@ apt install -y postgresql-15-eviltransform   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_eviltransform CASCADE;  -- requires: postgis
+CREATE EXTENSION "pg_eviltransform" CASCADE;  -- requires: postgis
 ```
 
 ## Usage

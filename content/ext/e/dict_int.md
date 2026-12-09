@@ -46,7 +46,7 @@ weight: 4980
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION dict_int;
+CREATE EXTENSION "dict_int";
 ```
 
 

@@ -162,7 +162,7 @@ apt install -y postgresql-17-pg-describe   # PG 17
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_describe;
+CREATE EXTENSION "pg_describe";
 ```
 
 ## Usage

@@ -181,7 +181,7 @@ apt install -y postgresql-16-fbsql   # PG 16
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION fbsql CASCADE;  -- requires: plr
+CREATE EXTENSION "fbsql" CASCADE;  -- requires: plr
 ```
 
 ## Usage

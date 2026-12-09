@@ -35,6 +35,7 @@ weight: 2650
 
 | **Related** | [`pgmq`](/ext/e/pgmq) [`pgmb`](/ext/e/pgmb) [`ulak`](/ext/e/ulak) [`pgmqtt`](/ext/e/pgmqtt) [`redis`](/ext/e/redis) [`kafka_fdw`](/ext/e/kafka_fdw) [`wal2json`](/ext/e/wal2json) [`decoderbufs`](/ext/e/decoderbufs) [`tcn`](/ext/e/tcn) [`pg_durable`](/ext/e/pg_durable) |
 |:--------:|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Depended By** | [`pgq_node`](/ext/e/pgq_node) |
 {.ext-table .ext-table--rel}
 
 
@@ -52,10 +53,10 @@ weight: 2650
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | el8.x86_64 | N/A PGDG - 0 | AVAIL PGDG 3.5.2 2 | AVAIL PGDG 3.5.2 2 | AVAIL PGDG 3.5.2 2 | AVAIL PGDG 3.5.2 3 |
 | el8.aarch64 | N/A PGDG - 0 | AVAIL PGDG 3.5.2 2 | AVAIL PGDG 3.5.2 2 | AVAIL PGDG 3.5.2 2 | AVAIL PGDG 3.5.2 3 |
-| el9.x86_64 | AVAIL PGDG 3.5.2 1 | AVAIL PGDG 3.5.2 1 | AVAIL PGDG 3.5.2 1 | AVAIL PGDG 3.5.2 1 | AVAIL PGDG 3.5.2 1 |
-| el9.aarch64 | AVAIL PGDG 3.5.2 1 | AVAIL PGDG 3.5.2 1 | AVAIL PGDG 3.5.2 1 | AVAIL PGDG 3.5.2 1 | AVAIL PGDG 3.5.2 1 |
-| el10.x86_64 | AVAIL PGDG 3.5.2 1 | AVAIL PGDG 3.5.2 1 | AVAIL PGDG 3.5.2 1 | AVAIL PGDG 3.5.2 1 | AVAIL PGDG 3.5.2 1 |
-| el10.aarch64 | AVAIL PGDG 3.5.2 1 | AVAIL PGDG 3.5.2 4 | AVAIL PGDG 3.5.2 4 | AVAIL PGDG 3.5.2 4 | AVAIL PGDG 3.5.2 4 |
+| el9.x86_64 | AVAIL PGDG 3.5.2 3 | AVAIL PGDG 3.5.2 5 | AVAIL PGDG 3.5.2 5 | AVAIL PGDG 3.5.2 5 | AVAIL PGDG 3.5.2 6 |
+| el9.aarch64 | AVAIL PGDG 3.5.2 3 | AVAIL PGDG 3.5.2 5 | AVAIL PGDG 3.5.2 5 | AVAIL PGDG 3.5.2 5 | AVAIL PGDG 3.5.2 6 |
+| el10.x86_64 | AVAIL PGDG 3.5.2 3 | AVAIL PGDG 3.5.2 5 | AVAIL PGDG 3.5.2 5 | AVAIL PGDG 3.5.2 5 | AVAIL PGDG 3.5.2 5 |
+| el10.aarch64 | AVAIL PGDG 3.5.2 3 | AVAIL PGDG 3.5.2 5 | AVAIL PGDG 3.5.2 5 | AVAIL PGDG 3.5.2 5 | AVAIL PGDG 3.5.2 5 |
 | d12.x86_64 | AVAIL PGDG 3.5.2 2 | AVAIL PGDG 3.5.2 3 | AVAIL PGDG 3.5.2 3 | AVAIL PGDG 3.5.2 3 | AVAIL PGDG 3.5.2 3 |
 | d12.aarch64 | AVAIL PGDG 3.5.2 2 | AVAIL PGDG 3.5.2 3 | AVAIL PGDG 3.5.2 3 | AVAIL PGDG 3.5.2 3 | AVAIL PGDG 3.5.2 3 |
 | d13.x86_64 | AVAIL PGDG 3.5.2 2 | AVAIL PGDG 3.5.2 3 | AVAIL PGDG 3.5.2 3 | AVAIL PGDG 3.5.2 3 | AVAIL PGDG 3.5.2 3 |
@@ -67,9 +68,17 @@ weight: 2650
 | u26.x86_64 | AVAIL PGDG 3.5.2 2 | AVAIL PGDG 3.5.2 3 | AVAIL PGDG 3.5.2 3 | AVAIL PGDG 3.5.2 3 | AVAIL PGDG 3.5.2 3 |
 | u26.aarch64 | AVAIL PGDG 3.5.2 2 | AVAIL PGDG 3.5.2 3 | AVAIL PGDG 3.5.2 3 | AVAIL PGDG 3.5.2 3 | AVAIL PGDG 3.5.2 3 |
 @ el9.x86_64 19 pgq_19 pgq_19-3.5.2-4PGDG.rhel9.9.x86_64.rpm pgdg 3.5.2 52.5KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-x86_64/pgq_19-3.5.2-4PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 19 pgq_19 pgq_19-3.5.2-4PGDG.rhel9.8.x86_64.rpm pgdg 3.5.2 52.5KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-x86_64/pgq_19-3.5.2-4PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 19 pgq_19 pgq_19-3.5.2-4PGDG.rhel9.7.x86_64.rpm pgdg 3.5.2 52.4KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-x86_64/pgq_19-3.5.2-4PGDG.rhel9.7.x86_64.rpm
 @ el9.aarch64 19 pgq_19 pgq_19-3.5.2-4PGDG.rhel9.9.aarch64.rpm pgdg 3.5.2 52.1KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-aarch64/pgq_19-3.5.2-4PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 19 pgq_19 pgq_19-3.5.2-4PGDG.rhel9.8.aarch64.rpm pgdg 3.5.2 52.1KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-aarch64/pgq_19-3.5.2-4PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 19 pgq_19 pgq_19-3.5.2-4PGDG.rhel9.7.aarch64.rpm pgdg 3.5.2 52.1KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-9-aarch64/pgq_19-3.5.2-4PGDG.rhel9.7.aarch64.rpm
 @ el10.x86_64 19 pgq_19 pgq_19-3.5.2-4PGDG.rhel10.3.x86_64.rpm pgdg 3.5.2 52.9KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/pgq_19-3.5.2-4PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 19 pgq_19 pgq_19-3.5.2-4PGDG.rhel10.2.x86_64.rpm pgdg 3.5.2 52.9KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/pgq_19-3.5.2-4PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 19 pgq_19 pgq_19-3.5.2-4PGDG.rhel10.1.x86_64.rpm pgdg 3.5.2 52.9KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-x86_64/pgq_19-3.5.2-4PGDG.rhel10.1.x86_64.rpm
 @ el10.aarch64 19 pgq_19 pgq_19-3.5.2-4PGDG.rhel10.3.aarch64.rpm pgdg 3.5.2 52.7KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/pgq_19-3.5.2-4PGDG.rhel10.3.aarch64.rpm
+@ el10.aarch64 19 pgq_19 pgq_19-3.5.2-4PGDG.rhel10.2.aarch64.rpm pgdg 3.5.2 52.7KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/pgq_19-3.5.2-4PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 19 pgq_19 pgq_19-3.5.2-4PGDG.rhel10.1.aarch64.rpm pgdg 3.5.2 52.8KiB https://download.postgresql.org/pub/repos/yum/19/redhat/rhel-10-aarch64/pgq_19-3.5.2-4PGDG.rhel10.1.aarch64.rpm
 @ d12.x86_64 19 postgresql-19-pgq3 postgresql-19-pgq3_3.5.2-1.pgdg12+1_amd64.deb pgdg 3.5.2 124.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgq/postgresql-19-pgq3_3.5.2-1.pgdg12+1_amd64.deb
 @ d12.x86_64 19 postgresql-19-pgq3 postgresql-19-pgq3_3.5.2-1PGSTY~bookworm_amd64.deb pigsty 3.5.2 82.2KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pgq/postgresql-19-pgq3_3.5.2-1PGSTY~bookworm_amd64.deb
 @ d12.aarch64 19 postgresql-19-pgq3 postgresql-19-pgq3_3.5.2-1.pgdg12+1_arm64.deb pgdg 3.5.2 123.0KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgq/postgresql-19-pgq3_3.5.2-1.pgdg12+1_arm64.deb
@@ -95,10 +104,23 @@ weight: 2650
 @ el8.aarch64 18 pgq_18 pgq_18-3.5.2-4PGDG.rhel8.10.aarch64.rpm pgdg 3.5.2 55.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/pgq_18-3.5.2-4PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 18 pgq_18 pgq_18-3.5.1-4PGDG.rhel8.aarch64.rpm pgdg 3.5.1 53.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-8-aarch64/pgq_18-3.5.1-4PGDG.rhel8.aarch64.rpm
 @ el9.x86_64 18 pgq_18 pgq_18-3.5.2-4PGDG.rhel9.9.x86_64.rpm pgdg 3.5.2 52.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pgq_18-3.5.2-4PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 18 pgq_18 pgq_18-3.5.2-4PGDG.rhel9.8.x86_64.rpm pgdg 3.5.2 52.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pgq_18-3.5.2-4PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 18 pgq_18 pgq_18-3.5.2-4PGDG.rhel9.7.x86_64.rpm pgdg 3.5.2 52.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pgq_18-3.5.2-4PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 18 pgq_18 pgq_18-3.5.1-6PGDG.rhel9.8.x86_64.rpm pgdg 3.5.1 51.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pgq_18-3.5.1-6PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 18 pgq_18 pgq_18-3.5.1-4PGDG.rhel9.x86_64.rpm pgdg 3.5.1 51.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-x86_64/pgq_18-3.5.1-4PGDG.rhel9.x86_64.rpm
 @ el9.aarch64 18 pgq_18 pgq_18-3.5.2-4PGDG.rhel9.9.aarch64.rpm pgdg 3.5.2 52.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pgq_18-3.5.2-4PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 18 pgq_18 pgq_18-3.5.2-4PGDG.rhel9.8.aarch64.rpm pgdg 3.5.2 52.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pgq_18-3.5.2-4PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 18 pgq_18 pgq_18-3.5.2-4PGDG.rhel9.7.aarch64.rpm pgdg 3.5.2 52.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pgq_18-3.5.2-4PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 18 pgq_18 pgq_18-3.5.1-6PGDG.rhel9.8.aarch64.rpm pgdg 3.5.1 51.4KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pgq_18-3.5.1-6PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 18 pgq_18 pgq_18-3.5.1-4PGDG.rhel9.aarch64.rpm pgdg 3.5.1 51.3KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-9-aarch64/pgq_18-3.5.1-4PGDG.rhel9.aarch64.rpm
 @ el10.x86_64 18 pgq_18 pgq_18-3.5.2-4PGDG.rhel10.3.x86_64.rpm pgdg 3.5.2 53.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pgq_18-3.5.2-4PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 18 pgq_18 pgq_18-3.5.2-4PGDG.rhel10.2.x86_64.rpm pgdg 3.5.2 52.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pgq_18-3.5.2-4PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 pgq_18 pgq_18-3.5.2-4PGDG.rhel10.1.x86_64.rpm pgdg 3.5.2 53.0KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pgq_18-3.5.2-4PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 18 pgq_18 pgq_18-3.5.1-6PGDG.rhel10.2.x86_64.rpm pgdg 3.5.1 52.1KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pgq_18-3.5.1-6PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 18 pgq_18 pgq_18-3.5.1-4PGDG.rhel10.x86_64.rpm pgdg 3.5.1 52.5KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-x86_64/pgq_18-3.5.1-4PGDG.rhel10.x86_64.rpm
 @ el10.aarch64 18 pgq_18 pgq_18-3.5.2-4PGDG.rhel10.3.aarch64.rpm pgdg 3.5.2 52.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pgq_18-3.5.2-4PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 18 pgq_18 pgq_18-3.5.2-4PGDG.rhel10.2.aarch64.rpm pgdg 3.5.2 52.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pgq_18-3.5.2-4PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 18 pgq_18 pgq_18-3.5.2-4PGDG.rhel10.1.aarch64.rpm pgdg 3.5.2 52.7KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pgq_18-3.5.2-4PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 18 pgq_18 pgq_18-3.5.1-6PGDG.rhel10.2.aarch64.rpm pgdg 3.5.1 51.9KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pgq_18-3.5.1-6PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 18 pgq_18 pgq_18-3.5.1-4PGDG.rhel10.aarch64.rpm pgdg 3.5.1 52.2KiB https://download.postgresql.org/pub/repos/yum/18/redhat/rhel-10-aarch64/pgq_18-3.5.1-4PGDG.rhel10.aarch64.rpm
 @ d12.x86_64 18 postgresql-18-pgq3 postgresql-18-pgq3_3.5.2-1.pgdg12+1_amd64.deb pgdg 3.5.2 124.1KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgq/postgresql-18-pgq3_3.5.2-1.pgdg12+1_amd64.deb
@@ -136,10 +158,23 @@ weight: 2650
 @ el8.aarch64 17 pgq_17 pgq_17-3.5.2-4PGDG.rhel8.10.aarch64.rpm pgdg 3.5.2 54.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/pgq_17-3.5.2-4PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 17 pgq_17 pgq_17-3.5.1-3PGDG.rhel8.aarch64.rpm pgdg 3.5.1 53.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-8-aarch64/pgq_17-3.5.1-3PGDG.rhel8.aarch64.rpm
 @ el9.x86_64 17 pgq_17 pgq_17-3.5.2-4PGDG.rhel9.9.x86_64.rpm pgdg 3.5.2 52.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pgq_17-3.5.2-4PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 17 pgq_17 pgq_17-3.5.2-4PGDG.rhel9.8.x86_64.rpm pgdg 3.5.2 52.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pgq_17-3.5.2-4PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 17 pgq_17 pgq_17-3.5.2-4PGDG.rhel9.7.x86_64.rpm pgdg 3.5.2 52.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pgq_17-3.5.2-4PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 17 pgq_17 pgq_17-3.5.1-6PGDG.rhel9.8.x86_64.rpm pgdg 3.5.1 51.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pgq_17-3.5.1-6PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 17 pgq_17 pgq_17-3.5.1-3PGDG.rhel9.x86_64.rpm pgdg 3.5.1 51.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-x86_64/pgq_17-3.5.1-3PGDG.rhel9.x86_64.rpm
 @ el9.aarch64 17 pgq_17 pgq_17-3.5.2-4PGDG.rhel9.9.aarch64.rpm pgdg 3.5.2 52.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pgq_17-3.5.2-4PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 17 pgq_17 pgq_17-3.5.2-4PGDG.rhel9.8.aarch64.rpm pgdg 3.5.2 52.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pgq_17-3.5.2-4PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 17 pgq_17 pgq_17-3.5.2-4PGDG.rhel9.7.aarch64.rpm pgdg 3.5.2 52.2KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pgq_17-3.5.2-4PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 17 pgq_17 pgq_17-3.5.1-6PGDG.rhel9.8.aarch64.rpm pgdg 3.5.1 51.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pgq_17-3.5.1-6PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 17 pgq_17 pgq_17-3.5.1-3PGDG.rhel9.aarch64.rpm pgdg 3.5.1 51.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-9-aarch64/pgq_17-3.5.1-3PGDG.rhel9.aarch64.rpm
 @ el10.x86_64 17 pgq_17 pgq_17-3.5.2-4PGDG.rhel10.3.x86_64.rpm pgdg 3.5.2 52.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pgq_17-3.5.2-4PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 17 pgq_17 pgq_17-3.5.2-4PGDG.rhel10.2.x86_64.rpm pgdg 3.5.2 52.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pgq_17-3.5.2-4PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 pgq_17 pgq_17-3.5.2-4PGDG.rhel10.1.x86_64.rpm pgdg 3.5.2 52.9KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pgq_17-3.5.2-4PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 17 pgq_17 pgq_17-3.5.1-6PGDG.rhel10.2.x86_64.rpm pgdg 3.5.1 52.1KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pgq_17-3.5.1-6PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 17 pgq_17 pgq_17-3.5.1-4PGDG.rhel10.x86_64.rpm pgdg 3.5.1 52.4KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-x86_64/pgq_17-3.5.1-4PGDG.rhel10.x86_64.rpm
 @ el10.aarch64 17 pgq_17 pgq_17-3.5.2-4PGDG.rhel10.3.aarch64.rpm pgdg 3.5.2 52.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pgq_17-3.5.2-4PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 17 pgq_17 pgq_17-3.5.2-4PGDG.rhel10.2.aarch64.rpm pgdg 3.5.2 52.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pgq_17-3.5.2-4PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 17 pgq_17 pgq_17-3.5.2-4PGDG.rhel10.1.aarch64.rpm pgdg 3.5.2 52.6KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pgq_17-3.5.2-4PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 17 pgq_17 pgq_17-3.5.1-6PGDG.rhel10.2.aarch64.rpm pgdg 3.5.1 51.8KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pgq_17-3.5.1-6PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 17 pgq_17 pgq_17-3.5.1-4PGDG.rhel10.aarch64.rpm pgdg 3.5.1 52.1KiB https://download.postgresql.org/pub/repos/yum/17/redhat/rhel-10-aarch64/pgq_17-3.5.1-4PGDG.rhel10.aarch64.rpm
 @ d12.x86_64 17 postgresql-17-pgq3 postgresql-17-pgq3_3.5.2-1.pgdg12+1_amd64.deb pgdg 3.5.2 123.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgq/postgresql-17-pgq3_3.5.2-1.pgdg12+1_amd64.deb
@@ -177,10 +212,23 @@ weight: 2650
 @ el8.aarch64 16 pgq_16 pgq_16-3.5.2-4PGDG.rhel8.10.aarch64.rpm pgdg 3.5.2 55.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/pgq_16-3.5.2-4PGDG.rhel8.10.aarch64.rpm
 @ el8.aarch64 16 pgq_16 pgq_16-3.5.1-1PGDG.rhel8.aarch64.rpm pgdg 3.5.1 55.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-8-aarch64/pgq_16-3.5.1-1PGDG.rhel8.aarch64.rpm
 @ el9.x86_64 16 pgq_16 pgq_16-3.5.2-4PGDG.rhel9.9.x86_64.rpm pgdg 3.5.2 52.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pgq_16-3.5.2-4PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 16 pgq_16 pgq_16-3.5.2-4PGDG.rhel9.8.x86_64.rpm pgdg 3.5.2 52.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pgq_16-3.5.2-4PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 16 pgq_16 pgq_16-3.5.2-4PGDG.rhel9.7.x86_64.rpm pgdg 3.5.2 52.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pgq_16-3.5.2-4PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 16 pgq_16 pgq_16-3.5.1-6PGDG.rhel9.8.x86_64.rpm pgdg 3.5.1 51.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pgq_16-3.5.1-6PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 16 pgq_16 pgq_16-3.5.1-1PGDG.rhel9.x86_64.rpm pgdg 3.5.1 52.5KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-x86_64/pgq_16-3.5.1-1PGDG.rhel9.x86_64.rpm
 @ el9.aarch64 16 pgq_16 pgq_16-3.5.2-4PGDG.rhel9.9.aarch64.rpm pgdg 3.5.2 52.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pgq_16-3.5.2-4PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 16 pgq_16 pgq_16-3.5.2-4PGDG.rhel9.8.aarch64.rpm pgdg 3.5.2 52.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pgq_16-3.5.2-4PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 16 pgq_16 pgq_16-3.5.2-4PGDG.rhel9.7.aarch64.rpm pgdg 3.5.2 52.2KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pgq_16-3.5.2-4PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 16 pgq_16 pgq_16-3.5.1-6PGDG.rhel9.8.aarch64.rpm pgdg 3.5.1 51.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pgq_16-3.5.1-6PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 16 pgq_16 pgq_16-3.5.1-1PGDG.rhel9.aarch64.rpm pgdg 3.5.1 52.3KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-9-aarch64/pgq_16-3.5.1-1PGDG.rhel9.aarch64.rpm
 @ el10.x86_64 16 pgq_16 pgq_16-3.5.2-4PGDG.rhel10.3.x86_64.rpm pgdg 3.5.2 52.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pgq_16-3.5.2-4PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 16 pgq_16 pgq_16-3.5.2-4PGDG.rhel10.2.x86_64.rpm pgdg 3.5.2 52.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pgq_16-3.5.2-4PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 pgq_16 pgq_16-3.5.2-4PGDG.rhel10.1.x86_64.rpm pgdg 3.5.2 52.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pgq_16-3.5.2-4PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 16 pgq_16 pgq_16-3.5.1-6PGDG.rhel10.2.x86_64.rpm pgdg 3.5.1 52.0KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pgq_16-3.5.1-6PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 16 pgq_16 pgq_16-3.5.1-4PGDG.rhel10.x86_64.rpm pgdg 3.5.1 52.4KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-x86_64/pgq_16-3.5.1-4PGDG.rhel10.x86_64.rpm
 @ el10.aarch64 16 pgq_16 pgq_16-3.5.2-4PGDG.rhel10.3.aarch64.rpm pgdg 3.5.2 52.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pgq_16-3.5.2-4PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 16 pgq_16 pgq_16-3.5.2-4PGDG.rhel10.2.aarch64.rpm pgdg 3.5.2 52.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pgq_16-3.5.2-4PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 16 pgq_16 pgq_16-3.5.2-4PGDG.rhel10.1.aarch64.rpm pgdg 3.5.2 52.6KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pgq_16-3.5.2-4PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 16 pgq_16 pgq_16-3.5.1-6PGDG.rhel10.2.aarch64.rpm pgdg 3.5.1 51.8KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pgq_16-3.5.1-6PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 16 pgq_16 pgq_16-3.5.1-4PGDG.rhel10.aarch64.rpm pgdg 3.5.1 52.1KiB https://download.postgresql.org/pub/repos/yum/16/redhat/rhel-10-aarch64/pgq_16-3.5.1-4PGDG.rhel10.aarch64.rpm
 @ d12.x86_64 16 postgresql-16-pgq3 postgresql-16-pgq3_3.5.2-1.pgdg12+1_amd64.deb pgdg 3.5.2 123.8KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgq/postgresql-16-pgq3_3.5.2-1.pgdg12+1_amd64.deb
@@ -220,10 +268,25 @@ weight: 2650
 @ el8.aarch64 15 pgq_15 pgq_15-3.5.1-1PGDG.rhel8.aarch64.rpm pgdg 3.5.1 55.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/pgq_15-3.5.1-1PGDG.rhel8.aarch64.rpm
 @ el8.aarch64 15 pgq_15 pgq_15-3.5-1.rhel8.aarch64.rpm pgdg 3.5 55.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-8-aarch64/pgq_15-3.5-1.rhel8.aarch64.rpm
 @ el9.x86_64 15 pgq_15 pgq_15-3.5.2-4PGDG.rhel9.9.x86_64.rpm pgdg 3.5.2 53.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pgq_15-3.5.2-4PGDG.rhel9.9.x86_64.rpm
+@ el9.x86_64 15 pgq_15 pgq_15-3.5.2-4PGDG.rhel9.8.x86_64.rpm pgdg 3.5.2 53.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pgq_15-3.5.2-4PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 15 pgq_15 pgq_15-3.5.2-4PGDG.rhel9.7.x86_64.rpm pgdg 3.5.2 53.4KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pgq_15-3.5.2-4PGDG.rhel9.7.x86_64.rpm
+@ el9.x86_64 15 pgq_15 pgq_15-3.5.1-6PGDG.rhel9.8.x86_64.rpm pgdg 3.5.1 52.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pgq_15-3.5.1-6PGDG.rhel9.8.x86_64.rpm
+@ el9.x86_64 15 pgq_15 pgq_15-3.5.1-1PGDG.rhel9.x86_64.rpm pgdg 3.5.1 53.6KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pgq_15-3.5.1-1PGDG.rhel9.x86_64.rpm
+@ el9.x86_64 15 pgq_15 pgq_15-3.5-1.rhel9.x86_64.rpm pgdg 3.5 53.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-x86_64/pgq_15-3.5-1.rhel9.x86_64.rpm
 @ el9.aarch64 15 pgq_15 pgq_15-3.5.2-4PGDG.rhel9.9.aarch64.rpm pgdg 3.5.2 53.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pgq_15-3.5.2-4PGDG.rhel9.9.aarch64.rpm
+@ el9.aarch64 15 pgq_15 pgq_15-3.5.2-4PGDG.rhel9.8.aarch64.rpm pgdg 3.5.2 53.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pgq_15-3.5.2-4PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 15 pgq_15 pgq_15-3.5.2-4PGDG.rhel9.7.aarch64.rpm pgdg 3.5.2 53.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pgq_15-3.5.2-4PGDG.rhel9.7.aarch64.rpm
+@ el9.aarch64 15 pgq_15 pgq_15-3.5.1-6PGDG.rhel9.8.aarch64.rpm pgdg 3.5.1 52.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pgq_15-3.5.1-6PGDG.rhel9.8.aarch64.rpm
+@ el9.aarch64 15 pgq_15 pgq_15-3.5.1-1PGDG.rhel9.aarch64.rpm pgdg 3.5.1 53.3KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pgq_15-3.5.1-1PGDG.rhel9.aarch64.rpm
+@ el9.aarch64 15 pgq_15 pgq_15-3.5-1.rhel9.aarch64.rpm pgdg 3.5 53.1KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-9-aarch64/pgq_15-3.5-1.rhel9.aarch64.rpm
 @ el10.x86_64 15 pgq_15 pgq_15-3.5.2-4PGDG.rhel10.3.x86_64.rpm pgdg 3.5.2 53.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pgq_15-3.5.2-4PGDG.rhel10.3.x86_64.rpm
+@ el10.x86_64 15 pgq_15 pgq_15-3.5.2-4PGDG.rhel10.2.x86_64.rpm pgdg 3.5.2 53.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pgq_15-3.5.2-4PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 pgq_15 pgq_15-3.5.2-4PGDG.rhel10.1.x86_64.rpm pgdg 3.5.2 53.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pgq_15-3.5.2-4PGDG.rhel10.1.x86_64.rpm
+@ el10.x86_64 15 pgq_15 pgq_15-3.5.1-6PGDG.rhel10.2.x86_64.rpm pgdg 3.5.1 52.9KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pgq_15-3.5.1-6PGDG.rhel10.2.x86_64.rpm
+@ el10.x86_64 15 pgq_15 pgq_15-3.5.1-4PGDG.rhel10.x86_64.rpm pgdg 3.5.1 53.2KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-x86_64/pgq_15-3.5.1-4PGDG.rhel10.x86_64.rpm
 @ el10.aarch64 15 pgq_15 pgq_15-3.5.2-4PGDG.rhel10.3.aarch64.rpm pgdg 3.5.2 53.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pgq_15-3.5.2-4PGDG.rhel10.3.aarch64.rpm
 @ el10.aarch64 15 pgq_15 pgq_15-3.5.2-4PGDG.rhel10.2.aarch64.rpm pgdg 3.5.2 53.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pgq_15-3.5.2-4PGDG.rhel10.2.aarch64.rpm
+@ el10.aarch64 15 pgq_15 pgq_15-3.5.2-4PGDG.rhel10.1.aarch64.rpm pgdg 3.5.2 53.5KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pgq_15-3.5.2-4PGDG.rhel10.1.aarch64.rpm
 @ el10.aarch64 15 pgq_15 pgq_15-3.5.1-6PGDG.rhel10.2.aarch64.rpm pgdg 3.5.1 52.7KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pgq_15-3.5.1-6PGDG.rhel10.2.aarch64.rpm
 @ el10.aarch64 15 pgq_15 pgq_15-3.5.1-4PGDG.rhel10.aarch64.rpm pgdg 3.5.1 53.0KiB https://download.postgresql.org/pub/repos/yum/15/redhat/rhel-10-aarch64/pgq_15-3.5.1-4PGDG.rhel10.aarch64.rpm
 @ d12.x86_64 15 postgresql-15-pgq3 postgresql-15-pgq3_3.5.2-1.pgdg12+1_amd64.deb pgdg 3.5.2 124.3KiB https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgq/postgresql-15-pgq3_3.5.2-1.pgdg12+1_amd64.deb
@@ -309,7 +372,7 @@ apt install -y postgresql-15-pgq3   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pgq;
+CREATE EXTENSION "pgq";
 ```
 
 ## Usage
@@ -429,6 +492,6 @@ PgQ requires a ticker daemon (`pgqd`) to run in the background for creating batc
 
 ### Version and Access Boundaries
 
-Upstream `3.5.2` supports PostgreSQL 10 through 19; the 3.5.2 release adds PostgreSQL 19 support without a documented SQL API change. The catalog currently tracks package version `3.5.1`, so verify installed files before selecting an extension update target. The control file requires superuser installation and is non-relocatable. The API uses the `pgq` schema; review queue-management and consumer privileges for each application role.
+Upstream `3.5.2` supports PostgreSQL 10 through 19; the 3.5.2 release adds PostgreSQL 19 support without a documented SQL API change. Cascaded queues also require the separate `pgq_node` extension for the same PostgreSQL major version. The control file requires superuser installation and is non-relocatable. The API uses the `pgq` schema; review queue-management and consumer privileges for each application role.
 
 A consumer advances only after `pgq.finish_batch` succeeds. Make event processing and acknowledgement atomic when possible, and handle repeated delivery when external side effects cannot share the database transaction.

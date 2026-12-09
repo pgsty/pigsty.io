@@ -197,7 +197,7 @@ apt install -y postgresql-15-pg-envvar   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION envvar;
+CREATE EXTENSION "envvar";
 ```
 
 

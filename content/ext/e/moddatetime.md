@@ -46,7 +46,7 @@ weight: 4883
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION moddatetime;
+CREATE EXTENSION "moddatetime";
 ```
 
 

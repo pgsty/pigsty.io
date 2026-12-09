@@ -46,7 +46,7 @@ weight: 2989
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION pg_stash_advice;
+CREATE EXTENSION "pg_stash_advice";
 ```
 
 ## Usage

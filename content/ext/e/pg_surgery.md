@@ -46,7 +46,7 @@ weight: 5990
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION pg_surgery;
+CREATE EXTENSION "pg_surgery";
 ```
 
 

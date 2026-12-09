@@ -197,7 +197,7 @@ apt install -y postgresql-15-tzf   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION tzf;
+CREATE EXTENSION "tzf";
 ```
 
 ## Usage

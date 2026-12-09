@@ -46,7 +46,7 @@ weight: 4882
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 ```sql
-CREATE EXTENSION insert_username;
+CREATE EXTENSION "insert_username";
 ```
 
 

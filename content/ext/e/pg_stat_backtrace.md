@@ -200,7 +200,7 @@ apt install -y postgresql-15-pg-stat-backtrace   # PG 15
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_stat_backtrace;
+CREATE EXTENSION "pg_stat_backtrace";
 ```
 
 

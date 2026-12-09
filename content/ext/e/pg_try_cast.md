@@ -177,7 +177,7 @@ apt install -y postgresql-16-pg-try-cast   # PG 16
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_try_cast;
+CREATE EXTENSION "pg_try_cast";
 ```
 
 ## Usage

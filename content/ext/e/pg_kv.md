@@ -196,14 +196,14 @@ apt install -y postgresql-15-pg-kv   # PG 15
 **Preload**:
 
 ```ini
-shared_preload_libraries = 'pg_kv';
+shared_preload_libraries = 'pg_kv'
 ```
 
 
 **Create Extension**:
 
 ```sql
-CREATE EXTENSION pg_kv;
+CREATE EXTENSION "pg_kv";
 ```
 
 ## Usage
