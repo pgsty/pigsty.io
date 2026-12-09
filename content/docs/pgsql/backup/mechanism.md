@@ -124,8 +124,8 @@ incr backup: 20250715-013657F_20250715-013730I
 | Layer | Interface | What it does |
 |:------|:----------|:-------------|
 | Cluster orchestration | `pg_pitr` + `pgsql-pitr.yml` | Pause HA, stop nodes, render configuration, restore/replay, inspect control data, clean etcd, and rebuild HA |
-| Instance orchestration | [**`pig pitr`**](/docs/pig/pitr) | Preflight, keep one target offline, restore, optionally start PostgreSQL, and leave Patroni stopped for inspection |
-| Command primitive | [**`pig pb`**](/docs/pig/pb), `pb`, `pg-backup` | Supply stanza/DBSU context and call the corresponding pgBackRest command |
+| Instance orchestration | [**`pig pitr`**](https://pig.pgsty.com/pitr/) | Preflight, keep one target offline, restore, optionally start PostgreSQL, and leave Patroni stopped for inspection |
+| Command primitive | [**`pig pb`**](https://pig.pgsty.com/pb/), `pb`, `pg-backup` | Supply stanza/DBSU context and call the corresponding pgBackRest command |
 | Engine | [**`pgbackrest`**](https://doc.pg.center/pgbackrest/v2.60/) | Read `/etc/pgbackrest/pgbackrest.conf` and perform backup, archive, and restore operations |
 {.full-width .wide .expand}
 
@@ -150,7 +150,7 @@ pg-backup diff
 pg-backup incr   # the default; pgBackRest promotes it when no full exists
 ```
 
-[**`pig pb`**](/docs/pig/pb) adds stanza detection, DBSU privilege handling, primary checks for backup, and plan/confirmation guards for destructive primitives. See [**Admin Commands**](/docs/pgsql/backup/admin/#command-overview).
+[**`pig pb`**](https://pig.pgsty.com/pb/) adds stanza detection, DBSU privilege handling, primary checks for backup, and plan/confirmation guards for destructive primitives. See [**Admin Commands**](/docs/pgsql/backup/admin/#command-overview).
 
 ### Parameter Mapping
 

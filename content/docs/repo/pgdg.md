@@ -14,7 +14,7 @@ Use the Pigsty PGSQL repository with the official PostgreSQL Global Development 
 
 ## Quick Start
 
-We recommend that you install the [pig](/docs/pig/) CLI tool. Use it to add the PGDG repository:
+We recommend that you install the [pig](https://pig.pgsty.com/repo/#repo-add) CLI tool. Use it to add the PGDG repository:
 
 ```bash
 pig repo add pgdg                           # add pgdg repo file

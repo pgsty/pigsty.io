@@ -19,8 +19,8 @@ Pigsty provides these wrapper layers:
 | Layer | Interface | Form | Scope |
 |:------|:----------|:-----|:------|
 | Cluster orchestration | [`pg_pitr`](/docs/pgsql/backup/restore/#pitr-parameter-definition) + `pgsql-pitr.yml` | Ansible playbook | HA, etcd, and multi-node recovery |
-| Instance orchestration | [`pig pitr`](/docs/pig/pitr) | CLI | Local-node recovery without the admin node |
-| Command primitives | [`pig pb`](/docs/pig/pb), `pb`, and `pg-backup` | pgBackRest wrappers | Backup, inspection, expiry, and unmanaged restore |
+| Instance orchestration | [`pig pitr`](https://pig.pgsty.com/pitr/) | CLI | Local-node recovery without the admin node |
+| Command primitives | [`pig pb`](https://pig.pgsty.com/pb/), `pb`, and `pg-backup` | pgBackRest wrappers | Backup, inspection, expiry, and unmanaged restore |
 | Engine | [`pgbackrest`](https://doc.pg.center/pgbackrest/v2.60/) | Native CLI | Underlying backup, archive, and restore engine |
 {.full-width}
 

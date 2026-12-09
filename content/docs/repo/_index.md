@@ -42,7 +42,7 @@ Add these modules explicitly when needed, for example `node_repo_modules: node,i
 
 ## Get Started
 
-Use the [pig](/docs/pig/) CLI tool to enable the Pigsty [infra](/docs/repo/infra/) and [pgsql](/docs/repo/pgsql/) repositories:
+Use the [pig](https://pig.pgsty.com/repo/#repo-add) CLI tool to enable the Pigsty [infra](/docs/repo/infra/) and [pgsql](/docs/repo/pgsql/) repositories:
 
 ```bash {tab="Default" group="default-mirror" value="default"}
 curl https://repo.pigsty.io/pig | bash      # download and install the pig CLI tool

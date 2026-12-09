@@ -9,7 +9,7 @@ aliases: [/docs/pgsql/tutorial/example/]
 
 This tutorial rehearses PostgreSQL PITR in a four-node Pigsty v4.6.0 sandbox. It uses the [`pgsql-pitr.yml`](/docs/pgsql/backup/restore/) stages `down → pitr → up`, with verification points before overwriting data, promoting a timeline, and rebuilding HA. For `ivory` (IvorySQL) and `agens` (AgensGraph), the generated `/pg/conf/pitr.conf` also receives `pg_mode`-specific compatibility options such as `pg-version-force` and `archive-header-check=n`.
 
-For one current node, use [`pig pitr`](/docs/pig/pitr/).
+For one current node, use [`pig pitr`](https://pig.pgsty.com/pitr/).
 For direct pgBackRest control, see the low-level [`pg-pitr` utility](/docs/pgsql/tutorial/pg-fork/#pg-pitr).
 
 > [!CAUTION] Follow this literally only in a disposable sandbox
@@ -266,4 +266,4 @@ The default `archive: true` does not require this step.
 - [PITR Concepts and Target Semantics](/docs/concept/pitr/)
 - [Backup Chains and Recovery Window](/docs/pgsql/backup/mechanism/)
 - [Clone and Low-Level `pg-pitr`](/docs/pgsql/tutorial/pg-fork/)
-- [`pig pitr`](/docs/pig/pitr/)
+- [`pig pitr`](https://pig.pgsty.com/pitr/)

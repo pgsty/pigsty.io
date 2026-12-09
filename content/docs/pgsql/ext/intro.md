@@ -101,5 +101,5 @@ To install an entire stack, add its name to `pg_extensions`.
 
 - [**Extension Catalog**](/ext/list): Browse detailed information about all available extensions
 - [**Extension Repository**](/ext/repo/): Pigsty extension software repository
-- [**pig Package Manager**](/docs/pig/): Command-line extension management tool
+- [**pig Package Manager**](https://pig.pgsty.com/ext/): Command-line extension management tool
 - [**GitHub Pigsty**](https://github.com/pgsty/pigsty): Pigsty source code repository

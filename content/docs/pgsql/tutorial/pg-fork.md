@@ -15,7 +15,7 @@ Pigsty v4.6.0 provides two local shell utilities:
 
 Use these utilities for sandbox drills, side-channel investigation, and temporary testing.
 They do not orchestrate complete Patroni-cluster recovery.
-Prefer [`pig pitr`](/docs/pig/pitr/) for a managed instance and staged [`pgsql-pitr.yml`](/docs/pgsql/backup/restore/) for a multi-node cluster.
+Prefer [`pig pitr`](https://pig.pgsty.com/pitr/) for a managed instance and staged [`pgsql-pitr.yml`](/docs/pgsql/backup/restore/) for a multi-node cluster.
 
 > [!CAUTION] Verify paths, backups, and stopped state first
 > `pg-fork` recursively removes an existing destination directory.
@@ -233,5 +233,5 @@ The sandbox therefore still has risks.
 
 - [Manual PITR Drill](/docs/pgsql/tutorial/pitr/)
 - [Restore Operations and `pgsql-pitr.yml`](/docs/pgsql/backup/restore/)
-- [`pig pitr`](/docs/pig/pitr/)
-- [`pig pb restore`](/docs/pig/pb/#pb-restore)
+- [`pig pitr`](https://pig.pgsty.com/pitr/)
+- [`pig pb restore`](https://pig.pgsty.com/pb/#pb-restore)

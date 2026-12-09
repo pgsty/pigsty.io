@@ -76,7 +76,7 @@ Pigsty supplies the `pgsty/pigsty` image on [Docker Hub](https://hub.docker.com/
 - Tags follow Pigsty versions; the default is `v4.6.0` (`{{< param version >}}`). Confirm that the remote tag exists before pulling or deploying.
 - The image includes a generated `docker` configuration; run `./deploy.yml` directly to deploy **PostgreSQL 18.7** by default
 
-Images use **Debian 13.7 (Trixie)**, preinstall [**`pig`**](/docs/pig/) `v1.11.0` and Ansible, and initialize the Pigsty source tree.
+Images use **Debian 13.7 (Trixie)**, preinstall [**`pig`**](https://pig.pgsty.com/docs/) `v1.11.0` and Ansible, and initialize the Pigsty source tree.
 
 ## Launch
 

@@ -23,7 +23,7 @@ You can check the [**Release - Infra Changelog**](/docs/repo/infra/log/) for the
 
 ## Quick Start
 
-Add the `pigsty-infra` repository with the [`pig`](/docs/pig/) CLI tool. It automatically selects from `apt/yum/dnf`.
+Add the `pigsty-infra` repository with the [`pig`](https://pig.pgsty.com/repo/#repo-add) CLI tool. It automatically selects from `apt/yum/dnf`.
 
 ```bash {tab="Default" group="default-mirror-hint" value="default"}
 curl https://repo.pigsty.io/pig | bash  # download and install the pig CLI tool

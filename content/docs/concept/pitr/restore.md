@@ -74,7 +74,7 @@ Keep these details in mind:
 
 ## Command-Line Recovery with `pig`
 
-The [**`pig`**](/docs/pig/) CLI can perform single-instance PITR directly on a database node. It needs neither an administration node nor Ansible:
+The [**`pig`**](https://pig.pgsty.com/docs/) CLI can perform single-instance PITR directly on a database node. It needs neither an administration node nor Ansible:
 
 ```bash
 pig pitr -t "2026-07-11 10:00:00+08"    # Recover to a point in time
@@ -83,9 +83,9 @@ pig pitr -d                             # Replay through the WAL archive
 pig pitr -I --no-restart                # Prepare immediate recovery and leave PostgreSQL stopped
 ```
 
-[**`pig pitr`**](/docs/pig/pitr) validates the target, stanza, and available backups. It stops Patroni and PostgreSQL, restores data, optionally starts PostgreSQL, and prints further instructions. For a Patroni-managed directory, Patroni stays stopped afterward. Validate the data, then run `pig pt start` to resume HA management. This workflow does not clear etcd, rebuild replicas, or automatically rejoin the cluster. Destructive forced shutdown requires explicit `--force-stop`.
+[**`pig pitr`**](https://pig.pgsty.com/pitr/) validates the target, stanza, and available backups. It stops Patroni and PostgreSQL, restores data, optionally starts PostgreSQL, and prints further instructions. For a Patroni-managed directory, Patroni stays stopped afterward. Validate the data, then run `pig pt start` to resume HA management. This workflow does not clear etcd, rebuild replicas, or automatically rejoin the cluster. Destructive forced shutdown requires explicit `--force-stop`.
 
-[**`pig pb`**](/docs/pig/pb) wraps lower-level pgBackRest commands. `pb info` lists backups, `pb backup` creates them, and `pb restore` runs a raw restore. **`pig pb restore` refuses to run while Patroni manages the instance**. Patroni could otherwise restart PostgreSQL during restoration. For Patroni-managed instances, use `pig pitr` or `pgsql-pitr.yml`.
+[**`pig pb`**](https://pig.pgsty.com/pb/) wraps lower-level pgBackRest commands. `pb info` lists backups, `pb backup` creates them, and `pb restore` runs a raw restore. **`pig pb restore` refuses to run while Patroni manages the instance**. Patroni could otherwise restart PostgreSQL during restoration. For Patroni-managed instances, use `pig pitr` or `pgsql-pitr.yml`.
 
 
 ----------------

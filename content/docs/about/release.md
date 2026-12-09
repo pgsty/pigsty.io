@@ -986,7 +986,7 @@ Released on **2026-07-10**. See the [GitHub release](https://github.com/pgsty/pi
 - Patroni logs now use `/pg/log/patroni` and `job=patroni`. Update custom log queries and alert rules that use the old syslog selector.
 - VIP interfaces now default to `auto`. dnsmasq records move to `/etc/dnsmasq.d/pigsty`, and Pigsty manages `/etc/default/haproxy`. Preserve explicit network overrides where needed.
 - The default etcd backend quota drops from 16 GiB to 8 GiB. Check existing backend usage before applying the new configuration.
-- `pig` automation must use `-y/--yes` for destructive commands. `pig pb restore` and `pig pitr` require one explicit recovery target. See the [`pig` v1.5](https://pigsty.io/docs/pig/release/#v150) notes.
+- `pig` automation must use `-y/--yes` for destructive commands. `pig pb restore` and `pig pitr` require one explicit recovery target. See the [`pig` v1.5](https://pig.pgsty.com/release/pig-1.5.0/) notes.
 - Supabase analytics moves to the `_supabase` database and `_analytics` schema. Existing deployments should create them before switching stacks.
 
 **Security and Operations**

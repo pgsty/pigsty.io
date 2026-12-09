@@ -273,7 +273,7 @@ See [Parameter Mapping](/docs/pgsql/backup/mechanism/#parameter-mapping) for the
 
 ## Single Instance: `pig pitr`
 
-[`pig pitr`](/docs/pig/pitr) performs a local-node procedure without Ansible.
+[`pig pitr`](https://pig.pgsty.com/pitr/) performs a local-node procedure without Ansible.
 It validates the target, stanza, and backup, then stops Patroni/PostgreSQL and restores the data.
 It can optionally start PostgreSQL.
 It then prints instructions for the next steps.
@@ -301,7 +301,7 @@ The command does not remove etcd metadata, rebuild replicas, or rejoin the insta
 
 ## Primitive: `pig pb restore`
 
-Use [`pig pb restore`](/docs/pig/pb) for an instance that Patroni does not manage, or that you deliberately removed from management.
+Use [`pig pb restore`](https://pig.pgsty.com/pb/#pb-restore) for an instance that Patroni does not manage, or that you deliberately removed from management.
 The command directly wraps `pgbackrest restore`.
 It validates the environment and requires PostgreSQL to be stopped.
 It then shows the plan and asks for confirmation.

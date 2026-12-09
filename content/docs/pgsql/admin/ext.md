@@ -109,7 +109,7 @@ bin/pgsql-ext pg-meta pg_duckdb pg_mooncake   # Install specified extensions on 
 ./pgsql.yml -l pg-meta -t pg_ext -e '{"pg_extensions": ["pg_duckdb", "pg_mooncake"]}'
 ```
 
-You can also use the [**pig**](/docs/pig) package manager CLI to install extensions on one node.
+You can also use the [**pig**](https://pig.pgsty.com/cmd/#pig-install) package manager CLI to install extensions on one node.
 It resolves [**package aliases**](/docs/pgsql/config/alias) automatically.
 
 ```bash
@@ -472,5 +472,5 @@ SELECT * FROM pg_available_extension_versions WHERE name = 'vector';
 
 - [**Extensions**](/docs/pgsql/ext/): Detailed extension management documentation
 - [**Extension Catalog**](/ext/list): Browse {{< param pgext_count >}} available extensions
-- [**pig Package Manager**](/docs/pig/): Extension installation CLI tool
+- [**pig Package Manager**](https://pig.pgsty.com/ext/#ext-add): Extension installation CLI tool
 - [**Database Management**](/docs/pgsql/admin/db/): Enable extensions in databases

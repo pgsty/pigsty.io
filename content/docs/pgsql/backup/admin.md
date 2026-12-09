@@ -9,7 +9,7 @@ categories: [Task]
 On a database node, run backup commands as the database superuser ([**`pg_dbsu`**](/docs/pgsql/param#pg_dbsu), which defaults to `postgres`.
 Use one of these interfaces:
 
-- **`pig pb`**: the [**PIG CLI wrapper**](/docs/pig/pb), with automatic stanza detection, DBSU switching, and safety checks; this is the recommended interface
+- **`pig pb`**: the [**PIG CLI wrapper**](https://pig.pgsty.com/pb/), with automatic stanza detection, DBSU switching, and safety checks; this is the recommended interface
 - **`pb`**: a login-shell function that supplies `--stanza` and forwards arguments to pgBackRest
 - **`pgbackrest`**: the native command; see the [**pgBackRest command reference**](https://doc.pg.center/pgbackrest/v2.60/command/)
 

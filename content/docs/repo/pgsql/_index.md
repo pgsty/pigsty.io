@@ -31,7 +31,7 @@ You can check the [**Release - RPM Changelog**](/docs/repo/pgsql/rpm/) / [**Rele
 
 ### PIG
 
-We recommend that you install the [pig](/docs/pig/) CLI tool. Use it to add the PGDG / Pigsty repositories:
+We recommend that you install the [pig](https://pig.pgsty.com/repo/#repo-add) CLI tool. Use it to add the PGDG / Pigsty repositories:
 
 ```bash
 pig repo add pigsty                         # add pigsty-pgsql repo
@@ -140,4 +140,4 @@ The build specifications for this repository are open source on GitHub:
 
 If your platform is unsupported, you can build the packages from source.
 
-Use [`pig build`](/docs/pig/build) to build extension RPM/DEB packages on your own systems.
+Use [`pig build`](https://pig.pgsty.com/build/) to build extension RPM/DEB packages on your own systems.
