@@ -1,0 +1,5 @@
+{{- $chapters := slice -}}
+{{- if .IsSection -}}
+  {{- $chapters = (slice .) | append .RegularPages -}}
+{{- end -}}
+{{- partial "pig-redirect.html" (dict "page" . "chapters" $chapters) -}}
