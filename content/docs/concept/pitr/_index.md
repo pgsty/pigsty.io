@@ -30,7 +30,7 @@ Database disasters fall into two main classes. Multiple copies and automatic fai
 | Accidental DML, table drop, or database drop | ✘ The error is replicated | ✔ Within the delay | ✔ At any recoverable point |
 | Defective software corrupts data over time | ✘ The error is replicated | ✔ Within the delay | ✔ Try different recovery targets |
 | Entire cluster or site is lost | ✘ | ✘ | ✔ Only if the repository survives that failure domain |
-{.full-width}
+{.full-width .wide .expand}
 
 These mechanisms work together. HA restores service quickly. A delayed cluster provides a short recovery window. PITR provides the final recovery path through historical data.
 
@@ -86,7 +86,7 @@ PITR improves data integrity and availability:
 | No backup | Host and local data are lost | **Permanent loss** | **All data** |
 | Base backups only | Host and local data are lost | Backup size and bandwidth, often hours | Changes since the latest backup |
 | Base backups + WAL archives | Host and local data are lost | Backup size, replay distance, and bandwidth | WAL not yet present in the surviving repository |
-{.full-width}
+{.full-width .wide .expand}
 
 The costs fall mainly into three areas:
 

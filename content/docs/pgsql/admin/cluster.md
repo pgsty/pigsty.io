@@ -383,6 +383,7 @@ It can clone the cluster to any point within the retention period.
 |:----------------|:----------------------------|:-----------------------------|:------------------------------------|
 | Standby Cluster | No backup repository needed | Requires reachable upstream; latest state only | DR, read-write separation, migration|
 | PITR            | Recover to any point        | Requires centralized backup  | Undo mistakes, data audit           |
+{.wide .expand}
 
 
 ### Clone via Standby Cluster

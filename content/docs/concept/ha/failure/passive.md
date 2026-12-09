@@ -70,7 +70,7 @@ series:
 |:---------------------------------:|:--------------:|:-------------------------------------------------------:|:-----------------------:|
 |  **Active Failover** (PG crash)   | Alive, healthy | Actively tries to restart PG, releases lease on timeout | `primary_start_timeout` |
 | **Passive Failover** (Node crash) | Dies with node |  Cannot actively release, must wait for TTL expiration  |          `ttl`          |
-{.full-width}
+{.full-width .wide}
 
 During passive failure, Patroni stops with the node and **cannot release the Leader Key**. An election waits until the DCS lease TTL expires.
 

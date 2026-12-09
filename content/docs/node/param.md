@@ -101,6 +101,7 @@ The [NODE](/docs/node) module configures target nodes to the required state. It 
 | [`node_admin_pk_current`](#node_admin_pk_current)           |   `bool`    |   `C`   | add current user's ssh pk to admin authorized_keys     |
 | [`node_admin_pk_list`](#node_admin_pk_list)                 | `string[]`  |   `C`   | ssh public keys to be added to admin user              |
 | [`node_aliases`](#node_aliases)                             |   `dict`    |   `C`   | shell aliases in K:V dict format                       |
+{.wide .expand}
 
 [`NODE_TIME`](#node_time) section configures timezone, NTP time sync, and crontab.
 

@@ -46,7 +46,7 @@ Level 6 requires real-time synchronous customer-data updates to preserve consist
 | Maximum-availability sync (`norm` + `pg_rpo: 0`) | Target < 45s | Normally 0; may degrade without a synchronous replica | Evaluate with the complete architecture |
 | Fast strict sync (`fast` + `crit.yml`) | Target < 30s | 0 for acknowledged transactions | Evaluate with the complete architecture |
 | Two-site, three-center + sync | Depends on network and selected RTO preset | Depends on sync/strict mode | Evaluate with the complete architecture |
-{.full-width}
+{.full-width .wide .expand}
 
 
 -----------
@@ -296,7 +296,7 @@ Bank ICT policies should be fully documented, including:
 | HIPAA EHR | ✅ | ✅ | ✅ Meets by default |
 | Basel III Core Banking | Requires sync config | `fast` + strict sync targets RTO<30s, RPO=0 | Confirm against regulations and drills |
 | SHARE 78 Tier 7 | Tier 6 | Tier 6-7 | ✅ Achievable with connection pool |
-{.full-width}
+{.full-width .wide .expand}
 
 
 -----------

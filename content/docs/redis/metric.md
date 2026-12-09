@@ -26,7 +26,7 @@ Raw metrics vary with software versions, collectors, privileges, instance roles,
 | `redis:ins:clients` | `redis_connected_clients` | Connected client count |
 | `redis:ins:key_miss` | `rate(redis_keyspace_misses_total[1m])` | Key lookup misses per second |
 | `redis:ins:lsn_rate` | `rate(redis_master_repl_offset[1m])` | Replication offset advancement, bytes per second |
-{.full-width}
+{.full-width .wide .expand}
 
 ## Historical Scrape Sample
 

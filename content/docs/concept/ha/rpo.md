@@ -84,7 +84,7 @@ Pigsty offers three protection modes for different RPO requirements. They resemb
 | **RPO**                    | <span class="text-warning">**Possible loss; 1MiB default candidate threshold**</span> | <span class="text-primary">**= 0 normally / possible loss after degradation**</span> | <span class="text-success">**= 0**</span> |
 | **Use Case**               |               Typical business, performance first               |                     Critical business, safety first                      |               Financial core, compliance first                |
 | **Configuration**          |                         Default config                          |              [**`pg_rpo`**](/docs/pgsql/param#pg_rpo) = `0`              |    [**`pg_conf`**](/docs/pgsql/param#pg_conf): `crit.yml`     |
-{.full-width}
+{.full-width .wide .expand}
 
 
 

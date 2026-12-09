@@ -22,7 +22,7 @@ Pigsty provides these wrapper layers:
 | Instance orchestration | [`pig pitr`](https://pig.pgsty.com/pitr/) | CLI | Local-node recovery without the admin node |
 | Command primitives | [`pig pb`](https://pig.pgsty.com/pb/), `pb`, and `pg-backup` | pgBackRest wrappers | Backup, inspection, expiry, and unmanaged restore |
 | Engine | [`pgbackrest`](https://doc.pg.center/pgbackrest/v2.60/) | Native CLI | Underlying backup, archive, and restore engine |
-{.full-width}
+{.full-width .wide}
 
 | Section | Content |
 |:--------|:--------|

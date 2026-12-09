@@ -58,7 +58,7 @@ Defense in depth combines controls so that one failure does not remove all prote
 | 5 | Host security | SELinux, restricted sudo, dedicated OS users | This page |
 | 6 | Data security | Checksums, backup and encryption, PITR, deletion safeguards | [**Data Security**](/docs/concept/sec/data) |
 | 7 | Audit trail | DDL and connection logs, audit extensions, centralized logs | [**Data Security**](/docs/concept/sec/data#audit-and-traceability) |
-{.full-width}
+{.full-width .wide .expand}
 
 Layers 2, 3, 4, 6, and 7 have dedicated chapters. The following sections cover the network and host layers.
 

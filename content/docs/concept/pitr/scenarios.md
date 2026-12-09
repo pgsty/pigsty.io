@@ -24,7 +24,7 @@ Read and rehearse this framework before an incident.
 | Defective release or batch corruption | Software writes incorrect data for a period | Clone and compare before choosing repair or cutover | `time` / `xid` |
 | Audit, investigation, or forensics | Inspect historical state | Clone and hold at the target for inspection | `time` / `lsn` |
 | Whole-cluster or site loss | Hosts or storage are gone or encrypted | Recover in place on replacement infrastructure | `default` / `time` |
-{.full-width}
+{.full-width .wide .expand}
 
 Two principles apply throughout:
 

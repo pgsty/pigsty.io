@@ -91,7 +91,7 @@ The default directory is [**`/www/pigsty`**](/docs/infra/param#repo_home). **Ngi
 |                     IP Access (replace)                      |                     Domain (HTTP)                      |                      Domain (HTTPS)                      |                             Public Demo                              |
 |:------------------------------------------------------------:|:------------------------------------------------------:|:--------------------------------------------------------:|:--------------------------------------------------------------------:|
 | [**`http://10.10.10.10/pigsty`**](http://10.10.10.10/pigsty) | [**`http://i.pigsty/pigsty`**](http://i.pigsty/pigsty) | [**`https://i.pigsty/pigsty`**](https://i.pigsty/pigsty) | [**`https://demo.pigsty.io/pigsty`**](https://demo.pigsty.io/pigsty) |
-{.full-width}
+{.full-width .wide}
 
 For [**offline installation**](/docs/setup/offline), copy a prepared local software repository into the target environment. If **`/www/pigsty/repo_complete`** exists, deployment skips upstream downloads and uses that repository. [sow](https://sow.pgsty.com) generates this file as a completion marker and SHA-256 manifest. To force a rebuild, run `./infra.yml -t repo_build -e repo_build=true`.
 
@@ -135,7 +135,7 @@ The default port is `8428`. Access it through **Nginx** at `/vmetrics` or the `p
 |                       IP Access (replace)                        |              Domain (HTTP)               |                        Domain (HTTPS)                        |                               Public Demo                                |
 |:----------------------------------------------------------------:|:----------------------------------------:|:------------------------------------------------------------:|:------------------------------------------------------------------------:|
 | [**`http://10.10.10.10/vmetrics`**](http://10.10.10.10/vmetrics) | [**`http://p.pigsty`**](http://p.pigsty) | [**`https://i.pigsty/vmetrics`**](https://i.pigsty/vmetrics) | [**`https://demo.pigsty.io/vmetrics`**](https://demo.pigsty.io/vmetrics) |
-{.full-width}
+{.full-width .wide}
 
 **VictoriaMetrics** supports the **Prometheus** API, PromQL, remote read/write protocols, and the Alertmanager API. Its **VMUI** supports direct queries for metric exploration. It also supplies data to **Grafana**.
 
@@ -155,7 +155,7 @@ It listens on port `9428` by default, mounted at **Nginx** `/vlogs` path:
 |                    IP Access (replace)                     |                    Domain (HTTP)                     |                     Domain (HTTPS)                     |                            Public Demo                             |
 |:----------------------------------------------------------:|:----------------------------------------------------:|:------------------------------------------------------:|:------------------------------------------------------------------:|
 | [**`http://10.10.10.10/vlogs`**](http://10.10.10.10/vlogs) | [**`http://i.pigsty/vlogs`**](http://i.pigsty/vlogs) | [**`https://i.pigsty/vlogs`**](https://i.pigsty/vlogs) | [**`https://demo.pigsty.io/vlogs`**](https://demo.pigsty.io/vlogs) |
-{.full-width}
+{.full-width .wide}
 
 Managed nodes run **Vector** by default. It collects system, PostgreSQL, Patroni, Pgbouncer, and other logs, structures them, and sends them to **VictoriaLogs**. The built-in Web UI supports search and filtering. Use the **Grafana** victorialogs-datasource plugin for visual analysis.
 
@@ -175,7 +175,7 @@ It listens on port `10428` by default, mounted at **Nginx** `/vtraces` path:
 |                      IP Access (replace)                       |                      Domain (HTTP)                       |                       Domain (HTTPS)                       |                              Public Demo                               |
 |:--------------------------------------------------------------:|:--------------------------------------------------------:|:----------------------------------------------------------:|:----------------------------------------------------------------------:|
 | [**`http://10.10.10.10/vtraces`**](http://10.10.10.10/vtraces) | [**`http://i.pigsty/vtraces`**](http://i.pigsty/vtraces) | [**`https://i.pigsty/vtraces`**](https://i.pigsty/vtraces) | [**`https://demo.pigsty.io/vtraces`**](https://demo.pigsty.io/vtraces) |
-{.full-width}
+{.full-width .wide}
 
 **VictoriaTraces** provides a **Jaeger**-compatible interface for service traces and slow SQL queries. Use it with **Grafana** to locate performance limits and trace their causes.
 
@@ -193,7 +193,7 @@ It listens on port `8880` by default, mounted at **Nginx** `/vmalert` path:
 |                      IP Access (replace)                       |                      Domain (HTTP)                       |                       Domain (HTTPS)                       |                              Public Demo                               |
 |:--------------------------------------------------------------:|:--------------------------------------------------------:|:----------------------------------------------------------:|:----------------------------------------------------------------------:|
 | [**`http://10.10.10.10/vmalert`**](http://10.10.10.10/vmalert) | [**`http://i.pigsty/vmalert`**](http://i.pigsty/vmalert) | [**`https://i.pigsty/vmalert`**](https://i.pigsty/vmalert) | [**`https://demo.pigsty.io/vmalert`**](https://demo.pigsty.io/vmalert) |
-{.full-width}
+{.full-width .wide}
 
 **VMAlert** periodically evaluates rules against **VictoriaMetrics** data. Pigsty includes rules for common failures in PGSQL, NODE, REDIS, and other modules.
 
@@ -213,7 +213,7 @@ It listens on port `9059` by default, mounted at **Nginx** `/alertmgr` path, and
 |                       IP Access (replace)                        |              Domain (HTTP)               |                        Domain (HTTPS)                        |                               Public Demo                                |
 |:----------------------------------------------------------------:|:----------------------------------------:|:------------------------------------------------------------:|:------------------------------------------------------------------------:|
 | [**`http://10.10.10.10/alertmgr`**](http://10.10.10.10/alertmgr) | [**`http://a.pigsty`**](http://a.pigsty) | [**`https://i.pigsty/alertmgr`**](https://i.pigsty/alertmgr) | [**`https://demo.pigsty.io/alertmgr`**](https://demo.pigsty.io/alertmgr) |
-{.full-width}
+{.full-width .wide}
 
 **AlertManager** supports email, Webhook, Slack, PagerDuty, WeChat Work, and other notification channels. Routing rules select destinations by severity and module. Silencing and inhibition are also supported.
 
@@ -233,7 +233,7 @@ It listens on port `9115` by default, mounted at **Nginx** `/blackbox` path:
 |                       IP Access (replace)                        |                       Domain (HTTP)                        |                        Domain (HTTPS)                        |                               Public Demo                                |
 |:----------------------------------------------------------------:|:----------------------------------------------------------:|:------------------------------------------------------------:|:------------------------------------------------------------------------:|
 | [**`http://10.10.10.10/blackbox`**](http://10.10.10.10/blackbox) | [**`http://i.pigsty/blackbox`**](http://i.pigsty/blackbox) | [**`https://i.pigsty/blackbox`**](https://i.pigsty/blackbox) | [**`https://demo.pigsty.io/blackbox`**](https://demo.pigsty.io/blackbox) |
-{.full-width}
+{.full-width .wide}
 
 Probe methods include ICMP Ping, TCP ports, and HTTP/HTTPS endpoints. Check VIP reachability, service ports, and external dependencies to determine the scope of a failure.
 

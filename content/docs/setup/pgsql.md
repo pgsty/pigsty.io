@@ -57,7 +57,7 @@ Some drivers and clients require separate connection parameters:
 | `username` | Username                | `dbuser_dba`  | Pigsty default database admin                               |
 | `password` | Password                | `DBUser.DBA`  | Pigsty default admin password (**change this!**)            |
 | `dbname`   | Database name           | `meta`        | Default template database name                              |
-{.full-width}
+{.full-width .wide .expand}
 
 For personal administration, you can use `dbuser_dba`.
 This account is a database superuser with full privileges.

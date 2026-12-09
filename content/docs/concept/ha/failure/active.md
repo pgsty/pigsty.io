@@ -72,7 +72,7 @@ series:
 |:-------------------------------:|:--------------:|:----------------------------------------------------------:|:-----------------------:|
 |  **Active Failure** (PG crash)  | Alive, healthy | Actively tries to restart PG, releases lease after timeout | `primary_start_timeout` |
 | **Passive Failure** (node down) | Dies with node |     Cannot actively release, must wait for TTL expiry      |          `ttl`          |
-{.full-width}
+{.full-width .wide}
 
 During active failure, Patroni remains available. It detects a PostgreSQL crash and attempts a restart. If restart succeeds, service recovers locally. If recovery times out, Patroni releases the **Leader Key** and triggers an election.
 
