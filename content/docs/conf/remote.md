@@ -16,7 +16,7 @@ categories: [Reference]
 - Config Name: `demo/remote`
 - Local Node Count: One INFRA node
 - Example Exporter Ports: `20001`-`20016`
-- Related: [PG Exporter](/docs/pg_exporter/)
+- Related: [PG Exporter deployment guide](https://exp.pgsty.com/deploy/#pigsty)
 
 ```bash
 ./configure -c demo/remote [-i <infra_ip>]

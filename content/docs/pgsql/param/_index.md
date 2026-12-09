@@ -2703,7 +2703,7 @@ The default is `pg_exporter.yml`.
 It does not affect Pgbouncer Exporter, which uses the fixed `pgbouncer_exporter.yml` template.
 
 The default template is `roles/pg_monitor/templates/pg_exporter.yml`.
-To use a custom file, put it on the Ansible template search path and set its template name here.
+To use a custom file, put it on the Ansible template search path and set its template name here. See [Custom collectors on Pigsty nodes](https://exp.pgsty.com/config/#custom-collectors-in-pigsty) for template selection, TTL settings, and the playbook command.
 
 
 

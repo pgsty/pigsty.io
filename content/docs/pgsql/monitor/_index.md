@@ -27,7 +27,7 @@ Pigsty uses these observability components for PostgreSQL monitoring:
 
 **Metrics**
 
-The pg_exporter configuration defines all PostgreSQL monitoring metrics: [`roles/pg_monitor/templates/pg_exporter.yml`](https://github.com/pgsty/pigsty/blob/main/roles/pg_monitor/templates/pg_exporter.yml).
+Pigsty collects PostgreSQL database metrics with [PG Exporter](https://exp.pgsty.com/docs/) and its collector template, [`roles/pg_monitor/templates/pg_exporter.yml`](https://github.com/pgsty/pigsty/blob/main/roles/pg_monitor/templates/pg_exporter.yml).
 VictoriaMetrics and vmalert recording and alerting rules process them further: [`files/victoria/rules/pgsql.yml`](https://github.com/pgsty/pigsty/blob/main/files/victoria/rules/pgsql.yml).
 
 Pigsty attaches three identity labels to all metrics and logs: `cls`, `ins`, and `ip`.

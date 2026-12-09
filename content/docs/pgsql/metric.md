@@ -12,6 +12,8 @@ This page separates **raw metrics from scrape endpoints** from **recorded metric
 
 Raw metrics vary with software versions, collectors, privileges, instance roles, and runtime state. Historical scrape samples are retained for identifying metrics, not as a complete interface for the current version.
 
+To trace the database dashboard's transaction commit rate back to the raw counter, follow the [PG Exporter worked example](https://exp.pgsty.com/collectors/#find-a-metric).
+
 Raw PostgreSQL and PgBouncer metrics are defined in [`pg_exporter.yml`](https://github.com/pgsty/pigsty/blob/main/roles/pg_monitor/templates/pg_exporter.yml) and [`pgbouncer_exporter.yml`](https://github.com/pgsty/pigsty/blob/main/roles/pg_monitor/templates/pgbouncer_exporter.yml), respectively. Patroni, pgBackRest Exporter, and exporter runtime metrics come from their own implementations. SQL collectors are selected by `min_version` / `max_version`, role tags, and probe queries; they do not all run on the same instance.
 
 ## Current Recording Rules
@@ -964,4 +966,4 @@ Follow a collector link to inspect its SQL, output fields, types, and HELP text.
 | [`pg_heartbeat`](https://github.com/pgsty/pigsty/blob/main/roles/pg_monitor/templates/pg_exporter.yml#L2504) | `pg_heartbeat` | 9.1 | — | `dbname:postgres, schema:monitor` | 3 |
 {.full-width .wide .expand}
 
-Version ranges include the lower bound and exclude the upper bound; see the [exporter version-matching logic](https://github.com/pgsty/pg_exporter/blob/main/exporter/server.go). An em dash indicates no upper bound. `predicate_queries` first checks dependencies such as TimescaleDB, Citus, and monitoring helper views. PostgreSQL major version alone does not guarantee that every optional metric can be collected.
+Version ranges include the lower bound and exclude the upper bound; see the [exporter version-matching logic](https://exp.pgsty.com/config/#version-compatibility). An em dash indicates no upper bound. `predicate_queries` first checks dependencies such as TimescaleDB, Citus, and monitoring helper views. PostgreSQL major version alone does not guarantee that every optional metric can be collected.

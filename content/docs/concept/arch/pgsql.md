@@ -289,7 +289,7 @@ For more information, see: [**Tutorial: VIP Configuration**](/docs/pgsql/tutoria
 
 ## pg_exporter
 
-[**pg_exporter**](https://github.com/pgsty/pg_exporter) exports [PostgreSQL](#postgresql) monitoring metrics, listening on port `9630` by default.
+[**pg_exporter**](https://exp.pgsty.com/intro/) exports [PostgreSQL](#postgresql) monitoring metrics, listening on port `9630` by default.
 
 **pg_exporter** connects to local [**PostgreSQL**](#postgresql) through a Unix socket. It exports sessions, buffer hits, replication lag, transaction rates, and other metrics. **VictoriaMetrics** on infrastructure nodes collects them.
 

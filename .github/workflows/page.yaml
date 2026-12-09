@@ -47,6 +47,12 @@ jobs:
           hugo --gc --minify --cleanDestinationDir
           --printPathWarnings --printI18nWarnings
 
+      - name: Verify the PG Exporter root redirect
+        run: |
+          test "$(find public/docs/pg_exporter -type f)" = public/docs/pg_exporter/index.html
+          grep -Fq 'rel="canonical" href="https://exp.pgsty.com/docs/"' public/docs/pg_exporter/index.html
+          grep -Fxq '/docs/pg_exporter/ https://exp.pgsty.com/docs/ 301' public/_redirects
+
       - name: Deploy to page branch
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v4

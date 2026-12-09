@@ -248,7 +248,7 @@ Set its password with [**`haproxy_admin_password`**](/docs/node/param#haproxy_ad
 
 ## pg_exporter
 
-[**pg_exporter**](https://github.com/pgsty/pg_exporter) exports PostgreSQL performance metrics for Prometheus.
+[**pg_exporter**](https://exp.pgsty.com/deploy/#pigsty) exports PostgreSQL performance metrics for Prometheus.
 
 **Start pg_exporter**
 
