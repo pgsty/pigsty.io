@@ -22,7 +22,7 @@ pig repo add pgdg -u                        # add pgdg repo and update cache
 pig repo add pgdg -u --region=default       # add pgdg repo, enforce using the default repo (postgresql.org)
 pig repo add pgdg -u --region=china         # use the China region (Tencent Cloud first for RPM)
 pig repo add pgsql -u                       # pgsql = pgdg + pigsty-pgsql (add pigsty + official PGDG)
-pig repo reload                             # refresh the PIG repository catalog
+pig repo reload                             # refresh the repository catalog if using the 1.12.1 copy
 pig repo add extra -u --region=default      # enable optional repositories, including pgdg19-nonfree
 pig repo add -u                             # all = node + pgsql (pgdg + pigsty) + infra
 ```
@@ -60,7 +60,7 @@ Pigsty mirrors a subset of PGDG. The v4.7 `pgsql` module provides PG15–18 on E
 
 Pigsty targets EL 9.9 and 10.3 for new deployments. Its PGDG mirror also syncs the 9.8 and 10.2 repositories for existing hosts.
 
-The `pgdg19-nonfree` entry was added after PIG 1.12.1 shipped. Run `pig repo reload` to refresh the catalog before enabling `extra`. The entry covers EL9 and EL10 on x86_64 and includes PG19 extensions such as `db2_fdw_19` and `oracle_fdw_19`. As of December 9, the Pigsty mirror has yet to publish those two non-free/19 directories. Select `--region=default` to use PGDG upstream. [Repository catalog](https://github.com/pgsty/pig/blob/ca8933590bea462f0d6d5fcc91e1b90b695479dc/cli/repo/assets/repo.yml)
+PIG 1.12.2 includes `pgdg19-nonfree` in its bundled repository catalog. If you still use the 1.12.1 catalog, run `pig repo reload` before enabling `extra`. The entry covers EL9 and EL10 on x86_64 and includes PG19 extensions such as `db2_fdw_19` and `oracle_fdw_19`. As of December 9, the Pigsty mirror has yet to publish those two non-free/19 directories. Select `--region=default` to use PGDG upstream. [Repository catalog](https://github.com/pgsty/pig/blob/v1.12.2/cli/repo/assets/repo.yml)
 
 ```yaml
 - { name: pgdg-common    ,description: 'PostgreSQL Common'  ,module: pgsql   ,releases: [8,9,10] ,arch: [x86_64, aarch64] ,baseurl: { default: 'https://download.postgresql.org/pub/repos/yum/common/redhat/rhel-$releasever-$basearch'      ,china: 'https://mirrors.cloud.tencent.com/postgresql/repos/yum/common/redhat/rhel-$releasever-$basearch https://repo.pigsty.cc/yum/pgdg/common/redhat/rhel-$releasever-$basearch' ,europe: 'https://mirrors.xtom.de/postgresql/repos/yum/common/redhat/rhel-$releasever-$basearch' } ,meta: { priority: 40 ,module_hotfixes: 1 }}
