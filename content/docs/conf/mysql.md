@@ -9,7 +9,7 @@ categories: [Reference]
 
 The `halo` template (`conf/fork/halo.yml`, selected with `-c halo` or `-c fork/halo`) replaces native PostgreSQL with OpenHalo, which provides MySQL wire protocol and SQL syntax compatibility.
 
-In Pigsty `v4.6.0`, `-c mysql` (or `-c demo/mysql`) selects the native MySQL 8.4 example [`conf/demo/mysql.yml`](/docs/conf/mysql84/). Use `-c halo` for OpenHalo.
+Since Pigsty `v4.6.0`, `-c mysql` (or `-c demo/mysql`) selects the native MySQL 8.4 example [`conf/demo/mysql.yml`](/docs/conf/mysql84/). Use `-c halo` for OpenHalo.
 
 --------
 
@@ -18,7 +18,7 @@ In Pigsty `v4.6.0`, `-c mysql` (or `-c demo/mysql`) selects the native MySQL 8.4
 - Config Name: `halo` (explicit path: `fork/halo`)
 - Node Count: Single node
 - Description: OpenHalo MySQL-compatible kernel configuration
-- OS Distro: EL 8/9/10, Debian 12/13, Ubuntu 22/24/26
+- OS Distro: EL 9/10, Debian 12/13, Ubuntu 22/24/26
 - OS Arch: `x86_64`, `aarch64`
 - Related templates: [`meta`](/docs/conf/meta/), [`demo/mysql`](/docs/conf/mysql84/)
 
@@ -68,6 +68,6 @@ psql postgres://dbuser_meta:DBUser.Meta@10.10.10.10:5432/meta
 - Leveraging PostgreSQL ecosystem while maintaining MySQL compatibility
 
 **Notes**:
-- OpenHalo is based on PostgreSQL 14. It does not support features from later versions.
+- OpenHalo 19 runs PostgreSQL 19. The template installs `openhalo-19` and preloads `aux_mysql`.
 - Some MySQL syntax may have compatibility differences
-- The current `openhalo` package alias covers Pigsty's supported Linux platforms on both architectures. Installation still depends on the repository index for the target platform.
+- The EL8 package map has no OpenHalo 19 kernel or installation prefix.

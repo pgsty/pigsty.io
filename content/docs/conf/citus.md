@@ -96,9 +96,11 @@ pg_libs: 'citus, pg_cron, pg_stat_statements'
 
 ## Deployment
 
+Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+
 ```bash
-# 1. Download Pigsty
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty
+# 1. Enter the v4.7 checkout
+cd ~/pigsty
 
 # 2. Use ha/citus template
 ./configure -c ha/citus
@@ -179,7 +181,7 @@ SELECT create_reference_table('tenants');
 
 ## Notes
 
-- **PostgreSQL Version**: Citus supports PG 14~18, this template defaults to PG18
+- **PostgreSQL Version**: The template defaults to PG18. Citus packages for PG19 are available on EL9/10, Debian 12/13, and Ubuntu 22.04/24.04/26.04
 - **Distribution Column**: Select this column for the workload, typically tenant_id or timestamp. This choice is critical for performance.
 - **Cross-shard Limits**: Foreign keys must include the distribution column. Some DDL operations also have restrictions.
 - **Network**: `pg_vip_interface` defaults to `auto`. For unusual network environments, explicitly select an interface.

@@ -18,8 +18,10 @@ The image set follows the [official v5.1.1 installer](https://github.com/jumpser
 
 Use a fresh x86_64 Linux server running a [compatible operating system](/docs/deploy/prepare/). The selected images and tested platform are `linux/amd64`; ARM64 has not been validated:
 
+Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty
+cd ~/pigsty
 ./bootstrap
 ./configure -c app/jumpserver
 vi pigsty.yml                 # Required: change passwords, keys, domains, and IPs
@@ -448,7 +450,7 @@ Restoring PostgreSQL without the original `SECRET_KEY` prevents JumpServer from 
 
 This template uses JumpServer 5.1.1 Community Edition Core, Celery, KoKo, Chen, Kael, and Web, with a one-shot init service and local Redis. In 5.x, remote-desktop handling is integrated into KoKo, so there is no separate Lion container. JumpServer is licensed under GPLv3; the Pigsty template is Apache-2.0.
 
-The runtime validation below was performed on `v5.0.0-ce`. For `v5.1.1-ce`, the Compose rendering and the image manifests on both registries have been checked; the runtime checks still need to be repeated.
+A fresh amd64 deployment of `v5.1.1-ce` on PG18.7 passed the 2026-11-30 startup check. Database migrations completed, all seven long-running services were healthy, and the API responded through Nginx. The full functional and upgrade checks in the table below were performed on `v5.0.0-ce`.
 
 The external PostgreSQL 18 backend and PostgreSQL asset connections are separate paths. The tested scope is listed below. RDP/VNC, native clients, ARM64, enterprise components, and external-model inference were not validated. Kael authentication, conversation storage, and permission isolation can be checked without a model provider; inference needs separate configuration and validation. Upstream persists ordinary conversations that contain messages; empty drafts do not survive a restart. On 5.0.0, Core / Kael delegation was verified by loading 952 operation definitions; 5.1 replaces delegation with the user's Core session.
 

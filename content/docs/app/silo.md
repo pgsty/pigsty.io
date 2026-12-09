@@ -7,23 +7,7 @@ module: [SOFTWARE]
 categories: [Reference]
 ---
 
-[**Silo**](https://github.com/pgsty/silo) is S3-compatible object storage maintained by Pigsty. Since August 2026, `app/silo` replaces the former `app/minio` for single-node, application-specific storage. Use the [**MINIO module**](/docs/minio/) for shared backup repositories, bucket and user initialization, monitoring, TLS, or multi-node clusters.
-
-Use [`app/silo/`](https://github.com/pgsty/pigsty/tree/main/app/silo) and [`conf/app/silo.yml`](https://github.com/pgsty/pigsty/blob/main/conf/app/silo.yml) from the same Pigsty release.
-
-## Configuration Template
-
-The [`app/silo` configuration template](/docs/conf/silo/) provides a single-node deployment:
-
-```bash
-./configure -c app/silo
-vi pigsty.yml              # update passwords, domains, and data directories
-./deploy.yml
-./docker.yml -l silo
-./app.yml -l silo
-```
-
-The default S3 API is `http://<IP>:9000`, and the web console is `http://<IP>:9001`. With DNS configured, the `sss.pigsty` and `silo.pigsty` portals are also available.
+`app/silo/` contains the Docker Compose files for a single Silo host. Pigsty v4.7 retires its `conf/app/silo.yml` inventory. Use the [MINIO module](/docs/minio/) for a shared backup repository, bucket and user provisioning, TLS, monitoring, or a multi-node cluster.
 
 ## Run Compose Directly
 

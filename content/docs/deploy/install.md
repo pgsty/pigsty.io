@@ -62,7 +62,7 @@ Use this checklist to complete the [deployment preparations](/docs/deploy/prepar
 | [**Locale**](/docs/deploy/prepare#locale) | `C.UTF-8` or `C`                         |       [**Firewall**](/docs/deploy/admin#firewall)        | Ports: `80`/`443`/`22`/`5432` (optional)                |
 |    [**User**](/docs/deploy/admin#user)    | Avoid `root` and `postgres`              |           [**Sudo**](/docs/deploy/admin#sudo)            | sudo privilege, preferably with `nopass`                |
 |     [**SSH**](/docs/deploy/admin#ssh)     | Passwordless SSH via public key          | [**Accessible**](/docs/deploy/admin#check-accessibility) | `ssh <ip\|alias> sudo ls` no error                      |
-{.full-width}
+{.full-width .wide .expand}
 
 ## Install
 
@@ -85,6 +85,16 @@ If you use `git`, select a released version before deployment:
 ```bash
 git clone https://github.com/pgsty/pigsty; cd pigsty;
 git checkout {{< param stable_version >}};  # Always checkout a released tag when using git
+```
+
+### Install v4.7 from source {#source-v47}
+
+To reproduce the v4.7 configuration in this manual, check out the following revision in a fresh directory on the admin node, then continue with bootstrap and configuration.
+
+```bash
+git clone https://github.com/pgsty/pigsty.git ~/pigsty
+cd ~/pigsty
+git checkout --detach 848ab4ac10978f82ac6460312c82ed28d8bb9e4d
 ```
 
 After a manual download or clone, run [`bootstrap`](/docs/setup/offline#bootstrap) to install Ansible and the other dependencies.
@@ -155,7 +165,7 @@ Change default passwords, add nodes, and adjust other configuration values for y
 | Parameter               | Description                                                                             |
 |:------------------------|:----------------------------------------------------------------------------------------|
 | `-c\|--conf`            | Specify [**config template**](/docs/conf/) relative to `conf/`, without `.yml` suffix   |
-| `-v\|--version`         | PostgreSQL major version `14` through `19`; PG19 is currently Beta                       |
+| `-v\|--version`         | PostgreSQL major version `14` through `19`, with PG19 in the stable repositories                       |
 | `-r\|--region`          | Upstream repo region for faster downloads: `default\|china\|europe`                     |
 | `-n\|--non-interactive` | Use CLI params for primary IP, skip interactive wizard                                  |
 | `-x\|--proxy`           | Configure [`proxy_env`](/docs/infra/param#proxy_env) from current environment variables |

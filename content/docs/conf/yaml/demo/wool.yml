@@ -33,7 +33,7 @@ all:
         pg_version: 18           # Use PostgreSQL 18
 
   vars:
-    version: v4.6.0                   # pigsty version string
+    version: v4.7.0                   # pigsty version string
     region: china
     admin_ip: 10.10.10.10  # Use the ECS private IP here
     infra_portal: # Replace the pigsty domain suffix with your own domain if available

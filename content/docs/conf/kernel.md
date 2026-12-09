@@ -46,13 +46,13 @@ Source: [`pigsty/conf/demo/kernel.yml`](https://github.com/pgsty/pigsty/blob/mai
 
 This template uses single-node clusters to show the minimum viable configuration for different kernels:
 
-- `pg-citus`: PostgreSQL 18 + Citus
-- `pg-ivory`: IvorySQL, compatible with PostgreSQL 18
-- `pg-mssql`: Babelfish, compatible with PostgreSQL 17
+- `pg-citus`: PostgreSQL 19 + Citus (set this cluster’s `pg_version` to `18` on EL8)
+- `pg-ivory`: IvorySQL 6.0 (PostgreSQL 19)
+- `pg-mssql`: Babelfish (PostgreSQL 18)
 - `pg-polar`: PolarDB for PostgreSQL, compatible with PostgreSQL 17
-- `pg-tde`: Percona PostgreSQL 18 + `pg_tde`
+- `pg-tde`: Percona PostgreSQL 19 with `pg_tde` (use PG18 on EL8)
 - `pg-oriole`: OrioleDB with PostgreSQL 16, 17, and 18 support. The current demonstration defaults to PG18.
-- `pg-mysql`: OpenHalo, compatible with PostgreSQL 14
+- `pg-mysql`: OpenHalo (PostgreSQL 19)
 - `pg-mongo`: DocumentDB backend for PostgreSQL Mongo mode, default PostgreSQL 18
 - `pg-agens`: AgensGraph 2.18, compatible with PostgreSQL 18
 - `pg-edge`: pgEdge, compatible with PostgreSQL 18

@@ -8,6 +8,8 @@ categories: [Reference]
 
 [**InsForge**](https://github.com/InsForge/InsForge) is an open-source Backend-as-a-Service platform for AI coding agents, built around PostgreSQL. It provides authentication, database APIs, file storage, a model gateway, edge functions, site deployment, and payment integrations. These features reduce common backend implementation work.
 
+The 2026-11-30 amd64 startup check used InsForge `v2.3.5`, PostgreSQL 18.7, and `insforge_pg_utils`. Both the API and the Deno runtime passed their health checks.
+
 Pigsty provides the `app/insforge` template. It runs stateless InsForge OSS services in Docker Compose and stores critical state in Pigsty-managed PostgreSQL. This provides high availability, backup and recovery, monitoring, ingress domains, and infrastructure services. The database does not depend on an ephemeral container volume.
 
 The template targets InsForge OSS `v2.3.5` and uses external PostgreSQL. It runs three services by default: InsForge Dashboard/API, PostgREST, and Deno Runtime. The latter two bind only to host loopback.
@@ -18,8 +20,10 @@ The template targets InsForge OSS `v2.3.5` and uses external PostgreSQL. It runs
 
 Run the following on a fresh Linux x86 / ARM server with a [compatible operating system](/docs/deploy/prepare/):
 
+Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty
+cd ~/pigsty
 ./bootstrap                  # Install Pigsty dependencies
 ./configure -c app/insforge  # Use the InsForge configuration template
 vi pigsty.yml                # Required: keys, admin account, database password, domain

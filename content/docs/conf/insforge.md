@@ -7,6 +7,8 @@ categories: [Reference]
 ---
 
 The `app/insforge` template deploys InsForge OSS.
+
+The 2026-11-30 amd64 startup check used InsForge `v2.3.5`, PostgreSQL 18.7, and `insforge_pg_utils`. Both the API and the Deno runtime passed their health checks.
 It uses Pigsty-managed PostgreSQL as the external database.
 
 For details, see: **[InsForge Deployment Tutorial](/docs/app/insforge/)**

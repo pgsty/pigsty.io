@@ -39,8 +39,7 @@ Source: [`pigsty/conf/fork/pgtde.yml`](https://github.com/pgsty/pigsty/blob/main
 ## Explanation
 
 The `pgtde` template selects `pg_mode: pgtde` and installs the `pgtde` package
-alias. Pigsty links the private `/usr/pgtde-$v` prefix (currently
-`/usr/pgtde-18`) to its stable `/usr/pgsql` entry point.
+alias. The `/usr/pgsql` entry point links to the private prefix for the selected major, `/usr/pgtde-19` or `/usr/pgtde-18`.
 
 **Key Features**:
 - **Transparent Data Encryption**: The kernel automatically encrypts data on disk. Applications do not need to manage this encryption.
@@ -77,7 +76,7 @@ ALTER TABLE existing_table SET ACCESS METHOD tde_heap;
 ```
 
 **Notes**:
-- Percona PostgreSQL is based on PostgreSQL 18
+- `fork/pgtde` defaults to Percona Server for PostgreSQL 19.0.1 (PG19 with `pg_tde` 2.3). Use `./configure -c fork/pgtde -v 18` for PG18, including on EL8. The `pgsql` repository module supplies the kernel and matching contrib packages under `/usr/pgtde-$v`.
 - Encryption adds some performance overhead, typically 5-15%.
 - Encryption keys must be properly managed
 - Both `x86_64` and `aarch64` packages are available on the listed distributions

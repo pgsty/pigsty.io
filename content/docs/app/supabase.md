@@ -20,10 +20,10 @@ The template follows Supabase `self-hosted/v0.8.4` and includes Envoy integratio
 
 ## TL;DR
 
-[Prepare](/docs/deploy/prepare) a [**Linux server**](/docs/deploy/prepare), follow the Pigsty [**standard single-node installation**](/docs/setup/install) process with the `supabase` config template:
+[Prepare](/docs/deploy/prepare) a [**Linux server**](/docs/deploy/prepare), follow the Pigsty [**v4.7 source installation**](/docs/deploy/install/#source-v47) process with the `supabase` config template:
 
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty
+cd ~/pigsty
 ./configure -c supabase    # Use supabase config (change credentials in pigsty.yml)
 vi pigsty.yml              # Edit domain, passwords, keys...
 ./deploy.yml               # Standard single-node Pigsty deployment
@@ -98,9 +98,9 @@ Missing packages create a dependency on the supabase/postgres Docker image for s
 | [`wrappers`](/ext/e/wrappers/) | Supabase foreign data wrapper bundle (Rust), provided by PIGSTY |
 | [`index_advisor`](/ext/e/index_advisor/) | Query index advisor (SQL), provided by PIGSTY |
 | [`pg_net`](/ext/e/pg_net/) | Async non-blocking HTTP/HTTPS requests (C), provided by PIGSTY |
-| [`vault`](/ext/e/supabase_vault/) | Store encrypted credentials in Vault (C), provided by PIGSTY |
+| [`vault`](/ext/e/supabase_vault/) | Store encrypted credentials in Vault (`supabase_vault`, C), provided by PIGSTY (preloaded by default) |
 | [`pgjwt`](/ext/e/pgjwt/) | JSON Web Token API implementation (SQL), provided by PIGSTY |
-| [`pgsodium`](/ext/e/pgsodium/) | Table data encryption TDE, provided by PIGSTY |
+| [`pgsodium`](/ext/e/pgsodium/) | Column encryption extension, provided by PIGSTY (deprecated upstream; replaced by `supabase_vault`) |
 | [`supautils`](/ext/e/supautils/) | Security utilities for cloud environments (C), provided by PIGSTY |
 | [`pg_plan_filter`](/ext/e/plan_filter/) | Filter queries by execution plan cost (C), provided by PIGSTY |
 {.wide .expand}
@@ -122,7 +122,7 @@ Start with single-node deployment. Multi-node high availability is covered later
 then run [`docker.yml`](/docs/docker/playbook#dockeryml) and `app.yml` to start stateless Supabase containers (`api-gw` uses HTTP port `8000` by default; use the Nginx portal for HTTPS).
 
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty
+cd ~/pigsty
 ./configure -c supabase    # Use supabase config (change credentials in pigsty.yml)
 vi pigsty.yml              # Edit domain, passwords, keys...
 ./deploy.yml               # Install Pigsty
@@ -203,7 +203,7 @@ Keep matching application configuration for maintenance within a release. Before
 
 **Back up the database first.** Storage `v1.89.12` runs one-way migrations on the `storage` schema at startup. After that, rolling back to Storage `v1.74.0` makes every upload fail. Check `pb info` for a recent recoverable backup before you recreate the containers. If the instance ever ran Storage `v1.72.0`-`v1.72.3` through a manually pinned image, apply the fix from [storage#1394](https://github.com/supabase/storage/issues/1394) first.
 
-No new SQL is required: upstream `docker/volumes/db/` and the bundled `supabase/postgres` image are identical in 0.8.2 and 0.8.4. Pigsty has no `files/supabase-0.8.4.sql`, and `files/supabase.sql` is unchanged. Auth, Storage, and Realtime apply their own schema migrations at startup. Databases that have not reached 0.8.2 still need the 0.8.2 steps below first.
+No SQL changes are required on existing databases: upstream `docker/volumes/db/` and the bundled `supabase/postgres` image are identical in 0.8.2 and 0.8.4, and Auth, Storage, and Realtime apply their own schema migrations at startup. Fresh installs now preload `supabase_vault` (`0.3.2+`) via `/pg/bin/pg-getkey` instead of `pgsodium`, while existing clusters running `pgsodium` require no database extension changes for `0.8.4`. Databases that have not reached 0.8.2 still need the 0.8.2 steps below first.
 
 Review these behavior changes:
 
@@ -226,27 +226,22 @@ Back up PostgreSQL, object storage, and application volumes, and review local cu
 
 First review custom SQL functions that depend on `current_setting('app.settings.jwt_secret')`. If they still need a signing key, migrate them to a restricted Vault secret as described in the [upstream migration guidance](https://github.com/supabase/supabase/pull/45003). Allow only the function owner to read it, and avoid exposing the decrypted key through a public RPC.
 
-After preparing matching files, dependencies, and backups, use `files/supabase-0.8.2.sql` for the narrow migration below. The SQL remains here for review; it does not upgrade the application on its own:
+After preparing matching files, dependencies, and backups, connect as a database administrator and run the narrow SQL migration below (it does not upgrade the application on its own):
 
-```sql
-\set ON_ERROR_STOP on
+```bash
+psql -X -v ON_ERROR_STOP=1 -d '<target-supabase-database>' <<'SQL'
 BEGIN;
-
 DO $$
 BEGIN
     EXECUTE format('ALTER DATABASE %I RESET "app.settings.jwt_secret"', current_database());
 END
 $$;
-
 GRANT USAGE ON SCHEMA extensions TO supabase_functions_admin;
 COMMIT;
+SQL
 ```
 
-```bash
-psql -X -v ON_ERROR_STOP=1 -d '<target-supabase-database>' -f files/supabase-0.8.2.sql
-```
-
-The script resets only the old database-level secret setting in the current database and grants the webhook owner `supabase_functions_admin` `USAGE` on the `extensions` schema. It preserves JWT expiration and existing data. Also remove the old parameter from the deployment inventory, update Compose, and recreate PostgREST. If you injected the same secret through `ALTER ROLE`, server settings, or session SQL, review and remove those sources separately. Existing connections may retain the old value. Reconnect and verify as an ordinary application role in a new session without printing the secret:
+This migration resets only the old database-level secret setting in the current database and grants the webhook owner `supabase_functions_admin` `USAGE` on the `extensions` schema. It preserves JWT expiration and existing data. Also remove the old parameter from the deployment inventory, update Compose, and recreate PostgREST. If you injected the same secret through `ALTER ROLE`, server settings, or session SQL, review and remove those sources separately. Existing connections may retain the old value. Reconnect and verify as an ordinary application role in a new session without printing the secret:
 
 ```sql
 SELECT nullif(current_setting('app.settings.jwt_secret', true), '') IS NULL
@@ -277,6 +272,7 @@ For production, changing Pigsty component passwords is strongly recommended. The
 - [`minio_secret_key`](/docs/minio/param/#minio_secret_key): `S3User.MinIO`, Silo root user secret
 - [`etcd_root_password`](/docs/etcd/param/#etcd_root_password): `Etcd.Root`, ETCD root user password
 - Additionally, strongly recommend changing the [PostgreSQL business user](/docs/conf/supabase/) password for Supabase, default is `DBUser.Supa`
+- When storing secrets in Supabase Vault, set a random 64-hex-character [`pg_secret_key`](/docs/pgsql/param/#pg_secret_key) (`openssl rand -hex 32`) on `pg-meta` instead of the default `sha256(pg_cluster)`
 
 These are Pigsty component passwords. Strongly recommended to set before installation.
 

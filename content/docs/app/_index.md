@@ -19,8 +19,10 @@ Use `app.yml`, `app/<name>/`, and `conf/` from the same release to keep template
 
 The recommended application deployment workflow is:
 
+Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty
+cd ~/pigsty
 ./bootstrap
 ./configure -c <template>     # e.g. app/dify, app/immich, app/jumpserver, app/maybe, supabase
 vi pigsty.yml                 # edit passwords, domains, IPs, and secrets
@@ -46,7 +48,6 @@ The following app config templates are actively maintained (`conf/app/*.yml`, `c
 - `app/immich`
 - `app/jumpserver`
 - `app/registry`
-- `app/silo`
 - `app/insforge`
 - `app/hindsight`
 - `app/discourse`

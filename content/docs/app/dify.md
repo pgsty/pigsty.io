@@ -20,7 +20,7 @@ Pigsty supports self-hosted Dify with single-command deployment. Critical state 
 - [Upgrading](#upgrading)
 - [File Backup](#file-backup)
 
-> The template uses Dify `v1.19.0` with plugin daemon `v0.6.14-local` and sandbox `v0.2.15`. The previous `v1.17.1` template was validated on 2026-10-08 for login, an existing Code workflow, and service connections on Linux amd64 with PostgreSQL 18.6. Dify v1.16 and later handle PostgreSQL 18's built-in `uuidv7()` without a local migration patch.
+> The v4.7 template uses Dify `1.20.0`, plugin daemon `0.6.15-local`, and sandbox `0.2.15`. The API and Socket.IO handshake passed the 2026-11-30 startup check on amd64 with PostgreSQL 18.7.
 
 ------
 
@@ -28,8 +28,10 @@ Pigsty supports self-hosted Dify with single-command deployment. Critical state 
 
 On a fresh Linux x86/ARM server running a [**compatible operating system**](/docs/deploy/prepare):
 
+Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty
+cd ~/pigsty
 ./bootstrap                # Install Pigsty dependencies
 ./configure -c app/dify    # Use Dify configuration template
 vi pigsty.yml              # Edit passwords, domains, keys, etc.
@@ -62,7 +64,7 @@ Start with a single-node Dify deployment. Production high-availability deploymen
 First, use Pigsty's [standard installation process](/docs/setup/install) to install the PostgreSQL instance required by Dify:
 
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty
+cd ~/pigsty
 ./bootstrap               # Prepare Pigsty dependencies
 ./configure -c app/dify   # Use Dify application template
 vi pigsty.yml             # Edit configuration file, modify domains and passwords
@@ -175,6 +177,10 @@ Before upgrading, verify the PostgreSQL backup and back up the files and named v
 ```bash
 docker compose exec api flask db upgrade
 ```
+
+**Upgrading to 1.20.0**
+
+Use the matching Compose file to update the API, workers, Beat, web, Agent backend, local sandbox, and plugin daemon together. It supplies the web URL settings and disables DeepEval telemetry by default. Upgrades crossing 1.18 or 1.19 also need the migrations below. See the [Dify 1.20.0 release notes](https://github.com/langgenius/dify/releases/tag/1.20.0).
 
 **Upgrading from 1.17.x to 1.19.0.** Dify 1.19.0 includes the 1.18.0 changes. Read the upgrade guides in the [1.18.0](https://github.com/langgenius/dify/releases/tag/1.18.0) and [1.19.0](https://github.com/langgenius/dify/releases/tag/1.19.0) release notes. For this template:
 

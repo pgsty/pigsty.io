@@ -8,6 +8,8 @@ categories: [Reference]
 
 [**Immich**](https://github.com/immich-app/immich) is a high-performance, self-hosted photo and video management application. It is a popular open-source alternative to Google Photos, licensed under AGPL-3.0. Features include web and mobile uploads, album sharing, timelines, maps, EXIF and RAW support, and LivePhoto. It also provides semantic search, facial recognition, and automatic backups.
 
+On 2026-11-30, `v3` resolved to `v3.4.2` on arm64 and both the server and ML services passed their startup health checks.
+
 Pigsty's `app/immich` template runs the Immich application layer with Docker Compose and stores metadata in Pigsty-managed PostgreSQL.
 The template follows Immich `v3` and uses VectorChord by default for similar-image search, smart search, and face-search vectors. On 2026-10-08, both Server and ML images resolved to `3.3.0`. Validation used a new media library on Linux amd64 with PostgreSQL 18.6 and covered uploads, thumbnails, and real machine-learning inference.
 
@@ -21,8 +23,10 @@ Immich recommends at least 2 CPU cores and 6 GB RAM. For smooth operation, it re
 
 On a fresh x86 or ARM Linux server running a [compatible operating system](/docs/deploy/prepare/):
 
+Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty
+cd ~/pigsty
 ./bootstrap
 ./configure -c app/immich
 vi pigsty.yml              # Required: change passwords, domains, and media paths
@@ -134,10 +138,10 @@ The default images come from GHCR and Docker Hub:
 ```bash
 docker pull ghcr.io/immich-app/immich-server:v3
 docker pull ghcr.io/immich-app/immich-machine-learning:v3
-docker pull docker.io/valkey/valkey:9@sha256:c123e3715db63d06d4ad6964884037aa0d5d4d703939b9929954112889708e1d
+docker pull docker.io/valkey/valkey:9@sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd
 ```
 
-The Valkey digest matches the [Immich 3.3.0 release Compose](https://github.com/immich-app/immich/releases/download/v3.3.0/docker-compose.yml). Both `make pull` and `make save` resolve the same image reference from Compose.
+The Valkey digest matches the [Immich 3.4.2 release Compose](https://github.com/immich-app/immich/releases/download/v3.4.2/docker-compose.yml). Both `make pull` and `make save` resolve the same image reference from Compose.
 
 If pulls are slow or restricted, configure the Docker daemon proxy; shell `proxy_env` alone does not configure Docker image pulls. Docker Hub mirrors do not cover GHCR. Use `docker compose config --images` to check the resolved image set.
 
@@ -161,7 +165,7 @@ make down     # Stop and remove containers
 To pin a specific Immich version, set the following in `pigsty.yml`:
 
 ```yaml
-IMMICH_VERSION: v3.3.0  # optional exact pin; the template defaults to v3
+IMMICH_VERSION: v3.4.2  # optional exact pin; the template defaults to v3
 ```
 
 Read the upstream release notes before upgrading Immich or VectorChord. After a VectorChord package upgrade, you will usually need to update the extension and rebuild related indexes in `immich`:

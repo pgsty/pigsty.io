@@ -8,7 +8,7 @@ categories: [Reference]
 
 The `app/jumpserver` template deploys JumpServer Community Edition.
 It uses Pigsty-managed PostgreSQL 18 as its external database.
-The template uses JumpServer v5.1.1-ce; the latest runtime validation was performed on v5.0.0-ce.
+A fresh amd64 deployment of `v5.1.1-ce` on PG18.7 passed the 2026-11-30 startup check. Database migrations completed, all seven long-running services were healthy, and the API responded through Nginx.
 
 
 --------

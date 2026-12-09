@@ -19,7 +19,7 @@ The demonstration cluster `kf-test` uses three nodes with TLS, SCRAM, and ACLs.
 - Node Count: 4
 - `kf-meta`: Single combined Broker/Controller node in plaintext mode
 - `kf-test`: Three combined nodes with TLS/SCRAM/ACL, topic replication factor 3, and `min.insync.replicas=2`
-- Module Status: KAFKA BETA
+- Module Status: KAFKA GA
 
 ```bash
 ./configure -c demo/kafka -s

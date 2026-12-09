@@ -7,6 +7,8 @@ categories: [Reference]
 ---
 
 The `app/hindsight` template deploys Hindsight.
+
+In the 2026-11-30 amd64 startup check, `latest` resolved to Hindsight `1.3.0`, with external PG18.7 and the LLM provider set to `none`. `make health` uses the container’s Python runtime to probe both API readiness and the UI proxy.
 It replaces the built-in development database with external PostgreSQL managed by Pigsty.
 
 For details, see: **[Hindsight Deployment Tutorial](/docs/app/hindsight/)**

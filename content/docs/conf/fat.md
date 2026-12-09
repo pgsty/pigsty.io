@@ -63,7 +63,7 @@ The `fat` template provides a **full-featured test configuration**. Use it to te
 | PostgreSQL 15–18 | Server and extension package groups for all four major versions |
 | Extension Categories | `time`, `gis`, `rag`, `fts`, `olap`, `feat`, `lang`, `type`, `util`, `func`, `admin`, `stat`, `sec`, `fdw`, `sim`, `etl` |
 | Enterprise Components | `kafka-stack`, Java Runtime, Sealos, TigerBeetle |
-| Database Kernels | PolarDB 17 and IvorySQL 18 (including contrib) |
+| Database Kernels | PolarDB 17, IvorySQL 6.0 (PG19), and IvorySQL 5.6 (PG18 with contrib) |
 
 **Differences from rich**:
 - `fat` caches PostgreSQL 15–18. The `rich` template caches only the current default version.

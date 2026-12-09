@@ -8,6 +8,8 @@ categories: [Reference]
 
 The `app/discourse` template provides a single-node Discourse forum configuration: Pigsty manages PostgreSQL, Redis runs inside the application container, and Pigsty Nginx serves the application through a Unix socket. Use the matching `app/discourse/` and `files/discourse.sql` from the same release.
 
+`bin/validate` accepts membership objects in `pg_users[].roles`. The template can declare the PG16+ `admin`, `inherit`, and `set` options directly.
+
 See the **[Discourse application README](https://github.com/pgsty/pigsty/tree/main/app/discourse#readme)** for more details.
 
 --------

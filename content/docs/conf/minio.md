@@ -7,7 +7,7 @@ categories: [Reference]
 aliases: [/docs/conf/rustfs/]
 ---
 
-The `demo/minio` template deploys a four-node HA S3 object storage cluster with four drives per node, for sixteen drives in total. It retains the MINIO module's compatibility naming and explicitly sets `minio_type: silo`. Pigsty `v4.6.0` accepts only this value, and both deployment and removal roles default to `silo`. Before removal, verify this value along with the exact targets, cluster identity, and data drive paths.
+The `demo/minio` template deploys a four-node HA S3 object storage cluster with four drives per node, for sixteen drives in total. It retains the MINIO module's compatibility naming and explicitly sets `minio_type: silo`. Since v4.5 the role accepts only this value, and both deployment and removal roles default to `silo`. Before removal, verify this value along with the exact targets, cluster identity, and data drive paths.
 
 For more tutorials, see the **[MINIO](/docs/minio/)** module documentation.
 

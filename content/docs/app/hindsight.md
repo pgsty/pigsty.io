@@ -8,12 +8,16 @@ categories: [Reference]
 
 [**Hindsight**](https://github.com/vectorize-io/hindsight) is a PostgreSQL-native long-term memory service for AI agents.
 
+In the 2026-11-30 amd64 startup check, `latest` resolved to Hindsight `1.3.0`, with external PG18.7 and the LLM provider set to `none`. `make health` uses the container’s Python runtime to probe both API readiness and the UI proxy.
+
 Pigsty provides the `app/hindsight` configuration template (`conf/app/hindsight.yml`). By default, it uses Pigsty-managed PostgreSQL instead of Hindsight's built-in development database.
 
 ## Quick Start
 
+Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty
+cd ~/pigsty
 ./bootstrap
 ./configure -c app/hindsight
 vi pigsty.yml                 # edit domain, database password, and LLM settings

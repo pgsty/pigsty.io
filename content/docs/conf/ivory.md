@@ -56,7 +56,7 @@ Highgo's open-source IvorySQL kernel supplies Oracle database compatibility.
 - Test environments for evaluating IvorySQL features
 
 **Notes**:
-- IvorySQL 5 is based on PostgreSQL 18
-- To use `liboracle_parser`, add it to `shared_preload_libraries`.
-- In Oracle-compatible mode, `pgbackrest` can have checksum problems. PITR support is limited.
+- The default is IvorySQL 6.0 on PostgreSQL 19.0. Use `./configure -c ivory -v 18` for IvorySQL 5.6 and its external extension bundle.
+- The template preloads `liboracle_parser` for Oracle syntax and `ivorysql_ora` for Oracle functions.
+- `pg_mode: ivory` sets the matching PostgreSQL major for pgBackRest backups and PITR.
 - The current package matrix covers EL 8/9/10, Debian 12/13, Ubuntu 22/24/26, and both architectures

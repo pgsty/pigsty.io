@@ -72,8 +72,10 @@ The `supabase` template provides a complete self-hosted Supabase configuration. 
 
 **Deployment Steps**:
 
+Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty
+cd ~/pigsty
 ./configure -c supabase                   # Use supabase config template
 vi pigsty.yml                            # Change domains, passwords, and keys
 ./deploy.yml                              # Install Pigsty, PostgreSQL, Silo
@@ -100,6 +102,7 @@ psql postgres://supabase_admin:DBUser.Supa@10.10.10.10:5432/postgres
 
 **Notes**:
 - **Must change JWT_SECRET**: Use a random string with at least 32 characters. Regenerate ANON_KEY and SERVICE_ROLE_KEY. The bundled sample tokens expire on 2031-11-07 UTC and are only for demonstrations.
+- When using Supabase Vault (`supabase_vault` is preloaded by default and loads its key via `/pg/bin/pg-getkey`), set a random [`pg_secret_key`](/docs/pgsql/param/#pg_secret_key) (`openssl rand -hex 32`) for production.
 - Configure proper domain names (`SITE_URL`, `API_EXTERNAL_URL`)
 - Production environments should enable HTTPS (can use certbot for auto certificates)
 - The Docker network must reach PostgreSQL. The template's Docker HBA range is `172.16.0.0/12`; adjust it to match the actual container network.

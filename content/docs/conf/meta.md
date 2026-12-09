@@ -31,7 +31,7 @@ Usage: This is the default template. You do not need to specify `-c meta` during
 To install PostgreSQL 16 instead of the default version 18, use the `-v` argument in `configure`:
 
 ```bash
-./configure -v 16   # or 17, 15, 14; use the pg19 template for PG19 Beta
+./configure -v 16   # or 17 or 15. See the pg19 template for PG19
 ```
 
 

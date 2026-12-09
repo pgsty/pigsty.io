@@ -1,12 +1,12 @@
 ---
 title: pgsql
 weight: 410
-description: Native PostgreSQL kernel with stable support for PostgreSQL 14 to 18 and a PG19 Beta evaluation option
+description: Native PostgreSQL with PG18 by default and PG19 in the stable repositories
 icon: fa-brands fa-linux
 categories: [Reference]
 ---
 
-The `pgsql` template (`conf/fork/pgsql.yml`, selected with `-c pgsql` or `-c fork/pgsql`) uses native PostgreSQL, Pigsty's default kernel, with stable support for PostgreSQL 14 through 18. `configure` also accepts version 19, but PG19 remains Beta; use the dedicated [`pg19`](/docs/conf/pg19/) template to evaluate it.
+`fork/pgsql` uses native PostgreSQL and defaults to PG18. The package aliases cover PG15–18 on EL8 and PG15–19 on the other supported platforms. See the [`pg19` template](/docs/conf/pg19/) for a single-node PG19 example.
 
 --------
 
@@ -44,12 +44,10 @@ Source: [`pigsty/conf/fork/pgsql.yml`](https://github.com/pgsty/pigsty/blob/main
 
 ## Explanation
 
-The `pgsql` template provides the **standard kernel configuration** for community-native PostgreSQL.
-
 **Version Support**:
 - PostgreSQL 18 (default)
-- PostgreSQL 17, 16, 15, 14
-- PostgreSQL 19 Beta (evaluation; use `./configure -c pg19`)
+- PostgreSQL 17, 16, 15
+- PostgreSQL 19 (use `./configure -c pg19`)
 
 **Use Cases**:
 - Need to use the latest PostgreSQL features
