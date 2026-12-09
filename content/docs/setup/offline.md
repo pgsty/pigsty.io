@@ -120,11 +120,15 @@ Override these main `cache.yml` parameters with extra variables:
 |:----------|:--------|:------------|
 | `cache_pkg_name` | `pigsty-pkg-${version}.${os}.${arch}.tgz` | Offline package filename template |
 | `cache_pkg_dir` | `dist/${version}` | Output directory on the admin node |
-| `cache_tmp_dir` | `/var/tmp` | Temporary archive directory on the target; create it first if overridden |
+| `cache_tmp_dir` | `/var/tmp` | Temporary directory on the target, created when building the archive |
 | `cache_repo` | `pigsty` | Local repository to package on the target node; separate multiple repositories with commas |
 {.wide .expand}
 
-The output also includes an MD5-format `checksums` file. If `dist/<version>/pigsty-<version>.tgz` exists on the admin node, `cache_src` copies it into the output directory. `cache.yml` does not archive the working tree automatically.
+If `dist/<version>/pigsty-<version>.tgz` exists on the admin node and the main repository is included, `cache_src` copies the source archive into that repository.
+
+**Verify custom archives.** In v4.7, `cache_info` calculates a SHA-256 digest for each `*.tgz` in the admin node’s output directory and writes two identical regular files, `SHA256SUMS` and `checksums`. Run `sha256sum -c SHA256SUMS` in that directory, or `shasum -a 256 -c SHA256SUMS` on macOS. If you transfer a single archive and rename it to `/var/tmp/pkg.tgz`, run `sha256sum /var/tmp/pkg.tgz` on the target and compare the digest with the entry for its original filename.
+
+`cache_create` cleans up old packages in the target repository. When packaging the main DEB repository alone, it keeps `pinentry-curses` for `gpg-agent` and removes alternative frontends and their exclusive dependencies when no other package or inventory request needs them. Multi-repository builds keep all frontends. Running `-t cache_tgz` alone packages the repository as it stands and replaces the archive after `gzip -t` succeeds.
 
 [Paid services](/docs/about/service/) build and verify offline packages for a specified Linux baseline, with a reference price of **¥300**. Contact us to confirm scope and pricing.
 
