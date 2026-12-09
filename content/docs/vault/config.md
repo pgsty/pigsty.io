@@ -17,8 +17,8 @@ Before deploying VAULT, define a group named `vault` in the [inventory](/docs/se
 |:----|:----|:------|:-----|:-----|
 | 1 | 1 | 0 | Lab | `vault.pigsty` points to the member |
 | 2 | 2 | 0 | Warning | Any member failure loses quorum |
-| 3 | 2 | 1 | Production | `vault.pigsty` points to the VIP; HAProxy forwards to the active member |
-{.full-width}
+| 3 | 2 | 1 | Production | `vault.pigsty` points to the VIP; the member holding it answers |
+{.full-width .wide}
 
 VAULT uses OpenBao's built-in Raft storage. Only one **active** member handles writes at a time; the remaining **standby** members forward requests to it.
 
@@ -69,27 +69,23 @@ The resulting topology is:
                   vault.pigsty -> 10.10.10.8 (VIP, node_etc_hosts)
                                    |
         +--------------------------+--------------------------+
-        |    keepalived VIP + haproxy :8200 (check /v1/sys/health == 200)
+        |    keepalived VIP: the holder answers, a standby forwards to the active
    vault-1 10.10.10.11      vault-2 10.10.10.12      vault-3 10.10.10.13
    openbao :8200/:8201      openbao :8200/:8201      openbao :8200/:8201
         +------------- Raft (quorum 2, tolerates 1 failure) -----------+
 ```
 
-When `vip_enabled` is `true` and there is more than one member, [`vault.yml`](/docs/vault/playbook#vaultyml) generates `/etc/haproxy/conf.d/vault.cfg` on every member:
+OpenBao listens on all addresses (`0.0.0.0:8200`), so a VIP needs no extra load balancer:
 
-- Binds `<VIP>:8200` in TCP mode with **TLS passthrough**. Clients and OpenBao still perform certificate validation.
-- Checks `GET /v1/sys/health`: active returns `200`, standby `429`, sealed `503`, and uninitialized `501`. Only a member returning `200` receives traffic.
-- Health checks also use HTTPS and validate member certificates with `/etc/pki/ca.crt`.
-- Members without the VIP must also bind `<VIP>:8200`, requiring `net.ipv4.ip_nonlocal_bind=1`. NODE's tuned profiles set this. With `node_tune: none`, set it yourself or the playbook stops here.
+- The member holding the VIP answers directly. TLS runs end to end between the client and OpenBao.
+- If that member is a standby, it forwards the request to the active member and keeps the original client address, so audit logs and `token_bound_cidrs` see the real source.
+- NODE's keepalived manages the VIP and moves it on node or keepalived failure. It does **not** follow OpenBao process health; see [VIP Endpoint](/docs/vault/admin#vip-endpoint).
 
 With the VIP enabled, server certificate SANs include its address. Members must share the same [`node_cluster`](/docs/node/param#node_cluster); otherwise NODE derives different VRRP authentication values and VIP failover does not work.
 
 > [!TIP] Three nodes without a VIP
 > A three-member cluster can run without a VIP. Resolve `vault.pigsty` to one member; a standby forwards requests to the active member.
 > The cluster still tolerates one member failure, but the member named in DNS becomes a single point of failure for access.
-
-> [!NOTE] HAProxy configuration cleared
-> Rerunning `node.yml` with `haproxy_clean=true` on vault nodes clears `/etc/haproxy/conf.d/`. Run `./vault.yml -l vault -t vault_haproxy` to regenerate the VAULT endpoint.
 
 
 
@@ -157,7 +153,7 @@ All VAULT trust roots are stored on the admin node in `files/pki/vault/`, alongs
 > A Raft snapshot and its matching `unseal.key` can recover the encrypted store. The root token and recovery keys in `init.json` are needed to regain administrative access afterward.
 > Losing `unseal.key` makes all snapshots unreadable. Keep `files/pki/` and snapshots safely off-site.
 
-Each member holds a copy of `unseal.key`. Before distributing it, Pigsty compares checksums. If an existing member key differs from the admin node's key, the playbook stops immediately to avoid wrapping data with the wrong key.
+Each member holds a copy of `unseal.key`. Before distributing it, Pigsty compares checksums. If an existing member key differs from the admin node's key, the playbook stops immediately to avoid wrapping data with the wrong key. For the same reason the unseal key can not be rotated by replacing `unseal.key`: rotation is not supported by the module yet.
 
 
 
@@ -176,14 +172,13 @@ VAULT creates the following files and directories on each member:
 | `/etc/openbao/backup.token` | Local copy of the backup token | `0600`, `root:root` |
 | `/data/vault/raft/` | Raft data directory (configurable) | `0700`, `openbao:openbao` |
 | `/data/vault/backup/` | Seven local snapshots and the `.backup.lock` concurrency lock | `0700`, `root:root` |
-| `/var/log/openbao/` | `audit.log`, rotated daily with seven retained files | `0750`, `openbao:openbao` |
+| `/var/log/openbao/` | `audit.log`, rotated daily and kept for [`vault_audit_retention`](/docs/vault/param#vault_audit_retention) days (7 by default) | `0750`, `openbao:openbao` |
 | `/etc/systemd/system/openbao.service` | systemd service definition | `0644`, `root:root` |
 | `/etc/profile.d/bao.sh` | `bao` client environment variables | `0644`, `root:root` |
 | `/etc/logrotate.d/openbao` | Audit log rotation | `0644`, `root:root` |
 | `/usr/local/bin/vault-backup` | Snapshot script | `0755`, `root:root` |
 | `/etc/cron.d/vault-backup` | Daily snapshot schedule | `0644`, `root:root` |
 | `/var/lib/node_exporter/textfile/vault.prom` | Latest successful snapshot timestamp and size | Collected by node_exporter |
-| `/etc/haproxy/conf.d/vault.cfg` | HAProxy VIP endpoint (VIP enabled only) | `0644`, `root:root` |
 {.full-width .wide .expand}
 
 On INFRA nodes, `/infra/targets/vault/<vault_cluster>-<vault_seq>.yml` defines the member's monitoring scrape target.

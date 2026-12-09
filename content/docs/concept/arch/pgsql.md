@@ -171,6 +171,7 @@ Three **Exporters** collect metrics, and [**Vector**](#vector) collects logs.
 | [pgbouncer_exporter](#pgbouncer_exporter)         | `9631` | [Pgbouncer](#pgbouncer)                                                       | Pool utilization, wait queue, hit rate |
 | [pgbackrest_exporter](#pgbackrest_exporter)       | `9854` | [pgBackRest](#pgbackrest)                                                     | Latest backup time, size, type     |
 | [vector](#vector)                                 | `9598` | [postgres](#postgresql)/[patroni](#patroni)/[pgbouncer](#pgbouncer) logs      | Structured log stream              |
+{.wide}
 
 **Data Flow**:
 - **Metrics**: Exporter → VictoriaMetrics (INFRA) → Grafana dashboards
@@ -187,7 +188,7 @@ For more information, see: [**Config: PGSQL - PG_MONITOR**](/docs/pgsql/param/#p
 
 [**PostgreSQL**](https://www.postgresql.org/) is the PGSQL database engine. It listens on `5432` by default, with one instance per [**node**](/docs/node).
 
-Pigsty supports PostgreSQL 14–18 through binary packages from the [**PGDG repository**](/docs/repo/pgdg/). You can replace the default engine with a [**PG-compatible kernel**](/docs/pgsql/kernel). Up to [**{{< param pgext_count >}} extensions**](/docs/pgsql/ext) are available.
+Pigsty supports PostgreSQL 15–19 through binary packages from the [**PGDG repository**](/docs/repo/pgdg/). You can replace the default engine with a [**PG-compatible kernel**](/docs/pgsql/kernel). Up to [**{{< param pgext_count >}} extensions**](/docs/pgsql/ext) are available. On EL8 the native repositories cover PG15–18.
 
 [**Patroni**](#patroni) manages **PostgreSQL** processes for [**HA**](/docs/concept/ha) by default. A single-node cluster has one primary. Additional nodes automatically join as replicas and receive changes through real-time physical replication. Replicas serve read-only traffic and can automatically replace a failed primary.
 

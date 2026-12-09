@@ -147,20 +147,21 @@ Common maintenance commands:
 
 ## Manage Grafana Anonymous Access
 
-Grafana permits anonymous `Viewer` access by default. To require login, edit `/etc/grafana/grafana.ini` on each target Infra node and set `enabled = false` under `[auth.anonymous]`:
+Grafana permits anonymous `Viewer` access by default. To require login, set [`grafana_anon_enabled`](/docs/infra/param#grafana_anon_enabled) in `all.vars` or the `infra` group's variables:
 
-```ini
-[auth.anonymous]
-enabled = false
+```yaml
+grafana_anon_enabled: false
 ```
 
-Restart Grafana to apply the change:
+Then render the configuration and restart Grafana:
 
 ```bash
-sudo systemctl restart grafana-server
+./infra.yml -l infra -t grafana_config,grafana_launch
 ```
 
-Rerunning `./infra.yml -t grafana_config` renders `/etc/grafana/grafana.ini` from the control node's `roles/infra/templates/grafana/grafana.ini.j2` and overwrites manual edits. To retain the change, update that local template or reapply it after the configuration task. This setting is independent of [`grafana_auth_proxy`](/docs/infra/param#grafana_auth_proxy) and controls only Grafana's own anonymous access.
+Running `grafana_config` alone does not apply the change immediately. Replace `-l infra` with `-l <infra-node>` to target a single node.
+The inventory setting persists across subsequent playbook runs. Direct edits to `/etc/grafana/grafana.ini` are overwritten by the template.
+This switch is independent of [`grafana_auth_proxy`](/docs/infra/param#grafana_auth_proxy) and only protects Grafana access.
 
 ----------------
 

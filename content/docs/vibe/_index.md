@@ -61,7 +61,7 @@ Default entry points (via `infra_portal.home`):
 
 - **Unified workspace**: `vibe_data` as root for Code-Server and Jupyter
 - **Optional shared storage**: work with `JUICE` for multi-node sharing
-- **Observability**: Claude Code OpenTelemetry integrates with VictoriaMetrics/VictoriaLogs
+- **Observability**: Claude Code sends OpenTelemetry to VictoriaMetrics/VictoriaLogs when the inventory contains `infra` hosts
 - **Composable**: enable Code/Jupyter/Node.js/Claude/Codex as needed
 
 --------

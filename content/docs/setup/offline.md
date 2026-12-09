@@ -51,10 +51,12 @@ Stable [**v4.6.0**](https://github.com/pgsty/pigsty/releases/tag/v4.6.0) provide
 If the jump host has Internet access, extract the sources and run [**`bin/get-pkg`**](https://github.com/pgsty/pigsty/blob/main/bin/get-pkg) to detect the system or select a platform and download to `/var/tmp/pkg.tgz`:
 
 ```bash
-bin/get-pkg                                   # detect platform and download v4.6.0 from GitHub to /var/tmp/pkg.tgz
-bin/get-pkg -c                                # download for this platform from the China mirror CDN (repo.pigsty.cc)
-bin/get-pkg -c -o el9.x86_64 -p /var/tmp/pkg.tgz  # select an OS and architecture
+bin/get-pkg -v v4.6.0                                   # detect platform and download v4.6.0 from GitHub to /var/tmp/pkg.tgz
+bin/get-pkg -v v4.6.0 -c                                # download for this platform from the China mirror CDN (repo.pigsty.cc)
+bin/get-pkg -v v4.6.0 -c -o el9.x86_64 -p /var/tmp/pkg.tgz  # select an OS and architecture
 ```
+
+In the v4.7 source tree, `bin/get-pkg` defaults to `v4.7.0`. The commands above select the published `v4.6.0` archives explicitly. Use the matching source release, OS minor version, and architecture.
 
 The release also includes sources, `checksums`, and corresponding `.asc` GPG signatures. Each asset has a SHA-256 digest on the [**GitHub release page**](https://github.com/pgsty/pigsty/releases/tag/v4.6.0). See [**GPG Verification**](/docs/repo/gpg/#github-release-asset-verification). Older packages remain under [**historical releases**](https://github.com/pgsty/pigsty/releases).
 

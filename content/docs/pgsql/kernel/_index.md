@@ -26,7 +26,7 @@ For their MPP initialization and scale-out operations, upstream tools remain the
 | [**IvorySQL**](/docs/pgsql/kernel/ivorysql)     | **Oracle compatible**                 | Oracle syntax and PL/SQL compatibility        |
 | [**OpenHalo**](/docs/pgsql/kernel/openhalo)     | **MySQL compatible**                  | MySQL wire-protocol compatibility             |
 | [**Percona**](/docs/pgsql/kernel/percona)       | **Transparent data encryption**       | Percona distribution with pg_tde              |
-| [**DocumentDB**](/docs/pgsql/kernel/documentdb) | Native PostgreSQL; use the instance's `SELECT version()` | Native PostgreSQL; use the instance's `SELECT version()` |
+| [**DocumentDB**](/docs/pgsql/kernel/documentdb) | **MongoDB compatibility** | DocumentDB and FerretDB provide the MongoDB wire protocol |
 | [**OrioleDB**](/docs/pgsql/kernel/orioledb)     | **OLTP optimization**                 | UNDO-based storage engine with index-organized tables and S3 support                   |
 | [**PolarDB**](/docs/pgsql/kernel/polardb)       | **Aurora-style RAC**                  | RAC, China-local compliance scenario          |
 | [**Cloudberry**](/docs/pgsql/kernel/cloudberry) | **Open-source MPP warehouse**         | Cloudberry integrated through `gpsql` mode    |
@@ -38,7 +38,7 @@ For their MPP initialization and scale-out operations, upstream tools remain the
 
 ## Versions
 
-Templates mainly select a PostgreSQL major version and kernel package aliases; repositories on the target platform determine patch versions. The table summarizes current delivered baselines: native PGDG PostgreSQL 18 is `18.7`, while forks build on branches such as `18.6`, `17.10`, or `14.18`. Extension tables on kernel pages are configuration references; installed packages determine actual versions and availability.
+Each template selects a PostgreSQL major and kernel package alias. The target repository determines the patch version. The table lists kernel baselines. Query the instance for installed versions and extensions.
 
 Check the target instance's version and available extensions:
 
@@ -52,12 +52,12 @@ FROM pg_available_extensions ORDER BY name;
 | Kernel | Debian / Ubuntu | EL |
 |:-------|:----------------|:---|
 | [**PostgreSQL / Citus**](/docs/pgsql/kernel/citus) | Native PostgreSQL, PG18 baseline `18.7`; verify with `SELECT version()` | Native PostgreSQL, PG18 baseline `18.7`; verify with `SELECT version()` |
-| [**IvorySQL**](/docs/pgsql/kernel/ivorysql) | `IvorySQL 5.6`, based on `PostgreSQL 18.6` | `IvorySQL 5.6`, based on `PostgreSQL 18.6` |
+| [**IvorySQL**](/docs/pgsql/kernel/ivorysql) | `IvorySQL 6.0`, based on `PostgreSQL 19.0` | `IvorySQL 6.0`, based on `PostgreSQL 19.0` |
 | [**Babelfish**](/docs/pgsql/kernel/babelfish) | `Babelfish 6.2.0`, supports PG17 / `PostgreSQL 18.6` | `Babelfish 6.2.0`, supports PG17 / `PostgreSQL 18.6` |
 | [**PolarDB**](/docs/pgsql/kernel/polardb) | `PostgreSQL 17.10 (PolarDB 17.10.1.0 build accf02e2) on x86_64-linux-gnu` | `PostgreSQL 17.10 (PolarDB 17.10.1.0 build accf02e2) on x86_64-linux-gnu` |
-| [**Percona**](/docs/pgsql/kernel/percona) | `Percona Server for PostgreSQL 18.6.1`, based on `PostgreSQL 18.6`, with `pg_tde 2.2.2` | `Percona Server for PostgreSQL 18.6.1`, based on `PostgreSQL 18.6`, with `pg_tde 2.2.2` |
+| [**Percona**](/docs/pgsql/kernel/percona) | Percona Server for PostgreSQL 19.0.1 · `pg_tde` 2.3 | Percona Server for PostgreSQL 19.0.1 · `pg_tde` 2.3 (use PG18 on EL8) |
 | [**OrioleDB**](/docs/pgsql/kernel/orioledb) | `OrioleDB 1.10.3`, based on `PostgreSQL 18.6` | `OrioleDB 1.10.3`, based on `PostgreSQL 18.6` |
-| [**OpenHalo**](/docs/pgsql/kernel/openhalo) | `openHalo 14.18 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit` | `openHalo 14.18 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4), 64-bit` |
+| [**OpenHalo**](/docs/pgsql/kernel/openhalo) | OpenHalo 19.0.0 · PostgreSQL 19.0 · `aux_mysql` 2.0 | OpenHalo 19.0.0 · PostgreSQL 19.0 · `aux_mysql` 2.0 (EL9/10) |
 | [**DocumentDB**](/docs/pgsql/kernel/documentdb) | Native PostgreSQL, PG18 baseline `18.7`; verify with `SELECT version()` | Native PostgreSQL, PG18 baseline `18.7`; verify with `SELECT version()` |
 | [**AgensGraph**](/docs/pgsql/kernel/agensgraph) | `AgensGraph 2.18.6.1`, based on `PostgreSQL 18.6` | `AgensGraph 2.18.6.1`, based on `PostgreSQL 18.6` |
 | [**pgEdge**](/docs/pgsql/kernel/pgedge) | `pgEdge 18.6-3PGSTY`, based on `PostgreSQL 18.6`, with `Spock 5.0.13` | `pgEdge 18.6-3PGSTY`, based on `PostgreSQL 18.6`, with `Spock 5.0.13` |

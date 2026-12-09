@@ -1,5 +1,5 @@
 ---
-title: Pigsty Docs v4.6
+title: Pigsty Docs v4.7
 linkTitle: Docs
 icon: fa-solid fa-book
 sidebar_root_for: self
@@ -35,7 +35,7 @@ Press {{< kbd "⌘" "K" >}} on macOS, or {{< kbd "Ctrl" "K" >}}, to open local s
 
 ## Version Scope
 
-The current documentation and quick installation entry point target the public stable release **{{< param stable_version >}}**. See the [**release notes**](/docs/about/release/#v460) for features, upgrade guidance, and verification information.
+These docs cover **Pigsty {{< param version_short >}}**. The quick install command below downloads the stable release, **{{< param stable_version >}}**. To use v4.7 features, follow the [source installation instructions](/docs/deploy/install/#source-v47). See the [v4.7 release notes](/docs/about/release/#v470) for changes.
 
 ## Getting Started
 

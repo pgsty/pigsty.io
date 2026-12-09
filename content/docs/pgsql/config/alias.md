@@ -83,6 +83,8 @@ Pigsty converts the aliases to package names through the same process:
 
 ## Alias List
 
+In v4.7 the PG19 groups include Citus in `pg19-olap`, PL/JS in `pg19-lang`, and tds_fdw in `pg19-fdw`. The Debian and Ubuntu mappings also cover jsquery, PL/Lua, PL/Profiler, pgpool, and pg_failover_slots. Native PG19 package groups are available on EL9/10, Debian 12/13, and Ubuntu 22.04/24.04/26.04. EL8 uses PG15–18.
+
 The Pigsty source directory [`roles/node_id/vars/`](https://github.com/pgsty/pigsty/tree/main/roles/node_id/vars) contains alias mappings for each operating system and architecture:
 
 - [`el10.x86_64`](https://github.com/pgsty/pigsty/blob/main/roles/node_id/vars/el10.x86_64.yml)

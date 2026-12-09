@@ -42,7 +42,7 @@ Pigsty offers the [**Open Source Edition**](#pigsty-open-source-edition-oss) and
 **No scale limit, no warranty**
 
 <p><b>License: <a href="/docs/about/license">Apache-2.0</a></b></p>
-<p><b>PG Support: 18 (default), 14 - 18 available</b></p>
+<p><b>PG Support: 18 by default, 15–19 available (up to 18 on EL8)</b></p>
 <p><b>Architecture Support: x86_64, Arm64</b></p>
 <p><b>OS Support: Latest minor versions of three families</b><p>
 <ul>
@@ -153,15 +153,15 @@ Pigsty Open Source supports online deployments on `x86_64` and `aarch64`. The re
 
 The open-source edition gives junior development and operations engineers **70%+** of professional DBA capabilities. They can build highly available, high-performance PostgreSQL clusters without database experts. These clusters are secure, reliable, and easy to maintain.
 
-|   Code   | OS Distribution Version    |   `x86_64`    |   `aarch64`    |                       PG18                       |                   PG17                    |                   PG16                    |                   PG15                    |                   PG14                    |
+|   Code   | OS Distribution Version    |   `x86_64`    |   `aarch64`    |                       PG19                       |                   PG18                    |                   PG17                    |                   PG16                    |                   PG15                    |
 |:--------:|----------------------------|:-------------:|:--------------:|:------------------------------------------------:|:-----------------------------------------:|:-----------------------------------------:|:-----------------------------------------:|:-----------------------------------------:|
-| **EL10** | RHEL 10 / Rocky10 / Alma10 | `el10.x86_64` | `el10.aarch64` | <i class="fas fa-circle-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> |
-| **EL9**  | RHEL 9 / Rocky9 / Alma9    | `el9.x86_64`  | `el9.aarch64`  | <i class="fas fa-circle-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> |
-| **U26**  | Ubuntu 26.04 (`resolute`)  | `u26.x86_64`  | `u26.aarch64`  | <i class="fas fa-circle-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> |
-| **U24**  | Ubuntu 24.04 (`noble`)     | `u24.x86_64`  | `u24.aarch64`  | <i class="fas fa-circle-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> |
-| **U22**  | Ubuntu 22.04 (`jammy`)     | `u22.x86_64`  | `u22.aarch64`  | <i class="fas fa-circle-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> |
-| **D13**  | Debian 13 (`trixie`)       | `d13.x86_64`  | `d13.aarch64`  | <i class="fas fa-circle-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> |
-| **D12**  | Debian 12 (`bookworm`)     | `d12.x86_64`  | `d12.aarch64`  | <i class="fas fa-circle-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> |
+| **EL10** | RHEL 10 / Rocky10 / Alma10 | `el10.x86_64` | `el10.aarch64` | <i class="fas fa-check text-primary"></i> | <i class="fas fa-circle-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> |
+| **EL9**  | RHEL 9 / Rocky9 / Alma9    | `el9.x86_64`  | `el9.aarch64`  | <i class="fas fa-check text-primary"></i> | <i class="fas fa-circle-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> |
+| **U26**  | Ubuntu 26.04 (`resolute`)  | `u26.x86_64`  | `u26.aarch64`  | <i class="fas fa-check text-primary"></i> | <i class="fas fa-circle-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> |
+| **U24**  | Ubuntu 24.04 (`noble`)     | `u24.x86_64`  | `u24.aarch64`  | <i class="fas fa-check text-primary"></i> | <i class="fas fa-circle-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> |
+| **U22**  | Ubuntu 22.04 (`jammy`)     | `u22.x86_64`  | `u22.aarch64`  | <i class="fas fa-check text-primary"></i> | <i class="fas fa-circle-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> |
+| **D13**  | Debian 13 (`trixie`)       | `d13.x86_64`  | `d13.aarch64`  | <i class="fas fa-check text-primary"></i> | <i class="fas fa-circle-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> |
+| **D12**  | Debian 12 (`bookworm`)     | `d12.x86_64`  | `d12.aarch64`  | <i class="fas fa-check text-primary"></i> | <i class="fas fa-circle-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> | <i class="fas fa-check text-primary"></i> |
 {.wide .expand}
 
 > <i class="fas fa-circle-check text-primary"></i> = Primary support, <i class="fas fa-check text-primary"></i> = Optional support
@@ -249,13 +249,13 @@ Professional and Enterprise Editions add the following features to the open-sour
 - **Command Line Management Tool**: Unlock the full functionality of the Pigsty command line tool (`pig`)
 - **System Customization Capability**: Use offline installation packages built for exact major and minor versions of mainstream Linux distributions.
 - **Offline Installation Capability**: Complete Pigsty installation in environments without Internet access (air-gapped environments)
-- **Multi-version PG Kernel**: Choose and install a supported PostgreSQL major version (14 - 18).
+- **Multi-version PG Kernel**: The native repositories provide PG15–19, up to PG18 on EL8. The selected subscription determines commercial support coverage.
 - **Kernel Replacement Capability**: Replace native PostgreSQL with a compatible kernel. You can also install these kernels offline.
     - [**Babelfish**](/docs/pgsql/kernel/babelfish): Provides Microsoft SQL Server wire protocol-level compatibility
     - [**IvorySQL**](/docs/pgsql/kernel/ivorysql): Based on PG, provides Oracle syntax/type/stored procedure compatibility
     - [**PolarDB PG**](/docs/pgsql/kernel/polardb): Provides support for open-source PolarDB for PostgreSQL kernel
     - [**PolarDB O**](/docs/pgsql/kernel/polardb-o): Domestic innovation database with Oracle-compatible kernel for local compliance requirements (**Enterprise Edition subscription only**)
-- **Extension Support Capability**: Install {{< param pgext_count >}} available PG extensions for PG 14-18 on mainstream operating systems.
+- **Extension Support Capability**: The packaged catalog contains {{< param pgext_count >}} extensions. Check each extension’s PostgreSQL, OS, and architecture coverage in the [extension matrix](https://pgext.cloud/matrix).
 - **Complete Functional Modules**: Provides all functional modules:
     - [**Supabase**](/docs/pgsql/kernel/supabase): Reliably self-host production-grade open-source Firebase
     - [**Vault**](/docs/vault): highly available secrets storage and key management with OpenBao

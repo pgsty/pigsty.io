@@ -13,11 +13,13 @@ VIBE monitoring mainly uses Claude Code OpenTelemetry data. Code-Server and Jupy
 
 ## Claude Code Observability
 
-VIBE merges default OpenTelemetry variables into `~/.claude/settings.json` without destroying existing settings. Metrics/logs go to control-plane `admin_ip` on `vmetrics_port: 8428` and `vlogs_port: 9428`, falling back to `127.0.0.1` if `admin_ip` is undefined:
+The defaults set `DISABLE_TELEMETRY=1` and `DISABLE_ERROR_REPORTING=1` to disable vendor telemetry and error reporting. The following OpenTelemetry defaults send data to VictoriaMetrics and VictoriaLogs when the inventory contains at least one `infra` host. Explicit `claude_env` settings take precedence.
 
 ```json
 {
   "env": {
+    "DISABLE_TELEMETRY": "1",
+    "DISABLE_ERROR_REPORTING": "1",
     "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
     "OTEL_METRICS_EXPORTER": "otlp",
     "OTEL_LOGS_EXPORTER": "otlp",

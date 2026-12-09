@@ -22,7 +22,7 @@ Installs, configures, and starts OpenBao in the hardcoded `vault` group. It is i
 [`vault.yml`](https://github.com/pgsty/pigsty/blob/main/vault.yml) provides these task subsets:
 
 - `id`: derive node identity and variables through `node_id`.
-- `vault_assert`: validate member IDs, data paths, ports, and VIP configuration; derive instance names and members (always runs).
+- `vault_assert`: validate member IDs, data paths, ports, and audit log retention; derive instance names and members (always runs).
 - `vault_install`: install `openbao` and ensure the `openbao` system user exists.
 - `vault_dir`: create configuration, data, snapshot, and audit log directories.
 - `vault_config`: generate VAULT configuration.
@@ -34,7 +34,6 @@ Installs, configures, and starts OpenBao in the hardcoded `vault` group. It is i
 - `vault_launch`: start stopped members. Members already running before execution restart one at a time only if their certificates, seal key, configuration, or unit changed, waiting for each to rejoin. Newly started members skip a second restart to avoid startup races.
 - `vault_init`: initialize once on the member with the lowest `vault_seq`, then wait for all members to unseal and complete Raft election (`leader_address` nonempty).
 - `vault_provision`: enable `secret/`, `transit/`, and `approle`; issue the backup token, reissuing it automatically if an existing token is invalid, for example from an old cluster.
-- `vault_haproxy`: generate the `<VIP>:8200` HAProxy endpoint on members when VIP is enabled; otherwise remove it.
 - `vault_backup`: install `vault-backup`, its daily schedule, and take the first snapshot.
 - `vault_register` (aliases `register`, `add_metrics`): register members with VictoriaMetrics.
 
@@ -47,7 +46,7 @@ Installs, configures, and starts OpenBao in the hardcoded `vault` group. It is i
 Using `-l <ip>` to add or rebuild a member therefore cannot bootstrap a second empty cluster. The new member joins through Raft `retry_join` and unseals with the same key.
 The playbook aborts if an unreachable member prevents determining initialization state. It also aborts if all members are uninitialized but `init.json` exists, indicating a previously initialized cluster whose data was lost. See [Restore a Snapshot](/docs/vault/admin#restore-a-snapshot).
 
-The generated root token and recovery keys are saved to `files/pki/vault/init.json` on the admin node. If saving fails, they remain temporarily in `/root/vault-init.json` on the member and the playbook stops; move them to the admin node manually.
+The generated root token and recovery keys are first written to `/root/vault-init.json` (root only) on the bootstrap member, then retrieved to `files/pki/vault/init.json` on the admin node and removed from the member. If the playbook is interrupted between the two steps, rerun it to pick them up.
 
 
 
@@ -62,10 +61,10 @@ Removes members or the whole cluster. [`vault-rm.yml`](https://github.com/pgsty/
 - `vault_safeguard`: check the removal safeguard, **enabled by default**; abort if enabled.
 - `vault_consumer`: before whole-cluster removal, list `tde/*` and `kes/*` consumers whose data will become unreadable.
 - `vault_pause`: pause five seconds to allow cancellation with Ctrl-C.
-- `vault_snapshot`: before whole-cluster removal, take a final snapshot and retrieve it to `files/pki/vault/backup/` on the admin node; **abort on failure** without deleting data.
-- `vault_leave`: for partial removal, run `bao operator raft remove-peer` on a surviving member; **abort on failure** without deleting data.
+- `vault_snapshot`: before whole-cluster removal, take a final snapshot and retrieve it to `files/pki/vault/backup/` on the admin node, after checking that `unseal.key` on the admin node matches the member's copy; **abort on failure** without deleting data.
+- `vault_leave`: for partial removal, run `bao operator raft remove-peer` on a surviving member, one member at a time, after checking that instance name and Raft address match; **abort on failure** without deleting data.
 - `vault_deregister` (aliases `deregister`, `rm_metrics`): remove members from VictoriaMetrics targets.
-- `vault_svc`: remove the backup cron job and metrics, stop and disable `openbao`, and remove the HAProxy endpoint.
+- `vault_svc`: remove the backup cron job and metrics, then stop and disable `openbao` (running the `vault_data` tag alone also stops the service first).
 - `vault_data`: delete data, configuration, local TLS certificates, seal key and backup token copies, and local snapshots; disable with `vault_rm_data=false`.
 - `vault_pkg`: uninstall `openbao`; explicitly enable with `vault_rm_pkg=true`.
 
@@ -99,7 +98,6 @@ The admin node's `files/pki/vault/` (seal key, initialization material, initial 
 ./vault.yml -l vault --check                      # Preview proposed changes
 ./vault.yml -l vault -t vault_conf,vault_launch   # Refresh configuration; restart members sequentially as needed
 ./vault.yml -l vault -t vault_cert,vault_launch   # Reissue/distribute certificates; restart sequentially as needed
-./vault.yml -l vault -t vault_haproxy             # Refresh the HAProxy VIP endpoint
 ./vault.yml -l vault -t vault_backup              # Refresh snapshot script, schedule, and backup token
 ./vault.yml -l vault -t vault_register            # Register monitoring targets again
 ./vault.yml -l 10.10.10.14                        # Add a new member to the existing cluster
@@ -123,15 +121,15 @@ The admin node's `files/pki/vault/` (seal key, initialization material, initial 
 ```bash
 bin/vault-add                  # Create/update the whole cluster; equivalent to ./vault.yml -l vault
 bin/vault-add 10.10.10.14      # Add members (multiple IPs accepted)
-bin/vault-rm                   # Destroy the whole cluster; type vault to confirm
+bin/vault-rm                   # Destroy the whole cluster
 bin/vault-rm 10.10.10.13       # Remove specified members (multiple IPs accepted)
 ```
 
 Both scripts accept only full IPv4 addresses, provide a countdown, and suggest follow-up actions.
-For example, after adding or removing members, they prompt you to refresh the remaining members' configuration and HAProxy endpoints:
+For example, after adding or removing members, they prompt you to refresh the remaining members' configuration:
 
 ```bash
-./vault.yml -l 'vault,!10.10.10.14' -t vault_config,vault_launch,vault_haproxy,vault_backup
+./vault.yml -l 'vault,!10.10.10.14' -t vault_config,vault_launch
 ```
 
 

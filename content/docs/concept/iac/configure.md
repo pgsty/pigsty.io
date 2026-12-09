@@ -36,13 +36,15 @@ The **`configure`** script makes these adjustments from your environment and inp
 - Replace **`10.10.10.10`** in the template with this address. Set [**`admin_ip`**](/docs/infra/param#admin_ip) to the same value.
 - Detect the region. Set [**`region`**](/docs/infra/param#region) to **`default`** for global software repositories or **`china`** for Chinese mirrors.
 - For instances with fewer than four vCPUs, use the **`tiny`** template for [**`node_tune`**](/docs/node/param#node_tune) and [**`pg_conf`**](/docs/pgsql/param#pg_conf). This reduces resource use.
-- With **`-v`**, change [**`pg_version`**](/docs/pgsql/param#pg_version) and `pg18-*` package-group aliases to the specified major version. Exclude the fixed-kernel templates `mssql`, `polar`, and `pg19`.
+- With **`-v`**, change [**`pg_version`**](/docs/pgsql/param#pg_version) and `pg18-*` package-group aliases to the specified major version. Exclude the fixed-kernel templates `polar` and `pg19`.
 - With **`-g`**, replace recognized default passwords with strong random passwords. This is **strongly recommended**. Review other values against the [**Default Credentials Checklist**](/docs/concept/sec/compliance#default-credentials-checklist).
 - For PG major versions ≥ 17, prefer the built-in **`C.UTF-8`** locale, or the OS-supported **`C.UTF-8`**.
 - Check that the core deployment dependency **`ansible`** is available.
 - Check that the deployment target accepts SSH connections and can run commands with sudo. Use **`-s`** to skip these checks.
 
 
+
+For `-v`, `fat` accepts 15–18, `fork/mssql` accepts 17/18, `fork/ivory` and `fork/pgtde` accept 18/19, and `fork/halo` accepts only 19. An unsupported explicit major fails before host probing.
 
 -----------------
 
@@ -66,7 +68,7 @@ The **`configure`** script makes these adjustments from your environment and inp
 ./configure -v 18                 # Use PostgreSQL 18
 ./configure -v 16                 # Use PostgreSQL 16
 ./configure -c rich -v 15         # rich template + PG 15
-./configure -c pg19               # Use the dedicated PostgreSQL 19 Beta template
+./configure -c pg19               # Use the dedicated PostgreSQL 19 template
 
 # Region and proxy
 ./configure -r china              # Use Chinese mirrors
@@ -113,7 +115,7 @@ The **`configure`** script makes these adjustments from your environment and inp
 |:------------------------|:-----------------------------------------------------------------------------------------------------------|
 | `-c, --conf`            | Select a template: probe bare names such as `full`, or select explicit paths such as `ha/full`                         |
 | `-i, --ip`              | Replace placeholder `10.10.10.10` in config template with specified IP                                     |
-| `-v, --version`         | Specify PostgreSQL major version (14-19); PG19 is Beta, so prefer the dedicated `pg19` template           |
+| `-v, --version`         | Specify PostgreSQL major version (14-19); PG19 uses the stable `pgsql` repositories           |
 | `-r, --region`          | Set software repo mirror region: `default`, `china` (Chinese mirrors), `europe` (European)                 |
 | `-o, --output`          | Output path, default `pigsty.yml`; relative paths use Pigsty home, absolute paths are used as given        |
 | `-s, --skip`            | Skip IP probing, target SSH/Sudo checks, and effective IP replacement; keep `10.10.10.10`                 |
@@ -314,7 +316,7 @@ Distinguish `-c halo` (OpenHalo, a MySQL-compatible PostgreSQL kernel in `conf/f
 |  `slim`  | Minimal version: PostgreSQL + ETCD only, no monitoring infrastructure           |
 |  `fat`   | Complete version: rich base with more extensions installed                      |
 | `pgsql`  | Pure PostgreSQL template                                                        |
-|  `pg19`  | Single-node PostgreSQL 19 Beta evaluation template                              |
+|  `pg19`  | Single-node PostgreSQL 19 with PostGIS and pgvector                              |
 | `infra`  | Pure infrastructure template                                                    |
 
 ### HA Templates (`ha/`)
@@ -346,7 +348,6 @@ Distinguish `-c halo` (OpenHalo, a MySQL-compatible PostgreSQL kernel in `conf/f
 |  `app/immich`    | Immich photo and video management               |
 | `app/jumpserver` | JumpServer bastion host                          |
 | `app/discourse` | Discourse community forum |
-| `app/silo` | Standalone Silo object storage application |
 {.wide .expand}
 
 ### Special Kernel Templates
@@ -383,6 +384,7 @@ OpenHalo uses `halo` or `fork/halo`; its internal setting remains `pg_mode: mysq
 | `demo/redis`   | Redis replica, Sentinel, and native Cluster demo  |
 | `demo/minio` | Silo cluster with multiple nodes and drives |
 | `demo/kafka`   | Kafka KRaft development and secure-cluster demo    |
+| [**`demo/vault`**](/docs/conf/vault/) | One admin node, three OpenBao Raft members, and a VIP |
 | `demo/mysql`   | Native MySQL 8.4 pilot demo                        |
 | `demo/remote`  | Remote PostgreSQL/RDS monitoring example          |
 |  `demo/saas`   | Legacy single-node SaaS component bundle          |

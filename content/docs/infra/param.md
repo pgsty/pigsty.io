@@ -1,6 +1,6 @@
 ---
 title: Parameters
-description: INFRA module provides 10 sections with 74 configurable parameters
+description: INFRA module provides 10 sections with 75 configurable parameters
 weight: 3030
 icon: fa-solid fa-sliders
 categories: [Reference]
@@ -154,6 +154,7 @@ The INFRA module deploys Pigsty infrastructure. This includes the local software
 | [`grafana_clean`](#grafana_clean)                   |   `bool`   | `G/A` | Clean Grafana data during init?                 |
 | [`grafana_admin_username`](#grafana_admin_username) | `username` |  `G`  | Grafana admin username, default `admin`         |
 | [`grafana_admin_password`](#grafana_admin_password) | `password` |  `G`  | Grafana admin password, default `pigsty`        |
+| [`grafana_anon_enabled`](#grafana_anon_enabled)     |   `bool`   | `G/I` | Allow anonymous Viewer access, default `true`   |
 | [`grafana_auth_proxy`](#grafana_auth_proxy)         |   `bool`   |  `G`  | Enable Grafana auth proxy?                      |
 | [`grafana_pgurl`](#grafana_pgurl)                   |   `url`    |  `G`  | External PostgreSQL URL for Grafana persistence |
 | [`grafana_view_password`](#grafana_view_password)   | `password` |  `G`  | Grafana metadb PG datasource password           |
@@ -166,7 +167,7 @@ The INFRA module deploys Pigsty infrastructure. This includes the local software
 This section defines Pigsty deployment metadata: version string, admin node IP address, repository mirror [`region`](#region), default language, and HTTP(S) proxy for downloading packages.
 
 ```yaml
-version: v4.6.0                   # pigsty version string
+version: v4.7.0                   # pigsty version string
 admin_ip: 10.10.10.10             # admin node ip address
 region: default                   # upstream mirror region: default,china,europe
 language: en                      # default language: en or zh
@@ -181,11 +182,11 @@ proxy_env:                        # global proxy env when downloading packages
 
 name: `version`, type: `string`, level: `G`
 
-Pigsty version string. The current source default is `v4.6.0`.
+Pigsty version string. The current source default is `v4.7.0`.
 
 Pigsty uses this version string internally for feature control and content rendering. Do not modify this parameter arbitrarily.
 
-Pigsty uses semantic versioning, and the version string typically starts with the character `v`, e.g., `v4.6.0`.
+Pigsty uses semantic versioning, and the version string typically starts with the character `v`, e.g., `v4.7.0`.
 
 ### `admin_ip`
 
@@ -1364,6 +1365,7 @@ grafana_port: 3000                # Grafana listen port
 grafana_clean: false              # clean data during init?
 grafana_admin_username: admin     # admin username
 grafana_admin_password: pigsty    # admin password
+grafana_anon_enabled: true        # allow anonymous Viewer access?
 grafana_auth_proxy: false         # enable auth proxy?
 grafana_pgurl: ''                 # external PostgreSQL URL
 grafana_view_password: DBUser.Viewer  # PG datasource password
@@ -1420,6 +1422,31 @@ Grafana admin password, default is `pigsty`.
 
 > **IMPORTANT: Change this password before production deployment.**
 
+### `grafana_anon_enabled`
+
+name: `grafana_anon_enabled`, type: `bool`, level: `G/I`
+
+Controls anonymous access to Grafana. The default is `true`: anonymous users access the `Pigsty` organization with the `Viewer` role. Added in v4.7.0.
+
+Set it to `false` to require authentication through Grafana login or a configured authentication proxy before accessing dashboards and data sources.
+Set it in `all.vars`, the `infra` group, or an individual infrastructure host:
+
+```yaml
+grafana_anon_enabled: false
+```
+
+After changing the inventory, render the configuration and restart Grafana:
+
+```bash
+./infra.yml -l infra -t grafana_config,grafana_launch
+```
+
+Replace `-l infra` with `-l <infra-node>` to apply the change to one node. The `grafana_config` tag only writes configuration files; Grafana must restart for the change to take effect.
+
+This switch is independent of [`grafana_auth_proxy`](#grafana_auth_proxy). To require proxy authentication for every visitor, disable anonymous access as well.
+[`grafana_view_password`](#grafana_view_password) is a PostgreSQL datasource password and does not control visitor login.
+This parameter only controls Grafana. Other infrastructure endpoints still require their own firewall or portal access controls.
+
 ### `grafana_auth_proxy`
 
 name: `grafana_auth_proxy`, type: `bool`, level: `G`
@@ -1428,7 +1455,7 @@ Specifies whether to enable the Grafana authentication proxy. The default is `fa
 
 If enabled, Grafana trusts user identity information from the Nginx reverse proxy. This supports single sign-on (SSO).
 
-This is typically used to integrate an external authentication system.
+This is typically used to integrate an external authentication system. To require authentication for every visitor, also set [`grafana_anon_enabled`](#grafana_anon_enabled) to `false`.
 
 ### `grafana_pgurl`
 
@@ -1450,4 +1477,4 @@ name: `grafana_view_password`, type: `password`, level: `G`
 
 Read-only user password used by Grafana metadb PG data source, default is `DBUser.Viewer`.
 
-This password lets Grafana query PostgreSQL CMDB metadata through a read-only data source. It is not a Grafana visitor login password.
+This password lets Grafana query PostgreSQL CMDB metadata through a read-only data source. It is not a Grafana visitor login password; [`grafana_anon_enabled`](#grafana_anon_enabled) controls anonymous access.

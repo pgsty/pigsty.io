@@ -187,14 +187,14 @@ export ALICLOUD_REGION="cn-shanghai"
 
 Pigsty recommends Rocky Linux 10.3 / 9.9 and Debian 13.8 / 12.15 for new hosts. The Linux reference lists all recommended releases. [Supported Linux](/docs/ref/linux/)
 
-The table lists the public image prefixes used by the Alibaba Cloud templates. On 2026-11-27 in Shanghai (`cn-shanghai`), `el9`, `el10`, and `d13` selected Rocky Linux 9.8, Rocky Linux 10.2, and Debian 13.7 respectively on both architectures. `al3` selected build `20261119` (ECS image version `v2026.11.23`) on both. [Alibaba Cloud public images](https://www.alibabacloud.com/help/en/ecs/user-guide/public-mirroring-overview)
+The table lists public image prefixes in Shanghai. The Alibaba Cloud templates in the documented revision, `848ab4ac`, still select Rocky 9.8 and 10.2. To launch 9.9 or 10.3 with that revision, update the selected template to use the prefixes below. On 2026-12-09 in Shanghai (`cn-shanghai`), `el9` and `el10` selected Rocky Linux 9.9 and 10.3 respectively, both build `20261126` on both architectures. On 2026-11-27, `d13` selected Debian 13.7 and `al3` selected build `20261119` (ECS image version `v2026.11.23`) on both. [Alibaba Cloud public images](https://www.alibabacloud.com/help/en/ecs/user-guide/public-mirroring-overview)
 
 | Distribution | Code | x86_64 Image Prefix | aarch64 Image Prefix |
 |-----------------------|--------|-----------------------------------|-------------------------------------|
 | CentOS 7.9            | `el7`  | `centos_7_9_x64`                  | -                                   |
 | Rocky 8.10            | `el8`  | `rockylinux_8_10_x64`             | `rockylinux_8_10_arm64`             |
-| Rocky 9.8             | `el9`  | `rockylinux_9_8_x64`              | `rockylinux_9_8_arm64`              |
-| Rocky 10.2            | `el10` | `rockylinux_10_2_x64`             | `rockylinux_10_2_arm64`             |
+| Rocky 9.9             | `el9`  | `rockylinux_9_9_x64`              | `rockylinux_9_9_arm64`              |
+| Rocky 10.3            | `el10` | `rockylinux_10_3_x64`             | `rockylinux_10_3_arm64`             |
 | Debian 11.11          | `d11`  | `debian_11_11_x64`                | -                                   |
 | Debian 12.15          | `d12`  | `debian_12_15_x64`                | `debian_12_15_arm64`                |
 | Debian 13.7           | `d13`  | `debian_13_7_x64`                 | `debian_13_7_arm64`                 |

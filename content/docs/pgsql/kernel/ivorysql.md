@@ -15,19 +15,19 @@ categories: [Concept]
 
 ## Overview
 
-The Pigsty PGSQL repository provides IvorySQL 5.6 packages compatible with PostgreSQL 18.6.
-Packages cover the currently supported EL, Debian, and Ubuntu platforms on both architectures.
-Online installation uses Pigsty's `pgsql` repository.
-The Professional Edition also provides offline delivery for these platforms.
+IvorySQL 6.0 is based on PostgreSQL 19.0. Pigsty's `pgsql` repository provides x86_64 and ARM64 packages for EL 8/9/10, Debian 12/13, and Ubuntu 22.04/24.04/26.04. The Professional Edition also offers offline delivery. [IvorySQL 6.0 release notes](https://github.com/IvorySQL/IvorySQL/releases/tag/IvorySQL_6.0)
 
 ![IvorySQL](/img/pigsty/ivory.jpg)
 
-Pigsty's `ivorysql` package alias points to IvorySQL 5, which is compatible with PostgreSQL 18.
-Platform variables under `roles/node_id/vars/` map the alias to package names.
-For example, EL uses `ivorysql5`, and Debian/Ubuntu uses `ivorysql-5`.
+On EL, Debian, and Ubuntu, the `ivorysql` package alias follows `pg_version`.
+
+| `pg_version` | IvorySQL | Installed packages | Installation directory |
+|:--|:--|:--|:--|
+| `19` (default) | 6.0 | `ivorysql-19` | `/usr/ivory-19` |
+| `18` | 5.6 | `ivorysql-18`, `ivorysql-18-contrib` | `/usr/ivory-18` |
 
 > IvorySQL 3.3 was the last version to support EL7. It corresponds to PostgreSQL 16.3.
-> IvorySQL 4.4 is the last version based on PostgreSQL 17.
+> IvorySQL 4.x is based on PostgreSQL 17.
 
 
 
@@ -42,6 +42,8 @@ Install with Pigsty's [`fork/ivory`](/docs/conf/ivory/) template ([`conf/fork/iv
 ./deploy.yml
 ```
 
+If you need the IvorySQL 5.6 extension bundle, generate a PG18 inventory with `./configure -c ivory -v 18`.
+
 --------
 
 ## Configuration
@@ -54,25 +56,29 @@ Set these parameters for an IvorySQL database cluster:
 #----------------------------------#
 node_repo_modules: node,infra,pgsql       # use Pigsty node/infra/pgsql repos
 pg_mode: ivory                    # IvorySQL Oracle Compatible Mode
+pg_version: 19
 pg_packages: [ ivorysql, pgsql-common ]
-pg_libs: 'liboracle_parser, pg_stat_statements, auto_explain'
+pg_libs: 'liboracle_parser, ivorysql_ora, pg_stat_statements, auto_explain'
 pg_extensions: [ ]                # do not install any vanilla postgresql extensions
 ```
 
-> Oracle compatibility mode dynamically loads `liboracle_parser`. With `pg_mode: ivory`, Pigsty also injects `archive-header-check=n` and `pg-version-force=18` (matching `pg_version`) into `/etc/pgbackrest/pgbackrest.conf` and PITR recovery configuration to accommodate IvorySQL control-file and WAL-header identifiers.
+The template preloads `liboracle_parser` for Oracle syntax and `ivorysql_ora` for Oracle functions such as `NVL`. With `pg_mode: ivory`, Pigsty sets `archive-header-check=n` in the pgBackRest backup and PITR configurations. It sets `pg-version-force` to the selected PostgreSQL major, which defaults to `19`.
 
 --------
 
 ## Client Access
 
-IvorySQL 5 is equivalent to PostgreSQL 18.
-Any client tool that supports the PostgreSQL wire protocol can connect to IvorySQL clusters.
+Both ports use the PostgreSQL wire protocol. Clients such as `psql` can connect on port `5432` for PostgreSQL syntax or on port `1521` for Oracle syntax.
+
+On IvorySQL 6.0 with query ID computation enabled, `SELECT ROWNUM FROM DUAL` returns `1` and emits `WARNING: unrecognized node type: 60`.
 
 --------
 
 ## Available Extensions
 
-The table lists selected non-Contrib extensions for reference. [Query the target instance](/docs/pgsql/kernel/#versions) to confirm actual availability and versions.
+`ivorysql-19` bundles Oracle compatibility extensions including `ivorysql_ora`, `plisql`, `ora_btree_gin`, and `ora_btree_gist`. PG19 provides the native SQL command `REPACK`. Pigsty skips the external `pg_repack` extension during default initialization of IvorySQL 6.0. Query `pg_available_extensions` to see which extensions your instance provides. [Example query](/docs/pgsql/kernel/#versions)
+
+The following table covers **IvorySQL 5.6 (PG18)** and includes third-party extensions from `ivorysql-18-contrib`.
 
 | Extension | Version | Description |
 |:----------|:--------|:------------|

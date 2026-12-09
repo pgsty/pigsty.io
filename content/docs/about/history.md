@@ -49,7 +49,7 @@ Pigsty has grown steadily as an open-source project. During the years of full-ti
 In November 2025, Pigsty received the **Magneto Award** at the PostgreSQL Ecosystem Conference. In 2026, its PGEXT.CLOUD subproject was selected for a talk at PGCon.Dev 2026.
 Pigsty became the first Chinese open-source project to present at this core PostgreSQL ecosystem conference.
 
-Pigsty initially supported only CentOS 7. It now supports EL, Debian, and Ubuntu across 16 operating system platforms, with PostgreSQL major versions 14-18. We integrate {{< param pgext_count >}} PostgreSQL extensions. I personally maintain more than half (360+), with ready-to-use RPM/DEB packages. These packages and Pigsty itself are our contributions back to the open-source PostgreSQL ecosystem.
+Pigsty initially supported only CentOS 7. It now supports EL, Debian, and Ubuntu across 16 operating system platforms, with PostgreSQL major versions 15–19. We integrate {{< param pgext_count >}} PostgreSQL extensions. I personally maintain more than half (360+), with ready-to-use RPM/DEB packages. These packages and Pigsty itself are our contributions back to the open-source PostgreSQL ecosystem.
 
 Pigsty has evolved from a PostgreSQL distribution into an **open-source cloud database**. It aims to match the full database service offerings of cloud vendors.
 

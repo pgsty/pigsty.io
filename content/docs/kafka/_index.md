@@ -10,8 +10,7 @@ aliases: [/docs/pilot/kafka]
 
 [Kafka](https://kafka.apache.org/) is a distributed event-streaming platform. Pigsty's [`KAFKA`](/docs/kafka) module installs **Apache Kafka 4.1+ dynamic KRaft** clusters on managed nodes from RPM/DEB packages. It manages security, resources, lifecycle, and observability.
 
-> [!NOTE] Current status: Beta module
-> Kafka is a Beta module. Before production use, test it thoroughly and verify that it meets your requirements.
+The dynamic KRaft lifecycle has been tested with Kafka 4.4.0 on EL9 and Ubuntu 24.04.
 > Test dynamic KRaft, strict rolling restarts, TLS/SCRAM/ACL, declared topics and users, credential and certificate rotation, and the complete monitoring pipeline.
 
 

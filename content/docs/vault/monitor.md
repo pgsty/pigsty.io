@@ -8,7 +8,7 @@ categories: [Reference]
 ---
 
 VAULT reuses Pigsty's observability stack. OpenBao metrics flow over HTTPS to VictoriaMetrics; service and backup logs flow through Journald / Vector to VictoriaLogs.
-vmalert loads 14 recording rules and six alerts, and Grafana provides the Vault Overview dashboard.
+vmalert loads 14 recording rules and seven alerts, and Grafana provides the Vault Overview dashboard.
 
 
 --------
@@ -60,7 +60,7 @@ Monitoring registration creates a file-discovery target on INFRA nodes for each 
 
 The job accesses `https://<ip>:8200/v1/sys/metrics?format=prometheus` directly and validates member certificates with Pigsty CA. Metrics share the API port and require no separate exporter:
 
-- `unauthenticated_metrics_access` is enabled only on the node IP listener, so scraping **requires no token**. The loopback listener does not allow unauthenticated metrics.
+- `unauthenticated_metrics_access` is enabled on the listener, so scraping **requires no token**.
 - Scraping uses HTTPS. OpenBao's listeners provide TLS only; a separate plaintext metrics port is unnecessary.
 - Sealed members remain scrapeable. `vault_up` indicates process/network reachability, while `vault_core_unsealed` indicates seal state.
 
@@ -81,7 +81,7 @@ job:syslog unit:openbao                  # OpenBao service logs
 job:syslog app:="vault-backup"           # Snapshot backup logs
 ```
 
-Audit logs remain in `/var/log/openbao/audit.log` on members, rotated daily with seven files retained. They are **not** collected into VictoriaLogs. They include request paths and client information; configure centralized collection to meet your requirements.
+Audit logs remain in `/var/log/openbao/audit.log` on members, rotated daily and kept for 7 days by default ([`vault_audit_retention`](/docs/vault/param#vault_audit_retention)). They are **not** collected into VictoriaLogs. They include request paths and client information; configure centralized collection to meet your requirements.
 
 If an audit device cannot write, for example because the disk is full, OpenBao rejects all requests. `VaultAuditFailure` covers this condition.
 
@@ -90,17 +90,18 @@ If an audit device cannot write, for example because the disk is full, OpenBao r
 
 ## Alert Rules
 
-VAULT provides six alerts in [`files/victoria/rules/vault.yml`](https://github.com/pgsty/pigsty/blob/main/files/victoria/rules/vault.yml):
+VAULT provides seven alerts in [`files/victoria/rules/vault.yml`](https://github.com/pgsty/pigsty/blob/main/files/victoria/rules/vault.yml):
 
 | Alert | Severity | Condition | Description |
 |:---|:---:|:---|:---|
-| `VaultDown` | CRIT | `vault_up < 1` for 1 minute | Member metrics cannot be scraped: process stopped or network unreachable |
+| `VaultDown` | CRIT | `vault_up < 1` for 1 minute | Member metrics cannot be scraped: process stopped or network unreachable. If it holds the VIP the endpoint is down too, so [hand the VIP over](/docs/vault/admin#vip-endpoint) |
 | `VaultSealed` | WARN | `vault_core_unsealed < 1` for 1 minute | Sealed member cannot serve keys; a sealed single-member cluster also triggers CRIT `VaultNoLeader` |
+| `VaultVipDown` | CRIT | The member holding the VIP cannot be scraped or is sealed, for 1 minute | Clients using the VIP are cut off: the VIP does not follow OpenBao health, so [hand the VIP over](/docs/vault/admin#vip-endpoint) |
 | `VaultNoLeader` | CRIT | `vault:cls:active != 1` for 30 seconds | No active member, or more than one |
 | `VaultAuditFailure` | CRIT | Audit write failures over 5 minutes exceed zero, for 1 minute | OpenBao rejects requests when audit writes fail; check disk |
 | `VaultNoFailureTolerance` | WARN | Fault tolerance below one in a cluster of at least three members, for 2 minutes | One more member failure would lose quorum |
 | `VaultBackupStale` | WARN | No successful member snapshot in 26 hours, or ever, for 5 minutes | Check `journalctl -t vault-backup` and node_exporter |
-{.full-width}
+{.full-width .wide .expand}
 
 INFRA's generic `AgentDown` alert excludes the `vault` job to avoid duplicating `VaultDown`.
 
@@ -130,6 +131,19 @@ The following excerpt reproduces the current rule source:
     description: |
       vault_core_unsealed[ins={{ $labels.ins }}] = {{ $value }} < 1
       the member is sealed and can not serve keys: check `bao status` on {{ $labels.ip }}
+      /ui/d/vault-overview?var-cls={{ $labels.cls }}
+
+# the member holding the node vip is down or sealed: clients using the vip are cut off,
+# because the vip is managed by keepalived (NODE) and does not follow openbao health
+- alert: VaultVipDown
+  expr: (vault_up < 1 or vault_core_unsealed{job="vault"} < 1) and on (ip) (keepalived_vrrp_state == 2)
+  for: 1m
+  labels: { level: 0, severity: CRIT, category: vault }
+  annotations:
+    summary: "CRIT VaultVipDown {{ $labels.ins }}@{{ $labels.instance }}"
+    description: |
+      {{ $labels.ins }} holds the vip but is down or sealed: requests to the vip fail
+      hand the vip over with `systemctl stop keepalived` on {{ $labels.ip }}
       /ui/d/vault-overview?var-cls={{ $labels.cls }}
 
 # not exactly one active member observed: kms outage for cache misses & restarts

@@ -10,8 +10,7 @@ categories: [Reference]
 [OpenBao](https://openbao.org/) is an open-source key and secrets management system (MPL-2.0), forked by the community after HashiCorp Vault adopted the BSL license and hosted by the Linux Foundation. Its API is largely compatible with Vault.
 Pigsty's **VAULT** module deploys an OpenBao cluster in the fixed `vault` group as the deployment's KMS (key management service) and secrets store. Pigsty manages TLS, auto-unseal, the HA endpoint, backups, monitoring, and lifecycle.
 
-> [!NOTE] Current status: Beta
-> VAULT is in Beta. Deployment, repeated execution, rolling restarts, standby read forwarding, VIP access, and snapshot backup/recovery have been validated on a three-member Ubuntu 24.04 cluster. Grafana display, alert behavior, and other operating systems still need validation.
+VAULT is generally available in v4.7. OpenBao listens directly on the service port. The three-member example uses a NODE-managed VIP.
 > **Automatic integration is not yet implemented** for PGSQL `pg_tde` or MINIO KES; manual configuration is required. Test thoroughly in your own environment before production use, especially snapshot recovery.
 
 VAULT follows the naming convention of the MINIO module and Silo engine: Pigsty uses the module name (`vault` group, `vault_*` parameters, `vault.yml` playbook, and `files/pki/vault/` directory), while the OS uses the engine name (`openbao.service`, `/etc/openbao/`, and the `bao` CLI).
@@ -27,11 +26,11 @@ The VAULT module currently provides:
 - **Auto-unseal**: a 32-byte static seal key is generated on the admin node and distributed to members. Nodes unseal automatically after a restart, without manual key-share entry.
 - **Safe initialization**: only the member with the lowest `vault_seq` runs `bao operator init`, once, after probing every member. Scaling or rebuilding a member cannot accidentally bootstrap a second empty cluster.
 - **TLS throughout**: Pigsty CA signs server certificates, with TLS 1.3 as the minimum. Clients use `https://vault.pigsty:8200`.
-- **HA endpoint**: NODE's L2 VIP and HAProxy provide TLS passthrough to the active member, switching automatically on failure.
+- **HA endpoint**: reuses NODE's L2 VIP. OpenBao listens on all addresses, so the member holding the VIP answers directly, and a standby forwards requests to the active member.
 - **Ready to use**: `secret/` (KV v2), `transit/` (encryption as a service), and `approle` authentication are enabled by default.
 - **Rolling updates**: changes to configuration, certificates, the seal key, or the systemd unit restart members one at a time, waiting for each to rejoin before proceeding.
 - **Daily snapshots**: each member retrieves a Raft snapshot from the active member daily and retains seven locally. An initial snapshot is taken immediately after initialization and retrieved to the admin node.
-- **Observability**: Prometheus metrics over HTTPS, 14 recording rules, six alerts, and a Vault Overview dashboard. Service and backup logs go to VictoriaLogs.
+- **Observability**: Prometheus metrics over HTTPS, 14 recording rules, seven alerts, and a Vault Overview dashboard. Service and backup logs go to VictoriaLogs.
 - **Removal safeguards**: `vault_safeguard` is **enabled by default**, like MYSQL's `mysql_safeguard: true`. Removal never touches key material on the admin node.
 
 
@@ -51,7 +50,7 @@ flowchart LR
     end
 
     subgraph VAULT [VAULT]
-        entry["vault.pigsty:8200<br>VIP + HAProxy"]
+        entry["vault.pigsty:8200<br>L2 VIP"]
         bao["OpenBao × 3<br>Raft consensus"]
     end
 
@@ -86,14 +85,14 @@ This follows Pigsty's existing security model: **backing up `files/pki` preserve
 
 | Component | Purpose | Endpoint |
 |:---|:---|:---|
-| OpenBao API | Client access, inter-member forwarding, Prometheus metrics | `<node-IP>:8200`, `127.0.0.1:8200` |
-| OpenBao Raft | Raft replication and elections | `<node-IP>:8201` |
-| HAProxy endpoint | HA access on the VIP, with TLS passthrough to the active member (VIP enabled only) | `<VIP>:8200` |
+| OpenBao API | Client access, Prometheus metrics | `0.0.0.0:8200` (node IP, VIP, and loopback) |
+| OpenBao Raft | Raft replication, elections, and request forwarding | `<node-IP>:8201` |
 | `vault-backup` | Daily Raft snapshot script scheduled by cron | `/usr/local/bin/vault-backup` |
 | `bao` | OpenBao CLI; environment set by `/etc/profile.d/bao.sh` | Local node |
 {.full-width}
 
-OpenBao listens only on the node IP and loopback, not `0.0.0.0`, leaving `<VIP>:8200` for HAProxy. The client port is therefore always `8200` in both lab and production deployments.
+OpenBao listens on all addresses. With a VIP, the member holding it answers directly and, if it is a standby, forwards the request to the active member. The client port is therefore always `8200` in both lab and production deployments.
+NODE manages the VIP itself; VAULT only adds it to the certificate SAN.
 
 
 --------
@@ -107,6 +106,7 @@ VAULT deliberately provides a small, fixed platform. Review these current limita
 - **Long-lived credentials**: the root token remains on the admin node. Backup tokens last ten years, comparable to Pigsty certificates; no agent or renewal component is introduced.
 - **No declarative application objects**: there is no `vault_apps` parameter. Create application policies and AppRoles manually with `bao`.
 - **Routine snapshots remain local**: each member retains seven. The initial snapshot and the final snapshot before whole-cluster removal are retrieved automatically to the admin node. Other off-site replication is an operator responsibility, and recovery is manual.
+- **The VIP does not follow OpenBao health**: NODE's keepalived manages the VIP and moves it only on node or keepalived failure. If OpenBao stays unavailable on the member holding the VIP, [hand the VIP over manually](/docs/vault/admin#vip-endpoint).
 - **No external Vault management**: existing HashiCorp Vault deployments and managed KMS services are not adopted.
 
 
@@ -114,7 +114,7 @@ VAULT deliberately provides a small, fixed platform. Review these current limita
 
 ## Platform Support
 
-The Pigsty Infra repository provides `openbao` (currently `2.7.2`, official native builds). It is included in the default `infra-package` alias and covers all supported platforms:
+The Pigsty Infra repository provides `openbao` (currently `2.7.3`, official native builds). It is included in the default `infra-package` alias and covers all supported platforms:
 
 | Architecture | Supported Systems |
 |:---|:---|
@@ -130,7 +130,7 @@ The Pigsty Infra repository provides `openbao` (currently `2.7.2`, official nati
 | Document | Description |
 |:---|:---|
 | [Configuration](/docs/vault/config) | Single-node and three-node topologies, VIP, DNS, key material, and filesystem layout |
-| [Parameters](/docs/vault/param) | Eight public parameters and fixed conventions |
+| [Parameters](/docs/vault/param) | Nine public parameters and fixed conventions |
 | [Playbooks](/docs/vault/playbook) | Tasks, tags, and commands for `vault.yml` and `vault-rm.yml` |
 | [Administration](/docs/vault/admin) | Create, scale, rebuild members, renew certificates, back up, restore, and remove |
 | [Usage](/docs/vault/usage) | KV, Transit, and AppRole through `bao` and the HTTP API |
@@ -162,6 +162,8 @@ After provisioning [`NODE`](/docs/node), run [`vault.yml`](/docs/vault/playbook#
 ```
 
 [`deploy.yml`](/docs/setup/playbook) automatically deploys a predefined `vault` group, so a separate `vault.yml` run is unnecessary.
+
+To deploy VAULT on its own, use the four-node [`demo/vault`](/docs/conf/vault/) template: one INFRA node plus a three-member cluster with an L2 VIP. Run `./configure -c demo/vault`, then `./deploy.yml`.
 
 After deployment, check cluster status as root on a member:
 

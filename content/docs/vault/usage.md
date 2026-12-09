@@ -34,7 +34,7 @@ All clients should use the service domain over HTTPS and validate the server cer
 | TLS version | TLS 1.3 minimum |
 {.full-width}
 
-In a three-member cluster, `vault.pigsty` points to the VIP and HAProxy forwards to the active member. Direct standby access also works; the standby forwards requests to the active member.
+In a three-member cluster, `vault.pigsty` points to the VIP and the member holding it answers. It may be the active member or a standby: a standby forwards requests to the active member. For a few seconds during a leader change, a standby may answer with a `307` redirect or a `5xx` error, so clients should retry.
 
 ```bash
 export BAO_ADDR=https://vault.pigsty:8200
@@ -128,7 +128,7 @@ bao write auth/approle/login role_id=<role_id> secret_id=<secret_id>
 
 Deliver `secret_id` through a secure channel. Restrict credentials further with `secret_id_ttl`, `secret_id_num_uses`, and `token_bound_cidrs` as needed.
 
-Through the VIP, HAProxy forwards in TCP mode, so OpenBao sees the VAULT member's address rather than the original client. Audit logs record that member address, and `token_bound_cidrs` set to client networks will reject these requests.
+Clients connect to OpenBao directly, and a request forwarded by a standby keeps the original client address. Audit logs and `token_bound_cidrs` therefore see the real source whichever member receives the request.
 
 
 --------
@@ -152,8 +152,8 @@ curl -s --cacert $CA -H "X-Vault-Token: $TOKEN" $URL/v1/secret/data/app/db | jq 
 Unauthenticated endpoints support health checks and monitoring:
 
 ```bash
-curl -s --cacert /etc/pki/ca.crt https://vault.pigsty:8200/v1/sys/health     # Health status
-curl -s --cacert /etc/pki/ca.crt https://vault.pigsty:8200/v1/sys/leader     # Active member
+curl -s --cacert /etc/pki/ca.crt 'https://vault.pigsty:8200/v1/sys/health?standbyok=true'   # Health: 200 once the answering member is unsealed
+curl -s --cacert /etc/pki/ca.crt https://vault.pigsty:8200/v1/sys/leader                    # Active member
 ```
 
 

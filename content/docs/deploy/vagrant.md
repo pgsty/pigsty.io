@@ -51,7 +51,7 @@ make deci       # 10 node environment
 To select a different operating system image, use a variant alias:
 
 ```bash
-make meta9      # Create single node with Rocky Linux 9.8
+make meta9      # Create single node with Rocky Linux 9
 make full12     # Create 4-node sandbox with Debian 12.15
 make simu24     # Create 20-node simubox with Ubuntu 24.04.5
 make full26     # Create 4-node sandbox with Ubuntu 26.04.1
@@ -142,7 +142,7 @@ vagrant/config [spec] [image] [scale] [provider]
 
 # Examples
 vagrant/config meta u24            # Use 1-node spec with Ubuntu 24.04.5 image
-vagrant/config dual el9            # Use 2-node spec with RockyLinux 9.8 image
+vagrant/config dual el9            # Use 2-node spec with Rocky Linux 9 image
 vagrant/config trio d12 2          # Use 3-node spec with Debian 12.15, double resources
 vagrant/config full u22 4          # Use 4-node spec with Ubuntu 22.04.5, 4x resources
 vagrant/config simu u26 1 libvirt  # Use 20-node spec with Ubuntu 26.04.1, libvirt provider
@@ -230,6 +230,8 @@ ssh-keygen -t rsa -b 2048 -N '' -f ~/.ssh/id_rsa -q
 
 EL, Debian, Ubuntu, and AlmaLinux templates use `cloud-image/*` boxes from [Vagrant Cloud](https://portal.cloud.hashicorp.com/vagrant/discover/cloud-image).
 Explicit RHEL and Oracle Linux aliases use `generic/*` boxes.
+
+Before deploying Pigsty on an EL9 or EL10 box, run `sudo dnf upgrade --refresh` inside the guest, reboot, and check `/etc/os-release` for 9.9 or 10.3 respectively.
 
 The script uses the same `cloud-image/*` mapping for VirtualBox and libvirt on `amd64` and `arm64`.
 Vagrant Cloud resolves actual payload availability at runtime.

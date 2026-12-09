@@ -58,6 +58,8 @@ Deletion followed by creation is not a lossless rename.
 
 ## Create User
 
+In v4.7, role provisioning connects to a writable instance. The generated SQL selects `CREATE USER` or `ALTER USER` and applies declared attributes, grants, and memberships in one transaction. An error rolls back that transaction. Memberships in `roles` accept names and, on PG16 and later, objects with membership options.
+
 During PostgreSQL [**cluster creation**](/docs/pgsql/admin/cluster#create-cluster), the `pg_user` task automatically creates users defined in [**`pg_users`**](/docs/pgsql/param#pg_users).
 
 To create a user on an existing cluster, add its [**definition**](/docs/pgsql/config/user) to `all.children.<cls>.pg_users`.
@@ -383,6 +385,8 @@ ORDER BY rolvaliduntil;
 
 ## Connection Pool Management
 
+`pgb-user` updates `userlist.txt` under a file lock and renames the completed file into place. It removes the unmodified upstream sample. `pg_dbsu:postgres` owns `/etc/pgbouncer` (mode `0750`), the user list, and the lock file (both `0600`). Ansible suppresses credential-update output.
+
 [**Connection pool params**](/docs/pgsql/config/user#pgbouncer) in user definitions are applied to Pgbouncer when creating/modifying users.
 
 Pigsty adds users with `pgbouncer: true` to `/etc/pgbouncer/userlist.txt`.
@@ -405,7 +409,7 @@ The three default users need extra coordination because other services use their
 | [**`pg_admin_password`**](/docs/pgsql/param#pg_admin_password) | `DBUser.DBA` | `dbuser_dba` | Admin clients, Pgbouncer, Infra service files, pgAdmin |
 | [**`pg_monitor_password`**](/docs/pgsql/param#pg_monitor_password) | `DBUser.Monitor` | `dbuser_monitor` | Exporters, Pgbouncer, Grafana data sources |
 | [**`pg_replication_password`**](/docs/pgsql/param#pg_replication_password) | `DBUser.Replicator` | `replicator` | Patroni replication and `.pgpass` files |
-{.full-width}
+{.full-width .wide}
 
 These accounts belong to [**`pg_default_roles`**](/docs/pgsql/param#pg_default_roles), not `pg_users`.
 `pgsql-user.yml` searches only `pg_users`.

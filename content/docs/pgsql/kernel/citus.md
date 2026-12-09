@@ -17,6 +17,8 @@ Pigsty natively supports Citus. This is a distributed horizontal scaling extensi
 
 ## Installation
 
+As of December 5, 2026, PG15 uses Citus **13.6.0**, PG16 uses **14.4.1**, and PG17–19 use **15.0.0**. Both `citus` and `citus_columnar` lack a direct SQL upgrade path from `14.3-1` to `15.0-1`. Check the installed extension versions and available paths before upgrading. [Citus packages and upgrade notes](/ext/e/citus/)
+
 Citus is a PostgreSQL [extension plugin](/docs/pgsql/ext/).
 Use the standard extension installation procedure to install and enable it on a native PostgreSQL cluster.
 

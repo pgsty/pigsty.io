@@ -37,7 +37,7 @@ The VIBE module has **18** parameters in these groups:
 | [`nodejs_registry`](#nodejs_registry) | `url` | `C` | `''` | npm registry mirror |
 | [`npm_packages`](#npm_packages) | `string[]` | `C` | `[]` | Additional global npm packages |
 | [`claude_enabled`](#claude_enabled) | `bool` | `C` | `true` | Install and configure Claude Code |
-| [`claude_package`](#claude_package) | `string` | `C` | `claude` | Claude Code system package name |
+| [`claude_package`](#claude_package) | `string` | `C` | `claude-code` | Claude Code system package name |
 | [`claude_env`](#claude_env) | `dict` | `C` | `{}` | Claude env vars |
 | [`codex_enabled`](#codex_enabled) | `bool` | `C` | `true` | Install the Codex CLI package |
 {.full-width .wide .expand}
@@ -68,7 +68,7 @@ nodejs_registry: ''
 npm_packages: []
 
 claude_enabled: true
-claude_package: claude
+claude_package: claude-code
 claude_env: {}
 
 codex_enabled: true
@@ -159,13 +159,13 @@ Enable Claude Code installation/configuration, default `true`. `claude_install` 
 
 ### `claude_package`
 
-Native `pigsty-infra` package for Claude Code, default `claude`. The repository also provides the official `claude-code` name, which can be selected as an override.
+Installs `claude-code` from `pigsty-infra`. When using this default, `claude_install` removes the old `claude` package first.
 
 ### `claude_env`
 
 Additional environment variables merged nondestructively into `env` in `~/.claude/settings.json`. They override managed defaults while preserving other existing custom keys.
 
-Default variables include the following; `<admin_ip>` falls back to `127.0.0.1`, with `vmetrics_port: 8428` and `vlogs_port: 9428`:
+The defaults set `DISABLE_TELEMETRY=1` and `DISABLE_ERROR_REPORTING=1` to disable vendor telemetry and error reporting. The following OpenTelemetry defaults send data to VictoriaMetrics and VictoriaLogs when the inventory contains at least one `infra` host. Explicit `claude_env` settings take precedence.
 
 - `CLAUDE_CODE_ENABLE_TELEMETRY=1`
 - `OTEL_METRICS_EXPORTER=otlp`

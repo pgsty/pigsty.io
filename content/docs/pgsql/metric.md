@@ -8,7 +8,7 @@ categories: [Reference]
 aliases: [/docs/pgsql/monitor/metric/]
 ---
 
-This page separates **raw metrics from scrape endpoints** from **recorded metrics computed by vmalert**. [**`files/victoria/rules/pgsql.yml`**](https://github.com/pgsty/pigsty/blob/main/files/victoria/rules/pgsql.yml) defines **402 recording rules**. Common examples appear below; the [**Recording Metric Index**](#recording-metric-index) lists every name and expression. Query recorded metrics in VictoriaMetrics, not at an exporter's `/metrics` endpoint.
+This page separates **raw metrics from scrape endpoints** from **recorded metrics computed by vmalert**. [**`files/victoria/rules/pgsql.yml`**](https://github.com/pgsty/pigsty/blob/main/files/victoria/rules/pgsql.yml) defines **403 recording rules**. Common examples appear below; the [**Recording Metric Index**](#recording-metric-index) lists every name and expression. Query recorded metrics in VictoriaMetrics, not at an exporter's `/metrics` endpoint.
 
 Raw metrics vary with software versions, collectors, privileges, instance roles, and runtime state. Historical scrape samples are retained for identifying metrics, not as a complete interface for the current version.
 
@@ -452,7 +452,7 @@ The existing sample below retains **405 metric names**, with recording-rule and 
 The following groups list every name and expression from the rule file. Use page search to locate a metric. If rules have changed, use the files deployed to `/infra/rules/` as the authority.
 
 <details>
-<summary>PostgreSQL: 233 recording rules</summary>
+<summary>PostgreSQL: 234 recording rules</summary>
 
 | Recorded Metric | Expression |
 |:---|:---|
@@ -552,7 +552,7 @@ The following groups list every name and expression from the rule file. Use page
 | `pg:cls:rlock_count` | `sum by (job, cls) (pg:ins:rlock_count)` |
 | `pg:db:wlock_count` | `sum without (mode) (pg_lock_count{mode=~"RowShareLock\|RowExclusiveLock"})` |
 | `pg:ins:wlock_count` | `sum without(datname) (pg:db:wlock_count)` |
-| `pg:cls:wlock_count` | `sum by (job, cls) (pg:ins:wlock)` |
+| `pg:cls:wlock_count` | `sum by (job, cls) (pg:ins:wlock_count)` |
 | `pg:db:xlock_count` | `sum without (mode) (pg_lock_count{mode!~"AccessShareLock\|RowShareLock\|RowExclusiveLock"})` |
 | `pg:ins:xlock_count` | `sum without(datname) (pg:db:xlock_count)` |
 | `pg:cls:xlock_count` | `sum by (job, cls) (pg:ins:xlock_count)` |
@@ -648,11 +648,11 @@ The following groups list every name and expression from the rule file. Use page
 | `pg:cls:tup_modified_rate1m` | `sum by (job, cls) (pg:ins:tup_modified_rate1m)` |
 | `pg:env:tup_modified_rate1m` | `sum by (job) (pg:cls:tup_modified_rate1m)` |
 | `pg:db:temp_bytes_rate1m` | `rate(pg_db_temp_bytes[1m])` |
-| `pg:ins:temp_bytes` | `sum without (datname) (pg:db:temp_bytes)` |
-| `pg:cls:temp_bytes` | `sum by (job, cls) (pg:ins:temp_bytes)` |
+| `pg:ins:temp_bytes_rate1m` | `sum without (datname) (pg:db:temp_bytes_rate1m)` |
+| `pg:cls:temp_bytes_rate1m` | `sum by (job, cls) (pg:ins:temp_bytes_rate1m)` |
 | `pg:db:temp_files_1m` | `increase(pg_db_temp_files[1m])` |
-| `pg:ins:temp_files_1m` | `sum without(datname) (pg:db:temp_files)` |
-| `pg:cls:temp_files_1m` | `sum by (job, cls) (pg:ins:temp_files)` |
+| `pg:ins:temp_files_1m` | `sum without(datname) (pg:db:temp_files_1m)` |
+| `pg:cls:temp_files_1m` | `sum by (job, cls) (pg:ins:temp_files_1m)` |
 | `pg:db:db_size` | `pg_size_bytes{datname!~"wal\|log"}` |
 | `pg:ins:db_size` | `sum without (datname) (pg:db:db_size)` |
 | `pg:cls:db_size` | `sum by (job, cls) (pg:ins:db_size)` |
@@ -674,10 +674,11 @@ The following groups list every name and expression from the rule file. Use page
 | `pg:cls:buf_flush_checkpoint_rate1m` | `sum by (job, cls) (pg:ins:buf_flush_checkpoint_rate1m)` |
 | `pg:ins:buf_flush_backend_rate1m` | `rate(pg_bgwriter_buffers_backend[1m])` |
 | `pg:cls:buf_flush_backend_rate1m` | `sum by (job, cls) (pg:ins:buf_flush_backend_rate1m)` |
+| `pg:ins:io_backend_rel_write_bytes_rate1m` | `sum without (type, object, context) (rate(pg_io_write_bytes{object="relation", type!~"background writer\|checkpointer"}[1m])) or ((sum without (type, object, context) (rate(pg_io_writes{object="relation", type!~"background writer\|checkpointer"}[1m])) * on (job, instance) group_left() max by (job, instance) (pg_setting_block_size > 0)) and on (job, instance) pg_meta_info{ver_num=~"17[0-9]{4}"})` |
 | `pg:ins:buf_clean_rate1m` | `rate(pg_bgwriter_buffers_clean[1m])` |
 | `pg:cls:buf_clean_rate1m` | `sum by (job, cls) (pg:ins:buf_clean_rate1m)` |
-| `pg:ins:buf_write_rate1m` | `pg:ins:buf_flush_backend + pg:ins:buf_flush_checkpoint + pg:ins:buf_clean_rate1m` |
-| `pg:cls:buf_write_rate1m` | `sum by (job, cls) (pg:ins:buf_flush_rate1m)` |
+| `pg:ins:buf_write_rate1m` | `( pg:ins:buf_flush_backend_rate1m or (sum without (type, object, context) (rate(pg_io_writes{object="relation", type!~"background writer\|checkpointer"}[1m])) and on (job, instance) pg_meta_info{ver_num=~"1[67][0-9]{4}"}) or (pg:ins:io_backend_rel_write_bytes_rate1m / on (job, instance) group_left() max by (job, instance) (pg_setting_block_size > 0)) ) + pg:ins:buf_flush_checkpoint_rate1m + pg:ins:buf_clean_rate1m` |
+| `pg:cls:buf_write_rate1m` | `sum by (job, cls) (pg:ins:buf_write_rate1m)` |
 | `pg:ins:buf_alloc_rate1m` | `rate(pg_bgwriter_buffers_alloc[1m])` |
 | `pg:cls:buf_alloc_rate1m` | `sum by (job, cls) (pg:ins:buf_alloc_rate1m)` |
 | `pg:ins:ckpt_timed_1m` | `increase(pg_checkpointer_timed[1m])` |

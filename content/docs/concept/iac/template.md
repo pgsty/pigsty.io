@@ -32,19 +32,19 @@ Use `./configure -c <conf>`, where `<conf>` is a path relative to `conf/` withou
 ./configure -c slim             # Use minimal single-node template
 
 # Select different database kernels and compatibility stacks
-./configure -c pgsql            # Native PostgreSQL kernel, basic features (14~18)
-./configure -c pg19             # PostgreSQL 19 Beta trial template
+./configure -c pgsql            # Native PostgreSQL kernel, basic features (15–19)
+./configure -c pg19             # PostgreSQL 19 with PostGIS and pgvector
 ./configure -c mssql            # Babelfish kernel, SQL Server protocol compatible (17/18)
 ./configure -c polar            # PolarDB PG kernel, Aurora/RAC style (17)
-./configure -c ivory            # IvorySQL kernel, Oracle syntax compatible (18)
-./configure -c halo             # OpenHalo, MySQL protocol compatibility (14); equivalent to fork/halo
-./configure -c pgtde            # Percona PostgreSQL Server transparent encryption (18)
+./configure -c ivory            # IvorySQL 6.0 with Oracle syntax support (PG19)
+./configure -c halo             # OpenHalo, MySQL protocol compatibility (PG19); equivalent to fork/halo
+./configure -c pgtde            # Percona PostgreSQL Server transparent encryption (PG19 by default, PG18 on EL8)
 ./configure -c oriole           # OrioleDB kernel, OLTP enhanced (16~18)
 ./configure -c agens            # AgensGraph graph database (18); equivalent to fork/agens
 ./configure -c pgedge           # pgEdge distributed database kernel (15~18, default 18)
 ./configure -c mongo            # FerretDB / MongoDB protocol stack; equivalent to fork/mongo
 ./configure -c mysql            # native MySQL 8.4 deployment; equivalent to demo/mysql
-./configure -c ha/citus         # Citus distributed HA PostgreSQL (14~18)
+./configure -c ha/citus         # Distributed Citus HA cluster (PG18 by default)
 ./configure -c supabase         # Supabase self-hosted configuration (15~18)
 
 # Use multi-node HA templates
@@ -76,13 +76,13 @@ Templates for various database management systems and kernels:
 
 | Template | Description |
 |----------------------------------------------|---------------------------------------|
-| [**`fork/pgsql.yml`**](/docs/conf/pgsql/) | Native PostgreSQL with core functionality (14–18) |
-| [**`pg19.yml`**](/docs/conf/pg19/) | Dedicated PostgreSQL 19 Beta evaluation template |
+| [**`fork/pgsql.yml`**](/docs/conf/pgsql/) | Native PostgreSQL with core functionality (15–19) |
+| [**`pg19.yml`**](/docs/conf/pg19/) | PostgreSQL 19 with PostGIS and pgvector |
 | [**`fork/mssql.yml`**](/docs/conf/mssql/) | Babelfish, SQL Server protocol compatibility (17/18) |
 | [**`fork/polar.yml`**](/docs/conf/polar/) | PolarDB PG, Aurora/RAC-style architecture (17) |
-| [**`fork/ivory.yml`**](/docs/conf/ivory/) | IvorySQL, Oracle syntax compatibility (18) |
-| [**`fork/halo.yml`**](/docs/conf/mysql/) | OpenHalo, MySQL protocol compatibility (14) |
-| [**`fork/pgtde.yml`**](/docs/conf/pgtde/) | Percona PostgreSQL Server with transparent encryption (18) |
+| [**`fork/ivory.yml`**](/docs/conf/ivory/) | IvorySQL 6.0 with Oracle syntax support (PG19) |
+| [**`fork/halo.yml`**](/docs/conf/mysql/) | OpenHalo, MySQL protocol compatibility (PG19) |
+| [**`fork/pgtde.yml`**](/docs/conf/pgtde/) | Percona PostgreSQL Server with transparent encryption (PG19 by default, PG18 on EL8) |
 | [**`fork/oriole.yml`**](/docs/conf/oriole/) | OrioleDB, enhanced OLTP (16–18) |
 | [**`fork/agens.yml`**](/docs/conf/agens/) | AgensGraph graph database (18) |
 | [**`fork/pgedge.yml`**](/docs/conf/pgedge/) | pgEdge distributed database (15–18, default 18) |
@@ -107,7 +107,7 @@ Use these templates for a deployment with multiple nodes and high availability:
 | [**`ha/safe.yml`**](/docs/conf/safe/) | Three-node security-focused deployment with an offline query replica |
 | [**`ha/octo.yml`**](/docs/conf/octo/) | Eight-node compact HA simulation |
 | [**`ha/simu.yml`**](/docs/conf/simu/) | Twenty-node production simulation |
-| [**`ha/citus.yml`**](/docs/conf/citus/) | Citus distributed HA PostgreSQL (14~18)             |
+| [**`ha/citus.yml`**](/docs/conf/citus/) | Distributed Citus HA cluster (PG18 by default)             |
 {.full-width}
 
 ------
@@ -132,7 +132,6 @@ Use these templates to run applications with Docker:
 | [**`app/immich.yml`**](/docs/conf/immich/) | Immich photo management |
 | [**`app/jumpserver.yml`**](/docs/conf/jumpserver/) | JumpServer bastion host |
 | [**`app/discourse.yml`**](/docs/conf/discourse/) | Discourse community forum |
-| [**`app/silo.yml`**](/docs/conf/silo/) | Standalone Silo object storage |
 {.wide .expand}
 
 ------
@@ -150,6 +149,7 @@ Pigsty also provides these demonstration templates:
 | [**`demo/redis.yml`**](/docs/conf/redis/) | Redis cluster example |
 | [**`demo/minio.yml`**](/docs/conf/minio/) | Four-node Silo cluster with multiple drives |
 | [**`demo/kafka.yml`**](/docs/conf/kafka/) | Kafka dynamic KRaft: single-node development and three-node secured clusters |
+| [**`demo/vault`**](/docs/conf/vault/) | One admin node, three OpenBao Raft members, and a VIP |
 | [**`demo/mysql.yml`**](/docs/conf/mysql84/) | Native MySQL 8.4 single/three-node pilot, distinct from OpenHalo `fork/halo.yml` |
 | [**`demo/kernel.yml`**](/docs/conf/kernel/) | Ten-node kernel matrix |
 | [**`demo/saas.yml`**](/docs/conf/saas/) | Feature-rich single node with all extensions |

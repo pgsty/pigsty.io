@@ -1,6 +1,6 @@
 ---
 title: Parameters
-description: Defaults, scope, and examples for the 126 PGSQL parameters in 10 groups.
+description: Defaults, scope, and examples for the 127 PGSQL parameters in 10 groups.
 weight: 2000
 icon: fa-solid fa-sliders
 categories: [Reference]
@@ -23,14 +23,14 @@ You can upgrade a standard PGSQL cluster to a distributed database cluster in pl
 ------------------------------
 
 
-The CMDB registers 126 PGSQL parameters in 10 groups.
+The CMDB registers 127 PGSQL parameters in 10 groups.
 
 | Group | Parameters | Purpose |
 |:---|---:|:---|
 | [`PG_ID`](#pg_id) | 11 | PostgreSQL cluster and instance identity parameters |
 | [`PG_BUSINESS`](#pg_business) | 13 | Business users, databases, services and access control rule definition |
 | [`PG_INSTALL`](#pg_install) | 10 | PostgreSQL installation: version, paths, packages |
-| [`PG_BOOTSTRAP`](#pg_bootstrap) | 38 | PostgreSQL cluster initialization: Patroni high availability |
+| [`PG_BOOTSTRAP`](#pg_bootstrap) | 39 | PostgreSQL cluster initialization: Patroni high availability |
 | [`PG_PROVISION`](#pg_provision) | 9 | PostgreSQL cluster template provisioning: roles, privileges, extensions |
 | [`PG_BACKUP`](#pg_backup) | 5 | pgBackRest backup and recovery configuration |
 | [`PG_PITR`](#pg_pitr-group) | 1 | Point-in-time recovery target and options |
@@ -143,8 +143,9 @@ The CMDB registers 126 PGSQL parameters in 10 groups.
 | [`pg_lc_ctype`](#pg_lc_ctype)                       |   `enum`   | `C`   | database character type, `C` by default                              |
 | [`pg_io_method`](#pg_io_method)                     |   `enum`   | `C`   | PostgreSQL IO method: `auto`, `sync`, `worker`, `io_uring`           |
 | [`pg_etcd_password`](#pg_etcd_password)             | `password` | `C`   | etcd password for this PostgreSQL cluster, cluster name by default   |
-| [`pgsodium_key`](#pgsodium_key)                     |  `string`  | `C`   | pgsodium encryption master key, 64 hex digits, sha256(pg_cluster)    |
-| [`pgsodium_getkey_script`](#pgsodium_getkey_script) |   `path`   | `C`   | pgsodium getkey script path, uses template pgsodium_getkey           |
+| [`pg_ssl_groups`](#pg_ssl_groups) | `string` | `G/C` | TLS key exchange groups for PostgreSQL 18+, default `default` |
+| [`pg_secret_key`](#pg_secret_key)                   |  `string`  | `C`   | server secret key (vault/pgsodium), 64 hex digits, sha256(pg_cluster) |
+| [`pg_getkey_script`](#pg_getkey_script)             |   `path`   | `C`   | getkey script template path, uses template `pg-getkey` by default    |
 {.wide .expand}
 
 --------
@@ -162,6 +163,7 @@ The CMDB registers 126 PGSQL parameters in 10 groups.
 | [`pg_reload`](#pg_reload)                         |    `bool`     | `A`   | reload postgres config after hba changes?                   |
 | [`pg_default_hba_rules`](#pg_default_hba_rules)   |    `hba[]`    | `G/C` | postgres default host-based auth rules, global default HBA  |
 | [`pgb_default_hba_rules`](#pgb_default_hba_rules) |    `hba[]`    | `G/C` | pgbouncer default host-based auth rules, global default HBA |
+{.wide .expand}
 
 --------
 
@@ -1127,8 +1129,9 @@ pg_encoding: UTF8                 # database cluster encoding, `UTF8` by default
 pg_locale: C                      # database cluster local, `C` by default
 pg_lc_collate: C                  # database cluster collate, `C` by default
 pg_lc_ctype: C                    # database character type, `C` by default
-#pgsodium_key: ""                 # pgsodium key, 64 hex digit, default to sha256(pg_cluster)
-#pgsodium_getkey_script: ""       # pgsodium getkey script path, pgsodium_getkey by default
+pg_ssl_groups: default            # TLS key exchange groups (PG18+)
+#pg_secret_key: ""                # server secret key (64 hex digits) for vault/pgsodium, default to sha256(pg_cluster)
+#pg_getkey_script: ""             # getkey script template path, `pg-getkey` by default (-> /pg/bin/pg-getkey)
 ```
 
 ### `pg_data`
@@ -1786,19 +1789,28 @@ Patroni and vip-manager use this password to authenticate to etcd. Playbook vali
 - `pg_etcd_password` cannot be `null`, and the effective password **must not contain whitespace**, including spaces, tabs, or newlines;
 - The cluster identifier [`pg_cluster`](#pg_cluster), or [`pg_shard`](#pg_shard) for Citus, **must not be `root`**, to avoid overwriting the etcd root administrator.
 
-### `pgsodium_key`
+### `pg_ssl_groups`
 
-Parameter Name: `pgsodium_key`, Type: `string`, Level: `C`
+Type `string`, global or cluster scope. On a new PostgreSQL 18+ cluster, Patroni writes the selection to the DCS at bootstrap. All members inherit it. PostgreSQL 17 and earlier and `gpsql` skip this setting.
 
-The encryption master key for the pgsodium extension, consisting of 64 hexadecimal digits.
+- `default`, an empty string, or `null` uses PostgreSQL’s built-in `X25519:prime256v1`.
+- `auto` enables hybrid post-quantum key exchange with classical fallback for `pgsql` and `citus` on EL 9.7+, EL 10.1+, Debian 13+, or Ubuntu 26.04+. An explicit `ssl_groups` or `ssl_ecdh_curve` in `pg_parameters` takes precedence.
+- `pqtls` requires OpenSSL 3.5+. `nist` selects `prime256v1:secp384r1`. A case-sensitive OpenSSL group list is also accepted.
+
+`auto` selects groups from the bootstrapping node’s OS version. On mixed-OS clusters, use groups supported by every member. On existing clusters, use `patronictl edit-config` to change `ssl_groups`.
+
+
+<a id="pgsodium_key"></a>
+
+### `pg_secret_key`
+
+Parameter Name: `pg_secret_key` (compatible with legacy `pgsodium_key`), Type: `string`, Level: `C`
+
+The 64-digit hexadecimal server root key used by extensions such as [`supabase_vault`](/ext/e/supabase_vault/) and [`pgsodium`](/ext/e/pgsodium/), written to `/pg/conf/pg.key`.
 
 This parameter has no default value.
-If you omit it, Pigsty generates a deterministic key from `sha256(pg_cluster)`.
-
-[pgsodium](https://github.com/michelp/pgsodium) uses libsodium to provide PostgreSQL encryption functions and transparent column encryption.
-For encryption, explicitly set a secure random key and store it safely.
-
-Example command to generate a random key:
+If omitted, Pigsty derives a deterministic key from `sha256(pg_cluster)`.
+For production deployments using Supabase Vault or pgsodium, explicitly configure a random key and back it up safely:
 
 ```bash
 openssl rand -hex 32   # Generate 64-digit hexadecimal key
@@ -1806,16 +1818,17 @@ openssl rand -hex 32   # Generate 64-digit hexadecimal key
 
 
 
-### `pgsodium_getkey_script`
+<a id="pgsodium_getkey_script"></a>
 
-Parameter Name: `pgsodium_getkey_script`, Type: `path`, Level: `C`
+### `pg_getkey_script`
 
-Path to the pgsodium key retrieval script, default uses the `pgsodium_getkey` script from Pigsty templates.
+Parameter Name: `pg_getkey_script`, Type: `path`, Level: `C`
 
-PostgreSQL runs this script at startup to get the pgsodium master key.
-The default script reads the key from environment variables or configuration files.
+Template path for the server root key retrieval script; defaults to `pg-getkey` from Pigsty templates. When upgrading an inventory with a custom script, rename `pgsodium_getkey_script` to `pg_getkey_script`.
 
-For custom key management, such as HashiCorp Vault or AWS KMS, provide a custom script path.
+The template is rendered to `/pg/bin/pg-getkey`. When `supabase_vault` or `pgsodium` is included in `pg_libs`, Patroni templates set `vault.getkey_script` / `pgsodium.getkey_script` to `/pg/bin/pg-getkey` so PostgreSQL loads `/pg/conf/pg.key` at startup.
+
+For custom key management (such as OpenBao / HashiCorp Vault or AWS KMS), provide a custom template path.
 
 
 ## `PG_PROVISION`
@@ -2032,9 +2045,8 @@ pg_default_extensions: # default extensions to be created
   - { name: pg_repack }
 ```
 
-`pg_repack` is the only third-party extension in this list.
-It supports important database maintenance tasks.
-All other entries are PostgreSQL Contrib extensions.
+`pg_repack` is the only third-party extension in this list. PostgreSQL Contrib supplies the other entries.
+The IvorySQL 6.0 (PG19) default omits `pg_repack`. PG19 provides the native `REPACK` command.
 
 By default, Pigsty installs monitoring extensions in `monitor`.
 [`pg_default_schemas`](#pg_default_schemas) creates this schema.

@@ -20,9 +20,9 @@ Deploy Babelfish in `mssql` mode to add these features to PostgreSQL:
 - T-SQL compatibility
 - Unified integration with Pigsty capabilities (HA, backup, monitoring, IaC)
 
-Pigsty provides Babelfish packages compatible with **PostgreSQL 17/18**. The current PG18 baseline is Babelfish `6.2.0` on PostgreSQL `18.6`; the default `conf/fork/mssql.yml` template selects `pg_version: 17`. See the [**package list**](/docs/repo/pgsql/) for platform availability.
+Pigsty provides Babelfish packages compatible with **PostgreSQL 17/18**. The current PG18 baseline is Babelfish `6.2.0` on PostgreSQL `18.6`; the default `conf/fork/mssql.yml` template selects `pg_version: 18`. See the [**package list**](/docs/repo/pgsql/) for platform availability.
 
-`./configure` explicitly excludes `fork/mssql` and shorthand `-c mssql` from `-v` major-version overrides. To use PG18, generate `pigsty.yml`, manually set `pg_version: 18`, and verify target-platform packages. See the [**MSSQL template**](/docs/conf/mssql/).
+Use `./configure -c fork/mssql -v 17` to select PG17. Both `mssql` and `fork/mssql` default to PG18 and write the selected major into the cluster and global inventory settings.
 
 --------
 
@@ -50,7 +50,7 @@ Core parameters in the `mssql` template:
 
 ```yaml
 pg_mode: mssql
-pg_version: 17
+pg_version: 18
 pg_packages: [ babelfish, pgsql-common, sqlcmd ]
 pg_libs: 'babelfishpg_tds, pg_stat_statements, auto_explain'
 
@@ -104,7 +104,7 @@ sqlcmd -S <any-node-ip>,5434 -U dbuser_mssql -P DBUser.MSSQL
 
 ## Notes
 
-- Babelfish auth rules must use `md5` instead of default `scram-sha-256`.
+- Babelfish TDS clients use the `md5` HBA rules for the `mssql` database.
 - Default migration mode is `multi-db`; switch with `babelfishpg_tsql.migration_mode` if needed.
 - Some native PostgreSQL extensions cannot run directly on Babelfish kernels. Verify package availability and compatibility first.
 - For production, restrict HBA rules and network access. Do not keep the open rules from the demonstration configuration.

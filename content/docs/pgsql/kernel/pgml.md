@@ -17,7 +17,7 @@ You can run standalone Docker images.
 This page is reference documentation and does not describe a docker-compose template.
 
 PostgresML officially supports Ubuntu 22.04.
-We also maintain RPM versions for EL 8/9, for use without CUDA and NVIDIA-related features.
+Pigsty also provides RPMs for EL 8/9/10, for use without CUDA and NVIDIA-related features.
 
 You need internet access on database nodes to download Python dependencies from PyPI and models from HuggingFace.
 
@@ -30,14 +30,14 @@ You need internet access on database nodes to download Python dependencies from 
 ## Configuration
 
 PostgresML is an extension written in Rust.
-Pigsty maintains prebuilt packages for PG14-17 on EL8/EL9 and Debian/Ubuntu platforms.
+The Pigsty repository provides [PostgresML packages](/ext/e/pgml/) for PG15–17 on EL8/9/10, Debian, and Ubuntu.
 
 
 **Creating a New Cluster**
 
-PostgresML 2.10.0 is available for PostgreSQL 14-17.
+PostgresML 2.10.0 is available for PostgreSQL 15–17.
 The following example uses PG17.
-For PG14-16, set `pg_version` to the applicable major version.
+For PG15–16, set `pg_version` to the applicable major version.
 
 ```yaml
 pg-meta:

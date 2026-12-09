@@ -40,7 +40,7 @@ See the [Default Credentials Checklist](/docs/concept/sec/compliance#default-cre
 ## Grafana Access Control
 
 Changing the admin password does not disable anonymous access. By default, anonymous users can still access Grafana with the `Viewer` role.
-To require login for monitoring, follow [**Manage Grafana Anonymous Access**](/docs/infra/admin/sop/#manage-grafana-anonymous-access): update `[auth.anonymous]` in `/etc/grafana/grafana.ini` and restart `grafana-server`. Rerunning `grafana_config` overwrites this file from the template.
+To require login before viewing monitoring data, set [`grafana_anon_enabled`](/docs/infra/param#grafana_anon_enabled) to `false`, then render the configuration and restart Grafana as described in [**Manage Grafana Anonymous Access**](/docs/infra/admin/sop/#manage-grafana-anonymous-access).
 
 Setting `auth: true` on the Nginx home server does not enable Basic Auth for `/ui/`; this path uses Grafana's own authentication.
 The Grafana switch also does not protect VictoriaMetrics, VictoriaLogs, or other endpoints. Restrict access to them separately.

@@ -32,7 +32,7 @@ categories: [Reference]
 
 Pigsty is a local, open-source alternative to PostgreSQL RDS:
 
-- [Battery-Included RDS](#battery-included-rds): From kernel to RDS distribution, providing production-grade PG database services for versions 14-18 on EL/Debian/Ubuntu.
+- [Battery-Included RDS](#battery-included-rds): From kernel to RDS distribution, providing production-grade PG database services for versions 15–19 on EL/Debian/Ubuntu.
 - [Rich Extensions](#rich-extensions): {{< param pgext_count >}} extensions provide distributed, time-series, geospatial, graph, vector, and multi-model capabilities.
 - [Flexible modular architecture](#flexible-modular-architecture): combine Vault, Redis, Etcd, Silo object storage, and PostgreSQL modes such as Mongo; independently monitor existing RDS instances, hosts, and databases.
 - [Stunning Observability](#stunning-observability): Monitor databases with the Prometheus/Grafana observability stack.
@@ -62,7 +62,7 @@ PostgreSQL integrates ecosystem tools and best practices:
 
 PostgreSQL provides the database kernel. A database service also needs operational tools, which Pigsty integrates. These include extension installation, connection pooling, load balancing, service access, high availability, failover, logs, metrics, and alerts. Pigsty also provides backups, recovery, PITR, access control, tuning, encryption, certificates, NTP, and DNS. Configuration management, CMDB, and management playbooks complete the service infrastructure.
 
-Pigsty provides stable support for PostgreSQL 14–18 and compatible forks, plus a PostgreSQL 19 Beta trial template. It runs on EL, Debian, Ubuntu, and [compatible Linux distributions](/docs/ref/linux), on both x86_64 and ARM64, without requiring containers.
+Pigsty provides stable support for PostgreSQL 15–19 and compatible forks. It runs on EL, Debian, Ubuntu, and [compatible Linux distributions](/docs/ref/linux), on both x86_64 and ARM64, without requiring containers. On EL8 the native repositories cover PG15–18.
 Besides database kernels and ready-to-use extensions, Pigsty provides the infrastructure and runtime needed for database services, along with automated deployment for local sandboxes, production servers, and cloud IaaS.
 
 Pigsty can initialize an environment from bare metal with one command. Developers and operations engineers can use it to manage production databases without dedicated database experts.

@@ -18,7 +18,7 @@ This page shows which Pigsty entry to use, how to get the certificate right, and
 
 Each Hyperdrive configuration connects to one origin. Pigsty selects the primary or replica according to its Patroni role. Hyperdrive keeps using the same stable endpoint.
 
-```
+```text
 Worker → Hyperdrive → (Tunnel) → VIP or DNS name → HAProxy :5436 → current primary :5432
 ```
 

@@ -1,12 +1,12 @@
 ---
 title: Parameters
-description: DOCKER module provides 8 configuration parameters
+description: DOCKER module provides 9 configuration parameters
 weight: 4220
 icon: fa-solid fa-sliders
 categories: [Reference]
 ---
 
-The DOCKER module provides 8 configuration parameters.
+The DOCKER module provides 9 configuration parameters.
 
 
 ## Parameter Overview
@@ -19,10 +19,12 @@ Use the [`DOCKER`](/docs/docker/param/#parameter-overview) parameter group to de
 | [`docker_data`](#docker_data)                       |   `path`   | `G/C/I` | Docker data directory, `/data/docker` by default         |
 | [`docker_storage_driver`](#docker_storage_driver)   |   `enum`   | `G/C/I` | Docker storage driver, `overlay2` by default             |
 | [`docker_cgroups_driver`](#docker_cgroups_driver)   |   `enum`   | `G/C/I` | Docker cgroup driver: cgroupfs or systemd                |
+| [`docker_firewall_backend`](#docker_firewall_backend) | `enum` | `C` | Docker firewall backend, default `auto` |
 | [`docker_registry_mirrors`](#docker_registry_mirrors) | `string[]` | `G/C/I` | Docker registry mirror list                            |
 | [`docker_exporter_port`](#docker_exporter_port)     |   `port`   |   `G`   | Docker metrics exporter port, `9323` by default          |
 | [`docker_image`](#docker_image)                     | `string[]` | `G/C/I` | Docker images to pull, empty list by default             |
 | [`docker_image_cache`](#docker_image_cache)         |   `path`   | `G/C/I` | Docker image cache tarball path, `/tmp/docker/*.tgz`     |
+{.wide .expand}
 
 
 You can use the [`docker.yml`](https://github.com/pgsty/pigsty/blob/main/docker.yml) playbook to install and enable Docker on nodes.
@@ -35,6 +37,7 @@ docker_enabled: false             # Enable Docker on current node?
 docker_data: /data/docker         # Docker data directory, /data/docker by default
 docker_storage_driver: overlay2   # Docker storage driver, overlay2/zfs/btrfs...
 docker_cgroups_driver: systemd    # Docker cgroup driver: cgroupfs or systemd
+docker_firewall_backend: auto     # auto, iptables, nftables, none
 docker_registry_mirrors: []       # Docker registry mirror list
 docker_exporter_port: 9323        # Docker metrics exporter port, 9323 by default
 docker_image: []                  # Docker images to pull after startup
@@ -90,6 +93,13 @@ Docker cgroup filesystem driver. Set it to `cgroupfs` or `systemd`. The default 
 
 
 
+
+
+### `docker_firewall_backend`
+
+Cluster-level enum, default `auto`. On EL 10 and later, `auto` selects `nftables`. Other platforms keep the engine default. Explicit `iptables` or `nftables` requires Docker Engine 29 or later. Use `none` or an empty string to let the engine choose.
+
+The role enables IPv4 forwarding for `nftables`. Hosts with custom `DOCKER-USER` rules can use `none` until those rules have been migrated.
 
 
 ### `docker_registry_mirrors`

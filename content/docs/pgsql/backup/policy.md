@@ -1,38 +1,21 @@
 ---
 title: Backup Policy
-description: Design backup policies according to your needs
+description: Choose a backup schedule, estimate the recovery window and peak repository size, and apply retention changes.
 icon: fa-solid fa-clipboard-list
 weight: 1702
 categories: [Task]
 ---
 
 
-The chart below shows the "Recovery Window" and "Backup Storage Usage" on one timeline (`0~108h`).
-Use it to compare the two metrics.
-
-The 30-day example uses a database size of `100GB` and daily writes of `10GB`.
-It shows both metrics with weekly full backups, daily incremental backups, and 14-day full-backup retention.
-
-- **When**: Backup schedule
-- **Where**: Backup repository
-- **How**: Backup method
-
-
---------
+Choose when to run backups, where to store them, and how much recovery history to keep. The examples below use Pigsty's local and S3-compatible [backup repositories](/docs/pgsql/backup/repository/).
 
 ## When to Backup
 
-First, choose **when** to back up the database.
-Backup frequency affects recovery time.
-Recovery replays WAL from the last backup to the target point.
-More frequent backups reduce the amount of WAL to replay and shorten recovery.
-
+More frequent backups shorten recovery by reducing the amount of WAL to replay from the most recent backup. Longer retention lets you restore to an earlier point and requires more storage. See [PITR tradeoffs](/docs/concept/pitr/tradeoff/).
 
 ### Daily Full Backup
 
-For production databases, we recommend a daily full backup as the simplest initial policy.
-This is also Pigsty's default backup policy.
-Pigsty implements it through [crontab](/docs/pgsql/backup/mechanism#scheduled-backups).
+The standard `pigsty.yml` inventory schedules a full backup every day at 1 a.m. The default `local` repository retains the two newest full backups. Pigsty installs the schedule in [the PostgreSQL user's crontab](/docs/pgsql/backup/mechanism#scheduled-backups).
 
 ```yaml title="Full backup at 1 AM daily"
 pg_crontab: [ '00 01 * * * /pg/bin/pg-backup full' ]
@@ -44,11 +27,7 @@ pgbackrest_repo:                  # pgbackrest repository configuration: https:/
     retention_full: 2             # Keep 2, up to 3 full backups when using local filesystem repository
 ```
 
-Assume a database size of 100GB, daily writes of 10GB, and a duration of 1 hour for each full backup.
-The chart below shows the recovery window and storage usage for this daily full backup policy with a local repository.
-
-The recovery window cycles between 25-49 hours, and storage usage is roughly `2` full backups plus around 2 days of WAL archives.
-In practice, prepare at least `3~5` times the base database size as backup disk capacity for the default policy.
+For a 100 GB database that generates 10 GB of WAL per day, assume each full backup takes one hour. The chart follows the first 108 hours. Once the repository holds two completed backups, the recovery window cycles between **24 and 48 hours**. Allow space for two full backups and one to two days of archived WAL, plus a third full backup while the new backup completes. A practical local disk budget is **three to five times** the database size.
 
 <script>
 window.OinkEchartsFunctions = window.OinkEchartsFunctions || {};
@@ -141,7 +120,7 @@ yAxis:
     max: 350
     interval: 50
     inverse: true
-    name: Backup Storage GB
+    name: Storage GB
     nameLocation: end
     nameRotate: 0
     nameGap: 8
@@ -150,19 +129,16 @@ yAxis:
     axisLine: { show: true, symbol: [arrow, none], symbolSize: [10, 14], lineStyle: { width: 1.6, color: "#4b5563" } }
     axisTick: { show: true, length: 6 }
     splitLine: { show: true, lineStyle: { type: dashed, width: 1, opacity: 0.32, color: "#9ca3af" } }
-series: [ { name: Recovery Window, type: line, smooth: false, symbol: none, showSymbol: false, xAxisIndex: 0, yAxisIndex: 0, lineStyle: { width: 3, color: "#f2a000" }, itemStyle: { color: "#f2a000" }, data: [[0,0],[1,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[49,25],[50,26],[51,27],[52,28],[53,29],[54,30],[55,31],[56,32],[57,33],[58,34],[59,35],[60,36],[61,37],[62,38],[63,39],[64,40],[65,41],[66,42],[67,43],[68,44],[69,45],[70,46],[71,47],[72,48],[73,49],[73,25],[74,26],[75,27],[76,28],[77,29],[78,30],[79,31],[80,32],[81,33],[82,34],[83,35],[84,36],[85,37],[86,38],[87,39],[88,40],[89,41],[90,42],[91,43],[92,44],[93,45],[94,46],[95,47],[96,48],[97,49],[97,25],[98,26],[99,27],[100,28],[101,29],[102,30],[103,31],[104,32],[105,33],[106,34],[107,35],[108,36]], markLine: { symbol: none, label: { show: false }, data: [ { xAxis: 0, lineStyle: { color: "#59a14f", type: "solid", width: 1.4, opacity: 0.75 } }, { xAxis: 24, lineStyle: { color: "#59a14f", type: "solid", width: 1.4, opacity: 0.75 } }, { xAxis: 48, lineStyle: { color: "#59a14f", type: "solid", width: 1.4, opacity: 0.75 } }, { xAxis: 72, lineStyle: { color: "#59a14f", type: "solid", width: 1.4, opacity: 0.75 } }, { xAxis: 96, lineStyle: { color: "#59a14f", type: "solid", width: 1.4, opacity: 0.75 } }, { xAxis: 1, lineStyle: { color: "#336791", type: "solid", width: 1.4, opacity: 0.8 } }, { xAxis: 25, lineStyle: { color: "#336791", type: "solid", width: 1.4, opacity: 0.8 } }, { xAxis: 49, lineStyle: { color: "#336791", type: "solid", width: 1.4, opacity: 0.8 } }, { xAxis: 73, lineStyle: { color: "#336791", type: "solid", width: 1.4, opacity: 0.8 } }, { xAxis: 97, lineStyle: { color: "#336791", type: "solid", width: 1.4, opacity: 0.8 } }, { yAxis: 25, label: { show: true, formatter: "lower 25h", position: "end", distance: 12, color: "#2563eb" }, lineStyle: { color: "#2563eb", type: "dashdot", width: 1.4, opacity: 0.75 } }, { yAxis: 49, label: { show: true, formatter: "upper 49h", position: "end", distance: 12, color: "#7c3aed" }, lineStyle: { color: "#7c3aed", type: "dashdot", width: 1.4, opacity: 0.75 } } ] } }, { name: Primary Backup, type: bar, stack: used, xAxisIndex: 1, yAxisIndex: 1, barWidth: 5, itemStyle: { color: "#59a14f" }, data: [0,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100] }, { name: Secondary Backup, type: bar, stack: used, xAxisIndex: 1, yAxisIndex: 1, barWidth: 5, itemStyle: { color: "#4e79a7" }, data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100] }, { name: WAL Archive, type: bar, stack: used, xAxisIndex: 1, yAxisIndex: 1, barWidth: 5, itemStyle: { color: "#edc949" }, data: [0,0,0.42,0.83,1.25,1.67,2.08,2.5,2.92,3.33,3.75,4.17,4.58,5,5.42,5.83,6.25,6.67,7.08,7.5,7.92,8.33,8.75,9.17,9.58,10,10.42,10.83,11.25,11.67,12.08,12.5,12.92,13.33,13.75,14.17,14.58,15,15.42,15.83,16.25,16.67,17.08,17.5,17.92,18.33,18.75,19.17,19.58,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20] }, { name: Transient Backup, type: bar, stack: used, xAxisIndex: 1, yAxisIndex: 1, barWidth: 5, itemStyle: { color: "#9ca3af", opacity: 0.75 }, data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,0,0,0,0,0] } ]
+series: [ { name: Recovery Window, type: line, smooth: false, symbol: none, showSymbol: false, xAxisIndex: 0, yAxisIndex: 0, lineStyle: { width: 3, color: "#f2a000" }, itemStyle: { color: "#f2a000" }, data: [[0,0],[1,0],[2,1],[3,2],[4,3],[5,4],[6,5],[7,6],[8,7],[9,8],[10,9],[11,10],[12,11],[13,12],[14,13],[15,14],[16,15],[17,16],[18,17],[19,18],[20,19],[21,20],[22,21],[23,22],[24,23],[25,24],[26,25],[27,26],[28,27],[29,28],[30,29],[31,30],[32,31],[33,32],[34,33],[35,34],[36,35],[37,36],[38,37],[39,38],[40,39],[41,40],[42,41],[43,42],[44,43],[45,44],[46,45],[47,46],[48,47],[49,48],[49,24],[50,25],[51,26],[52,27],[53,28],[54,29],[55,30],[56,31],[57,32],[58,33],[59,34],[60,35],[61,36],[62,37],[63,38],[64,39],[65,40],[66,41],[67,42],[68,43],[69,44],[70,45],[71,46],[72,47],[73,48],[73,24],[74,25],[75,26],[76,27],[77,28],[78,29],[79,30],[80,31],[81,32],[82,33],[83,34],[84,35],[85,36],[86,37],[87,38],[88,39],[89,40],[90,41],[91,42],[92,43],[93,44],[94,45],[95,46],[96,47],[97,48],[97,24],[98,25],[99,26],[100,27],[101,28],[102,29],[103,30],[104,31],[105,32],[106,33],[107,34],[108,35]], markLine: { symbol: none, label: { show: false }, data: [ { xAxis: 0, lineStyle: { color: "#59a14f", type: "solid", width: 1.4, opacity: 0.75 } }, { xAxis: 24, lineStyle: { color: "#59a14f", type: "solid", width: 1.4, opacity: 0.75 } }, { xAxis: 48, lineStyle: { color: "#59a14f", type: "solid", width: 1.4, opacity: 0.75 } }, { xAxis: 72, lineStyle: { color: "#59a14f", type: "solid", width: 1.4, opacity: 0.75 } }, { xAxis: 96, lineStyle: { color: "#59a14f", type: "solid", width: 1.4, opacity: 0.75 } }, { xAxis: 1, lineStyle: { color: "#336791", type: "solid", width: 1.4, opacity: 0.8 } }, { xAxis: 25, lineStyle: { color: "#336791", type: "solid", width: 1.4, opacity: 0.8 } }, { xAxis: 49, lineStyle: { color: "#336791", type: "solid", width: 1.4, opacity: 0.8 } }, { xAxis: 73, lineStyle: { color: "#336791", type: "solid", width: 1.4, opacity: 0.8 } }, { xAxis: 97, lineStyle: { color: "#336791", type: "solid", width: 1.4, opacity: 0.8 } }, { yAxis: 24, label: { show: true, formatter: "lower 24h", position: "end", distance: 12, color: "#2563eb" }, lineStyle: { color: "#2563eb", type: "dashdot", width: 1.4, opacity: 0.75 } }, { yAxis: 48, label: { show: true, formatter: "upper 48h", position: "end", distance: 12, color: "#7c3aed" }, lineStyle: { color: "#7c3aed", type: "dashdot", width: 1.4, opacity: 0.75 } } ] } }, { name: Primary Backup, type: bar, stack: used, xAxisIndex: 1, yAxisIndex: 1, barWidth: 5, itemStyle: { color: "#59a14f" }, data: [0,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100] }, { name: Secondary Backup, type: bar, stack: used, xAxisIndex: 1, yAxisIndex: 1, barWidth: 5, itemStyle: { color: "#4e79a7" }, data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100] }, { name: WAL Archive, type: bar, stack: used, xAxisIndex: 1, yAxisIndex: 1, barWidth: 5, itemStyle: { color: "#edc949" }, data: [0,0.42,0.83,1.25,1.67,2.08,2.5,2.92,3.33,3.75,4.17,4.58,5,5.42,5.83,6.25,6.67,7.08,7.5,7.92,8.33,8.75,9.17,9.58,10,10.42,10.83,11.25,11.67,12.08,12.5,12.92,13.33,13.75,14.17,14.58,15,15.42,15.83,16.25,16.67,17.08,17.5,17.92,18.33,18.75,19.17,19.58,20,10.42,10.83,11.25,11.67,12.08,12.5,12.92,13.33,13.75,14.17,14.58,15,15.42,15.83,16.25,16.67,17.08,17.5,17.92,18.33,18.75,19.17,19.58,20,10.42,10.83,11.25,11.67,12.08,12.5,12.92,13.33,13.75,14.17,14.58,15,15.42,15.83,16.25,16.67,17.08,17.5,17.92,18.33,18.75,19.17,19.58,20,10.42,10.83,11.25,11.67,12.08,12.5,12.92,13.33,13.75,14.17,14.58,15] }, { name: Transient Backup, type: bar, stack: used, xAxisIndex: 1, yAxisIndex: 1, barWidth: 5, itemStyle: { color: "#9ca3af", opacity: 0.75 }, data: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,0,0,0,0,0] } ]
 ```
 
 
 ### Full + Incremental Backup
 
-You can optimize backup space usage by adjusting these parameters.
+With Silo or another S3-compatible repository, you can keep a longer recovery history. This example schedules a full backup on Monday and incremental backups on the other six days.
 
-If using Silo / S3 as a centralized backup repository, storage is no longer limited by the local disk.
-In this case, consider using full + incremental backup with a 2-week retention policy:
-
-```yaml
-pg_crontab:  # Full backup at 1 AM on Monday, incremental backups on weekdays
+```yaml title="Weekly full backup, daily incrementals, 14-day retention"
+pg_crontab:  # Full backup at 1 AM on Monday, incremental backups on the other six days
   - '00 01 * * 1           /pg/bin/pg-backup full'
   - '00 01 * * 2,3,4,5,6,7 /pg/bin/pg-backup'
 pgbackrest_method: minio
@@ -185,14 +161,12 @@ pgbackrest_repo:                  # pgbackrest repository configuration: https:/
     cipher_type: aes-256-cbc      # Enable AES encryption for remote backup repository
     cipher_pass: pgBackRest       # AES encryption password, defaults to 'pgBackRest'
     retention_full_type: time     # Retain full backups by time
-    retention_full: 14            # Keep full backups from the last 14 days
+    retention_full: 14            # Keep a full backup at least 14 days old before expiring an older chain
 ```
 
-With weekly full backups and 14-day time-based retention, the steady-state recovery window is approximately 14–21 days.
-The exact window depends on successful backups and WAL archiving.
+With `retention_full_type: time`, pgBackRest can expire an older full backup once another full backup is at least 14 days old. Weekly full backups give a steady-state recovery window of **14 to 21 days**.
 
-For a database of 100GB with daily writes of 10GB, the following chart shows backup size:
-
+The chart models 30 days for a 100 GB database with 10 GB of incremental backup data and 10 GB of WAL per day. Before compression, the repository holds about 560–690 GB in steady state and peaks at about 790 GB before the old chain expires. Actual usage depends on WAL volume, changed blocks, and the zstd compression ratio.
 
 <script>
 window.OinkEchartsFunctions = window.OinkEchartsFunctions || {};
@@ -208,17 +182,17 @@ var tipMerged30 = function(params) {
   return (function(stat) {
     return ['Day ' + int30d(params[0].axisValue)]
       .concat(stat.win === null ? [] : ['Recovery Window: ' + fmtWin30(stat.win)])
-      .concat(['Primary Backup: ' + fmtGb30(stat.p), 'Secondary Backup: ' + fmtGb30(stat.s), 'Incremental Backup: ' + fmtGb30(stat.i), 'WAL Archive: ' + fmtGb30(stat.w)])
-      .concat(stat.t > 0 ? ['Transient Backup: ' + fmtGb30(stat.t)] : [])
+      .concat(['Base Full Backup: ' + fmtGb30(stat.p), 'Additional Full Backups: ' + fmtGb30(stat.s), 'Incremental Backups: ' + fmtGb30(stat.i), 'WAL Archive: ' + fmtGb30(stat.w)])
+      .concat(stat.t > 0 ? ['Transient Full Backup: ' + fmtGb30(stat.t)] : [])
       .concat(['Backup Storage: ' + fmtGb30(stat.p + stat.s + stat.i + stat.w + stat.t)])
       .join('<br/>');
   })(params.reduce(function(acc, item) {
     return item.seriesName === 'Recovery Window' ? { win: valY30(item.value), p: acc.p, s: acc.s, i: acc.i, w: acc.w, t: acc.t } :
-      (item.seriesName === 'Primary Backup' ? { win: acc.win, p: valY30(item.value), s: acc.s, i: acc.i, w: acc.w, t: acc.t } :
-      (item.seriesName === 'Secondary Backup' ? { win: acc.win, p: acc.p, s: valY30(item.value), i: acc.i, w: acc.w, t: acc.t } :
-      (item.seriesName === 'Incremental Backup' ? { win: acc.win, p: acc.p, s: acc.s, i: valY30(item.value), w: acc.w, t: acc.t } :
+      (item.seriesName === 'Base Full Backup' ? { win: acc.win, p: valY30(item.value), s: acc.s, i: acc.i, w: acc.w, t: acc.t } :
+      (item.seriesName === 'Additional Full Backups' ? { win: acc.win, p: acc.p, s: valY30(item.value), i: acc.i, w: acc.w, t: acc.t } :
+      (item.seriesName === 'Incremental Backups' ? { win: acc.win, p: acc.p, s: acc.s, i: valY30(item.value), w: acc.w, t: acc.t } :
       (item.seriesName === 'WAL Archive' ? { win: acc.win, p: acc.p, s: acc.s, i: acc.i, w: valY30(item.value), t: acc.t } :
-      (item.seriesName === 'Transient Backup' ? { win: acc.win, p: acc.p, s: acc.s, i: acc.i, w: acc.w, t: valY30(item.value) } : acc)))));
+      (item.seriesName === 'Transient Full Backup' ? { win: acc.win, p: acc.p, s: acc.s, i: acc.i, w: acc.w, t: valY30(item.value) } : acc)))));
   }, { win: null, p: 0, s: 0, i: 0, w: 0, t: 0 }));
 };
 registry["int30d"] = int30d;
@@ -234,7 +208,7 @@ registry["tipMerged30"] = tipMerged30;
 ```echarts {height="640px"}
 tooltip: { trigger: axis, formatter: $fn:tipMerged30, axisPointer: { type: line, snap: true, label: { show: false } } }
 axisPointer: { link: [ { xAxisIndex: [0, 1] } ] }
-legend: { show: false, bottom: 10, itemGap: 18, data: ["Primary Backup", "Secondary Backup", "Incremental Backup", "WAL Archive", "Transient Backup"] }
+legend: { show: false, bottom: 10, itemGap: 18, data: ["Base Full Backup", "Additional Full Backups", "Incremental Backups", "WAL Archive"] }
 grid:
   - { left: 82, right: "10%", top: 42, height: 218, containLabel: false }
   - { left: 82, right: "10%", top: 302, height: 218, containLabel: false }
@@ -270,8 +244,8 @@ yAxis:
   - type: value
     gridIndex: 0
     min: 0
-    max: 360
-    interval: 48
+    max: 576
+    interval: 72
     name: Recovery Window h
     nameLocation: end
     nameRotate: 0
@@ -286,8 +260,8 @@ yAxis:
   - type: value
     gridIndex: 1
     min: 0
-    max: 600
-    interval: 50
+    max: 800
+    interval: 100
     inverse: true
     z: 10
     name: Storage GB
@@ -300,12 +274,11 @@ yAxis:
     axisTick: { show: true, length: 6 }
     splitLine: { show: true, lineStyle: { type: dashed, width: 1, opacity: 0.32, color: "#9ca3af" } }
 series:
-  - { name: Recovery Window, type: line, smooth: false, symbol: none, showSymbol: false, xAxisIndex: 0, yAxisIndex: 0, lineStyle: { width: 3, color: "#f28e2c" }, itemStyle: { color: "#f28e2c" }, data: [[1,24],[2,48],[3,72],[4,96],[5,120],[6,144],[7,168],[8,192],[9,216],[10,240],[11,264],[12,288],[13,312],[14,336],[14,168],[15,192],[16,216],[17,240],[18,264],[19,288],[20,312],[21,336],[21,168],[22,192],[23,216],[24,240],[25,264],[26,288],[27,312],[28,336],[28,168],[29,192],[30,216]], markLine: { symbol: none, label: { show: false }, data: [ { xAxis: 7, lineStyle: { color: "#336791", type: "solid", width: 1.4, opacity: 0.65 } }, { xAxis: 14, lineStyle: { color: "#336791", type: "solid", width: 1.4, opacity: 0.65 } }, { xAxis: 21, lineStyle: { color: "#336791", type: "solid", width: 1.4, opacity: 0.65 } }, { xAxis: 28, lineStyle: { color: "#336791", type: "solid", width: 1.4, opacity: 0.65 } }, { yAxis: 168, label: { show: true, formatter: "lower 7d", position: "end", distance: 12, color: "#2563eb" }, lineStyle: { color: "#2563eb", type: "dashdot", width: 1.4, opacity: 0.72 } }, { yAxis: 336, label: { show: true, formatter: "upper 14d", position: "end", distance: 12, color: "#7c3aed" }, lineStyle: { color: "#7c3aed", type: "dashdot", width: 1.4, opacity: 0.72 } } ] } }
-  - { name: Primary Backup, type: bar, stack: used, xAxisIndex: 1, yAxisIndex: 1, barWidth: 16, itemStyle: { color: "#59a14f" }, data: [100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100] }
-  - { name: Secondary Backup, type: bar, stack: used, xAxisIndex: 1, yAxisIndex: 1, barWidth: 16, itemStyle: { color: "#4e79a7" }, data: [0,0,0,0,0,0,0,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100] }
-  - { name: Incremental Backup, type: bar, stack: used, xAxisIndex: 1, yAxisIndex: 1, barWidth: 16, itemStyle: { color: "#76b7b2" }, data: [0,10,20,30,40,50,60,70,80,90,100,110,120,130,70,80,90,100,110,120,130,70,80,90,100,110,120,130,70,80] }
-  - { name: WAL Archive, type: bar, stack: used, xAxisIndex: 1, yAxisIndex: 1, barWidth: 16, itemStyle: { color: "#edc949" }, data: [10,20,30,40,50,60,70,80,90,100,110,120,130,140,80,90,100,110,120,130,140,80,90,100,110,120,130,140,80,90] }
-  - { name: Transient Backup, type: bar, stack: used, xAxisIndex: 1, yAxisIndex: 1, barWidth: 16, itemStyle: { color: "#9ca3af", opacity: 0.75 }, data: [0,0,0,0,0,0,0,0,0,0,0,0,0,110,0,0,0,0,0,0,110,0,0,0,0,0,0,110,0,0] }
+  - { name: Recovery Window, type: line, smooth: false, symbol: none, showSymbol: false, xAxisIndex: 0, yAxisIndex: 0, lineStyle: { width: 3, color: "#f28e2c" }, itemStyle: { color: "#f28e2c" }, data: [[1,0],[2,24],[3,48],[4,72],[5,96],[6,120],[7,144],[8,168],[9,192],[10,216],[11,240],[12,264],[13,288],[14,312],[15,336],[16,360],[17,384],[18,408],[19,432],[20,456],[21,480],[22,504],[22,336],[23,360],[24,384],[25,408],[26,432],[27,456],[28,480],[29,504],[29,336],[30,360]], markLine: { symbol: none, label: { show: false }, data: [ { xAxis: 1, lineStyle: { color: "#336791", type: "solid", width: 1.4, opacity: 0.65 } }, { xAxis: 8, lineStyle: { color: "#336791", type: "solid", width: 1.4, opacity: 0.65 } }, { xAxis: 15, lineStyle: { color: "#336791", type: "solid", width: 1.4, opacity: 0.65 } }, { xAxis: 22, lineStyle: { color: "#336791", type: "solid", width: 1.4, opacity: 0.65 } }, { xAxis: 29, lineStyle: { color: "#336791", type: "solid", width: 1.4, opacity: 0.65 } }, { yAxis: 336, label: { show: true, formatter: "lower 14d", position: "end", distance: 12, color: "#2563eb" }, lineStyle: { color: "#2563eb", type: "dashdot", width: 1.4, opacity: 0.72 } }, { yAxis: 504, label: { show: true, formatter: "upper 21d", position: "end", distance: 12, color: "#7c3aed" }, lineStyle: { color: "#7c3aed", type: "dashdot", width: 1.4, opacity: 0.72 } } ] } }
+  - { name: Base Full Backup, type: bar, stack: used, xAxisIndex: 1, yAxisIndex: 1, barWidth: 16, itemStyle: { color: "#59a14f" }, data: [100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100] }
+  - { name: Additional Full Backups, type: bar, stack: used, xAxisIndex: 1, yAxisIndex: 1, barWidth: 16, itemStyle: { color: "#4e79a7" }, data: [0,0,0,0,0,0,0,100,100,100,100,100,100,100,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200] }
+  - { name: Incremental Backups, type: bar, stack: used, xAxisIndex: 1, yAxisIndex: 1, barWidth: 16, itemStyle: { color: "#76b7b2" }, data: [0,10,20,30,40,50,60,60,70,80,90,100,110,120,120,130,140,150,160,170,180,120,130,140,150,160,170,180,120,130] }
+  - { name: WAL Archive, type: bar, stack: used, xAxisIndex: 1, yAxisIndex: 1, barWidth: 16, itemStyle: { color: "#edc949" }, data: [0,10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200,140,150,160,170,180,190,200,140,150] }
 ```
 
 
@@ -313,35 +286,29 @@ series:
 
 ## Backup Location
 
-Pigsty provides two default backup repository definitions: `local` and `minio`.
+The `local` preset uses `/pg/backup` on the database host. The `minio` preset uses Silo or another S3-compatible service. See [backup repository configuration](/docs/pgsql/backup/repository/) for paths, credentials, and additional repositories.
 
-- `local`: **Default option**, uses local `/pg/backup` directory (symlink to [`pg_fs_backup`](/docs/pgsql/param/#pg_fs_backup): `/data/backups`)
-- `minio`: Uses SNSD single-node MinIO cluster (supported by Pigsty, but not enabled by default)
+## Capacity Planning
 
-```yaml
-pgbackrest_method: local          # Choose backup repository method: `local`, `minio`, or other custom repository
-pgbackrest_repo:                  # pgbackrest repository configuration: https://pgbackrest.org/configuration.html#section-repository
-  local:                          # Default pgbackrest repository using local POSIX filesystem
-    path: /pg/backup              # Local backup directory, defaults to `/pg/backup`
-    retention_full_type: count    # Retain full backups by count
-    retention_full: 2             # Keep 2, up to 3 full backups when using local filesystem repository
-  minio:                          # Optional minio repository
-    type: s3                      # minio is S3 compatible
-    s3_endpoint: sss.pigsty       # minio endpoint domain, defaults to `sss.pigsty`
-    s3_region: us-east-1          # minio region, defaults to us-east-1, meaningless for minio
-    s3_bucket: pgsql              # minio bucket name, defaults to `pgsql`
-    s3_key: pgbackrest            # minio user access key for pgbackrest
-    s3_key_secret: S3User.Backup  # minio user secret for pgbackrest
-    s3_uri_style: path            # minio uses path-style URIs instead of host-style
-    path: /pgbackrest             # minio backup path, defaults to `/pgbackrest`
-    storage_port: 9000            # minio port, defaults to 9000
-    storage_ca_file: /etc/pki/ca.crt  # minio CA certificate path, defaults to `/etc/pki/ca.crt`
-    block: y                      # Enable block-level incremental backup
-    bundle: y                     # Bundle small files into a single file
-    bundle_limit: 20MiB           # Bundle size limit, recommended 20MiB for object storage
-    bundle_size: 128MiB           # Bundle target size, recommended 128MiB for object storage
-    cipher_type: aes-256-cbc      # Enable AES encryption for remote backup repository
-    cipher_pass: pgBackRest       # AES encryption password, defaults to 'pgBackRest'
-    retention_full_type: time     # Retain full backups by time
-    retention_full: 14            # Keep full backups from the last 14 days
+| Policy | Recovery window | Approximate storage | Disk budget |
+|:-------|:----------------|:--------------------|:------------|
+| Daily full backups, keep two (`local`) | 24–48 hours | 2 full backups + 1–2 days of WAL | 3–5 times the database size |
+| Weekly full and daily incremental backups, 14-day retention (`minio`) | 14–21 days | 3 full backups + 12–18 incrementals + 14–21 days of WAL | Size from measured compression and WAL volume |
+{.full-width .wide}
+
+Allow for the **peak before expiration**. The new full backup must finish while the old backup chain and its WAL are still present. Bulk loads, `VACUUM FULL`, and large updates can also produce a burst of WAL. Check repository usage around these operations using the [pgBackRest monitoring metrics](https://doc.pg.center/pgbackrest/v2.60/metric/).
+
+## Applying Policy Changes
+
+From the admin node, apply the task that matches the inventory change. After switching repositories, run a full backup on the database primary to establish a recovery point in the new repository.
+
+```bash
+./pgsql.yml -t pg_crontab -l pg-meta    # Update the backup schedule
+./pgsql.yml -t pg_backup  -l pg-meta    # Update the repository configuration and initialize the stanza
 ```
+
+```bash
+pg-backup full                          # Run on the primary after switching repositories
+```
+
+Changing [`pgbackrest_method`](/docs/pgsql/param#pgbackrest_method) leaves the existing backups in the old repository. The new repository's recovery window starts with its first completed full backup.

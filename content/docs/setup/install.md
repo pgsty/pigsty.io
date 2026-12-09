@@ -28,6 +28,8 @@ curl -fsSL https://repo.pigsty.io/get | bash
 curl -fsSL https://repo.pigsty.cc/get | bash
 ```
 
+These commands install the stable release, **{{< param stable_version >}}**. For v4.7, [check out the v4.7 source](/docs/deploy/install/#source-v47) and bootstrap the admin node before continuing with configuration.
+
 The [installation script](#install) downloads and extracts Pigsty into your home directory.
 It also installs the deployment dependencies.
 
@@ -87,7 +89,7 @@ If the node has no static IP address, you can use `127.0.0.1`.
 | [**Node**](/docs/deploy/prepare#node) | **1-node**, at least `1C2G`, no upper limit    |    [**Disk**](/docs/deploy/prepare#disk)    | `/data` mount point, `xfs` recommended                        |
 | [**OS**](/docs/deploy/prepare#linux)  | `Linux` `x86_64` / `aarch64`, EL/Debian/Ubuntu | [**Network**](/docs/deploy/prepare#network) | Static IPv4; single-node without fixed IP can use `127.0.0.1` |
 |   [**SSH**](/docs/deploy/admin#ssh)   | `nopass` SSH login via public key              |     [**SUDO**](/docs/deploy/admin#sudo)     | sudo privilege, preferably with `nopass` option               |
-{.full-width}
+{.full-width .wide}
 
 The `127.0.0.1` exception applies to single-node installations.
 
@@ -159,7 +161,7 @@ You can also edit `pigsty.yml` directly without the wizard.
 Bare names are searched in `conf/ → ha/ → fork/ → app/ → demo/ → build/` order, with all subdirectories under `conf/`.
 The first match wins; explicit directory paths do not fall back. See [template lookup rules](/docs/concept/iac/configure#configuration-templates).
 
-The following output is from `v4.6.0` (`{{< param version >}}`); other releases show their own version on the first line.
+The following output is from `v4.6.0`; other releases show their own version on the first line.
 {{< eg num="1" id="configure-output" caption="Example configure output" >}}
 
 > [!DETAILS]- Example configure output
@@ -201,7 +203,7 @@ The following output is from `v4.6.0` (`{{< param version >}}`); other releases 
 
   {{< field name="-v | --version" type="integer" >}}
   Select a PostgreSQL major version from `14` through `19`.
-  PostgreSQL 19 is Beta.
+  PostgreSQL 19 uses the stable `pgsql` repositories.
   Use the dedicated [`pg19` template](/docs/conf/pg19/) for that version.
   {{< /field >}}
 

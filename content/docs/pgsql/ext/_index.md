@@ -2,8 +2,6 @@
 title: Extensions
 weight: 2100
 description: Use PostgreSQL extensions with Pigsty
-aliases:
-  - /ext/
 icon: fas fa-puzzle-piece
 module: [PGSQL]
 categories: [Reference]

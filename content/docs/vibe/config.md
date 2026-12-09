@@ -132,19 +132,19 @@ The `claude` subtask installs the native package (`claude_install`) and writes c
 
 ```yaml
 claude_enabled: true
-claude_package: claude
+claude_package: claude-code
 claude_env:
   ANTHROPIC_API_KEY: sk-ant-xxx
 ```
 
-`claude_install` uses APT/YUM to install `claude_package` from `pigsty-infra`, defaulting to `claude`. The repository also provides `claude-code`; override with `claude_package: claude-code` if needed.
+Installs `claude-code` from `pigsty-infra`. When using this default, `claude_install` removes the old `claude` package first.
 
 Managed files under `~<node_user>/`, mode `0600`:
 
 - `~/.claude.json`: initial state to skip first-run setup and permission confirmation, written with `force: false` so existing user state is preserved
 - `~/.claude/settings.json`: read existing settings and merge with `combine`, preserving custom top-level fields and `env` keys while refreshing managed OpenTelemetry defaults and applying `claude_env` overrides; keys with `null` values are removed
 
-OpenTelemetry defaults point to `vmetrics_port` (`8428`) and `vlogs_port` (`9428`) on control-plane `admin_ip`, falling back to `127.0.0.1` when undefined. Non-admin nodes can therefore report directly to central VictoriaMetrics / VictoriaLogs.
+The defaults set `DISABLE_TELEMETRY=1` and `DISABLE_ERROR_REPORTING=1` to disable vendor telemetry and error reporting. The OpenTelemetry defaults send data to VictoriaMetrics and VictoriaLogs when the inventory contains at least one `infra` host. Explicit `claude_env` settings take precedence.
 
 --------
 

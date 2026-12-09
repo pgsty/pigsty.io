@@ -1,15 +1,15 @@
 ---
 title: Parameters
 weight: 4982
-description: VAULT exposes eight parameters; other conventions are fixed or derived from the topology.
+description: VAULT exposes nine parameters; other conventions are fixed or derived from the topology.
 icon: fa-solid fa-sliders
 module: [VAULT]
 categories: [Reference]
 ---
 
-VAULT provides **eight** parameters in two groups:
+VAULT provides **nine** parameters in two groups:
 
-- [**`VAULT`**](#vault): five parameters for deployment and configuration.
+- [**`VAULT`**](#vault): six parameters for deployment and configuration.
 - [**`VAULT_REMOVE`**](#vault_remove): three parameters controlling cluster removal.
 
 VAULT deliberately exposes few settings. Member count determines cluster mode, HA access reuses NODE's [VIP parameters](#related-parameters), and other ports, directories, engines, and backup policies follow [fixed conventions](#fixed-conventions).
@@ -19,7 +19,7 @@ VAULT deliberately exposes few settings. Member count determines cluster mode, H
 
 ## Parameter Overview
 
-The [`VAULT`](#vault) group configures instance identity, cluster name, data directory, port, and service domain.
+The [`VAULT`](#vault) group configures instance identity, cluster name, data directory, port, service domain, and audit log retention.
 
 | Parameter | Type | Level | Description |
 |:---|:---:|:---:|:---|
@@ -28,6 +28,7 @@ The [`VAULT`](#vault) group configures instance identity, cluster name, data dir
 | [`vault_data`](#vault_data) | `path` | `C` | Data directory, default `/data/vault` |
 | [`vault_port`](#vault_port) | `port` | `G` | API port, default `8200` |
 | [`vault_domain`](#vault_domain) | `string` | `G` | Service domain, default `vault.pigsty` |
+| [`vault_audit_retention`](#vault_audit_retention) | `int` | `C` | Audit log retention in days, default `7` |
 {.full-width .wide .expand}
 
 The [`VAULT_REMOVE`](#vault_remove) group controls removal safeguards, data cleanup, and package removal.
@@ -56,6 +57,7 @@ vault_cluster: vault              # Cluster name, default vault
 vault_data: /data/vault           # Data directory for Raft storage and local snapshots
 vault_port: 8200                  # API port; Raft cluster port is this value +1
 vault_domain: vault.pigsty        # Service domain for certificate SANs and all clients
+vault_audit_retention: 7          # Audit log retention in days, 7 by default
 ```
 
 
@@ -117,7 +119,7 @@ VAULT API port, default `8200`.
 
 The Raft cluster port is fixed at `vault_port + 1`, default `8201`. This follows OpenBao's convention and has no separate parameter.
 
-Clients, HAProxy, and monitoring all use this port. Do not change it after creating the cluster.
+Clients and monitoring both use this port. Do not change it after creating the cluster.
 
 
 
@@ -131,6 +133,26 @@ VAULT service domain, default `vault.pigsty`.
 Included in every member's server certificate SAN. All clients should use `https://<vault_domain>:<vault_port>`.
 
 Pigsty does not resolve this name automatically. Use [`node_etc_hosts`](/docs/node/param#node_etc_hosts) to point it to the single member or the three-member cluster's VIP; see [Service Domain](/docs/vault/config#service-domain).
+
+
+
+
+### `vault_audit_retention`
+
+Name: `vault_audit_retention`, type: `int`, level: `C`
+
+Audit log retention in days, default `7`. It must be a positive integer.
+
+logrotate rotates and compresses `/var/log/openbao/audit.log` daily, and this parameter sets how many rotated files are kept. Raise it when compliance requires longer retention, for example to `90` or `180`:
+
+```yaml
+vault:
+  vars: { vault_audit_retention: 90 }
+```
+
+Then run `./vault.yml -l vault -t vault_conf` to refresh the logrotate configuration. No restart is needed.
+
+Mind the disk: when the audit device cannot be written, OpenBao **rejects every request**. With a high request volume, check the capacity of the disk holding `/var/log` before raising this value.
 
 
 
@@ -209,12 +231,11 @@ VAULT reuses existing parameters for HA access and domain resolution:
 
 | Parameter | Module | Role in VAULT |
 |:---|:---|:---|
-| [`vip_enabled`](/docs/node/param#vip_enabled) | NODE | Enable an L2 VIP, HAProxy endpoint, and VIP certificate SAN for the `vault` cluster |
+| [`vip_enabled`](/docs/node/param#vip_enabled) | NODE | Enable an L2 VIP on the `vault` node cluster; the VIP is added to member certificate SANs |
 | [`vip_address`](/docs/node/param#vip_address) | NODE | VIP address to which `vault.pigsty` should resolve |
 | [`vip_vrid`](/docs/node/param#vip_vrid) | NODE | VRRP router ID, unique on the L2 network |
 | [`node_cluster`](/docs/node/param#node_cluster) | NODE | Use the same node cluster name for consistent VRRP authentication |
 | [`node_etc_hosts`](/docs/node/param#node_etc_hosts) | NODE | Write `vault_domain` into `/etc/hosts` on all nodes |
-| [`haproxy_enabled`](/docs/node/param#haproxy_enabled) | NODE | When `false`, no VAULT HAProxy endpoint is generated |
 | [`cert_validity`](/docs/infra/param#cert_validity) | INFRA | Server certificate validity, default 20 years |
 {.full-width}
 
@@ -231,14 +252,15 @@ The following conventions have no configurable parameters:
 | Group / instance name | Fixed group `vault`; instance `<vault_cluster>-<vault_seq>` |
 | Cluster mode | Derived from member count: one for labs, three for production |
 | Ports | API `vault_port` (8200), Raft `vault_port + 1` (8201) |
+| Listen address | `0.0.0.0`; with a VIP, the member holding it answers directly. The node firewall controls exposure |
 | Service / user / CLI | `openbao.service` / `openbao` / `bao`, all from the upstream package |
 | Version | Determined by `openbao` in the Pigsty Infra repository |
 | Seal method | Static seal; key at `files/pki/vault/unseal.key` on the admin node |
 | Initialization | Five recovery shares, threshold three |
 | Default engines | `secret/` (KV v2), `transit/`, `auth/approle` |
 | Tokens | Maximum lease for `token/` auth: ten years (87600h); backup token validity: ten years |
-| Audit | File device at `/var/log/openbao/audit.log`; daily rotation, seven retained files |
+| Audit | File device at `/var/log/openbao/audit.log`; daily rotation, retention set by [`vault_audit_retention`](#vault_audit_retention) |
 | Backup | Daily at 03:00 with minute `(vault_seq × 10) % 60` to stagger jobs; seven local snapshots |
 | TLS | Pigsty CA certificates, TLS 1.3 minimum |
-| Telemetry | Unauthenticated `/v1/sys/metrics` on the node IP listener; disabled on loopback |
+| Telemetry | Unauthenticated `/v1/sys/metrics` |
 {.full-width}

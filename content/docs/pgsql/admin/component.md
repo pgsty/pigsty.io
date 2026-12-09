@@ -24,8 +24,9 @@ To maintain production PostgreSQL clusters, learn how these components work and 
 | HAProxy            | **`543x`** | `haproxy`              | Load balancer, exposes database services       |
 | pg_exporter        | **`9630`** | `pg_exporter`          | PostgreSQL metrics exporter                    |
 | pgbouncer_exporter | **`9631`** | `pgbouncer_exporter`   | Pgbouncer metrics exporter                     |
+| pgbackrest_exporter | **`9854`** | `pgbackrest_exporter`  | pgBackRest backup metrics exporter             |
 | vip-manager        | -          | `vip-manager`          | Optional, manages L2 VIP address floating      |
-{.full-width}
+{.full-width .wide .expand}
 
 > [!WARNING] Important
 > **Do not manage the PostgreSQL service directly with systemctl.**

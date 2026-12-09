@@ -12,7 +12,7 @@ categories: [Reference]
 
 ## Which backend does the MINIO module deploy by default?
 
-Since Pigsty v4.5, including v4.6.0, the MINIO module deploys only Silo. The sole valid `minio_type` is `silo`. MINIO is a compatibility module name and does not mean the MinIO server is running.
+Since Pigsty v4.5, the MINIO module deploys only Silo. The sole valid `minio_type` is `silo`. MINIO is a compatibility module name and does not mean the MinIO server is running.
 
 - Explicitly set `minio_type: silo` for new clusters.
 - Both `minio_type: minio` and `minio_type: rustfs` fail during identity validation.

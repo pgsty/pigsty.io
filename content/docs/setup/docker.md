@@ -14,12 +14,12 @@ If you use macOS or Windows, use Docker to try a local single-node installation.
 
 ## Quick Start
 
-Enter the [`docker/` source directory](https://github.com/pgsty/pigsty/tree/main/docker).
-Run the launch command:
+Start with a [v4.7 Git checkout](/docs/deploy/install/#source-v47). The Dockerfile pins PIG 1.12.0 by default. The build below selects 1.12.1, which the build’s APT repository currently provides. On macOS the build also requires GNU tar (`gtar`).
 
 ```bash
 cd ~/pigsty/docker
-make launch          # Start container + generate config + deploy
+make build PIG_VERSION=1.12.1
+make launch
 ```
 
 After deployment, use these addresses and commands to connect:
@@ -70,18 +70,18 @@ Pigsty supplies the `pgsty/pigsty` image on [Docker Hub](https://hub.docker.com/
 
 | Image | Download Size | Extracted Size | Contents |
 |:---------------|:-------|:------|:-------------------------------------------------|
-| `pgsty/pigsty` | ~500MB | 1.3GB | Debian 13.7 + systemd + SSH + pig 1.11.0 + Ansible |
+| `pgsty/pigsty` | ~500MB | 1.3GB | Debian 13.7 + systemd + SSH + pig CLI + Ansible |
 
 - Supports both **amd64** (x86_64) and **arm64** (Apple Silicon, AWS Graviton)
-- Tags follow Pigsty versions; the default is `v4.6.0` (`{{< param version >}}`). Confirm that the remote tag exists before pulling or deploying.
+- Local builds from the v4.7 sources default to the `v4.7.0` tag. When pulling, select a tag already published on Docker Hub.
 - The image includes a generated `docker` configuration; run `./deploy.yml` directly to deploy **PostgreSQL 18.7** by default
 
-Images use **Debian 13.7 (Trixie)**, preinstall [**`pig`**](https://pig.pgsty.com/docs/) `v1.11.0` and Ansible, and initialize the Pigsty source tree.
+Images use **Debian 13.7 (Trixie)**, include [**`pig`**](https://pig.pgsty.com/docs/) at the selected `PIG_VERSION` and Ansible, and initialize the Pigsty source tree.
 
 ## Launch
 
 Use the commands in the [`docker/` directory](https://github.com/pgsty/pigsty/tree/main/docker).
-The `make launch` command starts the container, generates its configuration, and runs deployment:
+After building the local image, `make launch` starts the container, generates its configuration, and runs deployment:
 
 ```bash
 cd ~/pigsty/docker
@@ -102,7 +102,7 @@ To build the image locally, use these commands:
 
 ```bash
 cd ~/pigsty/docker
-make build           # Build image locally
+make build PIG_VERSION=1.12.1  # Build image locally
 make launch          # Start container + generate config + deploy
 ```
 
@@ -111,7 +111,7 @@ make launch          # Start container + generate config + deploy
 Set the image version and port mappings in [`.env`](https://github.com/pgsty/pigsty/blob/main/docker/.env):
 
 ```bash
-PIGSTY_VERSION=v4.6.0         # image tag; confirm remote availability before pulling
+PIGSTY_VERSION=v4.7.0         # image tag; confirm remote availability before pulling
 PIGSTY_SSH_PORT=2222          # SSH port
 PIGSTY_HTTP_PORT=8080         # Nginx HTTP port
 PIGSTY_HTTPS_PORT=8443        # Nginx HTTPS port
@@ -122,7 +122,7 @@ The port variables map host ports to container ports:
 
 | Env Var             | Default  | Container | Description       |
 |:--------------------|:---------|:-----|:-------------------------|
-| `PIGSTY_VERSION` | `v4.6.0` | - | Pigsty image tag; verify remote availability |
+| `PIGSTY_VERSION` | `v4.7.0` | - | Pigsty image tag; verify remote availability |
 | `PIGSTY_SSH_PORT`   | `2222`   | 22        | SSH access port   |
 | `PIGSTY_HTTP_PORT`  | `8080`   | 80        | Nginx HTTP port   |
 | `PIGSTY_HTTPS_PORT` | `8443`   | 443       | Nginx HTTPS port  |
@@ -149,7 +149,7 @@ make down         # Stop and remove container
 make start        # Start stopped container
 make stop         # Stop container
 make restart      # Restart container
-make pull         # Pull latest image
+PIGSTY_VERSION=v4.5.0 make pull  # Example: pull the published v4.5.0 image
 make config       # Run ./configure in container
 make deploy       # Run ./deploy.yml in container
 make launch       # One-liner: up + config + deploy
@@ -175,9 +175,9 @@ Use these commands to build images:
 
 ```bash
 make source       # archive the current Git checkout as pigsty.tgz
-make build        # build locally; depends on make source
-make buildnc      # build without cache; depends on make source
-make push         # build and push multi-architecture images; depends on make source
+make build PIG_VERSION=1.12.1  # build locally; depends on make source
+make buildnc PIG_VERSION=1.12.1  # build without cache; depends on make source
+make push PIG_VERSION=1.12.1  # build and push multi-architecture images; depends on make source
 ```
 
 Before invoking `docker build` directly, run `make source` to create the required `pigsty.tgz` source archive under `docker/`.
@@ -242,7 +242,7 @@ The container has these properties:
 - SSH permits root access with the password `pigsty`.
 - The `--privileged` option supplies the access required by systemd.
 - The `/data` volume keeps data outside the container.
-- **Preinstalled software**: `pig` `v1.11.0` and Ansible, with initialized Pigsty `v4.6.0` sources and PostgreSQL 18.7 as the deployment default
+- **Preinstalled software**: `pig` (version selected by `PIG_VERSION`) and Ansible, with initialized Pigsty `v4.7.0` sources and PostgreSQL 18.7 as the deployment default
 
 The image build runs these initialization steps:
 

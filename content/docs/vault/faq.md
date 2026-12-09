@@ -57,7 +57,7 @@ The impact depends on how consumers use keys:
 - Operations that must retrieve keys fail, such as restarting PostgreSQL encrypted with `pg_tde` or KES fetching a new data key.
 - Application secret reads and encryption/decryption requests fail.
 
-In production, VAULT should be at least as available as the databases that depend on it. `VaultDown` and `VaultNoLeader` are CRIT alerts.
+In production, VAULT should be at least as available as the databases that depend on it. `VaultDown`, `VaultVipDown`, and `VaultNoLeader` are CRIT alerts.
 
 
 
@@ -140,7 +140,7 @@ After verifying the target and snapshot, explicitly override it with `./vault-rm
 
 ## Why Are Metrics Token-Free and Served over HTTPS?
 
-OpenBao normally requires a token for `/v1/sys/metrics`. VAULT enables `unauthenticated_metrics_access` on the node IP listener so monitoring needs no VAULT credentials. The loopback listener does not allow unauthenticated access.
+OpenBao normally requires a token for `/v1/sys/metrics`. VAULT enables `unauthenticated_metrics_access` on its listener so monitoring needs no VAULT credentials.
 Metrics contain counts and state, not secrets.
 
 OpenBao provides TLS only, with metrics and business APIs sharing port `8200`. A separate plaintext port would increase exposure without benefit, so VictoriaMetrics scrapes over HTTPS using Pigsty CA.
@@ -170,7 +170,7 @@ After fixing the issue, run `vault-backup` manually. The alert clears at the nex
 Raft leaders maintain their term through heartbeats. Timeouts cause elections, commonly due to network jitter, high disk latency, or host load that prevents timely scheduling, especially on oversubscribed VMs.
 
 Inspect **Leader Elections**, **Follower Last Heartbeat**, and **Raft Commit Time** in Vault Overview, then correlate with node CPU, disk, and network metrics.
-Occasional leader changes do not affect data consistency. HAProxy switches to the new active member automatically.
+Occasional leader changes do not affect data consistency. A standby forwards requests to the new active member.
 
 
 
@@ -179,7 +179,7 @@ Occasional leader changes do not affect data consistency. HAProxy switches to th
 
 ## Where Are Audit Logs?
 
-Each member enables a file audit device at `/var/log/openbao/audit.log`, rotated daily with seven files retained. OpenBao applies HMAC to sensitive fields.
+Each member enables a file audit device at `/var/log/openbao/audit.log`, rotated daily and kept for 7 days by default; change it with [`vault_audit_retention`](/docs/vault/param#vault_audit_retention). OpenBao applies HMAC to sensitive fields.
 
 Standbys forward requests to the active member, which records them. A member that has never been active may have no `audit.log`; this does not indicate broken audit configuration.
 

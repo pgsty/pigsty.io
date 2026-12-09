@@ -1,7 +1,7 @@
 ---
 title: "Module: PGSQL"
 weight: 1000
-description: Declare, deploy, expose, observe, back up, and manage PostgreSQL clusters with Pigsty v4.6.
+description: Declare, deploy, expose, observe, back up, and manage PostgreSQL clusters with Pigsty v4.7.
 icon: fab fa-postgresql
 module: [PGSQL]
 categories: [Reference]
@@ -85,7 +85,7 @@ They cover fleets, clusters, instances, databases, tables, queries, sessions, tr
 
 ## Parameter Groups
 
-The [PGSQL parameter reference](/docs/pgsql/param/) covers the defaults and usage of all 126 parameters in 10 groups.
+The [PGSQL parameter reference](/docs/pgsql/param/) covers the defaults and usage of all 127 parameters in 10 groups.
 
 - `PG_ID`: cluster and instance identity.
 - `PG_BUSINESS`: users, databases, services, and other business objects.

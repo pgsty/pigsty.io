@@ -123,7 +123,7 @@ This playbook contains the following subtasks:
 # pg_bootstrap            : bootstrap postgres cluster
 #   - pg_config           : generate postgres config
 #     - pg_conf           : generate patroni config
-#     - pg_key            : generate pgsodium key
+#     - pg_key            : generate server secret key (pg-getkey)
 #   - pg_cert             : issue certificates for postgres
 #     - pg_cert_private   : check pg private key existence
 #     - pg_cert_issue     : sign pg server certificate

@@ -16,6 +16,7 @@ Common VAULT administration procedures:
 - [Remove Members](#remove-members): retire existing members.
 - [Rebuild a Member](#rebuild-a-member): recover from damaged data or replace hardware.
 - [Update Configuration](#update-configuration): refresh configuration and certificates.
+- [VIP Endpoint](#vip-endpoint): handle a failed member that holds the VIP, or retire it.
 - [Backups](#backups): create snapshots manually and keep off-site copies.
 - [Restore a Snapshot](#restore-a-snapshot): roll back data or rebuild after total data loss.
 - [Upgrade OpenBao](#upgrade-openbao): update the software package.
@@ -76,7 +77,7 @@ Initialized              true
 Sealed                   false
 Total Recovery Shares    5
 Threshold                3
-Version                  2.7.2
+Version                  2.7.3
 Storage Type             raft
 Cluster Name             vault
 HA Enabled               true
@@ -98,9 +99,11 @@ bao operator raft autopilot state            # Cluster health, fault tolerance, 
 Health endpoints require no token and can be accessed by service domain from any managed node:
 
 ```bash
-curl -s --cacert /etc/pki/ca.crt https://vault.pigsty:8200/v1/sys/health   # Active returns 200
-curl -s --cacert /etc/pki/ca.crt https://vault.pigsty:8200/v1/sys/leader   # Current active member address
+curl -s --cacert /etc/pki/ca.crt 'https://vault.pigsty:8200/v1/sys/health?standbyok=true'   # 200 once the answering member is unsealed
+curl -s --cacert /etc/pki/ca.crt https://vault.pigsty:8200/v1/sys/leader                    # Current active member address
 ```
+
+Without `standbyok=true`, only the active member returns `200`: a standby returns `429` and a sealed member `503`. Through the VIP the answering member may be a standby, so probes should pass this parameter.
 
 Grafana's **Vault Overview** shows members, roles, seal status, Raft replication lag, and snapshot times. See [Monitoring](/docs/vault/monitor).
 
@@ -148,10 +151,10 @@ bin/vault-add 10.10.10.14
 The script runs `./vault.yml -l 10.10.10.14`: it issues certificates, distributes the seal key, joins the existing cluster through Raft `retry_join`, unseals automatically, and registers monitoring.
 The new member does not have the lowest `vault_seq`, so it never initializes the cluster.
 
-Then refresh existing members' configuration, certificates, HAProxy endpoints, and backup scripts:
+Then refresh existing members' configuration and certificates:
 
 ```bash
-./vault.yml -l 'vault,!10.10.10.14' -t vault_config,vault_launch,vault_haproxy,vault_backup
+./vault.yml -l 'vault,!10.10.10.14' -t vault_config,vault_launch
 ```
 
 If configuration or certificates change, `vault_launch` restarts existing members one at a time to apply the updates.
@@ -164,14 +167,14 @@ When scaling to three production members, the service domain changes from pointi
 1. Add two members and configure `node_cluster`, `vip_enabled`, `vip_vrid`, and `vip_address` on the `vault` group.
 2. Provision nodes and the VIP with `./node.yml -l vault`. Already managed nodes need only `./node.yml -l vault -t node_vip`.
 3. Add members: `bin/vault-add 10.10.10.12 10.10.10.13`.
-4. Refresh the original member's certificate, configuration, and endpoint. Certificate changes trigger its restart:
+4. Refresh the original member's certificate and configuration. Certificate changes trigger its restart:
 
    ```bash
-   ./vault.yml -l 10.10.10.11 -t vault_config,vault_launch,vault_haproxy,vault_backup
+   ./vault.yml -l 10.10.10.11 -t vault_config,vault_launch
    ```
 
 5. Point `vault.pigsty` at the VIP in `node_etc_hosts`, then run `./node.yml -t node_hosts` to update all nodes.
-6. Verify that `bao operator raft list-peers` shows three voters and `/v1/sys/health` returns `200` through the VIP.
+6. Verify that `bao operator raft list-peers` shows three voters and `/v1/sys/health?standbyok=true` returns `200` through the VIP (without that parameter, a standby holding the VIP returns `429`).
 
 Check whether a certificate includes the VIP with `openssl x509 -in /etc/openbao/tls/server.crt -noout -ext subjectAltName` as root on the member.
 If it does not, delete the corresponding `files/pki/vault/vault-<seq>.crt` on the admin node and repeat step 4.
@@ -190,20 +193,28 @@ If it does not, delete the corresponding `files/pki/vault/vault-<seq>.crt` on th
 bin/vault-rm 10.10.10.13          # Remove 10.10.10.13 from the cluster
 ```
 
-The script runs `./vault-rm.yml -l 10.10.10.13 -e vault_safeguard=false`: it executes `bao operator raft remove-peer vault-3` on a survivor, deregisters monitoring, stops services, and deletes local data and configuration.
+The script runs `./vault-rm.yml -l 10.10.10.13 -e vault_safeguard=false`: it executes `bao operator raft remove-peer vault-3` on a survivor, deregisters monitoring, stops services, and deletes local data and configuration. Given several members, it removes them one at a time. Before removing a member it checks that the instance name and the address registered in Raft point to the same peer: with a wrong `vault_seq` in the inventory it aborts instead of removing another member.
 
-**Keep the member in the inventory's `vault` group during execution**. The playbook needs the inventory to locate a surviving member for peer removal. If removal fails, for example due to an invalid administrator token, it aborts without deleting data.
+**Keep the member in the inventory's `vault` group during execution**. The playbook needs the inventory to locate a surviving member for peer removal. If removal fails, for example due to an invalid administrator token, it aborts after a few retries without deleting data.
 
-After success, remove the member from the inventory and refresh the survivors' configuration and HAProxy endpoints:
+After success, remove the member from the inventory and refresh the survivors' configuration:
 
 ```bash
 vi pigsty.yml                     # Remove 10.10.10.13 from vault
-./vault.yml -l vault -t vault_config,vault_launch,vault_haproxy,vault_backup
+./vault.yml -l vault -t vault_config,vault_launch
 ```
 
 > [!WARNING] Check fault tolerance
 > Removing a member from a three-node cluster leaves two members with **no fault tolerance**. Add a replacement promptly.
 > In production, it is safer to add the replacement first, temporarily forming four members, then retire the old member.
+
+> [!WARNING] With a VIP enabled
+> `vault-rm` removes only VAULT and leaves the node's VIP alone. If the member being removed holds the VIP, the endpoint goes down at once: [hand the VIP over](#vip-endpoint) first.
+> After retiring a member for good, also take its node [out of the VIP group](#vip-endpoint). That is a NODE operation.
+
+> [!TIP] Step down before removing the active member
+> Removing the active member directly leaves the cluster without one until Raft times out and elects a successor, about 10 seconds in our tests.
+> Run `bao operator step-down` on it first (administrator token required) so it hands over cleanly. The interruption then drops below one second.
 
 
 ### Manual Steps
@@ -229,6 +240,8 @@ bin/vault-rm  10.10.10.13          # Remove from Raft, stop service, clean local
 bin/vault-add 10.10.10.13          # Rejoin with the same vault_seq
 ```
 
+If that member holds the VIP, [hand the VIP over](#vip-endpoint) first, or the endpoint is down during the rebuild.
+
 This applies only to multi-member clusters. Running `bin/vault-rm` against the sole member destroys the entire cluster; use [Restore a Snapshot](#restore-a-snapshot) instead.
 
 The rebuilt member synchronizes all data from the active member. Even if it has the lowest `vault_seq`, the playbook does not initialize again because the other members are already initialized.
@@ -253,7 +266,7 @@ The playbook generates VAULT configuration. Edit the inventory and rerun it inst
 ./vault.yml -l vault -t vault_conf,vault_launch     # Refresh config; restart changed members sequentially
 ```
 
-`vault_launch` first starts selected stopped services, then restarts previously running members whose certificates, seal key, configuration, or systemd unit changed. Newly started members already loaded the latest configuration and skip a second restart to avoid cold-start and initialization races. With a leader present, it waits for each member to rejoin before proceeding; without one, startup continues to allow quorum recovery. Check cluster health before updating. If an earlier run stopped after writing configuration, manually restart members that have not loaded it, one at a time.
+`vault_launch` first starts selected stopped services, then restarts previously running members whose certificates, seal key, configuration, or systemd unit changed. Newly started members already loaded the latest configuration and skip a second restart to avoid cold-start and initialization races. With a leader present, it waits for each member to rejoin before proceeding; without one, startup continues to allow quorum recovery. Check cluster health before updating. If an earlier run stopped after writing configuration, manually restart members that have not loaded it, one at a time. The VIP endpoint is unavailable for the few seconds the member holding the VIP restarts.
 
 **Renew certificates**: server certificates default to 20 years. To reissue them, for example after changing the VIP or domain, delete the corresponding certificates on the admin node and run:
 
@@ -262,11 +275,37 @@ rm -f files/pki/vault/vault-*.crt                   # Remove old certificates; r
 ./vault.yml -l vault -t vault_cert,vault_launch     # Reissue, distribute, and restart sequentially
 ```
 
-**Refresh HAProxy** after enabling/disabling the VIP, changing membership, or running `node.yml` with `haproxy_clean=true`:
+**Enable or change the VIP**: the VIP address is part of member certificate SANs. After changing `vip_address`, run `./node.yml -l vault -t node_vip`, then reissue certificates as above.
+
+
+
+
+
+------
+
+## VIP Endpoint
+
+With a VIP enabled, `vault.pigsty` points to the VIP and the member holding it answers directly. NODE's keepalived manages the VIP and VAULT takes no part in it: the VIP moves on node or keepalived failure, but it does **not follow OpenBao process health**.
+
+When the OpenBao process crashes, systemd restarts it and it unseals automatically, so that case usually needs no action. Two cases need manual steps.
+
+**Hand the VIP over**: when OpenBao stays unavailable on the member holding the VIP (`VaultVipDown`), or before removing or rebuilding that member, stop its keepalived. The VIP moves to another member within seconds:
 
 ```bash
-./vault.yml -l vault -t vault_haproxy
+ip -4 addr | grep -w 10.10.10.8                                         # Run on a member: does it hold the VIP?
+ansible 10.10.10.13 -b -m systemd -a 'name=keepalived state=stopped'    # Hand the VIP over
+ansible 10.10.10.13 -b -m systemd -a 'name=keepalived state=started'    # Rejoin the VIP group once the member is healthy
 ```
+
+**Leave the VIP group for good**: `vault-rm` removes only VAULT and does not touch the node. After a member is retired, its node is still in the VIP group and has to leave through NODE. Stop and disable its keepalived **before** deleting it from the inventory, then edit the inventory and refresh the VRRP peers on the remaining members:
+
+```bash
+ansible 10.10.10.13 -b -m systemd -a 'name=keepalived state=stopped enabled=no'
+vi pigsty.yml                          # Remove 10.10.10.13 from the vault group
+./node.yml -l vault -t vip_refresh     # Refresh keepalived on the remaining members
+```
+
+If the node is being decommissioned altogether, run `bin/node-rm 10.10.10.13` before deleting it from the inventory instead; it stops keepalived as well.
 
 
 
@@ -346,19 +385,21 @@ Bootstrap a temporary empty cluster, then overwrite it with the snapshot:
    ./vault.yml -l vault
    ```
 
-4. Copy the snapshot to the temporary cluster's active member (`HA Mode: active` in `bao status`), for example `/tmp/restore.snap`. Use the **temporary cluster's** root token to force restoration; `-force` permits a snapshot from another cluster:
+4. Copy the snapshot prepared in step 1 to the temporary cluster's active member (`HA Mode: active` in `bao status`), for example `/tmp/restore.snap`. Note that bootstrapping the temporary cluster also retrieved its own initial snapshot to `files/pki/vault/backup/`: the newest file there is **not** the one to restore. Restore it with the **temporary cluster's** root token. With the same `unseal.key`, a snapshot from another cluster restores directly. **Do not add `-force`**: it skips the consistency check between the snapshot and the unseal key. If the restore is refused, the snapshot does not match the current `unseal.key`, so put the right key back:
 
    ```bash
    sudo -i
    read -rs BAO_TOKEN && export BAO_TOKEN    # Enter the root token from the new init.json
-   bao operator raft snapshot restore -force /tmp/restore.snap
+   bao operator raft snapshot restore /tmp/restore.snap
    ```
 
-5. Wait for members to become healthy. In OpenBao 2.7.2 testing, a standby sometimes continued reporting `decryption failed: cipher: message authentication failed` after a forced cross-cluster restore. Verify its `unseal.key` matches the admin node, then restart only that member and wait for normal `bao status` before continuing. Do not restart all members together:
+5. **Restart every member, one at a time**. A cross-cluster restore does not refresh the Raft TLS key held in memory by running members. Without this restart the cluster looks healthy for now, but any member that restarts later, or any new member that joins, is cut off from Raft (its log keeps reporting `tls: unrecognized name`), and restarting only that member does not fix it. This is what OpenBao 2.7.3 does, with or without `-force`:
 
    ```bash
-   ansible 10.10.10.13 -b -m systemd -a 'name=openbao state=restarted'   # Substitute the affected member's address
+   ansible vault -b -f 1 -m systemd -a 'name=openbao state=restarted'   # -f 1: one member at a time
    ```
+
+   Expect one short leader election during the restarts. If a member stays sealed afterwards, or keeps reporting `decryption failed: cipher: message authentication failed`, verify that its `unseal.key` matches the admin node, then restart that member once more.
 
 6. After restoration, the original root token works again and temporary cluster credentials are invalid. Restore the original `init.json`, then run token provisioning and backup tasks. The playbook detects the invalid backup token and reissues/distributes it:
 
@@ -367,7 +408,7 @@ Bootstrap a temporary empty cluster, then overwrite it with the snapshot:
    ./vault.yml -l vault -t vault_provision,vault_backup
    ```
 
-7. Use the original root token to check `bao operator raft list-peers` and application keys. Run `vault-backup` manually on every member to verify backups work again.
+7. Use the original root token to check `bao operator raft list-peers` and application keys, and confirm that `bao operator raft autopilot state` reports `Healthy true` and `Failure Tolerance 1` (a member cut off from Raft shows up here). Run `vault-backup` manually on every member to verify backups work again.
 
 Snapshots also preserve audit device configuration. After unsealing, OpenBao writes to `/var/log/openbao/audit.log`. An unwritable path causes post-unseal initialization to fail; check directory permissions. **Do not disable auditing to bypass this problem**.
 
@@ -385,7 +426,9 @@ The Pigsty Infra repository provides `openbao`. Upgrades are manual; refresh the
 
 1. Run `vault-backup` on a member and copy the snapshot to a secure location.
 2. Upgrade **standby** members one at a time: update the package, run `systemctl restart openbao`, wait for `bao status` to show unsealed and Autopilot to report the member healthy, then proceed.
-3. Upgrade the **active** member last. Its restart triggers a new active election and the VIP endpoint switches accordingly.
+3. Upgrade the **active** member last. Its restart triggers a new active election.
+
+The VIP endpoint is briefly unavailable while the member holding the VIP restarts. [Hand the VIP over](#vip-endpoint) first if that matters.
 
 ```bash
 ansible 10.10.10.12 -b -m package -a 'name=openbao state=latest'   # Upgrade one member's package
@@ -409,11 +452,11 @@ Use [`vault-rm.yml`](/docs/vault/playbook#vault-rmyml) or `bin/vault-rm` to dest
 > Confirm that no consumers still use VAULT and that the admin node's `files/pki/vault/` is intact. Local snapshots are deleted with member data; the playbook retrieves a final snapshot first.
 
 ```bash
-bin/vault-rm                                        # Type vault to confirm
+bin/vault-rm                                        # Destroy the whole cluster after a countdown
 ./vault-rm.yml -l vault -e vault_safeguard=false    # Equivalent command
 ```
 
-Whole-cluster removal lists `tde/*` and `kes/*` consumers, pauses five seconds, takes a **final snapshot** on a member, and retrieves it to the admin node's `files/pki/vault/backup/` before deregistering monitoring, stopping services, and deleting data. It does not run `raft remove-peer` or delete the admin node's `files/pki/vault/` or members' audit logs.
+Whole-cluster removal lists `tde/*` and `kes/*` consumers, pauses five seconds, takes a **final snapshot** on a member, and retrieves it to the admin node's `files/pki/vault/backup/` before deregistering monitoring, stopping services, and deleting data. Before the snapshot it compares `unseal.key` on the admin node with the member's copy: the final snapshot cannot be opened without that key, so a mismatch aborts as well. It does not run `raft remove-peer` or delete the admin node's `files/pki/vault/` or members' audit logs.
 
 If the final snapshot fails, removal aborts before deleting anything. A broken or never-initialized cluster cannot produce a snapshot, so explicitly skip this step if necessary:
 

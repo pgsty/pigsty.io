@@ -14,23 +14,23 @@ Use **inventory** parameters to customize infrastructure settings and database c
 
 ## Parameter List
 
-The `files/cmdb.sql` defaults define **402 public configuration parameters** across 12 Pigsty modules. See [**Parameter Reference**](/docs/ref/param) for the complete list.
+The `files/cmdb.sql` defaults define **405 public configuration parameters** across 12 Pigsty modules. See [**Parameter Reference**](/docs/ref/param) for the complete list.
 
 | Module                             | Groups | Params | Description                              |
 |:-----------------------------------|:------:|:------:|:-----------------------------------------|
-| [**PGSQL**](/docs/pgsql/param) | 10 | 126 | PostgreSQL HA clusters, backups, and PITR |
-| [**INFRA**](/docs/infra/param)     |   10   |   74   | Software repositories and Victoria observability infrastructure |
+| [**PGSQL**](/docs/pgsql/param) | 10 | 127 | PostgreSQL HA clusters, backups, and PITR |
+| [**INFRA**](/docs/infra/param)     |   10   |   75   | Software repositories and Victoria observability infrastructure |
 | [**NODE**](/docs/node/param)       |   11   |   73   | Node initialization, system tuning, and operations baseline |
 | [**ETCD**](/docs/etcd/param)       |   2    |   13   | ETCD cluster and removal protection parameters |
 | [**VAULT**](/docs/vault/param) | 2 | 9 | OpenBao secrets clusters and removal safeguards |
 | [**MINIO**](/docs/minio/param)     |   2    |   22   | Silo deployment, observability, and removal parameters                    |
 | [**REDIS**](/docs/redis/param)     |   2    |   22   | Redis/Valkey deployment and removal parameters |
-| [**DOCKER**](/docs/docker/param)   |   1    |    8   | Docker engine parameters                 |
+| [**DOCKER**](/docs/docker/param)   |   1    |    9   | Docker engine parameters                 |
 | [**JUICE**](/docs/juice/param)     |   1    |    2   | JuiceFS instance and cache parameters    |
 | [**VIBE**](/docs/vibe/param)       |   6    |   18   | Code/Jupyter/Node.js/Claude/Codex configuration |
 | [**KAFKA**](/docs/kafka/param)     |   2    |   19   | Kafka deployment and removal-protection parameters |
 | [**MYSQL**](/docs/mysql/param) | 6 | 16 | Native MySQL 8.4 deployment, backups, monitoring, and removal |
-| **Total** | **55** | **402** | Default parameter records in `files/cmdb.sql` |
+| **Total** | **55** | **405** | Default parameter records in `files/cmdb.sql` |
 {.wide .expand}
 
 > The CMDB registers 54 parameter groups. The navigation table lists 55 because it shows `INFRA_ID` and `INFRA_PACKAGE` separately. NODE also has the platform-derived `node_tuned_profile_dir` in `defaults/main.yml`, so the [**NODE parameter page**](/docs/node/param) lists 74 entries.
@@ -69,6 +69,7 @@ Set parameters at these levels, listed from highest to lowest priority:
 | **Group/Cluster** | `<group>.vars`             | Parameters shared by hosts in group/cluster | Medium (3) |
 | **Global**    | `all.vars`                     | Parameters shared by all hosts  | Lower (2)   |
 | **Default**   | `<roles>/default/main.yml`     | Role implementation defaults    | Lowest (1)  |
+{.wide .expand}
 
 These examples show parameter priority:
 

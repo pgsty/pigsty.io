@@ -60,7 +60,7 @@ menus:
         mono: true
   - identifier: docs-docs
     parent: docs
-    name: Pigsty v4.6
+    name: Pigsty v4.7
     url: /docs/
     weight: 10
     params:
@@ -662,20 +662,17 @@ cascade:
 params:
   # metadata
   description: 'Pigsty is a free and open-source PostgreSQL distribution, a local-first RDS with battery-included monitoring, HA, PITR, IaC, 632 packaged PG extensions, and 12 kernels and solutions'
-  version: v4.6.0           # Current source/docs baseline, {{< param version >}} in content
-  version_short: v4.6       # Short form (major.minor) of the current source/docs baseline
+  version: v4.7.0           # Current source/docs baseline, {{< param version >}} in content
+  version_short: v4.7       # Short form (major.minor) of the current source/docs baseline
   stable_version: v4.6.0    # Current public stable release; use for install and Git tag examples
   stable_version_short: v4.6
   pg_version: '18.7'        # Latest PostgreSQL minor release, {{< param pg_version >}} in content
-  pig_version: 1.11.0        # Latest PIG release, {{< param pig_version >}} in PIG docs
-  pigsty_version: 4.6.0     # Pigsty version embedded in PIG, {{< param pigsty_version >}} in PIG docs
-  pig_catalog_count: 625    # Records in the PIG bundled catalog
   pgext_count: 632          # pgsty/pgext v1.9.0
   pg_kernel_count: 12      # Homepage variants and solutions; excludes vanilla PG, includes Supabase, Citus, DocumentDB
-  # Verified 2026-11-13 against pgsty/pigsty v4.6.0 (d71d9de8): files/grafana/*.json (recursive), files/victoria/rules/*.yml.
+  # pgsty/pigsty 848ab4ac: files/grafana/**/*.json, files/victoria/rules/*.yml
   dashboard_count: 68
-  recording_rule_count: 775
-  alert_rule_count: 79
+  recording_rule_count: 776
+  alert_rule_count: 80
   pgext_url: https://pgext.cloud  # PG extension catalog site; link prefix for the landing-page extension index and metric cards
   copyright:
     authors: Ruohang Feng

@@ -9,7 +9,7 @@ categories: [Concept]
 
 [Percona Postgres](https://www.percona.com/postgresql/software/postgresql-distribution) is a patched Postgres kernel with [`pg_tde`](https://docs.percona.com/pg-tde/index.html) (Transparent Data Encryption) extension.
 
-Since v4.4.0, Pigsty packages Percona PostgreSQL under `/usr/pgtde-$v` (`/usr/pgtde-18` for PostgreSQL 18). The current baseline is Percona Server for PostgreSQL `18.6.1` with `pg_tde 2.2.2`. The `pgtde` alias installs the kernel packages with `pg_tde`, PostGIS, pgvector, wal2json, pg_repack, pgaudit, and pg_stat_monitor.
+`fork/pgtde` defaults to Percona Server for PostgreSQL 19.0.1 (PG19 with `pg_tde` 2.3). Use `./configure -c fork/pgtde -v 18` for PG18, including on EL8. The `pgsql` repository module supplies the kernel and matching contrib packages under `/usr/pgtde-$v`.
 
 - [Performance Test for Percona Transparent Data Encryption (TDE)](https://andreas.scherbaum.la/post/2025-06-30_performance-test-for-percona-transparent-data-encryption-tde/)
 
@@ -18,10 +18,10 @@ Since v4.4.0, Pigsty packages Percona PostgreSQL under `/usr/pgtde-$v` (`/usr/pg
 
 ## Quick Start
 
-Use Pigsty's [**standard installation**](/docs/setup/install) with [`fork/pgtde`](/docs/conf/pgtde/) ([`conf/fork/pgtde.yml`](https://github.com/pgsty/pigsty/blob/main/conf/fork/pgtde.yml)); `-c pgtde` and `-c fork/pgtde` are equivalent:
+Use Pigsty's [**v4.7 source installation**](/docs/deploy/install/#source-v47) with [`fork/pgtde`](/docs/conf/pgtde/) ([`conf/fork/pgtde.yml`](https://github.com/pgsty/pigsty/blob/main/conf/fork/pgtde.yml)); `-c pgtde` and `-c fork/pgtde` are equivalent:
 
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty;
+cd ~/pigsty
 ./configure -c fork/pgtde # use Percona PostgreSQL
 ./deploy.yml             # Deploy the Pigsty core chain with Percona PostgreSQL
 ```
@@ -38,6 +38,7 @@ pg-meta:
     10.10.10.10: { pg_seq: 1, pg_role: primary }
   vars:
     pg_mode: pgtde
+    pg_version: 19
     pg_cluster: pg-meta
     pg_users:
       - { name: dbuser_meta ,password: DBUser.Meta   ,pgbouncer: true ,roles: [dbrole_admin   ] ,comment: pgsql admin user }
@@ -65,7 +66,7 @@ The legacy `percona` module is not required by this template.
 
 ## Available Extensions
 
-The table lists selected non-Contrib extensions for reference. [Query the target instance](/docs/pgsql/kernel/#versions) to confirm actual availability and versions.
+These examples come from an earlier PG18 package. [Query the target instance](/docs/pgsql/kernel/#versions) for its installed versions.
 
 | Extension | Version | Description |
 |:----------|:--------|:------------|
@@ -89,7 +90,7 @@ The table lists selected non-Contrib extensions for reference. [Query the target
 ## Key Features
 
 - **Transparent Data Encryption**: Provides data-at-rest encryption using the pg_tde extension
-- **PostgreSQL 18 Compatible**: Based on the Percona PostgreSQL 18 package set
+- **PostgreSQL versions**: PG19 or PG18, depending on the target platform
 - **Enterprise Extensions**: Includes enterprise-grade features like pgaudit, pg_stat_monitor
 - **Complete Ecosystem**: Supports popular extensions like pgvector, PostGIS
 

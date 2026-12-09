@@ -19,7 +19,7 @@ Pigsty also provides native support.
 - [What is Citus](https://docs.citusdata.com/en/stable/get_started/what_is_citus.html)
 - [Patroni Citus Support](https://patroni.readthedocs.io/en/latest/citus.html)
 
-> Note: Citus 13.x supports PostgreSQL 18, 17, 16, 15, and 14. Pigsty extension repo provides Citus ARM64 packages.
+> PG15, PG16, and PG17–19 use Citus 13.6.0, 14.4.1, and 15.0.0 respectively. Packages cover both architectures and go up to PG18 on EL8. Check the SQL upgrade path before upgrading an existing Citus 14.3-1 database. [Versions and upgrade notes](/docs/pgsql/kernel/citus/)
 
 
 --------
@@ -42,7 +42,7 @@ pg-citus:
     10.10.10.13: { pg_group: 2, pg_cluster: pg-citus2 ,pg_vip_address: 10.10.10.4/24 ,pg_seq: 1, pg_role: primary }
   vars:
     pg_mode: citus                            # pgsql cluster mode: citus
-    pg_version: 18                            # citus 13.x supports PG 14-18
+    pg_version: 18                            # PostgreSQL major for the Citus cluster
     pg_shard: pg-citus                        # citus shard name: pg-citus
     pg_primary_db: citus                      # primary database used by citus
     pg_vip_enabled: true                      # enable vip for citus cluster
@@ -228,7 +228,7 @@ pg-citus: # citus group
     10.10.10.59: { pg_group: 4, pg_cluster: pg-citus4 ,pg_vip_address: 10.10.10.64/24 ,pg_seq: 1, pg_role: replica }
   vars:
     pg_mode: citus                            # pgsql cluster mode: citus
-    pg_version: 18                            # citus 13.x supports PG 14-18
+    pg_version: 18                            # PostgreSQL major for the Citus cluster
     pg_shard: pg-citus                        # citus shard name: pg-citus
     pg_primary_db: citus                      # primary database used by citus
     pg_vip_enabled: true                      # enable vip for citus cluster

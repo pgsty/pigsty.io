@@ -23,10 +23,10 @@ The table lists modules with separate configuration and documentation. GA, BETA,
 | [**`MINIO`**](/docs/minio) | Extension | GA | `/docs/minio` | Silo S3-compatible object storage, usable as a PostgreSQL backup repository |
 | [**`REDIS`**](/docs/redis) | Extension | GA | `/docs/redis` | Redis (default) or Valkey standalone, sentinel, and cluster deployment/monitoring |
 | [**`DOCKER`**](/docs/docker) | Extension | GA | `/docs/docker` | Docker daemon and container application runtime |
-| [**`VAULT`**](/docs/vault) | Extension | BETA | `/docs/vault` | OpenBao KMS and secrets storage (`roles/vault`, `roles/vault_remove`) |
+| [**`VAULT`**](/docs/vault) | Extension | GA | `/docs/vault` | OpenBao KMS and secrets storage (`roles/vault`, `roles/vault_remove`) |
 | [**`JUICE`**](/docs/juice) | Extension | BETA | `/docs/juice` | JuiceFS distributed filesystem with PostgreSQL metadata |
 | [**`VIBE`**](/docs/vibe) | Extension | BETA | `/docs/vibe` | Browser development environment with Code-Server, JupyterLab, Node.js, Claude Code, and Codex CLI |
-|  [**`KAFKA`**](/docs/kafka)  | Extension |  PILOT  | `/docs/kafka`  | Apache Kafka 4.x dynamic KRaft cluster deployment, security baseline, and monitoring.                 |
+|  [**`KAFKA`**](/docs/kafka)  | Extension |  GA  | `/docs/kafka`  | Apache Kafka 4.x dynamic KRaft cluster deployment, security baseline, and monitoring.                 |
 | [**`MYSQL`**](/docs/mysql) | Extension | PILOT | `/docs/mysql` | Native MySQL 8.4 LTS standalone or three-node InnoDB Cluster with TLS, backups, and monitoring |
 {.wide .expand}
 

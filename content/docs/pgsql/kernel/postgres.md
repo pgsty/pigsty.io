@@ -9,7 +9,7 @@ categories: [Concept]
 
 [PostgreSQL](https://www.postgresql.org/) is a widely used open-source database.
 
-PostgreSQL 18 is the default, with current release baseline `18.7`. PostgreSQL 14–18 are supported with {{< param pgext_count >}} PG extensions.
+PostgreSQL 18 is the default, with `18.7` as the v4.7 baseline. Native packages cover PG15–18 on EL8 and PG15–19 on the other supported platforms. The [extension matrix](https://pgext.cloud/matrix) lists the operating systems and majors available for each of the {{< param pgext_count >}} packaged extensions.
 
 ------
 
@@ -64,11 +64,11 @@ To select a different PostgreSQL major version, use `-v`:
 
 ```bash
 ./configure -c pgsql            # Default is postgresql 18, no need to specify explicitly
+./configure -c pgsql -v 19      # PostgreSQL 19 on EL9/10, Debian 12/13, or Ubuntu 22/24/26
 ./configure -c pgsql -v 18      # Explicitly use postgresql 18
 ./configure -c pgsql -v 17      # Use postgresql 17
 ./configure -c pgsql -v 16      # Use postgresql 16
 ./configure -c pgsql -v 15      # Use postgresql 15
-./configure -c pgsql -v 14      # Use postgresql 14
 ```
 
 `-v` generates configuration for a new deployment; it does not upgrade an existing data directory. To change the major version of an existing cluster, plan compatibility checks, backups, and migration using the [PostgreSQL major upgrade procedure](/docs/pgsql/admin/upgrade/).

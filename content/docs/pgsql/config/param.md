@@ -85,6 +85,8 @@ Each Patroni instance caches DCS config locally at `/pg/conf/<instance>.yml`:
 - DCS unavailable: Continue with local cache (no failover possible)
 
 
+All four `pg_conf` profiles set `output_plugin_libraries` at Patroni bootstrap on PostgreSQL versions that support it. The list includes `pgoutput`, `test_decoding`, `wal2json`, `wal2mongo`, `decoder_raw`, `decoderbufs`, `pglogical_output`, `pgactive`, `spock_output`, `pgmqtt`, `kafgres`, and `pg_squeeze`. Install the corresponding packages for third-party plugins. Existing clusters store their bootstrap settings in the DCS. Update this parameter through Patroni there.
+
 ### Config File Hierarchy
 
 Patroni renders DCS config to local PostgreSQL config files:

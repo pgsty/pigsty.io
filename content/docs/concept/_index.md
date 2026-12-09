@@ -26,7 +26,7 @@ Pigsty provides:
 
 - **Ready-to-Use PostgreSQL Distribution**
 
-  Pigsty integrates [**{{< param pgext_count >}} extensions**](/ext/list) for distributed, time-series, geographic, spatial, graph, vector, search, and other multi-modal workloads. It provides production database services for PostgreSQL 14–18 on EL, Debian, and Ubuntu.
+  Pigsty integrates [**{{< param pgext_count >}} extensions**](/ext/list) for distributed, time-series, geographic, spatial, graph, vector, search, and other multi-modal workloads. It provides production database services for PostgreSQL 15–19 on EL, Debian, and Ubuntu.
 
 - **Self-Healing High Availability Architecture**
 
@@ -42,7 +42,7 @@ Pigsty provides:
 
 - **Monitoring and Diagnostics**
 
-  VictoriaMetrics and Grafana provide [**monitoring practices**](/docs/concept/monitor) through 68 dashboards, 790 recording rules, and 79 alert rules covering databases, hosts, and infrastructure. See [Monitoring Scale and Counting Method](/docs/concept/monitor#monitoring-scale-and-counting-method) for definitions.
+  VictoriaMetrics and Grafana provide [**monitoring practices**](/docs/concept/monitor) through 68 dashboards, 791 recording rules, and 80 alert rules covering databases, hosts, and infrastructure. See [Monitoring Scale and Counting Method](/docs/concept/monitor#monitoring-scale-and-counting-method) for definitions.
 
 - **Declarative Configuration Management**
 
