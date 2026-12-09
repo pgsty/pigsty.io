@@ -11,18 +11,23 @@ You can check the [**Release - RPM Changelog**](/docs/repo/pgsql/rpm/) / [**Rele
 
 ---------
 
+
+## Repository priorities
+
+On EL8/9/10, lower DNF `priority` values take precedence. `pigsty-local` uses 1, `pigsty-pgsql` 10, `pigsty-infra` 20, and PGDG common and stable major repositories 40. OS repositories and EPEL normally use 99. EPEL excludes `pgbouncer` so installation and offline caching select the PGDG package. Pigsty v4.7 retires the built-in ClickHouse server repository module `click` and the `clickhouse` package alias. Inventories that install the ClickHouse server must supply its repository. The PostgreSQL extension `pg_clickhouse` is still available from `pgsql`.
+
 ## Compatibility
 
 |  OS / Arch   |  OS  |            x86_64            |           aarch64            |
 |:------------:|:----:|:----------------------------:|:----------------------------:|
-|     EL8      | el8  | `18`, `17`, `16`, `15`, `14` | `18`, `17`, `16`, `15`, `14` |
-|     EL9      | el9  | `18`, `17`, `16`, `15`, `14` | `18`, `17`, `16`, `15`, `14` |
-|     EL10     | el10 | `18`, `17`, `16`, `15`, `14` | `18`, `17`, `16`, `15`, `14` |
-|  Debian 12   | d12  | `18`, `17`, `16`, `15`, `14` | `18`, `17`, `16`, `15`, `14` |
-|  Debian 13   | d13  | `18`, `17`, `16`, `15`, `14` | `18`, `17`, `16`, `15`, `14` |
-| Ubuntu 22.04 | u22  | `18`, `17`, `16`, `15`, `14` | `18`, `17`, `16`, `15`, `14` |
-| Ubuntu 24.04 | u24  | `18`, `17`, `16`, `15`, `14` | `18`, `17`, `16`, `15`, `14` |
-| Ubuntu 26.04 | u26  | `18`, `17`, `16`, `15`, `14` | `18`, `17`, `16`, `15`, `14` |
+|     EL8      | el8  | `18`, `17`, `16`, `15` | `18`, `17`, `16`, `15` |
+|     EL9      | el9  | `19`, `18`, `17`, `16`, `15` | `19`, `18`, `17`, `16`, `15` |
+|     EL10     | el10 | `19`, `18`, `17`, `16`, `15` | `19`, `18`, `17`, `16`, `15` |
+|  Debian 12   | d12  | `19`, `18`, `17`, `16`, `15` | `19`, `18`, `17`, `16`, `15` |
+|  Debian 13   | d13  | `19`, `18`, `17`, `16`, `15` | `19`, `18`, `17`, `16`, `15` |
+| Ubuntu 22.04 | u22  | `19`, `18`, `17`, `16`, `15` | `19`, `18`, `17`, `16`, `15` |
+| Ubuntu 24.04 | u24  | `19`, `18`, `17`, `16`, `15` | `19`, `18`, `17`, `16`, `15` |
+| Ubuntu 26.04 | u26  | `19`, `18`, `17`, `16`, `15` | `19`, `18`, `17`, `16`, `15` |
 
 
 ---------
