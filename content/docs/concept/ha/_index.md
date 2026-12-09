@@ -13,7 +13,7 @@ categories: [Concept]
 
 ## Overview
 
-Pigsty PostgreSQL clusters include HA through [**Patroni**](/docs/patroni), [**Etcd**](https://etcd.io/), and [**HAProxy**](http://www.haproxy.org/).
+Pigsty PostgreSQL clusters include HA through [**Patroni**](https://doc.pg.center/patroni/v4.1/), [**Etcd**](https://etcd.io/), and [**HAProxy**](http://www.haproxy.org/).
 
 A cluster with two or more instances gains automatic HA without extra configuration. A surviving instance can provide the complete database service. Clients can connect through any cluster node without tracking primary-replica changes.
 

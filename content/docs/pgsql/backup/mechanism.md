@@ -6,7 +6,7 @@ icon: fa-solid fa-gears
 categories: [Task, Concept]
 ---
 
-Pigsty's backup and restore operations execute [**pgBackRest**](/docs/pgbackrest/) commands.
+Pigsty's backup and restore operations execute [**pgBackRest**](https://doc.pg.center/pgbackrest/v2.60/) commands.
 For safe operation, understand the pgBackRest model and how Pigsty maps its orchestration parameters to native options.
 
 
@@ -25,7 +25,7 @@ The stanza records the source system identifier and major version.
 pgBackRest checks these values before a backup.
 Because of this check, a [**cross-cluster clone**](/docs/pgsql/backup/cluster) needs `stanza-upgrade` afterward.
 Pigsty creates the stanza during cluster initialization.
-[**`stanza-upgrade`**](/docs/pgbackrest/command/stanza-upgrade) updates it after a major-version change or clone.
+[**`stanza-upgrade`**](https://doc.pg.center/pgbackrest/v2.60/command/stanza-upgrade/) updates it after a major-version change or clone.
 
 ### Repository: Where Backups Live
 
@@ -64,8 +64,8 @@ With weekly full backups, a 14-day setting therefore commonly retains three full
 
 ### WAL Archiving
 
-PostgreSQL calls [**`archive-push`**](/docs/pgbackrest/command/archive-push) when a WAL segment fills or `archive_timeout` elapses.
-During recovery, `restore_command` calls [**`archive-get`**](/docs/pgbackrest/command/archive-get).
+PostgreSQL calls [**`archive-push`**](https://doc.pg.center/pgbackrest/v2.60/command/archive-push/) when a WAL segment fills or `archive_timeout` elapses.
+During recovery, `restore_command` calls [**`archive-get`**](https://doc.pg.center/pgbackrest/v2.60/command/archive-get/).
 Pigsty enables asynchronous archiving through `/pg/spool`.
 Thus, a temporary repository delay does not block the primary directly.
 
@@ -78,7 +78,7 @@ See the conceptual [**PITR mechanism**](/docs/concept/pitr/mechanism/#timelines)
 
 ### What `restore` Actually Does
 
-[**`restore`**](/docs/pgbackrest/command/restore) first reconstructs the data directory.
+[**`restore`**](https://doc.pg.center/pgbackrest/v2.60/command/restore/) first reconstructs the data directory.
 Pigsty enables `--delta`, so pgBackRest validates existing files and rewrites only files that differ.
 It then writes the recovery state (`recovery.signal`, `restore_command`, and `recovery_target_*`).
 WAL replay starts after PostgreSQL starts.
@@ -126,7 +126,7 @@ incr backup: 20250715-013657F_20250715-013730I
 | Cluster orchestration | `pg_pitr` + `pgsql-pitr.yml` | Pause HA, stop nodes, render configuration, restore/replay, inspect control data, clean etcd, and rebuild HA |
 | Instance orchestration | [**`pig pitr`**](/docs/pig/pitr) | Preflight, keep one target offline, restore, optionally start PostgreSQL, and leave Patroni stopped for inspection |
 | Command primitive | [**`pig pb`**](/docs/pig/pb), `pb`, `pg-backup` | Supply stanza/DBSU context and call the corresponding pgBackRest command |
-| Engine | [**`pgbackrest`**](/docs/pgbackrest/) | Read `/etc/pgbackrest/pgbackrest.conf` and perform backup, archive, and restore operations |
+| Engine | [**`pgbackrest`**](https://doc.pg.center/pgbackrest/v2.60/) | Read `/etc/pgbackrest/pgbackrest.conf` and perform backup, archive, and restore operations |
 {.full-width .wide .expand}
 
 ### Command Primitives
@@ -240,6 +240,6 @@ It writes `/etc/pgbackrest/initial.done` only after that backup succeeds.
 | `/pg/tmp/recovery.log` | PostgreSQL recovery log |
 {.full-width}
 
-`pgbackrest_exporter` exports [**backup metrics**](/docs/pgbackrest/metric) and listens on [**`pgbackrest_exporter_port`**](/docs/pgsql/param#pgbackrest_exporter_port), which defaults to `9854`.
+`pgbackrest_exporter` exports [**backup metrics**](https://doc.pg.center/pgbackrest/v2.60/metric/) and listens on [**`pgbackrest_exporter_port`**](/docs/pgsql/param#pgbackrest_exporter_port), which defaults to `9854`.
 To disable it, use [**`pgbackrest_exporter_enabled`**](/docs/pgsql/param#pgbackrest_exporter_enabled).
 To customize it, use [**`pgbackrest_exporter_options`**](/docs/pgsql/param#pgbackrest_exporter_options).

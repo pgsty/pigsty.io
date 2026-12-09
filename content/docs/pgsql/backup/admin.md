@@ -11,7 +11,7 @@ Use one of these interfaces:
 
 - **`pig pb`**: the [**PIG CLI wrapper**](/docs/pig/pb), with automatic stanza detection, DBSU switching, and safety checks; this is the recommended interface
 - **`pb`**: a login-shell function that supplies `--stanza` and forwards arguments to pgBackRest
-- **`pgbackrest`**: the native command; see the [**pgBackRest command reference**](/docs/pgbackrest/command/)
+- **`pgbackrest`**: the native command; see the [**pgBackRest command reference**](https://doc.pg.center/pgbackrest/v2.60/command/)
 
 
 --------
@@ -20,17 +20,17 @@ Use one of these interfaces:
 
 | PIG command                         | Alias | Native pgBackRest command                                         | Purpose |
 |:------------------------------------|:-----:|:------------------------------------------------------------------|:--------|
-| `pig pb info`                       | `i`   | [**`info`**](/docs/pgbackrest/command/info)                       | Show backup and archive status |
+| `pig pb info`                       | `i`   | [**`info`**](https://doc.pg.center/pgbackrest/v2.60/command/info/)                       | Show backup and archive status |
 | `pig pb list`                       | `ls`  | —                                                                 | List repositories, stanzas, or backup sets |
-| `pig pb backup [full/diff/incr]`    | `b`   | [**`backup`**](/docs/pgbackrest/command/backup)                   | Create a backup after checking the primary role |
-| `pig pb restore`                    | `r`   | [**`restore`**](/docs/pgbackrest/command/restore)                 | Low-level restore primitive; see [**Restore Operations**](/docs/pgsql/backup/restore/) |
-| `pig pb expire`                     | `e`   | [**`expire`**](/docs/pgbackrest/command/expire)                   | Expire backups according to retention (`--plan` previews) |
-| `pig pb create`                     | `c`   | [**`stanza-create`**](/docs/pgbackrest/command/stanza-create)     | Create a stanza |
-| `pig pb upgrade`                    | `u`   | [**`stanza-upgrade`**](/docs/pgbackrest/command/stanza-upgrade)   | Upgrade a stanza after a major-version change or clone |
-| `pig pb delete`                     | `d`   | [**`stanza-delete`**](/docs/pgbackrest/command/stanza-delete)     | Delete a stanza and all of its backups |
-| `pig pb check`                      | `ck`  | [**`check`**](/docs/pgbackrest/command/check)                     | Verify configuration, repository access, and archiving |
-| `pig pb start`                      | `up`  | [**`start`**](/docs/pgbackrest/command/start)                     | Re-enable pgBackRest operations |
-| `pig pb stop`                       | `dw`  | [**`stop`**](/docs/pgbackrest/command/stop)                       | Stop new pgBackRest operations |
+| `pig pb backup [full/diff/incr]`    | `b`   | [**`backup`**](https://doc.pg.center/pgbackrest/v2.60/command/backup/)                   | Create a backup after checking the primary role |
+| `pig pb restore`                    | `r`   | [**`restore`**](https://doc.pg.center/pgbackrest/v2.60/command/restore/)                 | Low-level restore primitive; see [**Restore Operations**](/docs/pgsql/backup/restore/) |
+| `pig pb expire`                     | `e`   | [**`expire`**](https://doc.pg.center/pgbackrest/v2.60/command/expire/)                   | Expire backups according to retention (`--plan` previews) |
+| `pig pb create`                     | `c`   | [**`stanza-create`**](https://doc.pg.center/pgbackrest/v2.60/command/stanza-create/)     | Create a stanza |
+| `pig pb upgrade`                    | `u`   | [**`stanza-upgrade`**](https://doc.pg.center/pgbackrest/v2.60/command/stanza-upgrade/)   | Upgrade a stanza after a major-version change or clone |
+| `pig pb delete`                     | `d`   | [**`stanza-delete`**](https://doc.pg.center/pgbackrest/v2.60/command/stanza-delete/)     | Delete a stanza and all of its backups |
+| `pig pb check`                      | `ck`  | [**`check`**](https://doc.pg.center/pgbackrest/v2.60/command/check/)                     | Verify configuration, repository access, and archiving |
+| `pig pb start`                      | `up`  | [**`start`**](https://doc.pg.center/pgbackrest/v2.60/command/start/)                     | Re-enable pgBackRest operations |
+| `pig pb stop`                       | `dw`  | [**`stop`**](https://doc.pg.center/pgbackrest/v2.60/command/stop/)                       | Stop new pgBackRest operations |
 | `pig pb log [list/show/tail]`       | `l`   | —                                                                 | Inspect pgBackRest logs |
 {.full-width .wide .expand}
 
@@ -136,7 +136,7 @@ Backup labels that end in `F`, `D`, and `I` identify full, differential, and inc
 The portion before an underscore identifies the full backup at the start of that chain.
 The WAL archive range and oldest usable full backup define the [**recovery window**](/docs/pgsql/backup/mechanism/).
 
-The `pgbackrest_exporter` service on port `9854` continuously exports [**metrics**](/docs/pgbackrest/metric) such as the latest backup time, type, size, and error status.
+The `pgbackrest_exporter` service on port `9854` continuously exports [**metrics**](https://doc.pg.center/pgbackrest/v2.60/metric/) such as the latest backup time, type, size, and error status.
 
 
 --------

@@ -9,7 +9,7 @@ categories: [Task]
 [**`pgbackrest_repo`**](/docs/pgsql/param/#pgbackrest_repo) defines candidate repositories.
 [**`pgbackrest_method`**](/docs/pgsql/param/#pgbackrest_method) selects one repository.
 Repository keys are rendered into pgBackRest `repo1-*` options according to [**fixed rules**](/docs/pgsql/backup/mechanism/#how-configuration-is-rendered),
-so [**any supported pgBackRest repository option**](/docs/pgbackrest/configuration) can be declared directly.
+so [**any supported pgBackRest repository option**](https://doc.pg.center/pgbackrest/v2.60/configuration/) can be declared directly.
 The current template renders only the entry selected by `pgbackrest_method` as `repo1`; multiple candidate entries do not enable simultaneous multi-repository backups.
 
 --------

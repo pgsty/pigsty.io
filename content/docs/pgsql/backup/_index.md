@@ -6,7 +6,7 @@ weight: 1600
 categories: [Task, Reference]
 ---
 
-Pigsty uses [pgBackRest](/docs/pgbackrest/) for PostgreSQL backups.
+Pigsty uses [pgBackRest](https://doc.pg.center/pgbackrest/v2.60/) for PostgreSQL backups.
 It supports full, differential, and incremental backups, parallel processing, encryption, and [Silo](/docs/minio/)/S3 object storage.
 By default, Pigsty configures backup and WAL archiving for every [PGSQL](/docs/pgsql/) cluster.
 
@@ -21,7 +21,7 @@ Pigsty provides these wrapper layers:
 | Cluster orchestration | [`pg_pitr`](/docs/pgsql/backup/restore/#pitr-parameter-definition) + `pgsql-pitr.yml` | Ansible playbook | HA, etcd, and multi-node recovery |
 | Instance orchestration | [`pig pitr`](/docs/pig/pitr) | CLI | Local-node recovery without the admin node |
 | Command primitives | [`pig pb`](/docs/pig/pb), `pb`, and `pg-backup` | pgBackRest wrappers | Backup, inspection, expiry, and unmanaged restore |
-| Engine | [`pgbackrest`](/docs/pgbackrest/) | Native CLI | Underlying backup, archive, and restore engine |
+| Engine | [`pgbackrest`](https://doc.pg.center/pgbackrest/v2.60/) | Native CLI | Underlying backup, archive, and restore engine |
 {.full-width}
 
 | Section | Content |
