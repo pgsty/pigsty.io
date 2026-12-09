@@ -8,7 +8,7 @@ icon: fas fa-bank
 
 ## Extension List
 
-There are **51** extensions in **49** packages.
+This category has **52** extensions and **42** independent package families, excluding contrib.
 
 | **Extension** | **Package** | **Version** | **License** | **Language** | **Description** |
 |:---------|:-------|:--------:|:----------:|:--------:|:---------|

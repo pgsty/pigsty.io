@@ -8,7 +8,7 @@ icon: fas fa-clock
 
 ## Extension List
 
-There are **16** extensions in **16** packages.
+This category has **16** extensions and **16** independent package families, excluding contrib.
 
 | **Extension** | **Package** | **Version** | **License** | **Language** | **Description** |
 |:---------|:-------|:--------:|:----------:|:--------:|:---------|

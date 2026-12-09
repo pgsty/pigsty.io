@@ -8,7 +8,7 @@ icon: fas fa-warehouse
 
 | **Repo** | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | <a class="ext-badge ext-badge--repo mixed" href="/ext/repo#mixed">MIXED</a> | <a class="ext-badge ext-badge--repo contrib" href="/ext/repo#contrib">CONTRIB</a> | **Total** |
 |:------:|:------:|:------:|:------:|:------:|:------:|
-| **Extension Count** | 106 | 407 | 41 | 73 | **627** |
+| **Extension Count** | 106 | 415 | 38 | 73 | **632** |
 {.ext-table .wide .expand}
 
 
@@ -133,7 +133,7 @@ Binary packages from the PostgreSQL Global Development Group, including 106 exte
 
 ## PIGSTY Repository {#pigsty}
 
-Pigsty extension repo provides 407 additional extensions on top of PGDG.
+Pigsty is the principal package supplier for 415 extensions.
 
 | **Extension** | **RPM Repo** | **RPM Pkg** | **RPM Ver** | **DEB Repo** | **DEB Pkg** | **DEB Ver** |
 |:---------|:----------:|:---------|:----------:|:----------:|:---------|:----------:|
@@ -551,7 +551,7 @@ Pigsty extension repo provides 407 additional extensions on top of PGDG.
 
 ## Both {#mixed}
 
-Some extensions are available in both PIGSTY and PGDG repositories (41).
+These 38 extensions have different principal suppliers for RPM and DEB, as listed below.
 
 | **Extension** | **RPM Repo** | **RPM Pkg** | **RPM Ver** | **DEB Repo** | **DEB Pkg** | **DEB Ver** |
 |:---------|:----------:|:---------|:----------:|:----------:|:---------|:----------:|

@@ -8,7 +8,7 @@ icon: fas fa-cubes
 
 ## Extension List
 
-There are **47** extensions in **46** packages.
+This category has **49** extensions and **41** independent package families, excluding contrib.
 
 | **Extension** | **Package** | **Version** | **License** | **Language** | **Description** |
 |:---------|:-------|:--------:|:----------:|:--------:|:---------|

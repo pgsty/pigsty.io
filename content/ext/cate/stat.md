@@ -8,7 +8,7 @@ icon: fas fa-file-waveform
 
 ## Extension List
 
-There are **49** extensions in **47** packages.
+This category has **50** extensions and **36** independent package families, excluding contrib.
 
 | **Extension** | **Package** | **Version** | **License** | **Language** | **Description** |
 |:---------|:-------|:--------:|:----------:|:--------:|:---------|

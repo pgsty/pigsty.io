@@ -1,7 +1,7 @@
 ---
 title: PostgreSQL
 weight: 2101
-description: Vanilla PostgreSQL with access to Pigsty’s catalog of 625 packaged extensions
+description: Vanilla PostgreSQL with access to Pigsty’s catalog of 632 packaged extensions
 icon: fa-solid fa-database
 module: [PGSQL]
 categories: [Concept]

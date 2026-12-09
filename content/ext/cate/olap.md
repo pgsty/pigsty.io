@@ -8,7 +8,7 @@ icon: fas fa-chart-line
 
 ## Extension List
 
-There are **27** extensions in **19** packages.
+This category has **27** extensions and **18** independent package families, excluding contrib.
 
 | **Extension** | **Package** | **Version** | **License** | **Language** | **Description** |
 |:---------|:-------|:--------:|:----------:|:--------:|:---------|

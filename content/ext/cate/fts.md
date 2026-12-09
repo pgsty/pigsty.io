@@ -8,7 +8,7 @@ icon: fas fa-magnifying-glass
 
 ## Extension List
 
-There are **36** extensions in **26** packages.
+This category has **36** extensions and **24** independent package families, excluding contrib.
 
 | **Extension** | **Package** | **Version** | **License** | **Language** | **Description** |
 |:---------|:-------|:--------:|:----------:|:--------:|:---------|

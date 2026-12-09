@@ -8,7 +8,7 @@ icon: fas fa-square-root-variable
 
 ## Extension List
 
-There are **57** extensions in **57** packages.
+This category has **57** extensions and **42** independent package families, excluding contrib.
 
 | **Extension** | **Package** | **Version** | **License** | **Language** | **Description** |
 |:---------|:-------|:--------:|:----------:|:--------:|:---------|

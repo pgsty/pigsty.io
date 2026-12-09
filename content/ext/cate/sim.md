@@ -8,7 +8,7 @@ icon: fas fa-user-ninja
 
 ## Extension List
 
-There are **30** extensions in **20** packages.
+This category has **30** extensions and **20** independent package families, excluding contrib.
 
 | **Extension** | **Package** | **Version** | **License** | **Language** | **Description** |
 |:---------|:-------|:--------:|:----------:|:--------:|:---------|

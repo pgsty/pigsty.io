@@ -5,12 +5,12 @@ weight: 120
 icon: fas fa-puzzle-piece
 ---
 
-There are **627** PostgreSQL extensions available in the Pigsty Extension Catalog, in **457** packages.
+There are **632** PostgreSQL extensions in the Pigsty packaged catalog and **462** independent package families, excluding contrib.
 
 | **Type** | **All** | **PGDG** | **PIGSTY** | **CONTRIB** | | **PG19** | **PG18** | **PG17** | **PG16** | **PG15** |
 |:--------:|:------:|:--------:|:----------:|:-----------:|:---:|:--------:|:--------:|:--------:|:--------:|:--------:|
-| [**EXT**](/ext/list) | 627 | 147 | 448 | 73 | | 522 | 620 | 604 | 587 | 554 |
-| [**PKG**](/ext/repo) | 457 | 138 | 359 | 0 | | 410 | 454 | 445 | 429 | 407 |
+| [**EXT**](/ext/list) | 632 | 170 | 467 | 73 | | 557 | 624 | 613 | 593 | 559 |
+| [**PKG**](/ext/repo) | 462 | 157 | 378 | 0 | | 431 | 458 | 450 | 433 | 411 |
 {.ext-table .wide .expand}
 
 

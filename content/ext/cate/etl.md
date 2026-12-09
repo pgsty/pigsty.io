@@ -8,7 +8,7 @@ icon: fas fa-truck
 
 ## Extension List
 
-There are **22** extensions in **21** packages.
+This category has **22** extensions and **19** independent package families, excluding contrib.
 
 | **Extension** | **Package** | **Version** | **License** | **Language** | **Description** |
 |:---------|:-------|:--------:|:----------:|:--------:|:---------|

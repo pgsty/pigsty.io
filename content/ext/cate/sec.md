@@ -8,7 +8,7 @@ icon: fas fa-shield-halved
 
 ## Extension List
 
-There are **42** extensions in **42** packages.
+This category has **42** extensions and **38** independent package families, excluding contrib.
 
 | **Extension** | **Package** | **Version** | **License** | **Language** | **Description** |
 |:---------|:-------|:--------:|:----------:|:--------:|:---------|

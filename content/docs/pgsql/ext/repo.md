@@ -100,8 +100,8 @@ All packages are signed with GPG:
 
 The Pigsty repository follows these principles:
 
-1. **Supplementary**: The repository only includes extensions that are absent from the PGDG repository.
-2. **Consistency**: If PGDG adds an extension, Pigsty will remove its package or keep it consistent with PGDG.
+1. **Supplementary**: Pigsty supplies extensions and platform packages missing from PGDG.
+2. **Consistency**: Pigsty is the principal supplier for some extensions. The [catalog](/ext/repo/) lists suppliers by package format.
 3. **Compatibility**: The repository supports PostgreSQL major versions 14-18.
 4. **Multi-platform**: The repository supports x86_64 and aarch64 architectures.
 

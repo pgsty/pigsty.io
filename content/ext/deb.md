@@ -5,14 +5,14 @@ weight: 140
 icon: fa-brands fa-debian
 ---
 
-Across the **627** packaged extensions catalog, Debian/Ubuntu systems currently cover **620** PostgreSQL extensions in **513** packages.
+Of the **632** packaged extensions, Debian/Ubuntu covers **625**. The **455** independent package families exclude contrib.
 
 **1** packages are Debian/Ubuntu exclusive, **7** RPM packages are missing corresponding DEB packages.
 
 | **Type** | **All** | **PGDG** | **PIGSTY** | **CONTRIB** | | **PG19** | **PG18** | **PG17** | **PG16** | **PG15** |
 |:--------:|:------:|:--------:|:----------:|:-----------:|:---:|:--------:|:--------:|:--------:|:--------:|:--------:|
-| [**EXT**](/ext/deb) | 620 | 114 | 433 | 73 | | 517 | 613 | 597 | 581 | 553 |
-| [**PKG**](/ext/repo) | 513 | 102 | 348 | 0 | | 466 | 506 | 495 | 482 | 464 |
+| [**EXT**](/ext/deb) | 625 | 114 | 438 | 73 | | 552 | 617 | 606 | 589 | 558 |
+| [**PKG**](/ext/repo) | 455 | 102 | 353 | 0 | | 426 | 451 | 443 | 428 | 409 |
 {.ext-table .wide .expand}
 
 

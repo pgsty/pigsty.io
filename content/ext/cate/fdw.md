@@ -8,7 +8,7 @@ icon: fas fa-file-import
 
 ## Extension List
 
-There are **27** extensions in **27** packages.
+This category has **27** extensions and **24** independent package families, excluding contrib.
 
 | **Extension** | **Package** | **Version** | **License** | **Language** | **Description** |
 |:---------|:-------|:--------:|:----------:|:--------:|:---------|

@@ -8,7 +8,7 @@ icon: fas fa-globe
 
 ## Extension List
 
-There are **31** extensions in **17** packages.
+This category has **31** extensions and **16** independent package families, excluding contrib.
 
 | **Extension** | **Package** | **Version** | **License** | **Language** | **Description** |
 |:---------|:-------|:--------:|:----------:|:--------:|:---------|

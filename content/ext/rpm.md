@@ -5,14 +5,14 @@ weight: 130
 icon: fa-brands fa-redhat
 ---
 
-Across the **627** packaged extensions catalog, EL systems currently cover **626** PostgreSQL extensions in **519** packages.
+Of the **632** packaged extensions, EL covers **631**. The **461** independent package families exclude contrib.
 
 **7** packages are EL exclusive, **1** DEB packages are missing corresponding RPM packages.
 
 | **Type** | **All** | **PGDG** | **PIGSTY** | **CONTRIB** | | **PG19** | **PG18** | **PG17** | **PG16** | **PG15** |
 |:--------:|:------:|:--------:|:----------:|:-----------:|:---:|:--------:|:--------:|:--------:|:--------:|:--------:|
-| [**EXT**](/ext/rpm) | 626 | 144 | 409 | 73 | | 521 | 619 | 603 | 587 | 558 |
-| [**PKG**](/ext/repo) | 519 | 135 | 321 | 0 | | 470 | 512 | 501 | 488 | 469 |
+| [**EXT**](/ext/rpm) | 631 | 144 | 414 | 73 | | 556 | 623 | 612 | 595 | 563 |
+| [**PKG**](/ext/repo) | 461 | 135 | 326 | 0 | | 430 | 457 | 449 | 434 | 414 |
 {.ext-table .wide .expand}
 
 

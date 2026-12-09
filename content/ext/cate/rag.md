@@ -8,7 +8,7 @@ icon: fas fa-brain
 
 ## Extension List
 
-There are **18** extensions in **18** packages.
+This category has **18** extensions and **18** independent package families, excluding contrib.
 
 | **Extension** | **Package** | **Version** | **License** | **Language** | **Description** |
 |:---------|:-------|:--------:|:----------:|:--------:|:---------|

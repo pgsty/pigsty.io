@@ -307,7 +307,7 @@ menus:
       icon: fas fa-puzzle-piece
       pigsty_group: Extensions
       pigsty_column: 1
-      description: Browse 625 packaged PostgreSQL extensions
+      description: Browse 632 packaged PostgreSQL extensions
   - identifier: ext-ext-rpm
     parent: ext
     name: RPM Packages
@@ -661,7 +661,7 @@ cascade:
 #=======================================#
 params:
   # metadata
-  description: 'Pigsty is a free and open-source PostgreSQL distribution, a local-first RDS with battery-included monitoring, HA, PITR, IaC, 625 packaged PG extensions, and 12 kernels and solutions'
+  description: 'Pigsty is a free and open-source PostgreSQL distribution, a local-first RDS with battery-included monitoring, HA, PITR, IaC, 632 packaged PG extensions, and 12 kernels and solutions'
   version: v4.6.0           # Current source/docs baseline, {{< param version >}} in content
   version_short: v4.6       # Short form (major.minor) of the current source/docs baseline
   stable_version: v4.6.0    # Current public stable release; use for install and Git tag examples
@@ -670,7 +670,7 @@ params:
   pig_version: 1.11.0        # Latest PIG release, {{< param pig_version >}} in PIG docs
   pigsty_version: 4.6.0     # Pigsty version embedded in PIG, {{< param pigsty_version >}} in PIG docs
   pig_catalog_count: 625    # Records in the PIG bundled catalog
-  pgext_count: 625          # PGEXT packaged extensions as of 2026-11-13; matches data/pgext/extension.yaml
+  pgext_count: 632          # pgsty/pgext v1.9.0
   pg_kernel_count: 12      # Homepage variants and solutions; excludes vanilla PG, includes Supabase, Citus, DocumentDB
   # Verified 2026-11-13 against pgsty/pigsty v4.6.0 (d71d9de8): files/grafana/*.json (recursive), files/victoria/rules/*.yml.
   dashboard_count: 68

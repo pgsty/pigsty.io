@@ -3,7 +3,7 @@ title: PG Extension Catalog
 linkTitle: PG Extension Catalog
 icon: fas fa-puzzle-piece
 description: >
-  Extensions are the soul of PostgreSQL. Pigsty builds, packages, collects, and integrates 627 PG ecosystem extensions for out-of-the-box use.
+  Extensions are the soul of PostgreSQL. Pigsty builds, packages, collects, and integrates 632 PG ecosystem extensions for out-of-the-box use.
 weight: 100
 outputs:
   - HTML
@@ -15,7 +15,7 @@ cascade:
 
 Pigsty provides the following three pieces of infrastructure to help users harness the collaborative superpowers of the PostgreSQL extension ecosystem:
 
-- [**Packaged Extension Catalog**](/ext/list): Browse detailed information, usage, metadata, download links and docs for [**627 packaged extensions**](/ext/list)
+- [**Packaged Extension Catalog**](/ext/list): Browse detailed information, usage, metadata, download links and docs for [**632 packaged extensions**](/ext/list)
 - [**Extension Repository**](/docs/repo/pgsql): Get pre-built RPM/DEB binary packages, available on [**16 Linux systems**](/ext/os)
 - [**Package Manager**](https://pig.pgsty.com): Use the [`pig`](https://pig.pgsty.com) CLI tool to abstract away OS and architecture differences
 
@@ -34,7 +34,7 @@ Everything can be solved with PostgreSQL! Check out our blog post: [**PostgreSQL
 
 ## Key Features
 
-- **Quantity**: Unparalleled extension count: **627 packaged extensions**, the most in the PG extension ecosystem
+- **Quantity**: Unparalleled extension count: **632 packaged extensions**, the most in the PG extension ecosystem
 - **Quality**: Native Linux RPM/DEB packages, fully compatible with PGDG packaging standards
 - **Ease of Use**: Provides the [**`pig`**](https://pig.pgsty.com) package manager, abstracting away OS and architecture differences for out-of-the-box use
 - **Compatibility**: Extensions are fully compatible with PGDG packaging standards, seamlessly usable with PGDG repositories
@@ -48,12 +48,12 @@ Everything can be solved with PostgreSQL! Check out our blog post: [**PostgreSQL
 
 | **Type** | **All** | **PGDG** | **PIGSTY** | **CONTRIB** | | **PG19** | **PG18** | **PG17** | **PG16** | **PG15** |
 |:------:|:------:|:------:|:------:|:------:|:---:|:------:|:------:|:------:|:------:|:------:|
-| **ALL** | 627 | 147 | 448 | 73 | | 522 | 620 | 604 | 587 | 554 |
-| **EL** | 626 | 144 | 409 | 73 | | 521 | 619 | 603 | 587 | 558 |
-| **Debian** | 620 | 114 | 433 | 73 | | 517 | 613 | 597 | 581 | 553 |
+| **ALL** | 632 | 170 | 467 | 73 | | 557 | 624 | 613 | 593 | 559 |
+| **EL** | 631 | 144 | 414 | 73 | | 556 | 623 | 612 | 595 | 563 |
+| **Debian** | 625 | 114 | 438 | 73 | | 552 | 617 | 606 | 589 | 558 |
 {.ext-table .wide .expand}
 
-> **627** is the packaged catalog total; EL, Debian/Ubuntu, and per-major PostgreSQL rows show actual platform coverage and may be smaller than 627.
+> **632** is the packaged catalog total. The platform rows and PostgreSQL columns show catalogued support. The PGDG and PIGSTY columns in the ALL row count each supplier across both package formats and can overlap.
 >
 > See: [Extension List](/ext/list), [RPM List](/ext/rpm), [DEB List](/ext/deb), [Repository](/ext/repo)
 
