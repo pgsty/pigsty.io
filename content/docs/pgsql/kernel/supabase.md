@@ -38,8 +38,10 @@ The current application combination tracks `self-hosted/v0.8.4` (commit `189adda
 
 First, use Pigsty's [standard installation process](/docs/setup/install) to install the Silo and PostgreSQL instances required for Supabase:
 
+Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty
+cd ~/pigsty
 ./configure -c supabase  # Important: modify passwords and other key info in config!
 ./deploy.yml         # Install Pigsty, PostgreSQL, and Silo
 ```

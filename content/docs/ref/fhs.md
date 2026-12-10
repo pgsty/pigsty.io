@@ -196,7 +196,7 @@ This structure is created by: `roles/infra/tasks/dir.yml`, `roles/infra/tasks/vi
 
 Remote PostgreSQL / RDS exporters deployed on INFRA through `pgsql-monitor.yml` (`roles/pg_exporters`) also create `/etc/pg_exporter/` (`prometheus:infra 0755`) with per-unit `<unit>.yml` files (`0644`). Only remote monitoring uses this directory; local exporters on PGSQL nodes use `/etc/pg_exporter.yml` directly.
 
-Certbot integration also writes `/etc/letsencrypt/renewal-hooks/deploy/10-reload-nginx` (`0755`) to reload Nginx after renewal.
+lego stores its account, private keys, and certificates in `/var/lib/lego/` (`0700`). Nginx loads `/etc/nginx/conf.d/cert/<domain>.crt` and the matching `.key`. Pigsty installs `sign-cert` and `link-cert` in `/etc/nginx/` (`root:root 0700`). The `lego.timer` and `lego.service` units in `/etc/systemd/system/` handle renewal checks.
 
 ## NODE FHS
 
@@ -359,6 +359,8 @@ The following parameters and internal variables are related to PostgreSQL direct
         - { src: "{{ pg_backup_dir }}/backup" ,dest: "{{ pg_cluster_dir }}/backup" }
         - { src: "{{ pg_cluster_dir }}"       ,dest: "/pg" }
 ```
+
+Patroni keeps its connection credentials in `/pg/conf/pgpass`. The operating-system database user has a separate `~/.pgpass` for administrative commands and connections between Citus members.
 
 `/etc/pgbackrest` and `/etc/pgbouncer` are owned by `{{ pg_dbsu }}:postgres` with mode `0750`; `/etc/pgbackrest/pgbackrest.conf` uses `0640`. The local exporter writes configuration directly to `/etc/pg_exporter.yml`, without creating an `/etc/pg_exporter` subdirectory on PG nodes.
 

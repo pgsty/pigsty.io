@@ -141,9 +141,11 @@ juice_instances:
 
 ## Deployment Steps
 
+Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+
 ```bash
-# 1. Download Pigsty
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty
+# 1. Open the source directory
+cd ~/pigsty
 
 # 2. Use vibe config template
 ./configure -c vibe

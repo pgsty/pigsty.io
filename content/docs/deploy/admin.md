@@ -95,10 +95,10 @@ The following procedures describe the basic SSH configuration.
 If you do not have an SSH key pair, generate one:
 
 ```bash
-ssh-keygen -t rsa -b 2048 -N '' -f ~/.ssh/id_rsa -q
+ssh-keygen -t ecdsa -b 384 -N '' -f ~/.ssh/id_ecdsa -q
 ```
 
-On Linux, if the current user cannot connect to localhost through passwordless SSH, [`bootstrap`](/docs/setup/offline#bootstrap) tries to repair access. It generates `~/.ssh/id_rsa` if that key is absent and adds its public key to the local `~/.ssh/authorized_keys`. Distribute the public key to remote nodes separately.
+On Linux, if the current user cannot connect to localhost through passwordless SSH, [`bootstrap`](/docs/setup/offline#bootstrap) tries to repair access. It reuses an existing passphrase-free key (`id_ecdsa`, `id_ed25519`, or `id_rsa`) when present, otherwise generates an ECDSA P-384 key at `~/.ssh/id_ecdsa`, and adds its public key to the local `~/.ssh/authorized_keys`. Distribute the public key to remote nodes separately.
 
 ### Copy SSH Key
 

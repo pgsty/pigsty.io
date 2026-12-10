@@ -1,12 +1,12 @@
 ---
 title: CA and Certificates
 weight: 3107
-description: Manage Pigsty's self-signed CA, service certificates, and public Certbot certificates.
+description: Manage Pigsty's self-signed CA, service certificates, and public HTTPS certificates managed by lego.
 icon: fa-solid fa-shield-halved
 categories: [Task]
 ---
 
-Pigsty maintains a self-signed Certificate Authority (CA) on the admin node by default. It signs certificates for PostgreSQL, Patroni, etcd, Silo, Nginx, and other internal services. Public Nginx entries can use Certbot/Let's Encrypt certificates configured through `infra_portal`.
+Pigsty maintains a self-signed Certificate Authority (CA) on the admin node by default. It signs certificates for PostgreSQL, Patroni, etcd, Silo, Nginx, and other internal services. Public Nginx entries can use Let’s Encrypt certificates managed by lego configured through `infra_portal`.
 
 > [!CAUTION] Protect the CA private key
 > `files/pki/ca/ca.key` is the trust-root private key for the entire deployment. Never print, commit, upload, or transmit it over an unprotected channel. Back it up with `ca.crt`. Encrypt the backup and tightly restrict read access.
@@ -200,58 +200,51 @@ Infra Nginx normally exposes the public CA certificate at `http://<infra_ip>/ca.
 
 ## Nginx and Let's Encrypt
 
-Each `infra_portal` entry can specify a `certbot` certificate name. `/etc/nginx/sign-cert` uses Certbot `webroot`, combines `domain` and `domains` for each certificate name, then calls `/etc/nginx/link-cert` and validates with `nginx -t`.
+Pigsty v4.7 uses lego 5 or later for HTTP-01 issuance and renewal. Point public DNS for every name, including aliases, at the signing node. TCP port 80 must serve `/.well-known/acme-challenge/` from `nginx_home/acme` (default `/www/acme`), and the node must be able to reach the ACME server. Custom portals can include `http-01.conf.j2` to serve challenges even when the rest of the site requires authentication or redirects to HTTPS.
 
-For existing certificates, `sign-cert` uses `--renew-with-new-domains` to match the configured domain set exactly. `link-cert` requires nonempty `fullchain.pem` / `privkey.pem`, a nonexpired certificate (`openssl x509 -checkend 0`), and a match for the portal's primary `domain` (`openssl x509 -checkhost`). Any failure falls back to `/etc/nginx/conf.d/cert/pigsty.{crt,key}`. After deployment, still inspect the full SAN list and validity period.
-
-Prerequisites:
-
-- Public DNS A/AAAA records resolve to the intended Infra node.
-- Port 80 is publicly reachable for HTTP-01, and Nginx serves the ACME webroot.
-- `certbot_email` is valid and the Certbot package is installed.
-- Portal domains, additional domains, and certificate names are exact.
+A public portal without an explicit `cert` or `key` enrolls under its lowercase primary domain. An explicit `acme: true` also enrolls it. Set `acme: false` or an empty string to opt out. Names under `*.pigsty` are always skipped. Other internal names require explicit enrollment and an ACME CA that accepts them. Set the same `acme` group name on multiple portals to combine their names on one SAN certificate. For a certificate managed outside Pigsty, supply both `cert` and `key`.
 
 ```yaml
-certbot_email: dba@example.com
 infra_portal:
   home:
     domain: example.com
     domains: [www.example.com]
-    certbot: example.com
+    acme: public-web
   grafana:
     domain: grafana.example.com
     endpoint: "${admin_ip}:3000"
     websocket: true
-    certbot: grafana.example.com
+    acme: public-web
 ```
 
-Update the Nginx configuration and issue certificates:
+If other sites on the host depend on Certbot, arrange renewal for them before the first issuance. The `v4.7.0-b1` script attempts to disable the host's Certbot timers **before** issuance. Starting with `e4285df7`, it waits until every configured group has been issued and deployed successfully. Both versions affect host-wide timers without checking which other sites use them.
+
+Run the following from the Pigsty source directory on the admin node. Each INFRA node keeps its own `/var/lib/lego`. With multiple nodes, replace the example IP with the inventory address that receives HTTP-01 requests and distribute the resulting certificate to the other TLS endpoints.
 
 ```bash
-dig +short example.com
-./infra.yml -l infra -t nginx_config,nginx_launch
-
-./infra.yml -l infra -t nginx_certbot,nginx_reload -e certbot_sign=true
+# A single-node deployment can use make cert. With multiple INFRA nodes, confirm the target first.
+./infra.yml -i pigsty.yml -l 10.10.10.10 --list-hosts
+./infra.yml -i pigsty.yml -l 10.10.10.10 \
+  -t nginx_config,nginx_cert_copy,nginx_reload,nginx_acme \
+  --skip-tags nginx_clean,nginx_firewall -e acme_sign=true
 ```
 
-> [!WARNING] Verify issuance separately
-> `nginx_certbot` uses `ignore_errors: true`. A continuing or successful playbook does not prove certificate issuance. Check Certbot state, certificate files, Nginx configuration, and an actual TLS handshake.
+[`acme_sign`](/docs/infra/param/#acme_sign) enables issuance during deployment and defaults to `false`. After initial issuance, `lego.timer` checks at midnight and noon local time with up to one hour of random delay. It renews only groups already issued on that host. Check the timer, its logs, and the certificate served to clients.
 
 ```bash
-certbot certificates
-test -r /etc/letsencrypt/live/example.com/fullchain.pem
-nginx -t
-openssl s_client -connect example.com:443 -servername example.com </dev/null
+systemctl list-timers --all lego.timer
+journalctl -u lego.service
+sudo openssl x509 -in /etc/nginx/conf.d/cert/example.com.crt -noout -dates -ext subjectAltName
+openssl s_client -connect example.com:443 -servername example.com -verify_hostname example.com -verify_return_error </dev/null
 ```
 
-Renewal scheduling depends on the Certbot package for the operating system. Do not add a duplicate cron job before checking existing timers and cron configuration:
+### Migrating from v4.6
 
-```bash
-systemctl list-timers --all | grep -i certbot
-certbot renew --dry-run
-```
+1. Replace a portal’s `certbot` field with `acme`. You can omit it for a public domain with its own certificate. Keep the group name for shared certificates. `acme` takes precedence over the old name, including an explicit `false`.
+2. Rename `certbot_sign` to `acme_sign`. The old name still works. Express any required account or CA options in [`acme_options`](/docs/infra/param/#acme_options) using lego syntax. Pigsty does not pass through `certbot_email` or `certbot_options`.
+3. Install lego 5+ and run the issuance command on the original signing node. When lego has no certificate for a group, Pigsty can reuse a valid certificate from `/etc/letsencrypt/live/<group>/`. The migration affects Pigsty’s old renewal hook and the host’s `certbot.timer` and `certbot-renew.timer` as described above. Existing playbooks can use the `nginx_certbot` alias for `nginx_acme`.
 
-Updating certificate files alone does not reload them into Nginx. During `nginx_config`, Pigsty writes `/etc/letsencrypt/renewal-hooks/deploy/10-reload-nginx` from `roles/infra/templates/nginx/certbot-deploy-hook`. After successful renewal, it runs `/etc/nginx/link-cert`, `nginx -t`, and `systemctl reload nginx.service`. With an external renewal mechanism, ensure it uses this hook directory or performs the same three steps.
+lego keeps its originals in `/var/lib/lego/certificates/`. Pigsty checks the key pair, expiry, and primary hostname, then copies the files to `/etc/nginx/conf.d/cert/<domain>.{crt,key}`. If no new certificate is usable, it retains a valid deployed certificate for the managed portal or falls back to Pigsty’s CA. When it replaces files, it tests the Nginx configuration and, for a running service, verifies that a new worker starts. A failed deployment rolls back the file replacement. Correct the DNS or challenge path and retry a failed issuance.
 
 --------
 
@@ -261,8 +254,8 @@ Updating certificate files alone does not reload them into Nginx. During `nginx_
 |:-------------------------------------|:-------------------------------------------------------------|
 | Browser rejects an internal cert     | Correct `ca.crt`, SAN hostname, and system time              |
 | `verify-full` fails                  | Connection hostname, SAN, chain, and root certificate        |
-| Certbot HTTP-01 fails                | DNS, port 80, ACME webroot, proxy/CDN, and rate limits       |
-| Playbook succeeds but old cert remains | Ignored `nginx_certbot` errors, `link-cert`, and Nginx reload |
+| lego HTTP-01 fails                | DNS, port 80, ACME webroot, proxy/CDN, and rate limits       |
+| Client still receives the old certificate | Check the signing node, group, lego logs, and certificate at each TLS endpoint |
 | Permission denied                    | Private key `0600` (deployed Nginx key is `0640 root:nginx`) |
 | Trust breaks after CA rotation       | Roll out client trust, then service certs, then reload services |
 {.full-width}
@@ -273,6 +266,6 @@ For final acceptance, verify each result separately:
 - Chain validation succeeds.
 - The service has loaded the new certificate.
 - Target clients trust the certificate.
-- Renewal is configured and passes a dry run.
+- The renewal timer is enabled and its execution results are available.
 
 A generated file or successful playbook alone does not prove these results.

@@ -7,7 +7,7 @@ module: [SOFTWARE]
 categories: [Reference]
 ---
 
-[JupyterLab](https://jupyter.org/) provides interactive notebooks, terminals, and data analysis. Pigsty `v4.6.0` offers two deployment options:
+[JupyterLab](https://jupyter.org/) provides interactive notebooks, terminals, and data analysis. Pigsty offers two deployment options:
 
 - The [`VIBE`](/docs/vibe/) module, managed by Ansible and systemd, for a complete Web development sandbox.
 - The lightweight standalone `app/jupyter` Docker Compose template documented here.

@@ -73,18 +73,18 @@ all:
       home : { domain: i.pigsty } # Replace i.pigsty with your domain
 ```
 
-To use a Let's Encrypt certificate, also set `certbot`:
+Set a public domain on the portal to enroll it with ACME.
 
 ```yaml
 all:
   vars:
-    infra_portal:  # domain specifies the domain name  # certbot parameter specifies certificate name
-      home : { domain: demo.pigsty.io ,certbot: mycert }
+    infra_portal:  # Optional: set acme to a shared group name or false.
+      home : { domain: demo.pigsty.io }
 ```
 
-After deployment, run `make cert` to request the free Let's Encrypt certificate.
+Once public DNS and TCP port 80 reach the signing node, run `make cert` on a single-node deployment. For multiple INFRA nodes, target the node that answers HTTP-01 requests as shown in [certificate issuance](/docs/infra/admin/cert/#nginx-and-lets-encrypt).
 
-If you omit `certbot`, Pigsty uses the local certificate authority (CA) to issue an HTTPS certificate.
+Before public issuance, and for internal domains such as `i.pigsty` or portals with `acme: false`, the default HTTPS certificate is signed by the local CA.
 Add the Pigsty CA to your browser trust store before you use that certificate.
 
 You can also configure Nginx to serve local directories or proxy other upstream services.

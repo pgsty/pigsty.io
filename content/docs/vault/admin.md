@@ -58,11 +58,10 @@ The playbook creates the seal key, initialization material, backup token, and in
 
 ## Check Status
 
-`/etc/profile.d/bao.sh` sets the `bao` environment: `BAO_ADDR` points to local `https://127.0.0.1:8200`, and `BAO_CACERT` to `/etc/openbao/tls/ca.crt`.
-Only root and the `openbao` group can read the TLS directory, so run `bao` as root on a member:
+`/etc/profile.d/bao.sh` points `BAO_ADDR` at `https://127.0.0.1:8200`. For `BAO_CACERT` it selects `/etc/pki/ca.crt` if readable, falling back to `/etc/openbao/tls/ca.crt`.
+On a member with the NODE CA installed, a login session such as `dba` or `root` can run the token-free status check.
 
 ```bash
-sudo -i                            # Switch to root and load /etc/profile.d/bao.sh
 bao status                         # No token needed: initialization, seal, HA role, and Raft indexes
 ```
 
@@ -87,7 +86,7 @@ Raft Committed Index     1150
 Raft Applied Index       1150
 ```
 
-To run as a regular user, use the globally readable Pigsty CA: `export BAO_CACERT=/etc/pki/ca.crt`.
+If the global CA is unavailable, only root and the `openbao` group can read the fallback TLS directory. Use `sudo -i` to run the check as root in that case.
 
 Raft membership and Autopilot health checks require an administrator token; see [Administrator Credentials](#administrator-credentials):
 

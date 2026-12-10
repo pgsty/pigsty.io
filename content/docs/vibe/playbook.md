@@ -60,7 +60,7 @@ Notes:
 
 - `jupyter_install` creates a venv with `uv venv` if `<jupyter_venv>/bin/python` is absent, then installs `jupyterlab` / `ipykernel` with `uv pip`
 - `nodejs_config` detects global npm configuration and sets `prefix=/usr/local` plus optional mirrors; `nodejs_pkg` installs only additional `npm_packages`, which defaults to empty
-- `claude_install` installs `claude_package` through the system package manager (default native package `claude`); `claude_config` merges `~/.claude/settings.json` and initializes `~/.claude.json`
+- `claude_install` removes the old `claude` package and installs `claude_package` (default `claude-code`) through the system package manager. `claude_config` merges settings into `~/.claude/settings.json` and initializes `~/.claude.json`.
 - `codex_install` installs native package `codex` without managing its configuration
 
 --------

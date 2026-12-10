@@ -104,6 +104,6 @@ psql postgres://supabase_admin:DBUser.Supa@10.10.10.10:5432/postgres
 - **Must change JWT_SECRET**: Use a random string with at least 32 characters. Regenerate ANON_KEY and SERVICE_ROLE_KEY. The bundled sample tokens expire on 2031-11-07 UTC and are only for demonstrations.
 - When using Supabase Vault (`supabase_vault` is preloaded by default and loads its key via `/pg/bin/pg-getkey`), set a random [`pg_secret_key`](/docs/pgsql/param/#pg_secret_key) (`openssl rand -hex 32`) for production.
 - Configure proper domain names (`SITE_URL`, `API_EXTERNAL_URL`)
-- Production environments should enable HTTPS (can use certbot for auto certificates)
+- Production environments should enable HTTPS (lego can issue the certificate)
 - The Docker network must reach PostgreSQL. The template's Docker HBA range is `172.16.0.0/12`; adjust it to match the actual container network.
 - Check migration steps for the target version before upgrading. Do not replay the fresh-install baseline `files/supabase.sql` on an existing database.

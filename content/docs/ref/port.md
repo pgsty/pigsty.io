@@ -30,7 +30,7 @@ This page lists the default ports for Pigsty module components. Adjust them as n
 |  [**`INFRA`**](/docs/infra)    |          **`dnsmasq`**             |  `53`   | [**`dns_port`**](/docs/infra/param#dns_port)                                 | Enabled  |
 |   [**`ETCD`**](/docs/etcd)     |            **`etcd`**              | `2379`  | [**`etcd_port`**](/docs/etcd/param#etcd_port)                                | Enabled  |
 |   [**`ETCD`**](/docs/etcd)     |            **`etcd`**              | `2380`  | [**`etcd_peer_port`**](/docs/etcd/param#etcd_peer_port)                      | Enabled  |
-| [**`VAULT`**](/docs/vault) | **`openbao` API** | `8200` | [**`vault_port`**](/docs/vault/param#vault_port): HTTPS client API and optional VIP HAProxy | ⚠️ Optional |
+| [**`VAULT`**](/docs/vault) | **`openbao` API** | `8200` | [**`vault_port`**](/docs/vault/param#vault_port): OpenBao listens directly for HTTPS API requests. The member holding the VIP accepts VIP traffic. | ⚠️ Optional |
 | [**`VAULT`**](/docs/vault) | **`openbao` Raft** | `8201` | `vault_port + 1`: internal Raft peer mTLS | ⚠️ Optional |
 |  [**`MINIO`**](/docs/minio)    |          **Silo S3 API**           | `9000`  | [**`minio_port`**](/docs/minio/param#minio_port)                             | Optional |
 |  [**`MINIO`**](/docs/minio)    |        **Silo admin port**         | `9001`  | [**`minio_admin_port`**](/docs/minio/param#minio_admin_port)                 | Optional |

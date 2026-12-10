@@ -138,7 +138,7 @@ The tables list the public image prefixes used by the OpenTofu templates in Alib
 | Ubuntu 24.04   | `ubuntu_24_04_x64_20G`    |
 | Ubuntu 26.04   | `ubuntu_26_04_x64_20G`    |
 | Debian 12.15   | `debian_12_15_x64`        |
-| Debian 13.7    | `debian_13_7_x64`         |
+| Debian 13.8    | `debian_13_8_x64`         |
 {.full-width}
 
 | **aarch64**    | Aliyun Image Prefix         |
@@ -150,7 +150,7 @@ The tables list the public image prefixes used by the OpenTofu templates in Alib
 | Ubuntu 24.04   | `ubuntu_24_04_arm64_20G`    |
 | Ubuntu 26.04   | `ubuntu_26_04_arm64_20G`    |
 | Debian 12.15   | `debian_12_15_arm64`        |
-| Debian 13.7    | `debian_13_7_arm64`         |
+| Debian 13.8    | `debian_13_8_arm64`         |
 {.full-width}
 
-> The templates select the latest build matching each prefix. For example, `d13` matched `debian_13_7_x64_20G_alibase_20261019.vhd` on x86_64 and `debian_13_7_arm64_20G_alibase_20261019.vhd` on aarch64.
+> For Debian, the templates filter by instance type and architecture, then select the highest point release and its newest standard 20 GB build. In the December 9 Shanghai snapshot, `d13` matched `debian_13_8_x64_20G_alibase_20261126.vhd` and `debian_13_8_arm64_20G_alibase_20261126.vhd`.

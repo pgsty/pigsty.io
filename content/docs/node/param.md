@@ -97,7 +97,7 @@ The [NODE](/docs/node) module configures target nodes to the required state. It 
 | [`node_admin_uid`](#node_admin_uid)                         |    `int`    |   `C`   | uid and gid for node admin user                        |
 | [`node_admin_username`](#node_admin_username)               | `username`  |   `C`   | name of node admin user, `dba` by default              |
 | [`node_admin_sudo`](#node_admin_sudo)                       |   `enum`    |   `C`   | admin sudo privilege: limited, nopass, all, none       |
-| [`node_admin_ssh_exchange`](#node_admin_ssh_exchange)       |   `bool`    |   `C`   | exchange admin ssh key among node cluster              |
+| [`node_admin_ssh_exchange`](#node_admin_ssh_exchange)       |   `bool`    |   `C`   | exchange admin ssh key among nodes                     |
 | [`node_admin_pk_current`](#node_admin_pk_current)           |   `bool`    |   `C`   | add current user's ssh pk to admin authorized_keys     |
 | [`node_admin_pk_list`](#node_admin_pk_list)                 | `string[]`  |   `C`   | ssh public keys to be added to admin user              |
 | [`node_aliases`](#node_aliases)                             |   `dict`    |   `C`   | shell aliases in K:V dict format                       |
@@ -346,9 +346,11 @@ name: `node_dns_method`, type: `enum`, level: `C`
 
 DNS server configuration method. The options are `add`, `none`, and `overwrite`. The default is `add`.
 
-* `add`: **Append** the records in [`node_dns_servers`](#node_dns_servers) to `/etc/resolv.conf` and keep existing DNS servers. (default)
+* `add` (default) puts [`node_dns_servers`](#node_dns_servers) first in `/etc/resolv.conf`, then appends up to three distinct existing upstream addresses from that file and systemd-resolved. It excludes the local stubs `127.0.0.53` and `127.0.0.54`, the admin IP, and addresses already configured.
 * `overwrite`: Overwrite `/etc/resolv.conf` with the records in [`node_dns_servers`](#node_dns_servers)
 * `none`: Skip DNS server configuration. If your environment already has DNS servers configured, you can skip DNS configuration directly.
+
+In `add` and `overwrite` modes, the role also removes `resolve` from the `hosts:` line in `/etc/nsswitch.conf`. On Debian 13, this lets single-label names such as `pg-meta` resolve through the configured DNS servers.
 
 
 
@@ -455,7 +457,7 @@ For example, the current mapping for `EL 9 x86_64` is:
 
 ```yaml
 - bash,python3,sudo,acl,ca-certificates,openssl,curl,wget,lz4,zstd,unzip,bzip2,gzip,tar,tzdata,chrony,openssh-server,util-linux,rsync,psmisc,logrotate
-- pv,jq,git,make,patch,lsof,less,ncdu,htop,iotop,socat,net-tools,telnet,ipvsadm,tuned,numactl,nvme-cli,sysstat,keepalived,etcd,haproxy,vector,pig,uv
+- pv,jq,git,make,patch,lsof,less,ncdu,htop,iotop,socat,net-tools,telnet,ipvsadm,tuned,numactl,nvme-cli,sysstat,keepalived,etcd,haproxy,vector,pig,uv,wg
 - zlib,readline,xz,glibc-langpack-en,cronie,openssh-clients,node-exporter,bind-utils,iproute,iputils,nmap-ncat,procps-ng,vim-minimal,yum,audit,grubby,chkconfig
 ```
 
@@ -463,7 +465,7 @@ The current mapping for `Debian 13 x86_64` is:
 
 ```yaml
 - bash,python3,sudo,acl,ca-certificates,openssl,curl,wget,lz4,zstd,unzip,bzip2,gzip,tar,tzdata,chrony,openssh-server,util-linux,rsync,psmisc,logrotate
-- pv,jq,git,make,patch,lsof,less,ncdu,htop,iotop,socat,net-tools,telnet,ipvsadm,tuned,numactl,nvme-cli,sysstat,keepalived,etcd,haproxy,vector,pig,uv
+- pv,jq,git,make,patch,lsof,less,ncdu,htop,iotop,socat,net-tools,telnet,ipvsadm,tuned,numactl,nvme-cli,sysstat,keepalived,etcd,haproxy,vector,pig,uv,wg
 - zlib1g,libreadline-dev,xz-utils,locales,cron,openssh-client,node-exporter,bind9-dnsutils,iproute2,iputils-ping,netcat-openbsd,procps,vim-tiny
 ```
 
@@ -826,7 +828,7 @@ node_admin_enabled: true          # create a admin user on target node?
 node_admin_uid: 88                # uid and gid for node admin user
 node_admin_username: dba          # name of node admin user, `dba` by default
 node_admin_sudo: nopass           # admin user's sudo privilege: limited, nopass, all, none
-node_admin_ssh_exchange: true     # exchange admin ssh key among node cluster
+node_admin_ssh_exchange: false    # exchange admin ssh key among node cluster
 node_admin_pk_current: true       # add current user's ssh pk to admin authorized_keys
 node_admin_pk_list: []            # ssh public keys to be added to admin user
 node_aliases: {}                  # alias name -> IP address dict for `/etc/hosts`
@@ -910,9 +912,13 @@ In production environments with high security requirements, you may need to adju
 
 name: `node_admin_ssh_exchange`, type: `bool`, level: `C`
 
-Exchange node admin SSH keys between node clusters. Default is `true`.
+Controls SSH key exchange between node admin accounts. Defaults to `false`.
 
-If enabled, Pigsty exchanges SSH public keys between members during playbook execution. The [`node_admin_username`](#node_admin_username) user can then connect between nodes.
+Pigsty generates an ECDSA P-384 key at `~/.ssh/id_ecdsa` for the node admin [`node_admin_username`](#node_admin_username), even when key exchange is disabled. Subsequent runs reuse the key. Older nodes keep their existing `id_rsa`.
+
+Only reachable nodes with key exchange enabled in the current play take part. Each adds the participating admins' public keys to its own `~/.ssh/authorized_keys`, allowing those admins to log in to one another's nodes.
+
+Node admins have passwordless sudo by default, so a compromised participant puts the other participating nodes at risk, including the admin node if it takes part. Use [`node_admin_pk_current`](#node_admin_pk_current) and [`node_admin_pk_list`](#node_admin_pk_list) to grant one-way access from the control node. To run playbooks from a backup admin node, add its public key to `node_admin_pk_list`. Disabling key exchange preserves existing keys and authorizations.
 
 
 
@@ -924,9 +930,9 @@ name: `node_admin_pk_current`, type: `bool`, level: `C`
 
 Specifies whether to add the current user's public key to the admin account. The default is `true`.
 
-If enabled, Pigsty copies the current playbook user's SSH public key (`~/.ssh/id_rsa.pub`) to the target admin user's `authorized_keys`.
+If enabled, Pigsty copies the current playbook user's SSH public keys (`~/.ssh/id*.pub`) to the target admin user's `authorized_keys`.
 
-Review this setting for production. It installs the current command user's default public key in the admin account on all target machines.
+Review this setting for production. It installs the current command user's public keys in the admin account on all target machines. When rotating or retiring old keys, also remove retired `.pub` files from `~/.ssh/` on the control node so subsequent playbook runs do not re-authorize them.
 
 
 
@@ -1422,7 +1428,7 @@ Vector is the log collection component used by Pigsty since v4. It collects logs
 
 * `INFRA`: Infrastructure component logs, collected only on Infra nodes.
     * `nginx-access`: `/var/log/nginx/access.log`
-    * `nginx-error`: `/var/log/nginx/error.log`
+    * `nginx-error` collects `/var/log/nginx/error.log` and the legacy `/var/log/nginx-error.log`. The access-log source excludes `error.log`.
     * `grafana`: `/var/log/grafana/grafana.log`
 
 * `NODES`: Host-related logs, collection enabled on all nodes.

@@ -27,7 +27,7 @@ Usage:
 cp conf/build/oss.yml pigsty.yml
 ```
 
-> Note: This build template uses fixed IP addresses. It is for internal use only.
+> The IP addresses, `ansible_host` aliases, and `m0.vonng.com` package mirror belong to the maintainer’s build environment. To use the inventory elsewhere, update the host addresses and SSH aliases. Replace the mirror URLs in `repo_upstream` with reachable repositories, or omit the entire override to use the platform defaults.
 
 
 --------

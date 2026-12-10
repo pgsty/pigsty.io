@@ -39,7 +39,7 @@ For deployment in stages, follow the [Customization Guide](/docs/setup/config/).
 On Linux, use the [Pigsty installation script](/docs/setup/install#install) or run [`bootstrap`](/docs/setup/offline#bootstrap) to install Ansible and its dependencies from a local offline repository or upstream sources. If `ansible-playbook` is already in `PATH`, `bootstrap` skips installation. On macOS, install Ansible manually.
 
 To install Ansible manually, use the command for your operating system.
-The minimum supported Ansible version is `2.9`.
+The minimum supported Ansible version is `2.9` (on `2.10+`, install the full `ansible` package rather than bare `ansible-core` so `ansible.posix`, `community.general`, and `community.crypto` are available). When managing hosts running Python 3.12 or newer (such as EL 10, Debian 13, or Ubuntu 24.04 / 26.04), use a newer Ansible controller that supports the target Python runtime rather than Ansible 2.9.
 
 ```bash {tab="Debian / Ubuntu"}
 sudo apt install -y ansible python3-jmespath

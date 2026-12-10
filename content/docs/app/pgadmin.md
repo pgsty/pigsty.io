@@ -116,18 +116,20 @@ Update Nginx on the explicitly limited Infra group:
 ./infra.yml -l infra -t nginx
 ```
 
-For a real public domain, point DNS at the server and set `certbot` on the portal entry:
+Point public DNS to the server. Public domains enroll automatically. Portals can share one certificate by using the same `acme` group name.
 
 ```yaml
 infra_portal:
   pgadmin:
     domain: adm.example.com
     endpoint: "10.10.10.10:8885"
-    certbot: adm.example.com
 ```
 
 ```bash
-./infra.yml -l infra -t nginx_certbot,nginx_reload -e certbot_sign=true
+# A single-node deployment can use make cert. With multiple INFRA nodes, select the HTTP-01 responder.
+./infra.yml -i pigsty.yml -l 10.10.10.10 \
+  -t nginx_config,nginx_cert_copy,nginx_reload,nginx_acme \
+  --skip-tags nginx_clean,nginx_firewall -e acme_sign=true
 ```
 
 See [CA and Certificates](/docs/infra/admin/cert/) for prerequisites and renewal. The directly exposed port `8885` is not an HTTPS endpoint.

@@ -169,6 +169,5 @@ These templates support package builds and cross-distribution testing:
 
 | Template          | Description                                                            |
 |-------------------|---------------------------------------------------------------------------------------------------------------------------------------|
-| [**`build/oss.yml`**](/docs/conf/oss/)   | Open source build config for EL 9/10, Debian 12/13, Ubuntu 22.04/24.04/26.04 |
-| [**`build/dev.yml`**](/docs/conf/dev/) | Seven-node local cross-distribution development, test, and build environment |
+| [**`build/oss.yml`**](/docs/conf/oss/)   | Seven-node open-source build inventory for EL 9/10, Debian 12/13, Ubuntu 22.04/24.04/26.04 |
 {.full-width}

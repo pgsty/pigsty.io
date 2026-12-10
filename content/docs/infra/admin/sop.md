@@ -106,7 +106,10 @@ Nginx management tasks:
 Request HTTPS certificate:
 
 ```bash
-./infra.yml -t nginx_certbot,nginx_reload -e certbot_sign=true
+# A single-node deployment can use make cert. With multiple INFRA nodes, select the HTTP-01 responder.
+./infra.yml -i pigsty.yml -l 10.10.10.10 \
+  -t nginx_config,nginx_cert_copy,nginx_reload,nginx_acme \
+  --skip-tags nginx_clean,nginx_firewall -e acme_sign=true
 ```
 
 

@@ -256,22 +256,16 @@ init dashboard: pgsql / pgsql-replication.json
 ...
 ```
 
-The script detects the environment defined in `~/pigsty` during installation. It gets Grafana access information and replaces dashboard URL placeholders (`*.pigsty`) with actual domains.
+The script imports dashboards through the Grafana API. You can set the connection variables and optionally override the documentation version with `PIGSTY_VERSION`. On an INFRA node the default comes from `/infra/dashboards/.pigsty-version`.
 
 ```bash
 export GRAFANA_ENDPOINT=http://10.10.10.10:3000
 export GRAFANA_USERNAME=admin
 export GRAFANA_PASSWORD=pigsty
-
-export NGINX_UPSTREAM_YUMREPO=yum.pigsty
-export NGINX_UPSTREAM_CONSUL=c.pigsty
-export NGINX_UPSTREAM_PROMETHEUS=p.pigsty
-export NGINX_UPSTREAM_ALERTMANAGER=a.pigsty
-export NGINX_UPSTREAM_GRAFANA=g.pigsty
-export NGINX_UPSTREAM_HAPROXY=h.pigsty
+# export PIGSTY_VERSION=v4.7.0
 ```
 
-Use `grafana.py clean` to delete target dashboards. Use `grafana.py load` to load all dashboards from the current directory. When Pigsty dashboards change, use these two commands to upgrade all dashboards.
+Use `grafana.py clean` to delete target dashboards. Use `grafana.py load` to load all dashboards from the current directory. When Pigsty dashboards change, use these two commands to upgrade all dashboards. Starting with mainline commit `ea5f3e0c`, render a standalone JSON file for Grafana import with `./grafana.py render pigsty.json > /tmp/pigsty-home.json`. This also works with `pgsql/pgsql-pitr.json`.
 
 ## Manage Postgres Datasources
 

@@ -18,8 +18,10 @@ Pigsty's `app/maybe` template connects stateless Maybe Web / Worker containers t
 
 Run the following on a fresh Linux x86 / ARM server with a [compatible operating system](/docs/deploy/prepare/):
 
+Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty
+cd ~/pigsty
 ./bootstrap                # Install Pigsty dependencies
 ./configure -c app/maybe   # Use the Maybe configuration template
 vi pigsty.yml              # Required: SECRET_KEY_BASE, database password, domain
@@ -175,21 +177,19 @@ Then apply the Nginx ingress configuration:
 ./infra.yml -t nginx
 ```
 
-Before requesting an HTTPS certificate, verify that the domain resolves to the current node. Then add `certbot` under `infra_portal.maybe`:
+Point public DNS to the node serving the HTTP-01 challenge. Public domains enroll automatically. To share one certificate across portals, set the same `acme` group name on each.
 
 ```yaml
 maybe:
   domain: finance.example.com
   endpoint: "10.10.10.10:5002"
   websocket: true
-  certbot: finance.example.com
 ```
 
 Then run:
 
 ```bash
 make cert
-./infra.yml -t nginx
 ```
 
 ------

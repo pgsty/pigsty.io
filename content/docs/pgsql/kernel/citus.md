@@ -39,6 +39,8 @@ To define a Citus cluster, set these parameters:
 
 You also need HBA rules that allow SSL access from localhost and other data nodes.
 
+In v4.7, Pigsty sets `citus.enable_ddl_propagation=off` on user and database provisioning sessions and applies the declarations to each group. Business users with plaintext passwords in the inventory are added to the database OS user’s `~/.pgpass` on all members, including replicas, so they can connect across groups after failover. Patroni uses its own `/pg/conf/pgpass`. During initialization with `patroni_mode: pause`, the playbook targets the configured `pg_shard` and `pg_group`.
+
 You can define each Citus cluster as a separate group, as with standard PostgreSQL clusters.
 The current complete template is [`conf/ha/citus.yml`](https://github.com/pgsty/pigsty/blob/main/conf/ha/citus.yml):
 

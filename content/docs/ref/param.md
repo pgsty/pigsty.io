@@ -10,7 +10,7 @@ Use this page to find Pigsty v4.x parameters. For full explanations, read each m
 
 The `files/cmdb.sql` defaults contain **405 public parameters** across 12 modules, including deployment and protected removal settings. See [**Modules**](/docs/ref/module/) for maturity levels.
 
-The six parameters added in v4.7 control [additional PostgreSQL certificate SANs](/docs/pgsql/param/#pg_sans), [dnsmasq upstream resolvers](/docs/infra/param/#dns_upstreams), [Grafana anonymous access](/docs/infra/param/#grafana_anon_enabled), [PostgreSQL TLS key exchange groups](/docs/pgsql/param/#pg_ssl_groups), [the Docker firewall backend](/docs/docker/param/#docker_firewall_backend), and [OpenBao audit log retention](/docs/vault/param/#vault_audit_retention).
+New v4.7 settings include [additional PostgreSQL certificate SANs](/docs/pgsql/param/#pg_sans), [dnsmasq upstream resolvers](/docs/infra/param/#dns_upstreams), [Grafana anonymous access](/docs/infra/param/#grafana_anon_enabled), [PostgreSQL TLS key exchange groups](/docs/pgsql/param/#pg_ssl_groups), [the Docker firewall backend](/docs/docker/param/#docker_firewall_backend), and [OpenBao audit log retention](/docs/vault/param/#vault_audit_retention). Nginx replaces the three Certbot settings with [`acme_sign`](/docs/infra/param/#acme_sign), [`acme_curve`](/docs/infra/param/#acme_curve), and [`acme_options`](/docs/infra/param/#acme_options). Supabase Vault and pgsodium share [`pg_secret_key`](/docs/pgsql/param/#pg_secret_key) and [`pg_getkey_script`](/docs/pgsql/param/#pg_getkey_script).
 
 --------
 

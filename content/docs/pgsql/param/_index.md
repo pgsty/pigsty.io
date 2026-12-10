@@ -947,12 +947,13 @@ Parameter Name: `pg_dbsu_ssh_exchange`, Type: `bool`, Level: `C`
 
 Whether to exchange OS dbsu ssh keys within the same PostgreSQL cluster?
 
-Default is `true`, meaning database superusers in the same cluster can ssh to each other.
+Default is `true`, meaning database superusers in the same cluster can ssh to each other. Pigsty generates an ECDSA P-384 key (`~/.ssh/id_ecdsa`) for the database superuser whether or not exchange is enabled, and only hosts with this parameter enabled take part. An existing `id_rsa` on older nodes is left untouched but is not exchanged. For clusters created before v4.7, run `./pgsql.yml -l <cls> -t pg_dbsu_create,pg_ssh` once to generate `id_ecdsa` and exchange keys. Running `-t pg_ssh` alone fails on hosts without `~/.ssh/id_ecdsa.pub`.
 
 `pg_cluster_members` selects hosts with the same `pg_cluster` across the current inventory for key exchange.
-It does not require an Ansible group with the cluster name.
-The runtime `-l` limit still restricts playbook targets.
-Include every member that needs configuration.
+It does not require an Ansible group with the cluster name, and keys are never exchanged across clusters.
+Keys are exchanged only among the hosts targeted by the current run: each host writes only its own `authorized_keys`, and hosts outside `-l` are never touched.
+When `-l` covers only part of a cluster (for example, adding a replica), new and existing members do not exchange keys automatically.
+If needed, run `./pgsql.yml -l <cls> -t pg_ssh` on the whole cluster after scaling out. `bin/pgsql-add` does not run this step; it only prints the command when it finishes.
 
 
 
@@ -1213,9 +1214,9 @@ For production, use at least `8GiB`.
 
 ### `pg_listen`
 
-Parameter Name: `pg_listen`, Type: `ip`, Level: `C`
+Parameter Name: `pg_listen`, Type: `ip(s)`, Level: `C/I`
 
-PostgreSQL / Pgbouncer listen address, default is `0.0.0.0` (all ipv4 addresses).
+PostgreSQL / Pgbouncer listen addresses (comma-separated list), default is `0.0.0.0` (all IPv4 addresses).
 
 You can use placeholders in this variable, for example: `'${ip},${lo}'` or `'${ip},${vip},${lo}'`:
 
@@ -1223,7 +1224,7 @@ You can use placeholders in this variable, for example: `'${ip},${lo}'` or `'${i
 - `${vip}`: If [`pg_vip_enabled`](#pg_vip_enabled) is enabled, will use the host part of [`pg_vip_address`](#pg_vip_address).
 - `${lo}`: Will be replaced with `127.0.0.1`
 
-For production environments with high security requirements, restrict the listen IP addresses.
+v4.7 drops empty and duplicate entries; if only `${vip}` is specified without an active VIP, the listener falls back to `127.0.0.1`. On the `v4.7.0-b1` tag, an explicitly empty `pg_listen: ''` makes both PostgreSQL and PgBouncer listen on `0.0.0.0`. Use `127.0.0.1` explicitly if TCP must stay local. Starting with mainline commit `daf31708`, an empty string has separate effects on the two services. PgBouncer renders an empty `listen_addr` (disabling TCP and keeping only the `/run/postgresql` Unix socket, which startup and reload probes also use), while Patroni-managed PostgreSQL falls back to `127.0.0.1`. Compatible protocol listeners in IvorySQL, OpenHalo, and Babelfish inherit the resolved PostgreSQL listen addresses by default; set `ivorysql.listen_addresses`, `mysql.listen_addresses`, or `babelfishpg_tds.listen_addresses` in `pg_parameters` to override them independently.
 
 
 
@@ -1428,7 +1429,7 @@ Inconsistent values cause replica startup failure:
 
 For failover, these parameters should also be consistent on the primary and replicas:
 
-- `listen_addresses`
+- Listen addresses are managed via [`pg_listen`](#pg_listen); `pg_parameters.listen_addresses` is skipped when rendering instance configurations.
 - `port`
 - `cluster_name`
 - `hot_standby`

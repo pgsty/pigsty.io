@@ -119,7 +119,7 @@ For `-v`, `fat` accepts 15–18, `fork/mssql` accepts 17/18, `fork/ivory` and `f
 | `-r, --region`          | Set software repo mirror region: `default`, `china` (Chinese mirrors), `europe` (European)                 |
 | `-o, --output`          | Output path, default `pigsty.yml`; relative paths use Pigsty home, absolute paths are used as given        |
 | `-s, --skip`            | Skip IP probing, target SSH/Sudo checks, and effective IP replacement; keep `10.10.10.10`                 |
-| `-x, --proxy`           | Write current environment proxy variables (`HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, `NO_PROXY`) to config |
+| `-x, --proxy` | Import `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY`. For each, use the lowercase variable if the uppercase value is empty. |
 | `-n, --non-interactive` | Non-interactive mode; a single/demo IP is auto-selected, while ambiguous multi-IP hosts require `-i`      |
 | `-p, --port`            | SSH port used by readiness checks only; it does not write `ansible_port` into the generated config        |
 | `-g, --generate`        | **Generate random values for passwords in config file, improving security (strongly recommended)**         |
@@ -193,7 +193,7 @@ curl -I -s --max-time 2 https://www.google.com
 
 ### IP Address Handling
 
-The script selects the primary IP address in this order:
+The script filters detected host addresses to IPv4, then selects the primary address in this order.
 
 1. **Command line argument**: Use the address specified with `-i`.
 2. **Single IP detection**: If the node has only one IP address, select it automatically.
@@ -307,6 +307,10 @@ to another template with the same name. Leading `./`, the `conf/` prefix, and th
 
 Distinguish `-c halo` (OpenHalo, a MySQL-compatible PostgreSQL kernel in `conf/fork/halo.yml`) from `-c mysql` (native MySQL 8.4 in `conf/demo/mysql.yml`). Use an explicit directory path to resolve duplicate template names.
 
+`configure` checks the template’s version constraints before host probing. The `demo/kernel` inventory sets each cluster’s version separately, so a global `-v` is invalid. During host probing, EL8 accepts native PostgreSQL up to 18 and also supports IvorySQL 19. Supported RPM and DEB platforms reject an explicit PG14. The offline `-s` mode still checks the template’s version range.
+
+Run `bin/validate pigsty.yml` to check the generated inventory. It handles Citus groups organized by shard or cluster, instance-level VIPs, and PG16+ role membership options. `pg_services[].dest` accepts `default`, `postgres`, `pgbouncer`, or an integer port from 1 through 65535. Use YAML integers for ports and sequence numbers.
+
 ### Core Templates
 
 | Template | Description                                                                     |
@@ -390,7 +394,6 @@ OpenHalo uses `halo` or `fork/halo`; its internal setting remains `pg_mode: mysq
 |  `demo/saas`   | Legacy single-node SaaS component bundle          |
 |  `demo/wool`   | Small cloud-instance example for China            |
 |  `build/oss`   | Cross-distribution open-source package build env  |
-| `build/dev` | Seven-node development and build environment |
 {.full-width .wide .expand}
 
 -----------------
@@ -399,7 +402,7 @@ OpenHalo uses `halo` or `fork/halo`; its internal setting remains `pg_mode: mysq
 
 ```bash
 $ ./configure
-configure pigsty v4.6.0 begin
+configure pigsty v4.7.0 begin
 [ OK ] region = china
 [ OK ] kernel  = Linux
 [ OK ] machine = x86_64

@@ -274,7 +274,6 @@ infra_portal:
     domain: isf.pigsty
     endpoint: "10.10.10.10:7130"
     websocket: true
-    certbot: isf.pigsty
 ```
 
 To use a real domain such as `insforge.example.com`, replace the placeholder in bulk:
@@ -289,21 +288,19 @@ Then apply the Nginx ingress configuration:
 ./infra.yml -t nginx
 ```
 
-Before requesting an HTTPS certificate, verify that the domain resolves to the current node. Then add or update `certbot` under `infra_portal.insforge`:
+Point public DNS to the node serving the HTTP-01 challenge. Public domains enroll automatically. To share one certificate across portals, set the same `acme` group name on each.
 
 ```yaml
 insforge:
   domain: insforge.example.com
   endpoint: "10.10.10.10:7130"
   websocket: true
-  certbot: insforge.example.com
 ```
 
 Then run:
 
 ```bash
 make cert
-./infra.yml -t nginx
 ```
 
 ------

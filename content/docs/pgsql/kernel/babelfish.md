@@ -69,7 +69,9 @@ pg_databases:
     parameters: { 'babelfishpg_tsql.migration_mode': 'multi-db' }
 
 pg_hba_rules:
-  - { user: dbuser_mssql, db: mssql, addr: intra, auth: md5, order: 525 }
+  - { user: all, db: mssql, addr: localhost, auth: md5, order: 520 }
+  - { user: all, db: mssql, addr: intra, auth: md5, order: 525 }
+  - { user: all, db: all, addr: intra, auth: md5, order: 800 }
 
 pg_default_services:
   - { name: primary, port: 5433, dest: 1433 }
@@ -104,7 +106,7 @@ sqlcmd -S <any-node-ip>,5434 -U dbuser_mssql -P DBUser.MSSQL
 
 ## Notes
 
-- Babelfish TDS clients use the `md5` HBA rules for the `mssql` database.
+- Local and intranet TDS clients connecting to `mssql` can match the `md5` rules at orders 520 and 525. The demo also includes a general intranet rule at order 800.
 - Default migration mode is `multi-db`; switch with `babelfishpg_tsql.migration_mode` if needed.
 - Some native PostgreSQL extensions cannot run directly on Babelfish kernels. Verify package availability and compatibility first.
 - For production, restrict HBA rules and network access. Do not keep the open rules from the demonstration configuration.

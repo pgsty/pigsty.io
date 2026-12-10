@@ -207,7 +207,7 @@ Pigsty uses self-signed certificates by default. Options include:
 
 - Ignore warnings, use HTTP
 - Trust self-signed CA certificate (download at `http://<ip>/ca.crt`)
-- Use real CA or get free public domain certs via Certbot
+- Use real CA or get free public domain certs via lego
 
 See [CA and Certificates](/docs/infra/admin/cert/) documentation for details.
 

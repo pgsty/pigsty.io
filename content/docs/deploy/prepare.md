@@ -183,24 +183,24 @@ curl -fsSL https://repo.pigsty.io/get | bash;
 curl -fsSL https://repo.pigsty.cc/get | bash;
 ```
 
-To [install](/docs/deploy/install#install) a specific version, supply **`-s <version>`**:
+Pass the version to `bash -s` to install a particular release. These examples select the current stable release.
 
 ```bash {tab="pigsty.io (Global)" group="pigstyio-global-pigstycc-china" value="pigstyio-global"}
-curl -fsSL https://repo.pigsty.io/get | bash -s <version>  # Install a specific version (current stable: {{< param stable_version >}})
+curl -fsSL https://repo.pigsty.io/get | bash -s {{< param stable_version >}}
 ```
 
 ```bash {tab="pigsty.cc (China)" value="pigstycc-china"}
-curl -fsSL https://repo.pigsty.cc/get | bash -s <version>  # Install a specific version (current stable: {{< param stable_version >}})
+curl -fsSL https://repo.pigsty.cc/get | bash -s {{< param stable_version >}}
 ```
 
-To [install](/docs/deploy/install#install) the latest beta version, use one of these commands:
+To try the [v4.7 preview](/docs/deploy/install/#source-v47), pass the source package version explicitly.
 
 ```bash {tab="pigsty.io (Global)" group="pigstyio-global-pigstycc-china" value="pigstyio-global"}
-curl -fsSL https://repo.pigsty.io/beta | bash;
+curl -fsSL https://pigsty.io/beta | bash -s v4.7.0
 ```
 
 ```bash {tab="pigsty.cc (China)" value="pigstycc-china"}
-curl -fsSL https://repo.pigsty.cc/beta | bash;
+curl -fsSL https://pigsty.cc/beta | bash -s v4.7.0
 ```
 
 For development, you can clone the repository directly:

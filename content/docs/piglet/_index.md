@@ -66,9 +66,9 @@ After installation, access the sandbox homepage via IP: `http://<ip>`. Assuming 
 |:------------|:------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------|
 | Code Server | `code_enabled: true`    | Browser-based VS Code, mounted at `/code` by default                                                                                       | `./vibe.yml -t code`       |
 | JupyterLab  | `jupyter_enabled: true` | Notebook and interactive terminal; the role defaults to disabled, while `conf/vibe.yml` explicitly enables it for the sandbox template     | `./vibe.yml -t jupyter`    |
-| Node.js     | `nodejs_enabled: true`  | Runtime required by AI CLIs; installed on demand when Claude/Codex is enabled, and uses `npmmirror` for npm by default when `region=china` | `./vibe.yml -t nodejs`     |
-| Claude Code | `claude_enabled: true`  | Installs `@anthropic-ai/claude-code`, renders `~/.claude.json` and `~/.claude/settings.json`, and enables monitoring by default            | `./vibe.yml -t claude`     |
-| Codex CLI   | `codex_enabled: true`   | Only runs `npm install -g @openai/codex`; it does not manage Codex config or integrate Codex into VIBE observability                       | `./vibe.yml -t codex`      |
+| Node.js | `nodejs_enabled: true` | Independent Node.js runtime and npm. When `region=china`, npm defaults to `npmmirror`. | `./vibe.yml -t nodejs` |
+| Claude Code | `claude_enabled: true` | Installs the `claude-code` package from `pigsty-infra` after removing `claude`. Configures `~/.claude.json` and `~/.claude/settings.json` and enables monitoring by default. | `./vibe.yml -t claude` |
+| Codex CLI | `codex_enabled: true` | Installs the native `codex` package from `pigsty-infra`. Codex manages its own configuration and runs independently of VIBE monitoring. | `./vibe.yml -t codex` |
 | Extra npm   | `npm_packages: []`      | Installs additional global npm packages only; Claude and Codex are installed by their own tasks                                            | `./vibe.yml -t nodejs_pkg` |
 {.full-width .wide .expand}
 

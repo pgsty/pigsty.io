@@ -102,13 +102,13 @@ Snapshots are encrypted and can be copied to other storage, but keep them separa
 
 ## Why Does bao status Return Permission Denied?
 
-`BAO_CACERT` points to `/etc/openbao/tls/ca.crt`, readable only by root and the `openbao` group. Regular users see:
+The v4.7 `/etc/profile.d/bao.sh` prefers a readable `/etc/pki/ca.crt`. An older shell session or a missing public CA may leave `BAO_CACERT` pointing to `/etc/openbao/tls/ca.crt`. Only root and the `openbao` group can read that directory.
 
 ```text
 failed to read environment: Error loading CA File: open /etc/openbao/tls/ca.crt: permission denied
 ```
 
-Run as root (`sudo -i`), or use the globally readable CA: `export BAO_CACERT=/etc/pki/ca.crt`.
+Check that `/etc/pki/ca.crt` is readable, run `source /etc/profile.d/bao.sh`, then retry `bao status`.
 
 
 

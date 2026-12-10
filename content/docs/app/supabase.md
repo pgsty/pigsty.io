@@ -345,7 +345,7 @@ sed -ie 's/supa.pigsty/supa.pigsty.io/g' ~/pigsty/pigsty.yml
 If not configured beforehand, reload Nginx and Supabase configuration:
 
 ```bash
-make cert       # Request certbot free HTTPS certificate
+make cert       # Request a public HTTPS certificate with lego (single-node deployment)
 ./app.yml -l supabase -t app_config,app_launch  # Reload Supabase configuration
 ```
 
@@ -354,14 +354,13 @@ The modified configuration should look like:
 ```yaml
 all:
   vars:
-    certbot_sign: true                # Use certbot to sign real certificates
+    acme_sign: true                   # Request public certificates during deployment
     infra_portal:
       home: { domain: i.pigsty.io }   # Replace with your domain!
       supa:
-        domain: supa.pigsty.io        # Replace with your domain!
+        domain: supa.pigsty.io        # Replace with your public domain for automatic enrollment.
         endpoint: "10.10.10.10:8000"
         websocket: true
-        certbot: supa.pigsty.io       # Certificate name, usually same as domain
 
   children:
     supabase:

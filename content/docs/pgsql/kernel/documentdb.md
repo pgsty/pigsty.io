@@ -30,8 +30,10 @@ Use the [**`mongo`**](/docs/conf/mongo/) configuration template to deploy the co
 
 Follow Pigsty's [**standard installation**](/docs/setup/install) with the [`fork/mongo`](/docs/conf/mongo/) template ([`conf/fork/mongo.yml`](https://github.com/pgsty/pigsty/blob/main/conf/fork/mongo.yml)); `-c mongo` and `-c fork/mongo` are equivalent:
 
+Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty;
+cd ~/pigsty
 ./configure -c fork/mongo # use the Mongo (DocumentDB + FerretDB) template
 ./deploy.yml            # Install; change passwords in pigsty.yml first for production
 ./docker.yml -l pg-meta # Install Docker on the pg-meta node

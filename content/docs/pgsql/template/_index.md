@@ -25,7 +25,7 @@ The default is [**`/docs/pgsql/template/oltp.yml`**](/docs/pgsql/template/oltp).
 
 All four standard templates set `wal_level` to `logical`.
 PostgreSQL 18.6 adds the `output_plugin_libraries` security allowlist.
-Pigsty permits the built-in `pgoutput` and `test_decoding` plugins, plus `wal2json` from the default `pgsql-main` package set.
+The four bootstrap profiles allow twelve output plugins by default: `pgoutput`, `test_decoding`, `wal2json`, `wal2mongo`, `decoder_raw`, `decoderbufs`, `pglogical_output`, `pgactive`, `spock_output`, `pgmqtt`, `kafgres`, and `pg_squeeze`. Install the corresponding package to use a third-party plugin.
 Before you use another logical-decoding output plugin, review its code and privilege boundary.
 Then add its exact library name through [`pg_parameters`](/docs/pgsql/param#pg_parameters).
 Patroni filters the template setting on older PostgreSQL versions that do not support it.

@@ -29,8 +29,10 @@ The template creates no PostgreSQL container and publishes neither Redis nor HTT
 
 On a **fresh host** running a compatible OS:
 
+Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty
+cd ~/pigsty
 ./bootstrap                    # Install Ansible
 ./configure -c app/discourse   # Select the Discourse template
 vi pigsty.yml                  # Change passwords, domain, and SMTP

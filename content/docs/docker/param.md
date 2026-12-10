@@ -99,7 +99,7 @@ Docker cgroup filesystem driver. Set it to `cgroupfs` or `systemd`. The default 
 
 Cluster-level enum, default `auto`. On EL 10 and later, `auto` selects `nftables`. Other platforms keep the engine default. Explicit `iptables` or `nftables` requires Docker Engine 29 or later. Use `none` or an empty string to let the engine choose.
 
-The role enables IPv4 forwarding for `nftables`. Hosts with custom `DOCKER-USER` rules can use `none` until those rules have been migrated.
+For `nftables`, the role writes the IPv4 forwarding setting to `/etc/sysctl.d/99-z-pigsty-docker.conf`. If a previous Docker installation left a `FORWARD DROP` policy and the chain contains only a jump to an empty or return-only `DOCKER-USER` chain, the role resets the policy to `ACCEPT`. Dual-stack bridges also require IPv6 forwarding on the host. Hosts with custom `DOCKER-USER` rules can use `none` until those rules have been migrated.
 
 
 ### `docker_registry_mirrors`

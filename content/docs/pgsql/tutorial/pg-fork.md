@@ -8,7 +8,7 @@ categories: [Task]
 aliases: [/docs/pgsql/tutorial/instance/]
 ---
 
-Pigsty v4.6.0 provides two local shell utilities:
+Pigsty provides two local shell utilities:
 
 - [`pg-fork`](#pg-fork) copies a PostgreSQL data directory and gives the copy a separate port.
 - [`pg-pitr`](#pg-pitr) invokes pgBackRest to restore a **stopped** data directory to a selected target.

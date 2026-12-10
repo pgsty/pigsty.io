@@ -14,7 +14,7 @@ In Pigsty, you can configure Nginx to provide various services through inventory
 - Expose web interfaces for monitoring components like Grafana, VictoriaMetrics (VMUI), Alertmanager, and VictoriaLogs
 - Serve static files (software repos, documentation sites, websites, etc.)
 - Proxy custom application services (internal apps, database management UIs, Docker application interfaces, etc.)
-- Automatically issue self-signed HTTPS certificates, or use Certbot to obtain free Let's Encrypt certificates
+- Use HTTPS certificates issued by the local CA, or use lego to obtain free Let's Encrypt certificates
 - Expose services through a single port using different subdomains for unified access
 
 
@@ -54,7 +54,7 @@ Pigsty generates Nginx configuration files only for services with a defined `dom
 
 | Parameter       | Description                                              |
 |-----------------|----------------------------------------------------------|
-| `certbot`       | Enable Let's Encrypt cert management, value is cert name |
+| `acme` | Public domains enroll automatically. Set a group name to share a SAN certificate, or `false` to opt out. |
 | `cert`          | Custom certificate file path                             |
 | `key`           | Custom private key file path                             |
 | `enforce_https` | Force HTTPS redirect (301)                               |
@@ -109,7 +109,7 @@ grafana:
   domain: demo.pigsty.io
   endpoint: "${admin_ip}:3000"
   websocket: true
-  certbot: pigsty.demo    # Cert name, multiple domains can share one cert
+  acme: pigsty.demo    # Cert name, multiple domains can share one cert
 ```
 
 ### Force HTTPS Redirect
@@ -118,7 +118,7 @@ grafana:
 web.io:
   domain: en.pigsty.io
   path: "/www/web.io"
-  certbot: pigsty.doc
+  acme: pigsty.doc
   enforce_https: true
 ```
 
@@ -129,7 +129,7 @@ web.cc:
   domain: pigsty.io
   path: "/www/web.io"
   domains: [ en.pigsty.io ]
-  certbot: pigsty.doc
+  acme: pigsty.doc
   config: |
     # rewrite /en/ to /
         location /en/ {
@@ -145,9 +145,12 @@ web.cc:
 ```bash
 ./infra.yml -t nginx           # Full Nginx reconfiguration
 ./infra.yml -t nginx_config    # Regenerate config files
-./infra.yml -t nginx_launch    # Restart Nginx service
+./infra.yml -t nginx_launch    # Start Nginx or reload the running service
 ./infra.yml -t nginx_cert      # Regenerate SSL certificates
-./infra.yml -t nginx_certbot   # Sign certificates with certbot
+# A single-node deployment can use make cert. With multiple INFRA nodes, select the HTTP-01 responder.
+./infra.yml -i pigsty.yml -l 10.10.10.10 \
+  -t nginx_config,nginx_cert_copy,nginx_reload,nginx_acme \
+  --skip-tags nginx_clean,nginx_firewall -e acme_sign=true
 ./infra.yml -t nginx_reload    # Reload Nginx configuration
 ```
 
@@ -181,7 +184,7 @@ Configure HTTPS via [`nginx_sslmode`](/docs/infra/param#nginx_sslmode) parameter
 |-----------|----------------------------------------------------------------|
 | `disable` | Listen HTTP only (`nginx_port`)                                |
 | `enable`  | Also listen HTTPS (`nginx_ssl_port`), default self-signed cert |
-| `enforce` | Force redirect to HTTPS, all port 80 requests get 301 redirect |
+| `enforce` | Generic static and reverse-proxy portals redirect ordinary HTTP traffic to HTTPS. HTTP-01 stays accessible, and the default home portal serves both HTTP and HTTPS. |
 
 For self-signed certificates, several access options:
 
@@ -192,36 +195,18 @@ For self-signed certificates, several access options:
 
 ----------------
 
-## Certbot Certificates
+## ACME Certificates {#certbot-certificates}
 
-Pigsty supports using Certbot to request free Let's Encrypt certificates.
-
-### Enable Certbot
-
-1. Add `certbot` parameter to services in `infra_portal`, specifying cert name
-2. Configure [`certbot_email`](/docs/infra/param#certbot_email) with a valid email
-3. Set [`certbot_sign`](/docs/infra/param#certbot_sign) to `true` for auto-signing during deployment
-
-```yaml
-certbot_sign: true
-certbot_email: your@email.com
-```
-
-### Manual Certificate Signing
+Public portals without a custom `cert` or `key` enroll with lego by default. Set `acme: false` to opt out, or give multiple portals the same `acme` string to share a SAN certificate. Point public DNS for all names at the node that will answer HTTP-01 challenges on TCP port 80.
 
 ```bash
-./infra.yml -t nginx_certbot   # Sign Let's Encrypt certificates
+# A single-node deployment can use make cert. With multiple INFRA nodes, select the HTTP-01 responder.
+./infra.yml -i pigsty.yml -l 10.10.10.10 \
+  -t nginx_config,nginx_cert_copy,nginx_reload,nginx_acme \
+  --skip-tags nginx_clean,nginx_firewall -e acme_sign=true
 ```
 
-Or run the scripts directly on the server:
-
-```bash
-/etc/nginx/sign-cert           # Sign certificates
-/etc/nginx/link-cert           # Link certificates to Nginx config directory
-```
-
-For more info, see [Certbot: Request and Renew HTTPS Certificates](/docs/infra/admin/cert)
-
+[`acme_sign`](/docs/infra/param/#acme_sign) enables issuance during deployment. After first issuance, `lego.timer` checks twice daily. See [certificate verification and v4.6 migration](/docs/infra/admin/cert/#nginx-and-lets-encrypt).
 
 ----------------
 
@@ -314,7 +299,7 @@ infra_portal:
     domain: repo.example.com
     conf: repo.conf
     path: /data/nginx/repo
-    certbot: repo.example.com
+    acme: repo.example.com
 ```
 
 The role creates the cache directory only when configuration explicitly provides a nonempty `cache_dir`. Set it explicitly for `beta.conf`, for example `/data/beta`, and verify sufficient data-disk space first.

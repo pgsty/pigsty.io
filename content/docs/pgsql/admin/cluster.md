@@ -122,7 +122,7 @@ bin/pgsql-add <cls> <ip>  # Add node <ip> to cluster
 bin/pgsql-add pg-test 10.10.10.13   # Scale out pg-test with node 10.10.10.13
 ```
 
-After you scale out, [**reload the service**](/docs/pgsql/admin/cluster#reload-service) to add the new member to the load balancer.
+After you scale out, [**reload the service**](/docs/pgsql/admin/cluster#reload-service) to add the new member to the load balancer; `bin/pgsql-add` does this automatically. To exchange database superuser SSH keys between new and existing members, also run `./pgsql.yml -l <cls> -t pg_ssh`. This step is never automatic, whether you scale out with the script or the playbook.
 
 **Example: Add replica `10.10.10.13` to 2-node cluster `pg-test`**
 

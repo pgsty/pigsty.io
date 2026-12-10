@@ -14,8 +14,10 @@ The default image is `mattermost/mattermost-team-edition:latest`. The verified T
 
 ## Quick Start
 
+Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty
+cd ~/pigsty
 ./bootstrap
 ./configure -c app/mattermost
 vi pigsty.yml                 # update passwords and domain

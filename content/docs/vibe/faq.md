@@ -83,22 +83,21 @@ First, save a high-entropy random token in the inventory. The current template a
 
 ### CLI not found
 
-Claude Code uses a native `pigsty-infra` package, named `claude` by default. Check repository availability and `claude_install`:
+Check the `pigsty-infra` repository and the `claude_install` task. The task removes the old `claude` package before installing `claude-code` by default.
 
 ```bash
 which claude
-rpm -q claude || dpkg -l claude
+rpm -q claude-code || dpkg -l claude-code
 ./vibe.yml -l <host> -t claude_install
 ```
 
 If `claude_enabled` is disabled, install manually through the system package manager:
 
 ```bash
-yum install -y claude      # EL
-apt install -y claude      # Debian/Ubuntu
+yum install -y claude-code # EL
+apt install -y claude-code # Debian/Ubuntu
 ```
 
-To use the new official package name, set `claude_package: claude-code`.
 
 ### Codex CLI not found
 

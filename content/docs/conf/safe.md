@@ -35,6 +35,8 @@ Generate the configuration:
 | Setting | Template Behavior | Boundary and Follow-up |
 |:---|:---|:---|
 | PostgreSQL HBA | Main TCP rules use `ssl`; public administrator access uses `cert` | Local `ident` and selected localhost `pwd` rules remain |
+| TLS key exchange | `pg_ssl_groups: auto` | Enables hybrid post-quantum key exchange on supported PG18+ systems. Check each member before mixing OS versions. |
+| Grafana | `grafana_anon_enabled: false` | Dashboards require login. Replace the example administrator password. |
 | PgBouncer | `pgbouncer_sslmode: require` | Clients must still verify the server certificate where required |
 | Patroni | REST API uses HTTPS and a constrained listen address | Basic Auth remains; rotate the password |
 | Password check | `$libdir/passwordcheck_cracklib` is preloaded through `pg_libs` | Affects only newly set or changed passwords |

@@ -16,6 +16,8 @@ You can check the [**Release - RPM Changelog**](/docs/repo/pgsql/rpm/) / [**Rele
 
 On EL8/9/10, lower DNF `priority` values take precedence. `pigsty-local` uses 1, `pigsty-pgsql` 10, `pigsty-infra` 20, and PGDG common and stable major repositories 40. OS repositories and EPEL normally use 99. EPEL excludes `pgbouncer` so installation and offline caching select the PGDG package. Pigsty v4.7 retires the built-in ClickHouse server repository module `click` and the `clickhouse` package alias. Inventories that install the ClickHouse server must supply its repository. The PostgreSQL extension `pg_clickhouse` is still available from `pgsql`.
 
+The `extra` module on EL9/10 x86_64 also provides `pgdg19-nonfree`. Enable it in `repo_modules` or `node_repo_modules` when non-free packages are needed.
+
 ## Compatibility
 
 |  OS / Arch   |  OS  |            x86_64            |           aarch64            |

@@ -70,13 +70,13 @@ Pigsty supplies the `pgsty/pigsty` image on [Docker Hub](https://hub.docker.com/
 
 | Image | Download Size | Extracted Size | Contents |
 |:---------------|:-------|:------|:-------------------------------------------------|
-| `pgsty/pigsty` | ~500MB | 1.3GB | Debian 13.7 + systemd + SSH + pig CLI + Ansible |
+| `pgsty/pigsty` | ~500MB | 1.3GB | Debian 13.8 + systemd + SSH + pig CLI + Ansible |
 
 - Supports both **amd64** (x86_64) and **arm64** (Apple Silicon, AWS Graviton)
 - Local builds from the v4.7 sources default to the `v4.7.0` tag. When pulling, select a tag already published on Docker Hub.
 - The image includes a generated `docker` configuration; run `./deploy.yml` directly to deploy **PostgreSQL 18.7** by default
 
-Images use **Debian 13.7 (Trixie)**, include [**`pig`**](https://pig.pgsty.com/docs/) at the selected `PIG_VERSION` and Ansible, and initialize the Pigsty source tree.
+Images use **Debian 13.8 (Trixie)**, include [**`pig`**](https://pig.pgsty.com/docs/) at the selected `PIG_VERSION` and Ansible, and initialize the Pigsty source tree.
 
 ## Launch
 
@@ -213,8 +213,8 @@ To start the container with `docker run`, use this command:
 
 ```bash
 mkdir -p ./data
-docker run -d --privileged --name pigsty \
-  -p 2222:22 -p 8080:80 -p 5432:5432 \
+docker run -d --privileged --name pigsty --hostname pigsty \
+  -p 2222:22 -p 8080:80 -p 8443:443 -p 5432:5432 \
   -v ./data:/data \
   pgsty/pigsty:<version>
 
@@ -233,7 +233,7 @@ make purge        # Remove container and directly delete ./data in the current d
 
 ## How It Works
 
-The image uses Debian 13.7 (Trixie) with systemd as the initialization system.
+The image uses Debian 13.8 (Trixie) with systemd as the initialization system.
 Manage services inside the container with `systemctl`, as on native Linux.
 
 The container has these properties:

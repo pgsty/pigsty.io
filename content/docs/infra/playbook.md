@@ -109,7 +109,7 @@ This playbook performs the following tasks:
 #   - infra_pkg      : install infra packages
 #   - infra_cert     : issue cert for infra components
 #   - dns            : dns_config, dns_record, dns_launch
-#   - nginx          : nginx_dir, nginx_config, nginx_cert, nginx_static, nginx_launch, nginx_certbot, nginx_reload, nginx_exporter
+#   - nginx          : nginx_dir, nginx_clean, nginx_config, nginx_firewall, nginx_cert, nginx_static, nginx_launch, nginx_reload, nginx_acme, nginx_exporter
 #   - victoria       : vmetrics/vlogs/vtraces clean, config & launch; vmalert_config, vmalert_launch
 #   - alertmanager   : alertmanager_config, alertmanager_launch
 #   - blackbox       : blackbox_config, blackbox_launch
@@ -135,6 +135,8 @@ Common subtasks include:
 ./infra-rm.yml -t data       # Remove INFRA data
 ./infra-rm.yml -t package    # Uninstall INFRA packages
 ```
+
+The `service` phase stops the lego renewal service and timer. The `config` phase removes Pigsty’s issuance scripts, systemd units, and deployed Nginx certificate copies. The lego account and original certificates stay in `/var/lib/lego/`.
 
 > [!CAUTION] Full removal deletes data
 > `infra-rm.yml` has no deletion safeguard. Without tags, it runs every phase above. The `data` phase recursively deletes `infra_data` (default: `/data/infra`), `nginx_data` (default: `/data/nginx`), `nginx_home` (default: `/www`), and `/var/lib/grafana`. This includes metrics, logs, traces, the software repository, and local Grafana data. Use the corresponding tag if you only want to stop services or deregister targets. Before a full run, back up everything that must survive and verify the exact `infra` target.

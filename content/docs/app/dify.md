@@ -51,7 +51,7 @@ After Dify starts, install extensions and configure system models to begin using
 
 Data security is a primary reason to self-host Dify. Dify's Docker Compose template uses basic database images. It lacks enterprise features such as high availability, disaster recovery, monitoring, IaC, and PITR.
 
-Pigsty provides declarative Dify deployment and image mirrors for access in China. The template places PostgreSQL and pgvector under Pigsty management. It deploys Compose Redis, VictoriaMetrics/Grafana monitoring, and an Nginx reverse proxy. After public DNS, ports, and Certbot are configured, it can request a Let's Encrypt certificate. Files use `DIFY_DATA` (`/data/dify`) by default, with optional Silo/S3 object storage.
+Pigsty provides declarative Dify deployment and image mirrors for access in China. The template places PostgreSQL and pgvector under Pigsty management. It deploys Compose Redis, VictoriaMetrics/Grafana monitoring, and an Nginx reverse proxy. After public DNS, ports, and ACME are configured, it can request a Let's Encrypt certificate. Files use `DIFY_DATA` (`/data/dify`) by default, with optional Silo/S3 object storage.
 
 The template places PostgreSQL/pgvector in an externally managed Pigsty database. API files and plugin data use `DIFY_DATA`, which defaults to `/data/dify`. Compose Redis data remains in `/data/dify/redis/data`. Sandbox dependencies and Certbot data also use `/opt/dify/volumes/`. The Agent local sandbox also stores `/home/dify` and `/workspace` in separate named volumes. Backups must include these volumes as well as the database and host directories.
 
@@ -131,7 +131,6 @@ Check these configuration items:
 To use a real domain with HTTPS, update these settings in `pigsty.yml`:
 
 - The `dify` domain in the [`infra_portal`](/docs/infra/param/#infra_portal) parameter
-- It's best to specify an email address [`certbot_email`](/docs/infra/param/#certbot_email) for certificate expiration notifications
 - Configure Dify's `NGINX_SERVER_NAME` parameter to specify your actual domain
 
 ```yaml
@@ -145,21 +144,21 @@ all:
               NGINX_SERVER_NAME: dify.pigsty
 
   vars:                                # Global parameters
-    #certbot_sign: true                # Use Certbot for free HTTPS certificate
-    certbot_email: your@email.com      # Email for certificate requests, for expiration notifications, optional
+    #acme_sign: true                   # Request public certificates during deployment
     infra_portal:                      # Configure Nginx servers
       dify:                            # Dify server definition
-        domain: dify.pigsty            # Replace with your own domain here!
+        domain: dify.pigsty            # Replace with your public domain.
         endpoint: "10.10.10.10:5001"   # Specify Dify's IP and port here (auto-configured by default)
         websocket: true                # Dify requires websocket enabled
-        certbot: dify.pigsty           # Specify Certbot certificate name
 ```
 
-Use the following commands to request Nginx certificates:
+Public domain names enroll in ACME automatically. Once DNS and TCP port 80 reach the signing node, request the certificate.
 
 ```bash
-# Request and load the certificate on the explicitly limited infra group
-./infra.yml -l infra -t nginx_certbot,nginx_reload -e certbot_sign=true
+# A single-node deployment can use make cert. With multiple INFRA nodes, select the HTTP-01 responder.
+./infra.yml -i pigsty.yml -l 10.10.10.10 \
+  -t nginx_config,nginx_cert_copy,nginx_reload,nginx_acme \
+  --skip-tags nginx_clean,nginx_firewall -e acme_sign=true
 ```
 
 Run the `app.yml` playbook to redeploy Dify service for the `NGINX_SERVER_NAME` configuration to take effect:
@@ -180,7 +179,7 @@ docker compose exec api flask db upgrade
 
 **Upgrading to 1.20.0**
 
-Use the matching Compose file to update the API, workers, Beat, web, Agent backend, local sandbox, and plugin daemon together. It supplies the web URL settings and disables DeepEval telemetry by default. Upgrades crossing 1.18 or 1.19 also need the migrations below. See the [Dify 1.20.0 release notes](https://github.com/langgenius/dify/releases/tag/1.20.0).
+Use the matching Compose file to update the API, workers, Beat, web, Agent backend, and Agent local sandbox to `1.20.0` together. The code execution sandbox uses `0.2.15` and the plugin daemon uses `0.6.15-local`. The template supplies the web URL settings, removes `EXPERIMENTAL_ENABLE_VINEXT`, and disables DeepEval telemetry by default. Upgrades crossing 1.18 or 1.19 also need the migrations below. See the [Dify 1.20.0 release notes](https://github.com/langgenius/dify/releases/tag/1.20.0).
 
 **Upgrading from 1.17.x to 1.19.0.** Dify 1.19.0 includes the 1.18.0 changes. Read the upgrade guides in the [1.18.0](https://github.com/langgenius/dify/releases/tag/1.18.0) and [1.19.0](https://github.com/langgenius/dify/releases/tag/1.19.0) release notes. For this template:
 

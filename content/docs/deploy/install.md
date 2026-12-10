@@ -89,13 +89,21 @@ git checkout {{< param stable_version >}};  # Always checkout a released tag whe
 
 ### Install v4.7 from source {#source-v47}
 
-To reproduce the v4.7 configuration in this manual, check out the following revision in a fresh directory on the admin node, then continue with bootstrap and configuration.
+On a fresh admin node you can install the v4.7 preview archive with the beta installer.
+
+```bash
+curl -fsSL https://pigsty.io/beta | bash -s v4.7.0
+```
+
+The preview archive can change. On December 11 both mirrors served the same source archive, and both [b1 checksum manifests](/docs/about/release/#v470-preview) still listed older digests. To reproduce the public preview, check out the `v4.7.0-b1` tag in a new directory. It includes the stable PG19 repositories, VAULT, Kafka, and lego portal certificates.
 
 ```bash
 git clone https://github.com/pgsty/pigsty.git ~/pigsty
 cd ~/pigsty
-git checkout --detach 848ab4ac10978f82ac6460312c82ed28d8bb9e4d
+git checkout --detach v4.7.0-b1
 ```
+
+To reproduce the staged PITR, Certbot migration, and empty `pg_listen` behavior documented here, use `git checkout --detach 3b8a69c73808f0462a4044c3d0dbb789265057b4` after cloning. Both revisions report `v4.7.0`. Use `git rev-parse --short HEAD` to identify your checkout.
 
 After a manual download or clone, run [`bootstrap`](/docs/setup/offline#bootstrap) to install Ansible and the other dependencies.
 You can also [install them yourself](/docs/setup/playbook#install-ansible).
@@ -133,7 +141,7 @@ You can also edit `pigsty.yml` directly without the wizard:
 > [!DETAILS]- Example configure output
 > ```bash
 > vagrant@meta:~/pigsty$ ./configure
-> configure pigsty v4.6.0 begin
+> configure pigsty v4.7.0 begin
 > [ OK ] region = china
 > [ OK ] kernel  = Linux
 > [ OK ] machine = x86_64

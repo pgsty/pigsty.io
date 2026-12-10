@@ -52,11 +52,12 @@ If the jump host has Internet access, extract the sources and run [**`bin/get-pk
 
 ```bash
 bin/get-pkg -v v4.6.0                                   # detect platform and download v4.6.0 from GitHub to /var/tmp/pkg.tgz
-bin/get-pkg -v v4.6.0 -c                                # download for this platform from the China mirror CDN (repo.pigsty.cc)
-bin/get-pkg -v v4.6.0 -c -o el9.x86_64 -p /var/tmp/pkg.tgz  # select an OS and architecture
+bin/get-pkg -v v4.6.0 -o el9.x86_64 -p /var/tmp/pkg.tgz  # download the selected platform from GitHub
 ```
 
 In the v4.7 source tree, `bin/get-pkg` defaults to `v4.7.0`. The commands above select the published `v4.6.0` archives explicitly. Use the matching source release, OS minor version, and architecture.
+
+On a fresh, Internet-connected admin node, `curl -fsSL https://pigsty.io/pkg | bash -s v4.6.0` installs the v4.6.0 source and attempts to fetch the matching offline package. The global wrapper can continue if that download fails. Before disconnecting the host, compare the SHA-256 of `/var/tmp/pkg.tgz` with the release digest for that platform. If the file is missing or the digest differs, run `bin/get-pkg -v v4.6.0` from the source directory and verify the download.
 
 The release also includes sources, `checksums`, and corresponding `.asc` GPG signatures. Each asset has a SHA-256 digest on the [**GitHub release page**](https://github.com/pgsty/pigsty/releases/tag/v4.6.0). See [**GPG Verification**](/docs/repo/gpg/#github-release-asset-verification). Older packages remain under [**historical releases**](https://github.com/pgsty/pigsty/releases).
 
@@ -126,6 +127,8 @@ Override these main `cache.yml` parameters with extra variables:
 
 If `dist/<version>/pigsty-<version>.tgz` exists on the admin node and the main repository is included, `cache_src` copies the source archive into that repository.
 
+When building a v4.7 offline repository, check the target OS, architecture, and modules. Public Nginx certificates require lego 5 or later. VAULT needs OpenBao, which `demo/vault` caches through `repo_extra_packages: [openbao]`. Include KES or JuiceFS explicitly when needed. See [package aliases](/docs/pgsql/config/alias/) and the [VAULT inventory](/docs/conf/vault/).
+
 **Verify custom archives.** In v4.7, `cache_info` calculates a SHA-256 digest for each `*.tgz` in the admin node’s output directory and writes two identical regular files, `SHA256SUMS` and `checksums`. Run `sha256sum -c SHA256SUMS` in that directory, or `shasum -a 256 -c SHA256SUMS` on macOS. If you transfer a single archive and rename it to `/var/tmp/pkg.tgz`, run `sha256sum /var/tmp/pkg.tgz` on the target and compare the digest with the entry for its original filename.
 
 `cache_create` cleans up old packages in the target repository. When packaging the main DEB repository alone, it keeps `pinentry-curses` for `gpg-agent` and removes alternative frontends and their exclusive dependencies when no other package or inventory request needs them. Multi-repository builds keep all frontends. Running `-t cache_tgz` alone packages the repository as it stands and replaces the archive after `gzip -t` succeeds.
@@ -162,7 +165,7 @@ Examples:
 On Linux, the script runs these steps in order:
 
 1. Check the operating system, architecture, and package manager. The current user must be `root` or have passwordless sudo. The script checks this requirement and exits if it is unmet; it does not change sudo configuration.
-2. Check passwordless SSH from the current user to `127.0.0.1`. If needed, try to generate `~/.ssh/id_rsa` and add its public key to the local `~/.ssh/authorized_keys`. This does not distribute keys to remote nodes.
+2. Check passwordless SSH from the current user to `127.0.0.1`. If needed, reuse an existing passphrase-free key (`id_ecdsa`, `id_ed25519`, or `id_rsa`) or generate an ECDSA P-384 key at `~/.ssh/id_ecdsa`, and add its public key to the local `~/.ssh/authorized_keys`. This does not distribute keys to remote nodes.
 3. Prepare the local repository. If `/www/pigsty/repo_complete` exists, reuse it without extracting another package, even when `-p` is supplied. Otherwise, extract the specified offline package into `/www` if it exists. If extraction fails or the completion marker is missing, remove the incomplete `/www/pigsty` directory and exit with an error.
 4. If the local repository is ready, configure a local file source pointing to `/www/pigsty`. Otherwise, configure upstream repositories for the selected region if the Internet probe succeeds, or keep existing sources if it fails. Then refresh package manager metadata.
 5. If `ansible-playbook` is already in `PATH`, skip installation. Otherwise, install Ansible and utilities such as `unzip`, `wget`, `sshpass`, and platform-specific dependencies from the available repositories, then check that Ansible is available. Existing Ansible does not skip the earlier SSH, repository preparation, or metadata refresh steps.

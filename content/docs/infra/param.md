@@ -96,9 +96,9 @@ The INFRA module deploys Pigsty infrastructure. This includes the local software
 | [`nginx_users`](#nginx_users)                       |   `dict`   |  `G`  | Nginx basic auth users: username-password dict           |
 | [`nginx_port`](#nginx_port)                         |   `port`   |  `G`  | Nginx listen port, default 80                            |
 | [`nginx_ssl_port`](#nginx_ssl_port)                 |   `port`   |  `G`  | Nginx SSL listen port, default 443                       |
-| [`certbot_sign`](#certbot_sign)                     |   `bool`   | `G/A` | Sign cert with certbot?                                  |
-| [`certbot_email`](#certbot_email)                   |  `string`  | `G/A` | Certbot notification email address                       |
-| [`certbot_options`](#certbot_options)               |  `string`  | `G/A` | Certbot extra command line options                       |
+| [`acme_sign`](#acme_sign) | `bool` | `G/A` | Request portal certificates during deployment (default `false`) |
+| [`acme_curve`](#acme_curve) | `string` | `G/A` | Certificate key type (default `ec384`) |
+| [`acme_options`](#acme_options) | `arg` | `G/A` | Additional lego command-line options |
 {.wide .expand}
 
 [`DNS`](#dns) parameters configure DNSMasq DNS server, including enable switch, listen port, dynamic DNS records, and upstream servers.
@@ -261,7 +261,7 @@ When installing from the Internet in mainland China, certain packages may be blo
 
 If you use the Docker module, Pigsty also writes these proxy settings to the Docker Daemon configuration file.
 
-If you run `./configure` with `-x`, Pigsty reads the proxy settings from the current environment. It writes them to the generated `pigsty.yaml` file.
+In v4.7, `proxy_env` also applies when refreshing node package metadata and installing MySQL RPM or DEB packages. Run `./configure -x` to import environment proxy settings into `pigsty.yml`.
 
 
 
@@ -406,8 +406,7 @@ Each record has a key and a value dictionary. The key, `name`, identifies the co
 - `path`: Local directory for a file server. Usually, use it as an alternative to `endpoint`.
   - Local web servers use [path.conf](https://github.com/pgsty/pigsty/blob/main/roles/infra/templates/nginx/path.conf) as the configuration template
   - Local web servers can also configure the `index` parameter to enable file index pages
-- `certbot`: Certbot certificate name; if configured, Certbot will be used to apply for certificates
-  - If servers share a certbot value, Pigsty combines their certificate requests. This value becomes the certificate name.
+- `acme` controls HTTP-01 enrollment. Public domains without a custom `cert` or `key` enroll under their lowercase primary name by default. Set the same group name to share a SAN certificate across portals, or set `false` or an empty string to opt out. Other internal suffixes require explicit enrollment. Names under `*.pigsty` are always skipped.
 - `cert`: Certificate file path; if configured, will override the default certificate path
 - `key`: Certificate key file path; if configured, will override the default certificate key path
 - `websocket`: Whether to enable WebSocket support
@@ -425,7 +424,7 @@ Each record has a key and a value dictionary. The key, `name`, identifies the co
   - Takes precedence over automatic `home` / `path` / `endpoint` selection. Dedicated templates include `repo.conf`, `beta.conf`, `demo.conf`, `pgext.conf`, and `pgweb.conf`; see [**Dedicated Site Templates**](/docs/infra/admin/portal#dedicated-site-templates).
   - If this parameter is not specified, the default configuration template will be used
 - `cache_dir`: portal cache directory; when nonempty, the role creates it with owner `nginx:nginx` and mode `0750`
-- `domains`: additional domains, included in the Certbot domain set and self-signed certificate SANs. Whether a template serves these aliases still depends on its `server_name`.
+- `domains` lists aliases for the ACME group and the internal certificate SANs. The built-in portal templates also add them to `server_name`. Custom templates must handle their own aliases.
 - `config`: Nginx configuration code block
   - Configuration text directly injected into the Nginx Server configuration block
 - `enforce_https`: Redirect HTTP to HTTPS
@@ -604,7 +603,7 @@ Since `v4.6.0`, Docker and EL Nginx repositories have separate `docker` and `ngi
 
 name: `repo_upstream`, type: `upstream[]`, level: `G`
 
-Upstream package sources for the local repository build. This parameter has no direct default. If unset, Pigsty loads `repo_upstream_default` from [`roles/node_id/vars`](https://github.com/pgsty/pigsty/blob/main/roles/node_id/vars/). It selects the definition for the current node's operating-system family.
+`repo_upstream` lists the available repositories. INFRA filters this list by [`repo_modules`](#repo_modules) when building a local repository. Nodes using upstream sources directly filter it by [`node_repo_modules`](/docs/node/param/#node_repo_modules). If the inventory omits `repo_upstream`, Pigsty uses the [default for that OS version and CPU architecture](https://github.com/pgsty/pigsty/tree/main/roles/node_id/vars).
 
 Pigsty provides complete upstream repository definitions for currently supported OS versions (EL 8/9/10, Debian 12/13, Ubuntu 22/24/26), including:
 
@@ -629,7 +628,37 @@ Each upstream repository definition contains the following fields:
 
 RPM upstream repositories retain native DNF module filtering by default. Set `meta.module_hotfixes` only on a repository that must actually replace an EL module stream. Clients use `module_hotfixes=1` for Pigsty's aggregated local repository. Pigsty no longer generates artificial `modules.yaml` / ModuleMD metadata.
 
-Users typically don't need to modify this parameter unless they have special repository requirements. For detailed repository definitions, refer to the configuration files for corresponding operating systems in the [`roles/node_id/vars/`](https://github.com/pgsty/pigsty/blob/main/roles/node_id/vars/) directory.
+#### Using native AlmaLinux 10 repositories
+
+The default EL10 definitions select Rocky system repositories for both Rocky Linux and AlmaLinux. To install system packages from AlmaLinux while keeping the Pigsty, PGDG, and EPEL repositories, override the list in the inventory.
+
+1. Check `ID` and `VERSION_ID` in `/etc/os-release` on the target, and its architecture with `uname -m`. On the admin node, use the mapping from the installed Pigsty release. The v4.6.0 examples are [x86_64](https://github.com/pgsty/pigsty/blob/v4.6.0/roles/node_id/vars/el10.x86_64.yml#L41-L78) and [aarch64](https://github.com/pgsty/pigsty/blob/v4.6.0/roles/node_id/vars/el10.aarch64.yml#L41-L78).
+2. Copy the **entire** `repo_upstream_default` list to `all.vars.repo_upstream` in `pigsty.yml`. For a mixed inventory, set it only on the appropriate AlmaLinux 10 group or hosts. An override replaces the full list. This command extracts the x86_64 list with indentation suitable for `all.vars`.
+
+   ```bash
+   sed -n '/^repo_upstream_default:/,/^$/p' roles/node_id/vars/el10.x86_64.yml |
+     sed -e '1s/_default//' -e '/^$/d' -e 's/^/    /'
+   ```
+
+3. For each of the following entries, replace `baseurl` with a mapping containing only `default`, or update `china` and `europe` to the corresponding AlmaLinux mirrors. A matching `region` takes precedence over `default`. Preserve the other fields, including AppStream’s `meta.excludepkgs`.
+
+| Repository | `baseurl.default` |
+|:---|:---|
+| `baseos` | `https://repo.almalinux.org/almalinux/$releasever/BaseOS/$basearch/os/` |
+| `appstream` | `https://repo.almalinux.org/almalinux/$releasever/AppStream/$basearch/os/` |
+| `crb` | `https://repo.almalinux.org/almalinux/$releasever/CRB/$basearch/os/` |
+| `extras` | `https://repo.almalinux.org/almalinux/$releasever/extras/$basearch/os/` |
+
+For nodes using upstream repositories directly, set `node_repo_modules: 'node,infra,pgsql'` and add any other required modules. From the admin node, apply the configuration to the relevant inventory host.
+
+```bash
+cd ~/pigsty
+./node.yml -i pigsty.yml -l 10.10.10.10 -t node_repo
+```
+
+With the default `node_repo_remove: true`, the role first moves existing `.repo` files to `/etc/yum.repos.d/backup/`, then generates the new definitions and refreshes the cache. Check the four URLs with `dnf repolist -v` on the target. An online `./bootstrap` on the admin node can create `/etc/yum.repos.d/el10.repo` before the inventory is read. Check installed RPMs separately. For a `libblockdev` conflict, preview the proposed transaction with `dnf --refresh --assumeno distro-sync 'libblockdev*'`.
+
+Nodes using `node_repo_modules: local` get their packages from INFRA. Apply the same override on an AlmaLinux build node with the matching release and architecture, build a new repository in an empty directory, and then switch consumers. Existing Rocky offline archives retain their original RPMs. See [Local Software Repository](/docs/infra/admin/repo/).
 
 
 
@@ -650,7 +679,7 @@ Each element in this parameter will be translated according to the `package_map`
 
 ```yaml
 node-bootstrap:          "ansible python3 python3-requests python3-jmespath python3-cryptography dnf-utils sow sshpass"
-infra-package:           "nginx dnsmasq etcd haproxy vip-manager node-exporter keepalived-exporter pg-exporter pgbackrest-exporter redis-exporter redis valkey silo mcli sow pig"
+infra-package:           "nginx dnsmasq etcd haproxy vip-manager node-exporter keepalived-exporter pg-exporter pgbackrest-exporter redis-exporter redis valkey silo mcli sow pig lego"
 infra-addons:            "grafana grafana-plugins grafana-victoriametrics-ds grafana-victorialogs-ds victoria-metrics victoria-logs victoria-traces vlogscli vmutils vector alertmanager"
 ```
 
@@ -724,7 +753,7 @@ For example, the current mapping for `EL 9 x86_64` is:
 ```yaml
 infra_packages_default:
   - grafana,grafana-plugins,grafana-victorialogs-ds,grafana-victoriametrics-ds,victoria-metrics,victoria-logs,victoria-traces,vmutils,vlogscli,alertmanager
-  - node-exporter,blackbox-exporter,nginx-exporter,pg-exporter,pev2,nginx,dnsmasq,ansible,etcd,python3-requests,redis,mcli,restic,certbot,python3-certbot-nginx
+  - node-exporter,blackbox-exporter,nginx-exporter,pg-exporter,pev2,nginx,dnsmasq,ansible,etcd,python3-requests,redis,mcli,restic,lego
 ```
 
 The current mapping for `Debian 13 x86_64` is:
@@ -732,7 +761,7 @@ The current mapping for `Debian 13 x86_64` is:
 ```yaml
 infra_packages_default:
   - grafana,grafana-plugins,grafana-victorialogs-ds,grafana-victoriametrics-ds,victoria-metrics,victoria-logs,victoria-traces,vmutils,vlogscli,alertmanager
-  - node-exporter,blackbox-exporter,nginx-exporter,pg-exporter,pev2,nginx,dnsmasq,ansible,etcd,python3-requests,redis,mcli,restic,certbot,python3-certbot-nginx
+  - node-exporter,blackbox-exporter,nginx-exporter,pg-exporter,pev2,nginx,dnsmasq,ansible,etcd,python3-requests,redis,mcli,restic,lego
 ```
 
 > Note: v4.x uses the VictoriaMetrics suite to replace Prometheus and Loki, so the package list differs significantly from v3.x.
@@ -757,9 +786,9 @@ nginx_data: /data/nginx           # Nginx actual data directory
 nginx_users: {}                   # basic auth users dictionary
 nginx_port: 80                    # HTTP port
 nginx_ssl_port: 443               # HTTPS port
-certbot_sign: false               # sign cert with certbot?
-certbot_email: your@email.com     # certbot email
-certbot_options: ''               # certbot extra options
+acme_sign: false                  # request certificates during deployment
+acme_curve: ec384                 # certificate key type
+acme_options: ''                  # additional lego options
 ```
 
 
@@ -820,7 +849,7 @@ Nginx SSL operating mode. The options are `disable`, `enable`, and `enforce`. Th
 * `disable`: Only listen on the port specified by [`nginx_port`](#nginx_port) to serve HTTP requests.
 * `enable`: Also listen on the port specified by [`nginx_ssl_port`](#nginx_ssl_port) to serve HTTPS requests.
 * `enforce`: All links will be rendered to use `https://` by default
-  * Also redirect port 80 to port 443 for non-default servers in [`infra_portal`](#infra_portal)
+  * Generic static and reverse-proxy portals redirect ordinary HTTP requests to HTTPS and continue serving HTTP-01 over HTTP. The default home portal listens on both HTTP and HTTPS.
 
 
 
@@ -903,50 +932,22 @@ Nginx SSL listen port. The default is `443`. We recommend that you keep the defa
 
 
 
-### `certbot_sign`
+<a id="certbot_sign"></a>
 
-name: `certbot_sign`, type: `bool`, level: `G/A`
+### `acme_sign`
 
-Specifies whether Certbot signs Nginx certificates during installation. The default is `false`.
+Boolean, default `false`. Set to `true` to request certificates for enrolled [`infra_portal`](#infra_portal) entries during deployment. The INFRA package set includes lego 5+. On a single-node installation, run `make cert` for first issuance after deployment. With multiple INFRA nodes, target the node serving HTTP-01. The old name `certbot_sign` still works. See [issuance, renewal, and migration](/docs/infra/admin/cert/#nginx-and-lets-encrypt).
 
-If set to `true`, Pigsty uses Certbot to request free Let's Encrypt SSL certificates automatically. The `nginx` role does this during `infra.yml` and `deploy.yml`.
+### `acme_curve`
 
-For an [`infra_portal`](#infra_portal) entry with `certbot` set, Pigsty requests a certificate for its `domain`. The `certbot` value becomes the certificate name.
+String, default `ec384` (ECDSA P-384). Other key types include `ec256` and `rsa2048`. Changes take effect at the next certificate request.
 
-If multiple servers or domains share the same `certbot` value, Pigsty combines them in one request. It uses that value as the certificate name.
+<a id="certbot_email"></a>
+<a id="certbot_options"></a>
 
-Enabling this option requires:
+### `acme_options`
 
-- A public domain resolves to the current node's public IP and provides access to the node.
-- The current node can access the Let's Encrypt API interface
-
-This option is disabled by default. After installation, run `make cert` manually if needed. It calls the generated `/etc/nginx/sign-cert` script to request or update certificates with Certbot.
-
-
-
-
-### `certbot_email`
-
-name: `certbot_email`, type: `string`, level: `G/A`
-
-Email address for receiving certificate expiration reminder emails, default value is `your@email.com`.
-
-When `certbot_sign` is set to `true`, it's recommended to provide this parameter. Let's Encrypt will send reminder emails to this address when certificates are about to expire.
-
-
-
-
-### `certbot_options`
-
-name: `certbot_options`, type: `string`, level: `G/A`
-
-Additional configuration parameters passed to certbot, default value is an empty string.
-
-Use this parameter for extra Certbot command-line options. For example, `--dry-run` previews and tests the operation without requesting actual certificates.
-
-
-
-
+String, empty by default. Specify additional lego options using lego's command-line syntax and quote values containing spaces. Set the key type with `acme_curve`. An explicit empty string clears inherited options. Migrate v4.6 `certbot_email` and `certbot_options` to lego syntax.
 
 ------------------------------
 

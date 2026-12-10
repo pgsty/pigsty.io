@@ -136,7 +136,7 @@ tofu init && tofu apply
 
 ## Variable Configuration
 
-Template variables differ. Alibaba Cloud supports the full distribution matrix and defaults to `u26`. AWS global, Azure, GCP, Tencent Cloud, and Hetzner support Debian 12/13 with AMD/ARM, defaulting to `d12`/`amd64`. Vultr and Linode support Debian 12/13, default `d12`, with AMD instances only. DigitalOcean has retired Debian 12 images and supports only `d13` (Debian 13) on AMD.
+Alibaba Cloud supports the full distribution matrix and defaults to `u26`. AWS global, Azure, GCP, and Hetzner support Debian 12/13 on x86 and Arm and default to `d12`/`amd64`. On Tencent Cloud, the region must offer a Debian image compatible with the instance type. Vultr and Linode support Debian 12/13 and default to `d12` on x86. The DigitalOcean template uses `d13` (Debian 13) on x86.
 
 ### Architecture and Distribution
 
@@ -187,7 +187,7 @@ export ALICLOUD_REGION="cn-shanghai"
 
 Pigsty recommends Rocky Linux 10.3 / 9.9 and Debian 13.8 / 12.15 for new hosts. The Linux reference lists all recommended releases. [Supported Linux](/docs/ref/linux/)
 
-The table lists public image prefixes in Shanghai. The Alibaba Cloud templates in the documented revision, `848ab4ac`, still select Rocky 9.8 and 10.2. To launch 9.9 or 10.3 with that revision, update the selected template to use the prefixes below. On 2026-12-09 in Shanghai (`cn-shanghai`), `el9` and `el10` selected Rocky Linux 9.9 and 10.3 respectively, both build `20261126` on both architectures. On 2026-11-27, `d13` selected Debian 13.7 and `al3` selected build `20261119` (ECS image version `v2026.11.23`) on both. [Alibaba Cloud public images](https://www.alibabacloud.com/help/en/ecs/user-guide/public-mirroring-overview)
+Alibaba Cloud filters public images by instance type. Rocky selectors pin the minor release. Debian selectors choose the highest point release available for the requested major and architecture, then its latest standard 20 GB `alibase` build. The table uses the December 9, 2026 `cn-shanghai` snapshot recorded in the Pigsty source. Rocky 9.9, Rocky 10.3, and Debian 13.8 selected build `20261126` on both architectures. Debian 12.15 selected `20261123`. [Alibaba Cloud public images](https://www.alibabacloud.com/help/en/ecs/user-guide/public-mirroring-overview)
 
 | Distribution | Code | x86_64 Image Prefix | aarch64 Image Prefix |
 |-----------------------|--------|-----------------------------------|-------------------------------------|
@@ -197,7 +197,7 @@ The table lists public image prefixes in Shanghai. The Alibaba Cloud templates i
 | Rocky 10.3            | `el10` | `rockylinux_10_3_x64`             | `rockylinux_10_3_arm64`             |
 | Debian 11.11          | `d11`  | `debian_11_11_x64`                | -                                   |
 | Debian 12.15          | `d12`  | `debian_12_15_x64`                | `debian_12_15_arm64`                |
-| Debian 13.7           | `d13`  | `debian_13_7_x64`                 | `debian_13_7_arm64`                 |
+| Debian 13.8           | `d13`  | `debian_13_8_x64`                 | `debian_13_8_arm64`                 |
 | Ubuntu 22.04 LTS      | `u22`  | `ubuntu_22_04_x64_20G`            | `ubuntu_22_04_arm64_20G`            |
 | Ubuntu 24.04 LTS      | `u24`  | `ubuntu_24_04_x64_20G`            | `ubuntu_24_04_arm64_20G`            |
 | Ubuntu 26.04 LTS      | `u26`  | `ubuntu_26_04_x64_20G`            | `ubuntu_26_04_arm64_20G`            |
@@ -243,7 +243,7 @@ The legacy `aws-cn.tf` template reads this dedicated public key instead:
 ```
 
 > [!WARNING] Verify AWS template settings
-> The `aws.tf` template selects the latest official Debian AMI for each release and architecture. On 2026-11-27, the `us-west-2` builds were `20261117-2665` for Debian 12 and `20261123-2671` for Debian 13.
+> `aws.tf` selects the latest official HVM AMI for the requested Debian major and instance architecture. The December 9, 2026 snapshot for `us-west-2` lists build `20261130-2678` for Debian 12 and `20261208-2686` for Debian 13.
 > The `aws-cn.tf` template uses a hard-coded China-region AMI and `~/.aws/pigsty-key.pub`.
 > Verify the region, AMI, and key before deployment.
 
@@ -259,9 +259,7 @@ export TENCENTCLOUD_SECRET_KEY="<your_secret_key>"
 export TENCENTCLOUD_REGION="ap-beijing"
 ```
 
-> [!WARNING] Adjust Tencent Cloud examples when necessary
-> The community supplies the Tencent Cloud templates as examples.
-> You may need to adjust them for your requirements.
+Tencent Cloud filters ready public Debian images by instance type and architecture, then selects the highest point release and its newest build. If the region offers no match, the plan reports the release, architecture, instance type, and region. This preflight requires OpenTofu or Terraform 1.2 or later.
 
 ### Other Cloud Credentials
 
@@ -282,8 +280,10 @@ export DIGITALOCEAN_TOKEN="<api_token>"
 export LINODE_TOKEN="<api_token>"
 ```
 
+Azure selects the `latest` image for the VM’s `gen2` or `arm64` SKU. GCP uses the Debian 12/13 image family in `debian-cloud`, with the `-arm64` suffix for Arm. Hetzner matches the image to the server type’s architecture. DigitalOcean uses `debian-13-x64`, and the Linode and Vultr templates select x86 instance types and images for the requested major version.
+
 The GCP template also requires `project`, for example `tofu apply -var="project=my-project"`.
-Except for AWS China, the current templates with key authentication read `~/.ssh/id_rsa.pub` by default.
+Except for AWS China, the current templates with key authentication read `~/.ssh/id_rsa.pub` by default (AWS EC2 and Azure VM key-import APIs do not accept ECDSA keys; for cross-cloud templates, generate an RSA-4096 key with `ssh-keygen -t rsa -b 4096 -f ~/.ssh/id_rsa -N ''`).
 To use another public key, edit the path in the selected template.
 
 ## Shortcut Commands

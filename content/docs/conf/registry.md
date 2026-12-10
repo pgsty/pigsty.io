@@ -93,7 +93,7 @@ docker pull nginx:latest
 **Notes**:
 - Requires sufficient disk space to store cached images
 - Default cache TTL is 7 days (`REGISTRY_PROXY_TTL: 168h`)
-- Can configure HTTPS certificates (via certbot)
+- Can configure HTTPS certificates (via lego)
 - `registry-mirrors` does not redirect GHCR / Quay; use `REGISTRY_HTTP_PROXY` / `REGISTRY_HTTPS_PROXY` for container egress
 - Registry startup still depends on upstream availability; a populated cache is not an independent offline registry
 - Preserve configuration and cache before upgrading, then verify manifest/blob digests and cold/hot pulls; see [application details](/docs/app/registry/#proxies-and-upgrades)

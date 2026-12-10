@@ -272,7 +272,7 @@ You can use the following playbook subtasks to manage various infrastructure com
 ./infra.yml -t infra_pkg       # Install software packages required by INFRA: infra_packages
 ./infra.yml -t infra_cert      # Issue certificates for infra components
 ./infra.yml -t dns             # Configure DNSMasq: dns_config, dns_record, dns_launch
-./infra.yml -t nginx           # Configure Nginx: nginx_config, nginx_cert, nginx_static, nginx_launch, nginx_certbot, nginx_reload, nginx_exporter
+./infra.yml -t nginx           # Configure Nginx: nginx_dir, nginx_clean, nginx_config, nginx_firewall, nginx_cert, nginx_static, nginx_launch, nginx_reload, nginx_acme, nginx_exporter
 ./infra.yml -t victoria        # Configure VictoriaMetrics/Logs/Traces: vmetrics|vlogs|vtraces|vmalert
 ./infra.yml -t alertmanager    # Configure AlertManager: alertmanager_config, alertmanager_launch
 ./infra.yml -t blackbox        # Configure Blackbox Exporter: blackbox_config, blackbox_launch

@@ -12,8 +12,10 @@ categories: [Reference]
 
 These commands use the `mongo` template (`conf/fork/mongo.yml`, also selectable explicitly with `-c fork/mongo`):
 
+Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty
+cd ~/pigsty
 ./bootstrap
 ./configure -c mongo
 ./deploy.yml

@@ -134,7 +134,7 @@ systemctl restart jupyter
 
 ## Claude Code
 
-`claude_install` installs a native system package from `pigsty-infra` (default `claude_package: claude`); `claude_config` manages configuration files.
+`claude_install` removes the old `claude` package and installs the native `pigsty-infra` package (default `claude_package: claude-code`). `claude_config` manages the configuration files.
 
 ```bash
 which claude
@@ -157,11 +157,10 @@ Reinstall or upgrade Claude CLI:
 ```bash
 ./vibe.yml -l <host> -t claude_install
 # Or upgrade with the system package manager (EL / Debian)
-yum install -y claude      # EL
-apt install -y claude      # Debian/Ubuntu
+yum install -y claude-code # EL
+apt install -y claude-code # Debian/Ubuntu
 ```
 
-The repository also provides the official package name `claude-code`; select it with `claude_package: claude-code` if needed.
 
 --------
 

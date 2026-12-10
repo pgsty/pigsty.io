@@ -12,8 +12,10 @@ Pigsty provides the `app/electric` template (`conf/app/electric.yml`). It config
 
 ## Quick Start
 
+Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty
+cd ~/pigsty
 ./bootstrap
 ./configure -c app/electric
 vi pigsty.yml                 # update domain, passwords, secrets

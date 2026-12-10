@@ -113,7 +113,7 @@ The default [`repo_packages`](/docs/infra/param#repo_packages) uses these alias 
  node-package2, node-package3, pgsql-utility, extra-modules]
 ```
 
-`node-bootstrap` includes Ansible, Python dependencies, SOW, and SSH tools. `infra-package` includes Nginx, etcd, HAProxy, Victoria exporters, Redis/Valkey, Silo, `mcli`, SOW, and Pig. Exact names vary by operating-system mapping. Use `roles/node_id/vars/<os>.<arch>.yml` as the authoritative source.
+`node-bootstrap` includes Ansible, Python dependencies, SOW, and SSH tools. `infra-package` includes Nginx, etcd, HAProxy, Victoria exporters, Redis/Valkey, Silo, `mcli`, SOW, Pig, and lego. Exact names vary by operating-system mapping. Use `roles/node_id/vars/<os>.<arch>.yml` as the authoritative source.
 
 
 ----------------

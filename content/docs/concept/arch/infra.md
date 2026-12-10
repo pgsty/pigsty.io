@@ -75,7 +75,7 @@ The default administration homepage is `i.pigsty`. Its endpoints proxy these com
 
 Configure **Nginx** as a file server or reverse proxy. HTTPS supports self-signed and publicly trusted certificates.
 
-For more information, see: [**Tutorial: Nginx—Expose Web Services via Proxy**](/docs/infra/admin/portal/) and [**Tutorial: Certbot—Request and Renew HTTPS Certificates**](/docs/infra/admin/cert)
+For more information, see: [**Tutorial: Nginx—Expose Web Services via Proxy**](/docs/infra/admin/portal/) and [**Request and Renew Nginx HTTPS Certificates**](/docs/infra/admin/cert)
 
 
 
@@ -343,7 +343,7 @@ all:
     etcd:    { hosts: { 10.10.10.10: { etcd_seq: 1 } }, vars: { etcd_cluster: etcd } }    # SSH connection will use: ssh your_ssh_alias
     pg-meta: { hosts: { 10.10.10.10: { pg_seq: 1, pg_role: primary } }, vars: { pg_cluster: pg-meta } }
   vars:
-    version: v4.6.0
+    version: v4.7.0
     admin_ip: 10.10.10.10
     region: default
 ```
