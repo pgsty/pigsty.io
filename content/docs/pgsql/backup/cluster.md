@@ -18,7 +18,7 @@ Targets with the required credentials can access these backups.
 
 > [!CAUTION] A clone overwrites the target cluster
 > Inspect the target topology with `pig pg list <target-cluster>`.
-> Verify the source stanza's recent backups and recovery window with `pig pb info`.
+> Verify the source stanza's recent backups and recovery window with `pgbackrest --stanza=pg-meta info`.
 > Before the restore, have the operator confirm the exact source cluster, target cluster, and recovery point.
 > Recovery overwrites existing data on the target.
 > Production work requires a maintenance window and an independently verified backup.
@@ -29,12 +29,14 @@ Targets with the required credentials can access these backups.
 ## Clone an Existing Cluster
 
 Assume the four-node sandbox contains `pg-meta` and `pg-test`, sharing a Silo repository.
-To reset `pg-test` to the latest state of `pg-meta`, point [`pg_pitr`](/docs/pgsql/backup/restore/#pitr-parameter-definition) to the `pg-meta` stanza:
+To reset `pg-test` to the end of the continuously readable WAL from `pg-meta`, point [`pg_pitr`](/docs/pgsql/backup/restore/#pitr-parameter-definition) to the `pg-meta` stanza:
 
 ```bash
 pig pg list pg-test
-pig pb info
-./pgsql-pitr.yml -l pg-test -e '{"pg_pitr": { "cluster": "pg-meta", "archive": false, "action": "promote" }}'
+# As postgres on a database node with access to the source repository
+pgbackrest --stanza=pg-meta info
+# Back on the controller
+./pgsql-pitr.yml -l pg-test -e '{"pg_pitr": { "cluster": "pg-meta", "archive": false }}'
 ```
 
 Add a recovery target to clone any state inside the recovery window.
@@ -62,63 +64,44 @@ An in-place rollback of the entire production cluster should be the last resort,
 
 ## Post-Clone Cleanup
 
-The clone contains the source cluster's data, while the target stanza may still record the target's old PostgreSQL system identifier.
-pgBackRest refuses a backup when the identifiers do not match, preventing the new cluster from contaminating the source history.
+The inventory limit `-l pg-test` selects the cluster to overwrite. The `pg_pitr.cluster: pg-meta` and `pg_pitr.repo` settings select the recovery source. After Patroni takes over, ongoing backups and WAL archiving use the destination stanza `pg-test` in `/etc/pgbackrest/pgbackrest.conf`.
 
-After you validate the clone, complete these steps.
-A cluster restart changes the running service.
-First inspect the primary and replication state, schedule the maintenance window, and obtain explicit approval.
+A clone inherits the source database system identifier. The destination’s old stanza can reject its WAL even after the primary accepts writes and replicas are streaming. On the destination primary, check the running instance as `postgres`. Verify that `archive_command` selects the destination stanza and inspect its database identifiers in the `db` history returned by `info --output=json`.
 
 ```bash
-pb stanza-upgrade                           # accept the new system-id; cross-cluster clone only
-psql -c 'ALTER SYSTEM RESET archive_mode;' # undo archive: false
-pg restart pg-test                         # archive_mode requires a restart
-pg-backup full                             # establish a recovery point on the new timeline
+psql -X -c 'SELECT system_identifier FROM pg_control_system()'
+psql -X -c 'SHOW archive_mode' -c 'SHOW archive_command'
+pgbackrest --stanza=pg-test --output=json info
 ```
 
-Until you complete these steps, scheduled backups can fail the identity check.
-A clone restored with `archive: false` produces no new WAL archive:
-
-```bash
-postgres@pg-test-1:~$ pb backup
-INFO: backup command begin 2.57.0: --annotation=pg_cluster=pg-test ... --stanza=pg-test --start-fast
-ERROR: [051]: PostgreSQL version 18, system-id 7588470953413201282 do not match stanza version 18, system-id 7588470974940466058
-       HINT: is this the correct stanza?
-INFO: backup command end: aborted with exception [051]
-```
+A clone used only for inspection can keep `archive: false`. For a destination that needs ongoing backups, configure its repository as described below.
 
 
 --------
 
 ## Rebuild Backup Identity
 
-`stanza-upgrade` lets the new cluster continue writing under its existing stanza.
-If the clone needs a completely independent backup history, rebuild the stanza instead.
-
-Declarative workflow:
+If the old destination stanza belongs to another system identifier, retain the old repository. In the destination inventory, give the active `pgbackrest_repo` entry its own empty `path`. Use a POSIX directory writable by the database OS user or a separate object-store prefix. Apply the normal backup configuration to every destination member from the controller.
 
 ```bash
-pig pb info -s pg-test
-pig pb delete -s pg-test                 # type the exact stanza when prompted
-./pgsql.yml -t pg_backup -l pg-test      # create a fresh stanza
-pg-backup full
+./pgsql.yml -i pigsty.yml -l pg-test -t pgbackrest_config
 ```
 
-Equivalent low-level workflow:
+On the destination primary, initialize the stanza in the fresh location as `postgres`. A destination with an existing compatible stanza can proceed to the archive check.
 
 ```bash
-pig pb stop
-pig pb delete -s pg-test                 # confirm the exact stanza
-pig pb start
-pig pb create -s pg-test
-pig pb backup full -s pg-test
+pgbackrest --stanza=pg-test stanza-create
 ```
 
-> [!WARNING] Rebuilding permanently discards old recovery history
-> Before deletion, check recent backups and retain any required independent recovery copy.
-> Have the operator confirm the exact `pg-test` stanza.
-> Object-locked versions can remain and continue to consume storage.
-> A successful deletion command does not prove that it physically erased every underlying version.
+If the restore used `archive: false`, inspect `postgresql.auto.conf` on each member. On members with an `archive_mode = off` override, run `ALTER SYSTEM RESET archive_mode`. Confirm that archiving is enabled in the Patroni configuration and restart the affected members through Patroni in a maintenance window. Check `SHOW archive_mode` and `SHOW archive_command` again.
+
+Verify WAL delivery to the destination stanza on the primary. Take a full backup and confirm its label. The source and old destination histories remain available under their respective retention policies.
+
+```bash
+pgbackrest --stanza=pg-test check
+pgbackrest --stanza=pg-test --type=full backup
+pgbackrest --stanza=pg-test info
+```
 
 
 --------
@@ -149,4 +132,4 @@ Run one quarterly and after major backup changes:
 4. Complete [post-clone cleanup](#post-clone-cleanup) and verify that the drill cluster can create a new backup.
 5. Record timing, failures, and any difference between the runbook and reality.
 
-See [Manual Recovery](/docs/pgsql/tutorial/pitr) for a sandbox exercise using pgBackRest primitives, or [Fork an Instance](/docs/pgsql/tutorial/pg-fork) for an XFS snapshot-based local test copy.
+See [Manual Recovery](/docs/pgsql/tutorial/pitr) for a sandbox exercise using the cluster playbook, or [Fork an Instance](/docs/pgsql/tutorial/pg-fork) for an XFS snapshot-based local test copy.

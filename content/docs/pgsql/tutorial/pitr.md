@@ -7,255 +7,148 @@ categories: [Task]
 aliases: [/docs/pgsql/tutorial/example/]
 ---
 
-This tutorial rehearses PostgreSQL PITR in a four-node Pigsty v4.6.0 sandbox. It uses the [`pgsql-pitr.yml`](/docs/pgsql/backup/restore/) stages `down → pitr → up`, with verification points before overwriting data, promoting a timeline, and rebuilding HA. For `ivory` (IvorySQL) and `agens` (AgensGraph), the generated `/pg/conf/pitr.conf` also receives `pg_mode`-specific compatibility options such as `pg-version-force` and `archive-header-check=n`.
+Run pgbench on the three-member `pg-test` cluster in a four-node sandbox. Create a named restore point, recover to it, and use the row count in `pgbench_history` to verify the boundary. Then check replication and archiving on the new timeline.
 
-For one current node, use [`pig pitr`](https://pig.pgsty.com/pitr/).
-For direct pgBackRest control, see the low-level [`pg-pitr` utility](/docs/pgsql/tutorial/pg-fork/#pg-pitr).
-
-> [!CAUTION] Follow this literally only in a disposable sandbox
-> Recovery stops Patroni/PostgreSQL and overwrites the target PGDATA with `pgbackrest --force restore`.
-> The `up` stage deletes the target cluster's etcd prefix and rebuilds Patroni state.
-> The playbook prints a plan but has **no interactive confirmation**.
-> Before production use, the operator must state and confirm the exact cluster and recovery point.
-> Verify a recent usable backup that has been independently tested.
-> Run `--check` with exactly the same `-l`, variables, and tags, and schedule a maintenance window.
-> This tutorial does not authorize these commands in a production environment.
+> [!CAUTION] This drill overwrites pg-test
+> Select every member of `pg-test` in each stage. The destination goes offline during recovery and loses writes made after the restore point.
 
 
 --------
 
 ## Prepare an Isolated Sandbox
 
-Use [Vagrant](/docs/deploy/vagrant/) or another disposable four-node lab and select the `ha/full` template, which includes a Silo backup repository:
+Use a deployed four-node sandbox. The `ha/full` inventory defines the single-node `pg-meta` cluster, the three-member `pg-test` cluster, and a shared Silo backup repository. Run playbooks from `~/pigsty` on the controller. Run SQL, pgbench, and pgBackRest as `postgres` on the current `pg-test` primary. Confirm that the inventory primary is the Patroni leader.
 
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash
 cd ~/pigsty
-./configure -c ha/full
-./deploy.yml
+pig pg list pg-test
+./pgsql-pitr.yml -i pigsty.yml -l pg-test --list-hosts
 ```
-
-`ha/full` defines a single-node `pg-meta`, a three-node `pg-test`, and a Silo/pgBackRest repository.
-This tutorial uses the exact target `pg-meta`.
-Before you copy that selector to another environment, resolve its inventory.
-
-Initial deployment and backup both change sandbox state. Production environments require their own deployment and backup approval process.
 
 
 --------
 
 ## Establish Recovery Evidence
 
-Start with read-only topology, backup-chain, and WAL-range checks:
+On the target primary, create a fresh drill database, initialize pgbench, and take a full backup. Record its label from `info`.
 
 ```bash
-pig pg list pg-meta
-sudo -iu postgres pig pb info
-sudo -iu postgres pig pb check
+createdb pitr_drill
+pgbench -i -s 1 pitr_drill
+pgbackrest --stanza=pg-test --type=full backup
+pgbackrest --stanza=pg-test info
 ```
 
-`info` must show at least one usable backup with `status: ok`.
-Archived WAL must cover the intended target.
-`check` validates the current stanza and archive path.
-It does not replace a real restore drill or validation of an independent copy.
-
-In the sandbox, run Pigsty's heartbeat helper to create an easy-to-verify time series:
+Run two batches of transactions and create a restore point between them. The `-n` option preserves history between runs. Use a unique restore point name for each drill.
 
 ```bash
-sudo -iu postgres /pg/bin/pg-heartbeat
+pgbench -n -c 2 -t 100 pitr_drill
+psql -X -d pitr_drill -c 'SELECT count(*) FROM pgbench_history'
+psql -X -d pitr_drill -c "SELECT pg_create_restore_point('drill_after_200')"
+pgbench -n -c 2 -t 150 pitr_drill
+psql -X -d pitr_drill -c 'SELECT count(*) FROM pgbench_history'
+psql -X -d postgres -c 'SELECT pg_switch_wal()'
+pgbackrest --stanza=pg-test check
 ```
 
-Record, then stop the workload:
-
-- the timezone-qualified timestamp you intend to recover to;
-- heartbeat, LSN, and transaction boundaries around that point;
-- current primary, timeline, and backup label;
-- target cluster `pg-meta` and target node.
-
-Inspecting real application tables requires separate authorization. This tutorial uses only sandbox heartbeat data.
+Confirm that both pgbench runs report zero failed transactions. The two counts should be **200** and **500**, respectively.
 
 
 --------
 
 ## Declare the Recovery Task
 
-Declare the target under `pg-meta.vars` in the sandbox inventory:
+Create `pitr.yml` on the controller. Replace `set` with the label of the full backup you just recorded. The primary pauses at the named restore point. Both replicas keep their original data until `up`.
 
 ```yaml
 pg_pitr:
-  cluster: pg-meta
-  time: "2026-08-13 10:00:00+08"
+  set: "20261210-145322F"
+  name: drill_after_200
   action: pause
-  archive: true
-  backup: false
+  replica: preserve
 ```
-
-- `cluster` is the source backup stanza and defaults to the target `pg_cluster`.
-- `action: pause` pauses PostgreSQL at the target for a human validation gate.
-- `archive: true` preserves archive settings.
-- `backup: true` is not a safe-backup substitute: it deletes an existing `<pg_data>-backup` before moving current PGDATA, so this drill keeps it `false`.
-
-You can also pass the object temporarily with `-e`.
-Preflight and all three stages must use exactly the same valid JSON to prevent variable differences.
 
 
 --------
 
 ## Full Preflight
 
-Before any stop or write action, check the complete workflow against the same target:
-
 ```bash
-./pgsql-pitr.yml -l pg-meta --check
+./pgsql-pitr.yml -i pigsty.yml -l pg-test -e @pitr.yml --list-tasks
+./pgsql-pitr.yml -i pigsty.yml -l pg-test -e @pitr.yml --check
 ```
 
-Confirm that Ansible resolves exactly `pg-meta`, then review the output for:
-
-- source stanza, recovery type, time, timeline, and action;
-- destination `pg_data`, port, and repository;
-- tablespace/link mappings;
-- `archive` and `backup` behavior.
-
-`--check` validates inventory, variables, and task selection.
-It cannot prove that a pgBackRest backup is restorable.
-If the target, backup, or variables change, repeat preflight.
+Check the three members, source stanza, backup label, restore point, and data directory. Check mode renders the plan. Physical restore and WAL replay run in the `pitr` stage.
 
 
 --------
 
 ## Stage One: Stop
 
-Only after the operator reconfirms exact target `pg-meta`, recovery point, and maintenance window, run:
-
 ```bash
-./pgsql-pitr.yml -l pg-meta -t down
+./pgsql-pitr.yml -i pigsty.yml -l pg-test -e @pitr.yml -t down
 ```
 
-`down` attempts to pause Patroni automatic failover and stops Patroni on every target member.
-If PostgreSQL remains running, it uses immediate shutdown.
-Then verify every target node independently of the playbook result:
-
-```bash
-sudo systemctl is-active patroni
-sudo -iu postgres pg_ctl -D /pg/data status
-```
-
-The expected results are `inactive` and “server is not running.”
-If any member remains active, stop and diagnose the problem.
-Do not start the restore.
+The playbook pauses HA and stops Patroni on replicas and then on the primary. Confirm that `systemctl is-active patroni` returns `inactive` on each member.
 
 
 --------
 
 ## Stage Two: Restore and Validate
 
-Recheck `pg_pitr` and the target nodes before running the destructive stage:
-
 ```bash
-./pgsql-pitr.yml -l pg-meta -t pitr
+./pgsql-pitr.yml -i pigsty.yml -l pg-test -e @pitr.yml -t pitr
 ```
 
-This stage runs on the primary only. Replicas stay stopped and keep their old data until `up`.
-
-1. renders `/pg/conf/pitr.conf`, `/pg/bin/pg-restore`, and `/pg/bin/pg-recovery`;
-2. optionally moves old PGDATA according to `backup`;
-3. creates the destination and runs pgBackRest restore with `--force` and `delta=y`;
-4. starts PostgreSQL directly and waits until WAL replay reaches the target, failing if PostgreSQL exits or pauses before it;
-5. prints a `pg_controldata` summary.
-
-Control data proves only that the directory contains readable control state.
-It does not verify the time, XID, or application boundary.
-With `action: pause`, confirm that WAL replay reached and paused near the target:
+On the inventory primary, inspect the log for this recovery attempt, then query through the local socket.
 
 ```bash
-sudo -iu postgres psql -p 5432 -Atqc \
-  'SELECT pg_is_in_recovery(), pg_is_wal_replay_paused(), pg_last_wal_replay_lsn(), pg_last_xact_replay_timestamp()'
+tail -n 30 /pg/tmp/recovery.log
+psql -X -h /pg/tmp -p 5432 -d pitr_drill -c \
+  'SELECT pg_is_in_recovery(), pg_get_wal_replay_pause_state(), count(*) FROM pgbench_history'
 ```
 
-Then inspect only the smallest authorized data scope.
-In the sandbox, check heartbeat rows.
-If the target is wrong:
-
-1. keep every Patroni member stopped;
-2. stop the manually started PostgreSQL;
-3. adjust the target and rerun the complete `--check`;
-4. rerun the `pitr` stage.
-
-Do not run `up` until the result is accepted.
+Expect `t | paused | 200`. If the target is unreachable, check the archive and backup label, correct the cause, and rerun `pitr`. With `action: shutdown`, the primary stops at the target. Verify the target name and shutdown in this attempt’s log.
 
 
 --------
 
 ## Promote and Stage Three: Rebuild HA
 
-Promote only after the operator accepts the recovered result and the creation of a new timeline:
+After verifying the 200 transactions, hand the cluster back to Patroni from the controller with the same plan.
 
 ```bash
-sudo -iu postgres pg_ctl -D /pg/data promote
-sudo -iu postgres psql -p 5432 -Atqc 'SELECT pg_is_in_recovery()'
+./pgsql-pitr.yml -i pigsty.yml -l pg-test -e @pitr.yml -t up
+pig pg list pg-test
 ```
 
-The expected result is `f`.
-If the primary is still paused at the target when you run `up`, `up` promotes it there before it starts Patroni.
-Promotion changes state, and you cannot undo it without loss.
-
-With every Patroni member still stopped and exact target still `pg-meta`, run:
-
-```bash
-./pgsql-pitr.yml -l pg-meta -t up
-```
-
-For the primary, `up` deletes the `/pg/pg-meta/` prefix from etcd.
-The effective prefix also depends on `pg_namespace` and Citus settings.
-It stops the manually started PostgreSQL and starts Patroni on the primary.
-It resumes HA, then rebuilds replicas one at a time.
-For each replica, it waits until the new primary is writable, wipes the replica data directory, and lets Patroni clone it from the new primary.
-The etcd deletion task tolerates errors.
-Thus, a successful playbook result does not prove that it removed stale DCS state correctly.
+The `up` stage finishes recovery at the verified position, clears the destination’s old etcd metadata, and confirms that the Patroni leader is writable. With a compatible backup chain, it takes one incremental backup on the new timeline. Both replicas restore from that label in parallel and join streaming replication.
 
 
 --------
 
 ## Post-Recovery Acceptance
 
-Verify each layer.
-Service startup alone does not complete recovery:
+Run the first query on each of the three members. Each should return **200**. On the primary, check both replication connections, WAL archiving, and a new full backup.
 
 ```bash
-pig pg list pg-meta
-sudo -iu postgres psql -Atqc \
-  "SELECT pg_is_in_recovery(), pg_current_wal_lsn(), current_setting('archive_mode')"
-sudo -iu postgres pig pb check
+psql -X -d pitr_drill -c 'SELECT count(*) FROM pgbench_history'
+psql -X -d postgres -c 'SELECT application_name, state, replay_lsn FROM pg_stat_replication'
+pgbackrest --stanza=pg-test check
+pgbackrest --stanza=pg-test --type=full backup
+pgbackrest --stanza=pg-test info
 ```
 
-Also confirm:
-
-- exactly the intended member is primary and replicas stream from the new timeline;
-- HAProxy/VIP/DNS and application traffic point only to accepted instances;
-- data and event boundaries around the recovery target are correct;
-- `archive_mode`, `archive_command`, and new-WAL archiving work;
-- monitoring, alerts, and the backup repository contain no stale cluster state.
-
-After the new timeline is stable, create and verify a new full backup under the applicable approval process:
-
-```bash
-sudo -iu postgres pg-backup full
-sudo -iu postgres pig pb info
-```
-
-If recovery used `archive: false`, it wrote `archive-mode=off`.
-Validate recovery and confirm a maintenance window before you reset that override and perform a controlled restart.
-The default `archive: true` does not require this step.
+Both connections should show `streaming`. Patroni should report the same new timeline for all three members.
 
 
 --------
 
 ## Multi-Node and Cross-Cluster Recovery
 
-- Only the primary is restored. Replicas keep their old data until `up`, which wipes them and lets Patroni clone them from the new primary one at a time. Budget time and primary bandwidth for a full `pg_basebackup` per replica, and monitor each clone to completion.
-- In cross-stanza recovery, `pg_pitr.cluster` is the source while `-l` is the destination being overwritten. Record and state both separately.
-- Cross-cluster recovery should normally use `archive: false` so a test destination cannot write WAL into the source stanza. Enable its own archiving only after acceptance and [post-clone stanza cleanup](/docs/pgsql/backup/cluster/#post-clone-cleanup).
-- `link_map`, `data`, `port`, and a temporary `repo` change the actual storage and data targets; include all of them in both `--check` and human review.
+For an in-place restore with archiving enabled, set `replica: delta` on a replica to begin restoring it during `pitr`. This overwrites that replica’s old data. A replica with `basebackup` takes a streaming base backup during `up`. To explore a separate directory or port, set `data` and `port`, run through `pitr`, and inspect the result on `/pg/tmp` at that port. Patroni handoff requires its configured directory and port.
+
+For a cross-cluster restore, `-l` selects the cluster to overwrite. `pg_pitr.cluster` and `repo` select the backup source. Ongoing archiving uses the destination stanza. Check the destination repository and establish its full backup as described in [Post-Clone Cleanup](/docs/pgsql/backup/cluster/#post-clone-cleanup).
 
 
 --------

@@ -75,7 +75,7 @@ PostgreSQL can identify states within the recovery window in several ways. [`pg_
 
 | `pg_pitr` type | Meaning | Typical use |
 |:---------------|:--------|:------------|
-| `default` | Replay through all WAL available from the repository | Restore the newest archived state after total loss |
+| `default` | Replay to the end of continuously readable WAL | Recover the latest reachable data |
 | `time` | Stop at a timestamp | Recover from accidental DML or DDL |
 | `xid` | Stop at a transaction ID | Exclude a precisely identified bad transaction |
 | `lsn` | Stop at a WAL location | Low-level exact targeting |
@@ -85,9 +85,11 @@ PostgreSQL can identify states within the recovery window in several ways. [`pg_
 
 `set` selects the backup set that pgBackRest uses as the **starting snapshot**. It does not specify where replay stops.
 
+A gap in WAL after consistency can end default recovery successfully. To require a particular business operation to be reached, record a verifiable LSN or named restore point and use it as an explicit target.
+
 ### Boundary Semantics
 
-Targets are **inclusive** by default, retaining the transaction at the target. To stop **before** a known bad target, set `exclusive: true`. This maps to `recovery_target_inclusive = false`.
+For `time`, `xid`, and `lsn` targets, `exclusive` controls inclusion at the boundary. The default is inclusive. For example, `xid: "250000", exclusive: true` stops before the commit record of transaction 250000. Other transactions are retained according to their commit order in WAL.
 
 Transactions remain atomic. Recovery retains transactions committed before the effective target and rolls back transactions not yet committed. The resulting state is consistent, without partial transactions.
 

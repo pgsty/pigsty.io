@@ -2292,25 +2292,27 @@ Configuration dict for a PITR task, undefined (`NULL`) by default. [`pgsql-pitr.
 Common fields:
 
 ```yaml
-pg_pitr:                          # define a PITR task
-  cluster: pg-meta                # source stanza; defaults to current pg_cluster
-  type: time                      # target type: default, time, xid, name, lsn, immediate
-  time: "2026-08-13 10:00:00+08"  # target time, mutually exclusive with name / xid / lsn
-  # name: "restore_point_name"    # named restore point
-  # xid: "100000"                 # target transaction ID
-  # lsn: "0/3000000"              # target LSN
-  set: latest                     # starting backup set, default latest
-  timeline: latest                # target timeline: latest or a positive integer
-  exclusive: false                # exclude the target itself, default false
-  action: pause                   # action at target: pause, promote, shutdown
-  archive: true                   # retain archiving after recovery, default true
-  db_include: []                  # restore only these databases
-  db_exclude: []                  # exclude these databases
-  link_map: {}                    # tablespace symlink remapping
-  process: 4                      # restore workers, defaults to node CPU count
-  repo: {}                        # source override; defaults to pgbackrest_repo[pgbackrest_method]
-  backup: false                   # move old PGDATA to <pg_data>-backup first, overwriting that directory
+pg_pitr:
+  cluster: pg-meta                 # Source stanza, defaults to the destination pg_cluster
+  time: "2025-07-13 10:00:00+00"   # Alternatively choose name, xid, lsn, or type: immediate alone
+  set: latest                      # Starting backup label, pgBackRest can select one for time or lsn
+  timeline: latest                 # Target timeline, or specify its number
+  exclusive: false                 # Applies to time, xid, and lsn
+  action: pause                    # Explicit targets accept pause, promote, or shutdown
+  replica: preserve                # preserve, delta, or basebackup
+  repo_shared: false               # Set true for the same POSIX repository mounted at the same path on all members
+  archive: true                    # Preserve archiving settings, use false for an exploratory restore
+  backup: false                    # Move self-contained primary PGDATA to an unused <data>-backup path
+  db_include: []                   # Databases to include in a selective restore
+  db_exclude: []                   # Databases to exclude
+  link_map: {}                     # PGDATA symlink mappings such as pg_wal
+  process: 4                       # Restore parallelism, defaults to the node CPU count
+  repo: {}                         # Temporary source repository, defaults to pgbackrest_repo[pgbackrest_method]
+  data: /pg/data                   # Restore directory, defaults to pg_data
+  port: 5432                       # Restore port, defaults to pg_port
 ```
+
+An undefined `pg_pitr` skips recovery. An empty dictionary `{}` replays through the end of continuously readable WAL. Set `replica` per member when needed and use the same recovery source and target across the cluster.
 
 See [**Restore Operations**](/docs/pgsql/backup/restore/) and the [**Manual PITR Tutorial**](/docs/pgsql/tutorial/pitr/) for the staged workflow and precautions.
 

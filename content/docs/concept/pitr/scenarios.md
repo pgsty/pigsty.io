@@ -94,10 +94,12 @@ Targeted recovery defaults to `action: pause`, which holds recovery at the targe
 
 HA cannot help if every database host is destroyed or encrypted. The repository and other control-plane assets must survive **outside that failure domain**. Possible repositories include Silo/S3, another protected host or filesystem, and other tested pgBackRest backends. A remote object store is recommended. The essential requirement is survival in an independent failure domain.
 
-Rebuild the hosts and restore the inventory, credentials, and PKI. Select the surviving repository, then restore through the latest archived WAL:
+Rebuild the hosts and restore the inventory, credentials, and PKI. Select the surviving repository, then replay through the end of continuously readable WAL:
+
+If you have a required business LSN or named restore point, set it as an explicit target. A WAL gap that prevents reaching that position will fail recovery.
 
 ```bash
-./pgsql-pitr.yml -l pg-meta -e '{"pg_pitr": {"action": "promote"}}'
+./pgsql-pitr.yml -l pg-meta -e '{"pg_pitr": {}}'
 ```
 
 Inventory and backups alone are insufficient. Preserve installation media or package repositories, repository credentials, encryption passwords, CA material, custom files, and DNS dependencies. Keep an independently accessible runbook. Encrypt secrets and store them separately from database hosts and ordinary source control.

@@ -23,9 +23,9 @@ Thus, several clusters can share one repository.
 
 The stanza records the source system identifier and major version.
 pgBackRest checks these values before a backup.
-Because of this check, a [**cross-cluster clone**](/docs/pgsql/backup/cluster) needs `stanza-upgrade` afterward.
+A cross-cluster restore inherits the source system identifier. Check archiving and backup identity in the destination stanza. See [Post-Clone Cleanup](/docs/pgsql/backup/cluster/#post-clone-cleanup).
 Pigsty creates the stanza during cluster initialization.
-[**`stanza-upgrade`**](https://doc.pg.center/pgbackrest/v2.60/command/stanza-upgrade/) updates it after a major-version change or clone.
+[**`stanza-upgrade`**](https://doc.pg.center/pgbackrest/v2.60/command/stanza-upgrade/) updates it after a major-version change.
 
 ### Repository: Where Backups Live
 
@@ -48,7 +48,7 @@ Labels identify the backup chain.
 `20250715-013657F` is a full backup.
 `20250715-013657F_20250715-013724D` and `..._20250715-013730I` depend on the full backup identified before the underscore.
 Use `--set` to select the starting backup explicitly.
-Otherwise, pgBackRest selects the newest usable set before the target.
+pgBackRest can select a suitable backup for `time` and `lsn`. For `name`, `xid`, or an older branch, choose a backup completed before the target.
 
 ### Retention: Keeping the Repository Bounded
 
@@ -158,18 +158,22 @@ pg-backup incr   # the default; pgBackRest promotes it when no full exists
 |:----------------|:------------------|:------------------|:--------|
 | `cluster` | `--stanza` | `--stanza` | Source cluster/stanza |
 | `type` plus `time`/`xid`/`lsn`/`name` | corresponding target option | `--type` + `--target` | Recovery target |
-| `default` | `--default` | no `--type`/`--target` | Replay to archive end |
+| `default` | `--default` | no `--type`/`--target` | Replay to the end of continuously readable WAL |
 | `immediate` | `--immediate` | `--type=immediate` | Stop at the first consistent point |
 | `exclusive` | `--exclusive` / `-X` | `--target-exclusive` | Stop before the target |
 | `action` | `--target-action` | `--target-action` | `pause`, `promote`, or `shutdown` |
 | `timeline` | `--target-timeline` / `-T` | `--target-timeline` | Target timeline |
 | `set` | `--set` / `-b` | `--set` | Starting backup set |
 | `db_include` / `db_exclude` | — | `--db-include` / `--db-exclude` | Select databases in a physical restore |
-| `link_map` | — | `--link-map` | Remap directory or tablespace links |
+| `link_map` | — | `--link-map` | Remap PGDATA symlinks such as `pg_wal` |
 | `process` | — | `process-max` | Parallel restore processes |
 | `data` | `--data` / `-D` | `--pg1-path` | Target data directory |
 | `repo` | repository number only in `pig pitr` | rendered `repo1-*` | Override repository definition in the playbook |
+| `replica` | — | — | Replica restore policy: `preserve`, `delta`, or `basebackup` |
+| `repo_shared` | — | — | Use `true` for the same POSIX repository mounted at the same path on all members |
 {.full-width .wide .expand}
+
+The cluster playbook resolves the backup label and source timeline on the primary. For `immediate`, PostgreSQL enforces the pinned timeline during replay. The pgBackRest restore command uses `--type=immediate` and the applicable backup options. The `pg_pitr.repo` override selects the recovery source. Ongoing archiving and backups use the destination stanza’s normal configuration.
 
 A selective restore is still a physical restore.
 Excluded databases receive sparse zeroed files so PostgreSQL can complete recovery.

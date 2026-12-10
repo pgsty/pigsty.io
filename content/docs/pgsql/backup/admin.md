@@ -26,7 +26,7 @@ Use one of these interfaces:
 | `pig pb restore`                    | `r`   | [**`restore`**](https://doc.pg.center/pgbackrest/v2.60/command/restore/)                 | Low-level restore primitive; see [**Restore Operations**](/docs/pgsql/backup/restore/) |
 | `pig pb expire`                     | `e`   | [**`expire`**](https://doc.pg.center/pgbackrest/v2.60/command/expire/)                   | Expire backups according to retention (`--plan` previews) |
 | `pig pb create`                     | `c`   | [**`stanza-create`**](https://doc.pg.center/pgbackrest/v2.60/command/stanza-create/)     | Create a stanza |
-| `pig pb upgrade`                    | `u`   | [**`stanza-upgrade`**](https://doc.pg.center/pgbackrest/v2.60/command/stanza-upgrade/)   | Upgrade a stanza after a major-version change or clone |
+| `pig pb upgrade`                    | `u`   | [**`stanza-upgrade`**](https://doc.pg.center/pgbackrest/v2.60/command/stanza-upgrade/)   | Upgrade a stanza after a PostgreSQL major-version upgrade |
 | `pig pb delete`                     | `d`   | [**`stanza-delete`**](https://doc.pg.center/pgbackrest/v2.60/command/stanza-delete/)     | Delete a stanza and all of its backups |
 | `pig pb check`                      | `ck`  | [**`check`**](https://doc.pg.center/pgbackrest/v2.60/command/check/)                     | Verify configuration, repository access, and archiving |
 | `pig pb start`                      | `up`  | [**`start`**](https://doc.pg.center/pgbackrest/v2.60/command/start/)                     | Re-enable pgBackRest operations |
@@ -161,12 +161,11 @@ You may need to manage it manually:
 
 ```bash
 pig pb create                    # Create a stanza; cluster initialization normally does this
-pig pb upgrade                   # Update after a major-version upgrade or clone recovery
+pig pb upgrade                   # Update after a PostgreSQL major-version upgrade
 pig pb delete -s pg-meta         # Delete all backups and archives after confirmation; destructive
 ```
 
-The usual manual `upgrade` case is [**post-clone cleanup**](/docs/pgsql/backup/cluster/).
-After you restore another cluster's backup into a new cluster, update the stanza identity before you write new backups.
+A cross-cluster clone inherits the source system identifier. If the destination stanza records another identifier, create its stanza in a fresh repository path, check WAL archiving, and take a full backup. See [Post-Clone Cleanup](/docs/pgsql/backup/cluster/#post-clone-cleanup).
 
 
 --------

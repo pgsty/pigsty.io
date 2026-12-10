@@ -21,9 +21,9 @@ To recover into another cluster without changes to production, see [Clone a PG C
 
 > [!CAUTION] PITR overwrites the target cluster
 > `pgsql-pitr.yml` pauses HA and stops Patroni/PostgreSQL.
-> It overwrites the target data directory with `pgbackrest --force restore`.
+> It restores the target data directory with `pgbackrest --delta restore`.
 > It then deletes the target cluster's etcd prefix and rebuilds HA.
-> The playbook prints a plan but **does not wait for confirmation**.
+> The playbook prints the plan and proceeds immediately.
 > Before a real restore, inspect the topology with `pig pg list <target-cluster>`.
 > Verify a recent usable backup and recovery window with `pig pb info`.
 > Have the operator state and confirm the exact target cluster and recovery point.
@@ -59,18 +59,10 @@ You can pass the same object temporarily on the command line:
 ```
 
 > [!NOTE] Use valid JSON for command-line variables
-> The `-e` value must be valid JSON: quote keys and string values, for example `{"pg_pitr": {"time": "...", "archive": true}}`.
+> For an inline JSON object passed with `-e`, quote keys and string values, for example `{"pg_pitr": {"time": "...", "archive": true}}`.
 > Booleans are not quoted. Invalid quoting can fail parsing or silently produce the wrong value.
 
-The playbook pauses Patroni HA, stops the cluster, and performs a delta pgBackRest restore.
-It starts PostgreSQL and waits until WAL replay reaches the recovery target: promoted, paused, or shut down there.
-It fails if PostgreSQL exits or pauses before the target, for example when the target lies beyond the end of the archive.
-It then prints control data, removes old etcd metadata, and starts the cluster under Patroni again.
-Only the primary is restored. Replicas are left untouched until `up`.
-Then each one is wiped and cloned from the new primary by Patroni, one at a time, after the new primary is writable.
-Before Patroni starts, the primary is promoted at the target if it is still paused or shut down there, because Patroni discards the recovery target.
-The playbook first prints the source, target, and restore command, but does not ask for interactive approval.
-To inspect data at the target, use [step-by-step execution](#step-by-step-execution) with `action: pause`.
+The playbook pauses HA, stops every member, restores files by checksum on the inventory primary, and replays WAL. An unreachable explicit target fails recovery and leaves the cluster in maintenance. To inspect rows before handoff, use `action: pause` with [step-by-step execution](#step-by-step-execution).
 
 
 --------
@@ -81,7 +73,7 @@ To inspect data at the target, use [step-by-step execution](#step-by-step-execut
 The four target values are mutually exclusive.
 
 ```yaml {tab="default/latest"}
-pg_pitr: { }  # Replay to the end of the WAL archive stream
+pg_pitr: { }  # Replay to the end of continuously readable WAL
 ```
 
 ```yaml {tab="time"}
@@ -104,10 +96,7 @@ pg_pitr: { name: "some_restore_point" }
 pg_pitr: { type: "immediate" }
 ```
 
-With no target, recovery replays all archived WAL to the latest available state.
-Pigsty uses the internal type `default` for this mode.
-`immediate` stops at the first consistent point.
-Use it to get a usable instance as quickly as possible or to test a backup.
+With no target, PostgreSQL replays WAL as long as it can read consecutive records. A gap after consistency can end recovery successfully even when later segments exist. Specify a known LSN or named restore point if recovery must reach a business milestone. `immediate` stops when the selected backup first becomes consistent.
 
 ### Recover by Time
 
@@ -151,7 +140,7 @@ The default is `latest`.
 
 > [!NOTE] Inclusive and exclusive targets
 > Targets are inclusive by default, so recovery replays the target transaction.
-> `exclusive: true` excludes the exact target.
+> With `xid: "250000", exclusive: true`, replay stops before that transaction commits. Other transactions are retained according to the order of commit records in WAL.
 > It applies only to `time`, `xid`, and `lsn`.
 > It maps to PostgreSQL's [`recovery_target_inclusive`](https://www.postgresql.org/docs/current/runtime-config-wal.html#RECOVERY-TARGET-INCLUSIVE).
 
@@ -165,12 +154,12 @@ Use these three fields to select another source:
 
 - `cluster`: the source stanza, including another cluster in a shared repository
 - `repo`: a temporary repository definition in the same format as a [`pgbackrest_repo`](/docs/pgsql/param#pgbackrest_repo) entry
-- `set`: a specific [backup label](/docs/pgsql/backup/mechanism/#backup-chains-and-labels); otherwise pgBackRest selects a suitable set
+- `set` selects the starting backup label. pgBackRest can choose a suitable backup for `time` and `lsn`. For `name`, `xid`, or an older branch, select a backup shown by `pgbackrest info` that completed before the target on its history. Pin `timeline` when needed.
 
 For example, recover `pg-meta2` from `pg-meta`:
 
 ```bash
-./pgsql-pitr.yml -l pg-meta2 -e '{"pg_pitr": { "cluster": "pg-meta", "archive": false, "action": "promote" }}'
+./pgsql-pitr.yml -l pg-meta2 -e '{"pg_pitr": { "cluster": "pg-meta", "archive": false }}'
 ./pgsql-pitr.yml -l pg-meta2 -e '{"pg_pitr": { "cluster": "pg-meta", "time": "2025-07-14 08:00:00+00", "archive": false, "action": "promote" }}'
 ```
 
@@ -179,94 +168,80 @@ For example, recover `pg-meta2` from `pg-meta`:
 
 ## Step-by-Step Execution
 
-During an incident, use tags to require a human decision between stages.
-Confirm the backup, recovery point, and exact target.
-Then run the stages in order:
-
-```bash
-./pgsql-pitr.yml -l pg-meta -t down  # Pause HA; stop Patroni and PostgreSQL
-./pgsql-pitr.yml -l pg-meta -t pitr  # Restore, replay WAL, and print control information
-./pgsql-pitr.yml -l pg-meta -t up    # Remove etcd metadata; start the cluster and resume HA
-```
+On the controller, save the target in `pitr.yml`. Use that file for all three stages and select every member of the destination cluster with `-l`.
 
 ```yaml
-# down                 : # stop HA and PostgreSQL
-#   - pause            : # pause Patroni automatic failover
-#   - stop             : # stop Patroni and PostgreSQL
-# pitr                 : # perform PITR on the primary only
-#   - config           : # render pgBackRest config and restore script
-#   - backup           : # optionally move PGDATA to /pg/data-backup
-#   - restore          : # run pgBackRest restore
-#   - recovery         : # start PostgreSQL and replay WAL
-#   - verify           : # print recovered control data
-# up                   : # rebuild HA
-#   - etcd             : # remove old cluster metadata
-#   - start            : # start primary, then wipe and re-clone replicas
-#   - resume           : # resume Patroni automatic failover
+pg_pitr:
+  time: "2025-07-13 10:00:00+00"
+  action: pause
+  replica: preserve
 ```
-
-After `down`, confirm that the processes have stopped.
-The `pitr` stage returns only after WAL replay reaches the target.
-Inspect `/pg/tmp/recovery.log` and query the recovery state.
-Then perform the narrowly authorized checks of business data.
-`pg_controldata /pg/data` reports checkpoint and timeline metadata.
-This information alone does not prove that recovery reached a time, XID, or LSN target.
-
-```sql
-SELECT pg_is_in_recovery(), pg_is_wal_replay_paused(),
-       pg_last_wal_replay_lsn(), pg_last_xact_replay_timestamp();
-```
-
-With `action: pause`, validate the data, then run `up`.
-`up` promotes the primary at the target before it starts Patroni, so a manual promotion is optional.
-If the target is wrong, adjust `pg_pitr` and repeat `pitr` before `up`.
-`pause` or `shutdown` provides an effective human decision point only in this staged procedure.
 
 ```bash
-pg_ctl -D /pg/data promote            # optional: only after validating an action: pause recovery
-./pgsql-pitr.yml -l pg-meta -t up     # promote at the target if needed, rebuild Patroni HA
+./pgsql-pitr.yml -i pigsty.yml -l pg-meta -e @pitr.yml --list-hosts
+./pgsql-pitr.yml -i pigsty.yml -l pg-meta -e @pitr.yml --check
+./pgsql-pitr.yml -i pigsty.yml -l pg-meta -e @pitr.yml -t down
+./pgsql-pitr.yml -i pigsty.yml -l pg-meta -e @pitr.yml -t pitr
 ```
 
-> [!WARNING] Repeating the pitr stage
-> With `backup: true`, the playbook moves the primary's current data directory to `/pg/data-backup`.
-> Replicas do not keep a copy: `up` wipes them and clones them from the new primary.
-> It deletes any existing `/pg/data-backup` first.
-> The staged procedure is supported. A restore with `backup: true` is not generally idempotent.
+The `down` stage stops Patroni and PostgreSQL on all members. The `pitr` stage restores the files and verifies replay. An explicit target defaults to pause. On the primary, inspect this attempt’s log, replay state, and application rows as `postgres`.
+
+```bash
+tail -n 30 /pg/tmp/recovery.log
+psql -X -h /pg/tmp -p 5432 -d postgres -c \
+  'SELECT pg_is_in_recovery(), pg_get_wal_replay_pause_state(), pg_last_wal_replay_lsn()'
+```
+
+With `action: shutdown`, the instance stops at the target. Check the target and shutdown records in this attempt’s log. If you chose the wrong target, update the plan and repeat `pitr`. After verification, leave the instance in its recovered state and run the handoff on the controller.
+
+```bash
+./pgsql-pitr.yml -i pigsty.yml -l pg-meta -e @pitr.yml -t up
+```
+
+The `up` stage finishes recovery at the verified target, promotes the primary as needed, clears the destination’s old etcd metadata, and verifies that Patroni owns a writable leader. The primary’s restored directory and port must match its Patroni configuration.
+
+Choose the replica policy per member.
+
+| `replica` | During `pitr` | During `up` |
+|:---|:---|:---|
+| `preserve` (default) | Keep existing data | Restore by checksum from the new timeline when a compatible backup chain exists |
+| `delta` | For an in-place restore with archiving enabled, restore the same source backup in parallel with the primary. For an explicit target, replay to it and stop | Use the same new-timeline backup as `preserve` |
+| `basebackup` | Keep existing data | Take a streaming base backup from the recovered primary |
+{.full-width}
+
+With a compatible chain, the new primary takes **one** incremental backup for all replicas using the repository. Replicas restore in parallel. The playbook verifies streaming and replay on the new timeline. Retrying `up` reuses the backup for this recovery. With archiving disabled or no compatible destination backup chain, replicas use streaming base backups. An exploratory restore to another primary directory or port leaves replicas untouched during `pitr`.
 
 
 --------
 
 ## PITR Parameter Definition
 
-Declare the target, action, and treatment of existing data explicitly:
+This example selects a time target. Choose at most one of `name`, `xid`, `lsn`, and `time`.
 
 ```yaml
 pg_pitr:
-  cluster: pg-meta                 # source cluster/stanza; defaults to pg_cluster
-  type: default                    # default | time | xid | name | lsn | immediate
-  time: "2025-07-13 10:00:00+00"  # mutually exclusive with xid, name, and lsn
-  name: "some_restore_point"       # mutually exclusive with time, xid, and lsn
-  xid: "250000"                    # mutually exclusive with time, name, and lsn
-  lsn: "0/4001C80"                 # mutually exclusive with time, xid, and name
-  exclusive: false                 # exclude the exact target; time/xid/lsn only
-  timeline: latest                 # target timeline; integer or latest
-  set: latest                      # backup label; auto-select by default
-  action: pause                    # pause | promote | shutdown
-                                   # a specified target defaults to pause
-  archive: true                    # preserve archiving; false sets archive-mode=off
-  backup: false                    # move old PGDATA to /pg/data-backup before restore
-  db_exclude: []                   # databases to exclude
-  db_include: []                   # databases to include
-  link_map:                        # tablespace/WAL link remapping
-    pg_wal: '/data/wal'
-    pg_xact: '/data/pg_xact'
-  process: 4                       # restore workers; defaults to node_cpu
-  repo: {}                        # temporary source repository definition
-  data: /pg/data                  # target data directory
-  port: 5432                      # recovery instance port
+  cluster: pg-meta                 # Source stanza, defaults to the destination pg_cluster
+  time: "2025-07-13 10:00:00+00"   # Alternatively choose name, xid, lsn, or type: immediate alone
+  set: latest                      # Starting backup label, pgBackRest can select one for time or lsn
+  timeline: latest                 # Target timeline, or specify its number
+  exclusive: false                 # Applies to time, xid, and lsn
+  action: pause                    # Explicit targets accept pause, promote, or shutdown
+  replica: preserve                # preserve, delta, or basebackup
+  repo_shared: false               # Set true for the same POSIX repository mounted at the same path on all members
+  archive: true                    # Preserve archiving settings, use false for an exploratory restore
+  backup: false                    # Move self-contained primary PGDATA to an unused <data>-backup path
+  db_include: []                   # Databases to include in a selective restore
+  db_exclude: []                   # Databases to exclude
+  link_map: {}                     # PGDATA symlink mappings such as pg_wal
+  process: 4                       # Restore parallelism, defaults to the node CPU count
+  repo: {}                         # Temporary source repository, defaults to pgbackrest_repo[pgbackrest_method]
+  data: /pg/data                   # Restore directory, defaults to pg_data
+  port: 5432                       # Restore port, defaults to pg_port
 ```
 
-See [Parameter Mapping](/docs/pgsql/backup/mechanism/#parameter-mapping) for the corresponding pgBackRest options.
+With `backup: true`, the `<data>-backup` path must be unused. Back up external WAL, tablespaces, and mounted storage separately. Replicas access a node-local POSIX repository on the primary over pgBackRest SSH and access object storage directly.
+
+[Parameter mapping](/docs/pgsql/backup/mechanism/#parameter-mapping)
 
 
 --------
@@ -282,7 +257,7 @@ It then prints instructions for the next steps.
 pig pitr -t "2025-07-13 10:00:00+00"    # Recover to a point in time
 pig pitr --xid 250000 -X                # Recover to before transaction 250000
 pig pitr --name before_migration        # Recover to a named restore point
-pig pitr -d                             # Recover to the end of the WAL archive stream
+pig pitr -d                             # Replay to the end of continuously readable WAL
 pig pitr -I --no-restart                # Restore for immediate recovery and leave PostgreSQL stopped
 pig pitr -t "..." --plan                # Print the execution plan without making changes
 ```
@@ -322,19 +297,12 @@ You cannot override wrapped options, such as target, stanza, and repository, aft
 
 ## Post-Recovery
 
-After restore:
+Verify application data, the Patroni leader, and each replica’s timeline and replication state. After a cross-cluster restore, check the destination stanza against the recovered system identifier. If you used `archive: false`, follow [Post-Clone Cleanup](/docs/pgsql/backup/cluster/#post-clone-cleanup) to enable archiving on the destination.
 
-1. Verify the recovery state and the smallest authorized set of application checks.
-2. After a cross-cluster clone, complete [stanza cleanup](/docs/pgsql/backup/cluster/#post-clone-cleanup). Create a full backup on the new timeline as soon as practical:
+On the destination primary, run the following as `postgres` using the destination cluster name in place of `pg-meta`. The `check` command exercises WAL archiving. The full backup establishes a starting point on the new timeline.
 
-   ```bash
-   pg-backup full
-   ```
-
-3. If exploratory recovery used `archive: false`, restore archiving. The `archive_mode` setting requires a restart. First confirm the maintenance window, current primary, and replication state. Then obtain explicit approval for the restart:
-
-   ```bash
-   psql -c 'ALTER SYSTEM RESET archive_mode;'
-   pg restart pg-meta
-   pg-backup full
-   ```
+```bash
+pgbackrest --stanza=pg-meta check
+pgbackrest --stanza=pg-meta --type=full backup
+pgbackrest --stanza=pg-meta info
+```

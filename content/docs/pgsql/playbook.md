@@ -536,88 +536,31 @@ For details, see: [Admin SOP: Migrate Cluster](/docs/pgsql/migration/)
 
 The [`pgsql-pitr.yml`](https://github.com/pgsty/pigsty/blob/main/pgsql-pitr.yml) playbook performs PostgreSQL Point-In-Time Recovery (PITR).
 
-**Basic Usage**
+Select every member of the destination cluster with `-l`. Provide `pg_pitr` in the inventory or with `-e @pitr.yml`. This plan pauses at the requested time for a data check.
+
+```yaml
+pg_pitr:
+  time: "2025-07-13 10:00:00+00"
+  action: pause
+  replica: preserve
+```
 
 ```bash
-# Recover to latest state (end of WAL archive stream)
-./pgsql-pitr.yml -l pg-meta -e '{"pg_pitr": {}}'
-
-# Recover to specific point in time
-./pgsql-pitr.yml -l pg-meta -e '{"pg_pitr": {"time": "2025-07-13 10:00:00+00"}}'
-
-# Recover to specific LSN
-./pgsql-pitr.yml -l pg-meta -e '{"pg_pitr": {"lsn": "0/4001C80"}}'
-
-# Recover to specific transaction ID
-./pgsql-pitr.yml -l pg-meta -e '{"pg_pitr": {"xid": "250000"}}'
-
-# Recover to named restore point
-./pgsql-pitr.yml -l pg-meta -e '{"pg_pitr": {"name": "some_restore_point"}}'
-
-# Recover from another cluster's backup
-./pgsql-pitr.yml -l pg-test -e '{"pg_pitr": {"cluster": "pg-meta"}}'
+./pgsql-pitr.yml -i pigsty.yml -l pg-meta -e @pitr.yml --list-hosts
+./pgsql-pitr.yml -i pigsty.yml -l pg-meta -e @pitr.yml --check
+./pgsql-pitr.yml -i pigsty.yml -l pg-meta -e @pitr.yml -t down
+./pgsql-pitr.yml -i pigsty.yml -l pg-meta -e @pitr.yml -t pitr
+# Inspect the recovery log and application rows on the destination primary
+./pgsql-pitr.yml -i pigsty.yml -l pg-meta -e @pitr.yml -t up
 ```
 
-**PITR Task Parameters**
+| Stage | Work |
+|:---|:---|
+| `down` | Pause HA and stop Patroni and PostgreSQL on every member |
+| `pitr` | Restore the primary by checksum and verify an explicit target. Replicas with `replica: delta` can start restoring in parallel |
+| `up` | Finish at the verified position, clear old etcd metadata, start the Patroni leader, rebuild replicas, and verify streaming on the new timeline |
+{.full-width}
 
-```yaml
-pg_pitr:                           # Define PITR task
-  cluster: "pg-meta"               # Source cluster name (for restoring from another cluster's backup)
-  type: default                    # Recovery target type: default, time, xid, name, lsn, immediate
-  time: "2025-01-01 10:00:00+00"   # Recovery target: point in time
-  name: "some_restore_point"       # Recovery target: named restore point
-  xid: "100000"                    # Recovery target: transaction ID
-  lsn: "0/3000000"                 # Recovery target: log sequence number
-  set: latest                      # Backup set to restore from, default: latest
-  timeline: latest                 # Target timeline, can be integer, default: latest
-  exclusive: false                 # Exclude target point, default: false
-  action: pause                    # Post-recovery action: pause, promote, shutdown
-  archive: true                    # Keep archive settings, default: true; set false for exploratory recovery
-  backup: false                    # Backup existing data to /pg/data-backup before restore? default: false
-  db_include: []                   # Include only these databases
-  db_exclude: []                   # Exclude these databases
-  link_map: {}                     # Tablespace link mapping
-  process: 4                       # Parallel recovery processes, defaults to node_cpu
-  repo: {}                         # Recovery source repo configuration
-  data: /pg/data                   # Recovery data directory
-  port: 5432                       # Recovery instance listen port
-```
+Omitting `-t` runs all three stages in sequence. Choose at most one of `time`, `lsn`, `xid`, and `name`. Use `type: immediate` for the selected backup’s first consistent point, or `pg_pitr: {}` for the end of continuously readable WAL.
 
-**Subtasks**
-
-This playbook contains the following subtasks:
-
-```yaml
-# down                 : stop HA and shutdown patroni and postgres
-#   - pause            : pause patroni auto failover
-#   - stop             : stop patroni and postgres services
-#     - stop_patroni   : stop patroni service
-#     - stop_postgres  : stop postgres service
-#
-# pitr                 : execute PITR recovery process
-#   - config           : generate pgbackrest config and recovery script
-#   - backup           : perform optional backup to original data
-#   - restore          : run pgbackrest restore command
-#   - recovery         : start postgres and complete recovery
-#   - verify           : verify recovered cluster control data
-#
-# up                   : start postgres/patroni and restore HA
-#   - etcd             : clean etcd metadata before startup
-#   - start            : start patroni and postgres services
-#     - start_postgres : start postgres service
-#     - start_patroni  : start patroni service
-#   - resume           : resume patroni auto failover
-```
-
-**Recovery Target Types**
-
-| Type        | Description                                         | Example                                        |
-|-------------|-----------------------------------------------------|------------------------------------------------|
-| `default`   | Recover to end of WAL archive stream (latest state) | `{"pg_pitr": {}}`                              |
-| `time`      | Recover to specific point in time                   | `{"pg_pitr": {"time": "2025-07-13 10:00:00"}}` |
-| `xid`       | Recover to specific transaction ID                  | `{"pg_pitr": {"xid": "250000"}}`               |
-| `name`      | Recover to named restore point                      | `{"pg_pitr": {"name": "before_ddl"}}`          |
-| `lsn`       | Recover to specific LSN                             | `{"pg_pitr": {"lsn": "0/4001C80"}}`            |
-| `immediate` | Stop immediately after reaching consistent state    | `{"pg_pitr": {"type": "immediate"}}`           |
-
-For details, see: [Backup & Recovery Tutorial](/docs/pgsql/backup/restore/)
+Replicas keep their old data until `up` by default. With archiving enabled and a compatible destination chain, all replicas restoring from the repository share one incremental backup on the new timeline. Set `replica: basebackup` to stream from the new primary. See [Restore Operations](/docs/pgsql/backup/restore/) and the [Manual PITR Drill](/docs/pgsql/tutorial/pitr/).

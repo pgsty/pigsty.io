@@ -376,13 +376,13 @@ You can override Patroni-managed defaults at different levels: [**specify params
 You can clone a cluster with a [**Standby Cluster**](/docs/pgsql/config/cluster#standby-cluster) or [**Point-in-Time Recovery**](/docs/pgsql/backup/restore#quick-start).
 A standby cluster is simple and does not require a backup repository.
 It requires a reachable replication upstream and can copy only the latest state.
-PITR requires a centralized [**backup repository**](/docs/pgsql/backup/repository), such as Silo.
+The destination needs access to the source [**backup repository**](/docs/pgsql/backup/repository) and its archived WAL, for example through Silo or a POSIX repository over SSH.
 It can clone the cluster to any point within the retention period.
 
 | Method          | Pros                        | Cons                         | Use Cases                           |
 |:----------------|:----------------------------|:-----------------------------|:------------------------------------|
 | Standby Cluster | No backup repository needed | Requires reachable upstream; latest state only | DR, read-write separation, migration|
-| PITR            | Recover to any point        | Requires centralized backup  | Undo mistakes, data audit           |
+| PITR            | Recover to any point        | Needs access to source backups and WAL  | Undo mistakes, data audit           |
 {.wide .expand}
 
 
@@ -455,9 +455,8 @@ You can **promote** it to an independent cluster at any time:
 
 ### Clone via PITR
 
-[**Point-in-Time Recovery**](/docs/pgsql/backup/restore) (PITR) can recover to any point within the backup retention period.
-It requires a centralized [**backup repository**](/docs/pgsql/backup/repository), such as Silo or S3.
-It gives more recovery options than a standby cluster.
+[**Point-in-Time Recovery**](/docs/pgsql/backup/restore) (PITR) can recover to a point covered by the backup and archived WAL.
+The destination needs access to the source [**backup repository**](/docs/pgsql/backup/repository) and WAL covering the target.
 
 To clone with PITR, add [**`pg_pitr`**](/docs/pgsql/backup/restore#pitr-parameter-definition) and specify the recovery target:
 
@@ -493,15 +492,10 @@ PITR supports multiple recovery target types:
 | XID         | `xid: "250000"`                      | Recover to before/after txn    |
 | Name        | `name: "before_migration"`           | Recover to named restore point |
 | LSN         | `lsn: "0/4001C80"`                   | Recover to specific WAL pos    |
-| Latest      | `pg_pitr: {}`                        | Recover to end of WAL archive  |
+| Default     | `pg_pitr: {}`                        | End of continuously readable WAL |
+| Immediate   | `type: immediate`                    | First consistent point of the selected backup |
 
 > [!NOTE] Post-PITR Processing
-> Pigsty {{< param version_short >}} PITR keeps archiving enabled by default (`archive: true`). If you explicitly set `archive: false` for exploratory recovery, reset `archive_mode`, restart the cluster, and perform a new full backup after confirming the recovered data is correct:
->
-> ```bash
-> psql -c 'ALTER SYSTEM RESET archive_mode;'
-> pg restart <cls>
-> pg-backup full    # Execute new full backup
-> ```
+> Check the destination stanza’s system identifier, WAL archiving, and a new full backup. See [Post-Clone Cleanup](/docs/pgsql/backup/cluster/#post-clone-cleanup).
 
-For detailed PITR usage, see [**Restore Operations**](/docs/pgsql/backup/restore) documentation.
+For parameters and staged execution, see [Restore Operations](/docs/pgsql/backup/restore/).
