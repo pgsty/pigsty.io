@@ -14,11 +14,11 @@ If you use macOS or Windows, use Docker to try a local single-node installation.
 
 ## Quick Start
 
-Use the Git option in [manual installation](/docs/deploy/install/#source-v47) to clone Pigsty. `make build` uses Git to enumerate the files to package and requires a Git working tree. The Dockerfile pins PIG 1.12.0 by default. The build below selects 1.12.2, which the build’s APT repository currently provides. On macOS the build also requires GNU tar (`gtar`).
+Use the Git option in [manual installation](/docs/deploy/install/#source-v47) to clone Pigsty. `make build` uses Git to enumerate the files to package and requires a Git working tree. The Dockerfile installs PIG 1.12.2 by default (set by `PIG_VERSION`). On macOS the build also requires GNU tar (`gtar`).
 
 ```bash
 cd ~/pigsty/docker
-make build PIG_VERSION=1.12.2
+make build
 make launch
 ```
 
@@ -102,7 +102,7 @@ To build the image locally, use these commands:
 
 ```bash
 cd ~/pigsty/docker
-make build PIG_VERSION=1.12.2  # Build image locally
+make build           # Build image locally
 make launch          # Start container + generate config + deploy
 ```
 
@@ -175,9 +175,9 @@ Use these commands to build images:
 
 ```bash
 make source       # archive the current Git checkout as pigsty.tgz
-make build PIG_VERSION=1.12.2  # build locally; depends on make source
-make buildnc PIG_VERSION=1.12.2  # build without cache; depends on make source
-make push PIG_VERSION=1.12.2  # build and push multi-architecture images; depends on make source
+make build        # build locally; depends on make source
+make buildnc      # build without cache; depends on make source
+make push         # build and push multi-architecture images; depends on make source
 ```
 
 Before invoking `docker build` directly, run `make source` to create the required `pigsty.tgz` source archive under `docker/`.
