@@ -21,7 +21,7 @@ This configuration is intended for developers and contributors only.
 - OS Distro: `el9`, `el10`, `d12`, `d13`, `u22`, `u24`, `u26`
 - OS Arch: `x86_64`, `aarch64`
 
-Usage:
+The build inventory ships in the Git working tree. From the root of the checkout, copy the template and edit `pigsty.yml` for your hosts. If you installed from the source archive, save the YAML on this page as `pigsty.yml` instead.
 
 ```bash
 cp conf/build/oss.yml pigsty.yml
@@ -34,7 +34,7 @@ cp conf/build/oss.yml pigsty.yml
 
 ## Content
 
-Source: [`pigsty/conf/build/oss.yml`](https://github.com/pgsty/pigsty/blob/main/conf/build/oss.yml)
+Source: [`pigsty/conf/build/oss.yml`](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/conf/build/oss.yml)
 
 {{< include file="yaml/build/oss.yml" code=true lang="yaml" >}}
 
@@ -62,17 +62,11 @@ The `vm_cpu`, `vm_mem`, and `vm_image` values are descriptive inventory metadata
 - Ubuntu 24.04 (Noble)
 - Ubuntu 26.04 (Resolute)
 
-**Build Process**:
+Prepare the local repository on each build node, then create and fetch the offline packages.
 
 ```bash
-# 1. Prepare build environment
-cp conf/build/oss.yml pigsty.yml
-
-# 2. Download packages on each node
-./infra.yml -t repo_build
-
-# 3. Package offline installation files
-./cache.yml
+./infra.yml -t repo
+./cache.yml -l infra
 ```
 
 **Use Cases**:

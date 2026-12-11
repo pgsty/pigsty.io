@@ -17,11 +17,14 @@ For single-node demonstrations or development, use [Getting Started](/docs/setup
 2. Install a [supported Linux operating system](/docs/ref/linux/).
 3. Configure [SSH access](/docs/deploy/admin#ssh).
 4. Use an [administration account](/docs/deploy/admin) with passwordless [`ssh`](/docs/deploy/admin#ssh) and [`sudo`](/docs/deploy/admin#sudo) access.
-5. Run the installation command:
+5. Choose a mirror and run its installation command.
 
-```bash
-curl -fsSL https://repo.pigsty.io/get | bash;         # International
-curl -fsSL https://repo.pigsty.cc/get | bash;         # Backup Mirror
+```bash {tab="pigsty.io (Global)" group="pigstyio-global-pigstycc-china" value="pigstyio-global"}
+curl -fsSL https://repo.pigsty.io/get | bash -s {{< param version >}}
+```
+
+```bash {tab="pigsty.cc (China)" value="pigstycc-china"}
+curl -fsSL https://repo.pigsty.cc/get | bash -s {{< param version >}}
 ```
 
 The [installation script](#install) downloads and extracts Pigsty into your home directory.
@@ -70,40 +73,30 @@ Use one of these commands to install the [Pigsty source package](/docs/deploy/pr
 This method is recommended and also installs Ansible and other deployment dependencies.
 
 ```bash {tab="pigsty.io (Global)" group="pigstyio-global-pigstycc-china" value="pigstyio-global"}
-curl -fsSL https://repo.pigsty.io/get | bash            # Install current default version
-curl -fsSL https://repo.pigsty.io/get | bash -s {{< param stable_version >}}  # Explicitly install the current public stable release
+curl -fsSL https://repo.pigsty.io/get | bash -s {{< param version >}}
 ```
 
 ```bash {tab="pigsty.cc (China)" value="pigstycc-china"}
-curl -fsSL https://repo.pigsty.cc/get | bash            # Install current default version
-curl -fsSL https://repo.pigsty.cc/get | bash -s {{< param stable_version >}}  # Explicitly install the current public stable release
+curl -fsSL https://repo.pigsty.cc/get | bash -s {{< param version >}}
 ```
 
-You can instead [download a release](https://github.com/pgsty/pigsty/releases) or clone the source repository.
-If you use `git`, select a released version before deployment:
+### Install v4.7.0 manually {#source-v47}
+
+For a fresh installation, download and extract the source archive in the admin user’s home directory.
 
 ```bash
-git clone https://github.com/pgsty/pigsty; cd pigsty;
-git checkout {{< param stable_version >}};  # Always checkout a released tag when using git
+cd ~
+curl -fSLO https://repo.pigsty.io/src/pigsty-{{< param version >}}.tgz
+tar -xzf pigsty-{{< param version >}}.tgz
+cd pigsty
 ```
 
-### Install v4.7 from source {#source-v47}
-
-On a fresh admin node you can install the v4.7 preview archive with the beta installer.
+For a Git working tree, check the version tag in [GitHub Releases](https://github.com/pgsty/pigsty/releases), then clone that tag.
 
 ```bash
-curl -fsSL https://pigsty.io/beta | bash -s v4.7.0
-```
-
-The preview archive can change. On December 11 both mirrors served the same source archive, and both [b1 checksum manifests](/docs/about/release/#v470-preview) still listed older digests. To reproduce the public preview, check out the `v4.7.0-b1` tag in a new directory. It includes the stable PG19 repositories, VAULT, Kafka, and lego portal certificates.
-
-```bash
-git clone https://github.com/pgsty/pigsty.git ~/pigsty
+git clone --branch {{< param version >}} https://github.com/pgsty/pigsty.git ~/pigsty
 cd ~/pigsty
-git checkout --detach v4.7.0-b1
 ```
-
-To reproduce the staged PITR, Certbot migration, and empty `pg_listen` behavior documented here, use `git checkout --detach 3b8a69c73808f0462a4044c3d0dbb789265057b4` after cloning. Both revisions report `v4.7.0`. Use `git rev-parse --short HEAD` to identify your checkout.
 
 After a manual download or clone, run [`bootstrap`](/docs/setup/offline#bootstrap) to install Ansible and the other dependencies.
 You can also [install them yourself](/docs/setup/playbook#install-ansible).
@@ -138,26 +131,11 @@ You can also edit `pigsty.yml` directly without the wizard:
 ./configure -c ha/simu -s       # Use 20-node production simulation, skip IP check, no random passwords
 ```
 
-> [!DETAILS]- Example configure output
-> ```bash
-> vagrant@meta:~/pigsty$ ./configure
-> configure pigsty v4.7.0 begin
-> [ OK ] region = china
-> [ OK ] kernel  = Linux
-> [ OK ] machine = x86_64
-> [ OK ] package = deb,apt
-> [ OK ] vendor  = ubuntu (Ubuntu)
-> [ OK ] version = 22 (22.04)
-> [ OK ] sudo = vagrant ok
-> [ OK ] ssh = vagrant@127.0.0.1 ok
-> [WARN] Multiple IP address candidates found:
->     (1) 192.168.121.38	    inet 192.168.121.38/24 metric 100 brd 192.168.121.255 scope global dynamic eth0
->     (2) 10.10.10.10	    inet 10.10.10.10/24 brd 10.10.10.255 scope global eth1
-> [ OK ] primary_ip = 10.10.10.10 (from demo)
-> [ OK ] admin = vagrant@10.10.10.10 ok
-> [ OK ] mode = meta (ubuntu22.04)
-> [ OK ] locale  = C.UTF-8
-> [ OK ] ansible = ready
+> [!DETAILS]- Excerpt from configure output
+> ```console
+> $ ./configure
+> configure pigsty {{< param version >}} begin
+> ...
 > [ OK ] pigsty configured
 > [WARN] don't forget to check it and change passwords!
 > proceed with ./deploy.yml
@@ -173,7 +151,7 @@ Change default passwords, add nodes, and adjust other configuration values for y
 | Parameter               | Description                                                                             |
 |:------------------------|:----------------------------------------------------------------------------------------|
 | `-c\|--conf`            | Specify [**config template**](/docs/conf/) relative to `conf/`, without `.yml` suffix   |
-| `-v\|--version`         | PostgreSQL major version `14` through `19`, with PG19 in the stable repositories                       |
+| `-v\|--version` | Select a major supported by the template and platform. Native PostgreSQL supports 15–19, or 15–18 on EL8. |
 | `-r\|--region`          | Upstream repo region for faster downloads: `default\|china\|europe`                     |
 | `-n\|--non-interactive` | Use CLI params for primary IP, skip interactive wizard                                  |
 | `-x\|--proxy`           | Configure [`proxy_env`](/docs/infra/param#proxy_env) from current environment variables |

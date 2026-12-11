@@ -96,10 +96,10 @@ pg_libs: 'citus, pg_cron, pg_stat_statements'
 
 ## Deployment
 
-Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+[Install Pigsty](/docs/deploy/install/) on the admin node.
 
 ```bash
-# 1. Enter the v4.7 checkout
+# 1. Enter the v4.7.0 checkout
 cd ~/pigsty
 
 # 2. Use ha/citus template

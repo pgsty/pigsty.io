@@ -386,7 +386,7 @@ It supports only C/C.UTF-8 collation.
 
 ### `tablespace`
 
-In v4.7, Pigsty applies a database’s `tablespace` setting by connecting to a maintenance database, running `ALTER DATABASE … SET TABLESPACE`, and reconnecting to the target. For the `postgres` database it uses `template1` for the maintenance connection. Other sessions on the target database must disconnect before the move.
+In v4.7.0, Pigsty applies a database’s `tablespace` setting by connecting to a maintenance database, running `ALTER DATABASE … SET TABLESPACE`, and reconnecting to the target. For the `postgres` database it uses `template1` for the maintenance connection. Other sessions on the target database must disconnect before the move.
 
 String, mutable. Default tablespace, default `pg_default`.
 

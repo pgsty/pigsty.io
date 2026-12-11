@@ -316,7 +316,7 @@ ALTER USER dbuser_monitor SET log_min_duration_statement = 1000;  -- Recommended
 ALTER USER dbuser_monitor SET search_path = monitor,public;       -- Recommended to ensure pg_stat_statements extension works properly
 ```
 
-When monitoring a remote **PostgreSQL 10–13** server with the v4.7 template, connect to the exporter’s main database (usually `postgres`) and grant the monitoring role access to the subscription OID column. PostgreSQL 14 and later grant this column privilege by default. Table and index bloat collectors also need the corresponding Pigsty views on the monitoring role’s search path with `SELECT` access.
+When monitoring a remote **PostgreSQL 10–13** server with the v4.7.0 template, connect to the exporter’s main database (usually `postgres`) and grant the monitoring role access to the subscription OID column. PostgreSQL 14 and later grant this column privilege by default. Table and index bloat collectors also need the corresponding Pigsty views on the monitoring role’s search path with `SELECT` access.
 
 ```sql
 GRANT SELECT (oid) ON pg_catalog.pg_subscription TO dbuser_monitor;

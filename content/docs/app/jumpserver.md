@@ -16,9 +16,7 @@ The image set follows the [official v5.1.1 installer](https://github.com/jumpser
 
 ## Quick Start
 
-Use a fresh x86_64 Linux server running a [compatible operating system](/docs/deploy/prepare/). The selected images and tested platform are `linux/amd64`; ARM64 has not been validated:
-
-Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+On a fresh x86_64 host running a [supported Linux distribution](/docs/deploy/prepare/), [install Pigsty](/docs/deploy/install/). These images and steps have been tested on `linux/amd64`. ARM64 compatibility is unverified.
 
 ```bash
 cd ~/pigsty

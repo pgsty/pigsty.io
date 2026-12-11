@@ -200,7 +200,7 @@ Infra Nginx normally exposes the public CA certificate at `http://<infra_ip>/ca.
 
 ## Nginx and Let's Encrypt
 
-Pigsty v4.7 uses lego 5 or later for HTTP-01 issuance and renewal. Point public DNS for every name, including aliases, at the signing node. TCP port 80 must serve `/.well-known/acme-challenge/` from `nginx_home/acme` (default `/www/acme`), and the node must be able to reach the ACME server. Custom portals can include `http-01.conf.j2` to serve challenges even when the rest of the site requires authentication or redirects to HTTPS.
+Pigsty v4.7.0 uses lego 5 or later for HTTP-01 issuance and renewal. Point public DNS for every name, including aliases, at the signing node. TCP port 80 must serve `/.well-known/acme-challenge/` from `nginx_home/acme` (default `/www/acme`), and the node must be able to reach the ACME server. Custom portals can include `http-01.conf.j2` to serve challenges even when the rest of the site requires authentication or redirects to HTTPS.
 
 A public portal without an explicit `cert` or `key` enrolls under its lowercase primary domain. An explicit `acme: true` also enrolls it. Set `acme: false` or an empty string to opt out. Names under `*.pigsty` are always skipped. Other internal names require explicit enrollment and an ACME CA that accepts them. Set the same `acme` group name on multiple portals to combine their names on one SAN certificate. For a certificate managed outside Pigsty, supply both `cert` and `key`.
 
@@ -217,7 +217,7 @@ infra_portal:
     acme: public-web
 ```
 
-If other sites on the host depend on Certbot, arrange renewal for them before the first issuance. The `v4.7.0-b1` script attempts to disable the host's Certbot timers **before** issuance. Starting with `e4285df7`, it waits until every configured group has been issued and deployed successfully. Both versions affect host-wide timers without checking which other sites use them.
+After initial issuance and deployment succeed for every configured group, the signing script attempts to disable the host-wide `certbot.timer` and `certbot-renew.timer`. If other sites on that host rely on Certbot, arrange independent renewal for them before the first issuance.
 
 Run the following from the Pigsty source directory on the admin node. Each INFRA node keeps its own `/var/lib/lego`. With multiple nodes, replace the example IP with the inventory address that receives HTTP-01 requests and distribute the resulting certificate to the other TLS endpoints.
 
@@ -238,7 +238,9 @@ sudo openssl x509 -in /etc/nginx/conf.d/cert/example.com.crt -noout -dates -ext 
 openssl s_client -connect example.com:443 -servername example.com -verify_hostname example.com -verify_return_error </dev/null
 ```
 
-### Migrating from v4.6
+<a id="migrating-from-v46"></a>
+
+### Migrating from Certbot
 
 1. Replace a portal’s `certbot` field with `acme`. You can omit it for a public domain with its own certificate. Keep the group name for shared certificates. `acme` takes precedence over the old name, including an explicit `false`.
 2. Rename `certbot_sign` to `acme_sign`. The old name still works. Express any required account or CA options in [`acme_options`](/docs/infra/param/#acme_options) using lego syntax. Pigsty does not pass through `certbot_email` or `certbot_options`.

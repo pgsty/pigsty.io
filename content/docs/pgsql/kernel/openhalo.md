@@ -11,7 +11,7 @@ OpenHalo 19 runs PostgreSQL 19.0 with a matching `aux_mysql` 2.0 extension for t
 
 ## Quick Start
 
-From the v4.7 source directory, generate and review the [`fork/halo` inventory](/docs/conf/mysql/), then deploy:
+From the v4.7.0 source directory, generate and review the [`fork/halo` inventory](/docs/conf/mysql/), then deploy:
 
 ```bash
 ./configure -g -c fork/halo

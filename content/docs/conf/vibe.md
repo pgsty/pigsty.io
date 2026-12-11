@@ -141,7 +141,7 @@ juice_instances:
 
 ## Deployment Steps
 
-Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+[Install Pigsty](/docs/deploy/install/) on the admin node.
 
 ```bash
 # 1. Open the source directory

@@ -21,9 +21,7 @@ Immich's official single-node Compose template runs PostgreSQL in an application
 
 Immich recommends at least 2 CPU cores and 6 GB RAM. For smooth operation, it recommends 4 CPU cores and 8 GB RAM. The v3 amd64 machine-learning image requires x86-64-v2 instructions. Linux with local SSD storage is recommended for production.
 
-On a fresh x86 or ARM Linux server running a [compatible operating system](/docs/deploy/prepare/):
-
-Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+On a fresh x86_64 or ARM64 host running a [supported Linux distribution](/docs/deploy/prepare/), [install Pigsty](/docs/deploy/install/) and run the following commands.
 
 ```bash
 cd ~/pigsty

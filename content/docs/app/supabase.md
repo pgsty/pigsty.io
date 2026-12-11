@@ -20,7 +20,7 @@ The template follows Supabase `self-hosted/v0.8.4` and includes Envoy integratio
 
 ## TL;DR
 
-[Prepare](/docs/deploy/prepare) a [**Linux server**](/docs/deploy/prepare), follow the Pigsty [**v4.7 source installation**](/docs/deploy/install/#source-v47) process with the `supabase` config template:
+[Install Pigsty](/docs/deploy/install/) on a [supported Linux host](/docs/deploy/prepare), then configure and deploy it with the `supabase` template.
 
 ```bash
 cd ~/pigsty

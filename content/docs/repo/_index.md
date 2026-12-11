@@ -34,7 +34,7 @@ The Pigsty repository provides additional PostgreSQL extension packages for main
 
 ## Repository Modules in Pigsty
 
-Pigsty selects repositories for `repo_modules` and `node_repo_modules` using the `module` field in `roles/node_id/vars/<os>.<arch>.yml`. Since `v4.6.0`, the official Nginx and Docker repositories have separate `nginx` and `docker` modules and are no longer bundled into `infra`.
+Pigsty selects repositories for `repo_modules` and `node_repo_modules` using the `module` field in `roles/node_id/vars/<os>.<arch>.yml`. The official Nginx and Docker repositories have separate `nginx` and `docker` modules and are no longer bundled into `infra`.
 
 Add these modules explicitly when needed, for example `node_repo_modules: node,infra,pgsql,nginx,docker`. The local offline repository uses `local`. See [REPO](/docs/infra/param/#repo) and [node_repo_modules](/docs/node/param/#node_repo_modules) for the full parameters.
 

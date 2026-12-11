@@ -13,9 +13,7 @@ Odoo 19 requires PostgreSQL 13 or later and Python 3.10 or later; the official D
 
 ## Quick Start
 
-On a fresh Linux x86_64 / ARM64 server running a compatible operating system:
-
-Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+On a fresh x86_64 or ARM64 host running a [supported Linux distribution](/docs/deploy/prepare/), [install Pigsty](/docs/deploy/install/) and run the following commands.
 
 ```bash
 cd ~/pigsty

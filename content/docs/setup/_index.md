@@ -47,7 +47,7 @@ Choose the installation method that meets your requirements:
 3. Run the commands below.
 
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash  # Install Pigsty and dependencies
+curl -fsSL https://repo.pigsty.io/get | bash -s {{< param version >}}  # Install Pigsty and dependencies
 cd ~/pigsty; ./configure -g                   # Generate config (with 1-node template, -g generates random passwords)
 ./deploy.yml                                  # Execute deployment playbook
 ```

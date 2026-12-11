@@ -18,7 +18,7 @@ categories: [Concept]
 
 ## Quick Start
 
-Use Pigsty's [**v4.7 source installation**](/docs/deploy/install/#source-v47) with [`fork/pgtde`](/docs/conf/pgtde/) ([`conf/fork/pgtde.yml`](https://github.com/pgsty/pigsty/blob/main/conf/fork/pgtde.yml)); `-c pgtde` and `-c fork/pgtde` are equivalent:
+[Install Pigsty](/docs/deploy/install/) on the admin node and select [`fork/pgtde`](/docs/conf/pgtde/) ([`conf/fork/pgtde.yml`](https://github.com/pgsty/pigsty/blob/main/conf/fork/pgtde.yml)); `-c pgtde` and `-c fork/pgtde` are equivalent:
 
 ```bash
 cd ~/pigsty

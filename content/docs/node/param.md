@@ -412,7 +412,7 @@ Software repository modules to add to the node. Use the same format as [`repo_mo
 
 When Pigsty manages nodes, it filters entries in [`repo_upstream`](/docs/infra/param#repo_upstream) based on this parameter value. Only entries whose `module` field matches this parameter value will be added to the node's software sources.
 
-Since `v4.6.0`, Docker CE and EL Nginx upstream repositories use separate `docker` and `nginx` modules. Nodes installing directly from upstream instead of `local` should select `node,docker` or `node,nginx` as needed.
+Docker CE and EL Nginx upstream repositories use separate `docker` and `nginx` modules. Nodes installing directly from upstream instead of `local` should select `node,docker` or `node,nginx` as needed.
 
 ### `node_repo_remove`
 

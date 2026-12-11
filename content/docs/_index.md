@@ -1,5 +1,5 @@
 ---
-title: Pigsty Docs v4.7
+title: Pigsty Docs v4.7.0
 linkTitle: Docs
 icon: fa-solid fa-book
 sidebar_root_for: self
@@ -35,7 +35,7 @@ Press {{< kbd "⌘" "K" >}} on macOS, or {{< kbd "Ctrl" "K" >}}, to open local s
 
 ## Version Scope
 
-These docs cover **Pigsty {{< param version_short >}}**. The quick install command below downloads the stable release, **{{< param stable_version >}}**. To use v4.7 features, follow the [source installation instructions](/docs/deploy/install/#source-v47). See the [v4.7 release notes](/docs/about/release/#v470) for changes.
+This manual covers installation, configuration, and operation of **Pigsty {{< param version >}}**. For existing deployments, see the [upgrade guidance](/docs/about/release/#v470-upgrade).
 
 ## Getting Started
 
@@ -67,7 +67,7 @@ Plan and prepare a multi-node, high-availability Pigsty deployment. Then deploy 
 [**Get Started**](/docs/setup/install): [**Prepare**](/docs/deploy/prepare) a node with a fresh [**Linux**](/docs/ref/linux) installation. Run these commands as a user with passwordless `ssh` and `sudo` privileges:
 
 ```bash {title="Terminal" copy="all" label="Pigsty Quick Install"}
-curl -fsSL https://repo.pigsty.io/get | bash -s {{< param stable_version >}}   # download the public stable source
+curl -fsSL https://repo.pigsty.io/get | bash -s {{< param version >}}   # download the Pigsty source
 cd ~/pigsty      # enter source dir
 ./configure      # generate config
 ./deploy.yml     # run installation

@@ -15,7 +15,7 @@ The default images are `registry:3.1.2` and `joxit/docker-registry-ui:2.6.0`. Th
 
 ## Quick Start
 
-Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+[Install Pigsty](/docs/deploy/install/) on the admin node.
 
 ```bash
 cd ~/pigsty

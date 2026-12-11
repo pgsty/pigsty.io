@@ -265,7 +265,7 @@ export GRAFANA_PASSWORD=pigsty
 # export PIGSTY_VERSION=v4.7.0
 ```
 
-Use `grafana.py clean` to delete target dashboards. Use `grafana.py load` to load all dashboards from the current directory. When Pigsty dashboards change, use these two commands to upgrade all dashboards. Starting with mainline commit `ea5f3e0c`, render a standalone JSON file for Grafana import with `./grafana.py render pigsty.json > /tmp/pigsty-home.json`. This also works with `pgsql/pgsql-pitr.json`.
+Use `grafana.py clean` to delete target dashboards. Use `grafana.py load` to load all dashboards from the current directory. When Pigsty dashboards change, use these two commands to upgrade all dashboards. Render a standalone JSON file for Grafana import with `./grafana.py render pigsty.json > /tmp/pigsty-home.json`. This also works with `pgsql/pgsql-pitr.json`.
 
 ## Manage Postgres Datasources
 

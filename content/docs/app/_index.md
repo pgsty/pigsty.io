@@ -17,9 +17,7 @@ Use `app.yml`, `app/<name>/`, and `conf/` from the same release to keep template
 
 ## Application Model
 
-The recommended application deployment workflow is:
-
-Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+First [install Pigsty](/docs/deploy/install/) on the admin node, then configure the application template and run its playbooks.
 
 ```bash
 cd ~/pigsty

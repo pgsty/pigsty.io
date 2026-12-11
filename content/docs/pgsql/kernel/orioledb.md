@@ -26,7 +26,7 @@ The current Pigsty package line is OrioleDB 1.8 beta16.
 Follow Pigsty's [**standard installation**](/docs/setup/install) with [`fork/oriole`](/docs/conf/oriole/) ([`conf/fork/oriole.yml`](https://github.com/pgsty/pigsty/blob/main/conf/fork/oriole.yml)); `-c oriole` and `-c fork/oriole` are equivalent:
 
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty;
+curl -fsSL https://repo.pigsty.io/get | bash -s {{< param version >}}; cd ~/pigsty;
 ./configure -c fork/oriole # use the OrioleDB template
 ./deploy.yml             # Install Pigsty with OrioleDB
 ```

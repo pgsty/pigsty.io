@@ -261,7 +261,7 @@ When installing from the Internet in mainland China, certain packages may be blo
 
 If you use the Docker module, Pigsty also writes these proxy settings to the Docker Daemon configuration file.
 
-In v4.7, `proxy_env` also applies when refreshing node package metadata and installing MySQL RPM or DEB packages. Run `./configure -x` to import environment proxy settings into `pigsty.yml`.
+In v4.7.0, `proxy_env` also applies when refreshing node package metadata and installing MySQL RPM or DEB packages. Run `./configure -x` to import environment proxy settings into `pigsty.yml`.
 
 
 
@@ -597,7 +597,7 @@ Modules are comma-separated. Available module lists can be found in the `repo_up
 - `mysql`: MySQL-related
 - etc...
 
-Since `v4.6.0`, Docker and EL Nginx repositories have separate `docker` and `nginx` modules instead of belonging to `infra`. Add them explicitly to the module list for offline caching or installation.
+Docker and EL Nginx repositories have separate `docker` and `nginx` modules instead of belonging to `infra`. Add them explicitly to the module list for offline caching or installation.
 
 ### `repo_upstream`
 
@@ -632,7 +632,7 @@ RPM upstream repositories retain native DNF module filtering by default. Set `me
 
 The default EL10 definitions select Rocky system repositories for both Rocky Linux and AlmaLinux. To install system packages from AlmaLinux while keeping the Pigsty, PGDG, and EPEL repositories, override the list in the inventory.
 
-1. Check `ID` and `VERSION_ID` in `/etc/os-release` on the target, and its architecture with `uname -m`. On the admin node, use the mapping from the installed Pigsty release. The v4.6.0 examples are [x86_64](https://github.com/pgsty/pigsty/blob/v4.6.0/roles/node_id/vars/el10.x86_64.yml#L41-L78) and [aarch64](https://github.com/pgsty/pigsty/blob/v4.6.0/roles/node_id/vars/el10.aarch64.yml#L41-L78).
+1. Check `ID` and `VERSION_ID` in `/etc/os-release` on the target, and its architecture with `uname -m`. On the admin node, use the mapping from the installed Pigsty release. See the repository definitions for [x86_64](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/roles/node_id/vars/el10.x86_64.yml#L41) and [aarch64](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/roles/node_id/vars/el10.aarch64.yml#L41).
 2. Copy the **entire** `repo_upstream_default` list to `all.vars.repo_upstream` in `pigsty.yml`. For a mixed inventory, set it only on the appropriate AlmaLinux 10 group or hosts. An override replaces the full list. This command extracts the x86_64 list with indentation suitable for `all.vars`.
 
    ```bash
@@ -947,7 +947,7 @@ String, default `ec384` (ECDSA P-384). Other key types include `ec256` and `rsa2
 
 ### `acme_options`
 
-String, empty by default. Specify additional lego options using lego's command-line syntax and quote values containing spaces. Set the key type with `acme_curve`. An explicit empty string clears inherited options. Migrate v4.6 `certbot_email` and `certbot_options` to lego syntax.
+String, empty by default. Specify additional lego options using lego's command-line syntax and quote values containing spaces. Set the key type with `acme_curve`. An explicit empty string clears inherited options. Migrate legacy `certbot_email` and `certbot_options` to lego syntax.
 
 ------------------------------
 

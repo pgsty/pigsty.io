@@ -21,14 +21,12 @@ Use an [administration account](/docs/deploy/admin) with passwordless [SSH](/doc
 Select a download source and run its command:
 
 ```bash {tab="pigsty.io (Global)" group="download-mirror" value="global" copy="all"}
-curl -fsSL https://repo.pigsty.io/get | bash
+curl -fsSL https://repo.pigsty.io/get | bash -s {{< param version >}}
 ```
 
 ```bash {tab="pigsty.cc (China)" value="china" copy="all"}
-curl -fsSL https://repo.pigsty.cc/get | bash
+curl -fsSL https://repo.pigsty.cc/get | bash -s {{< param version >}}
 ```
-
-These commands install the stable release, **{{< param stable_version >}}**. For v4.7, [check out the v4.7 source](/docs/deploy/install/#source-v47) and bootstrap the admin node before continuing with configuration.
 
 The [installation script](#install) downloads and extracts Pigsty into your home directory.
 It also installs the deployment dependencies.
@@ -99,30 +97,14 @@ Use one of these commands to install Pigsty into `~/pigsty`.
 The script also installs Ansible and other deployment dependencies.
 
 ```bash {tab="pigsty.io (Global)" group="download-mirror" value="global" copy="all"}
-curl -fsSL https://repo.pigsty.io/get | bash            # Install current default version
-curl -fsSL https://repo.pigsty.io/get | bash -s {{< param stable_version >}}  # Pin current public stable release
+curl -fsSL https://repo.pigsty.io/get | bash -s {{< param version >}}
 ```
 
 ```bash {tab="pigsty.cc (China)" value="china" copy="all"}
-curl -fsSL https://repo.pigsty.cc/get | bash            # Install current default version
-curl -fsSL https://repo.pigsty.cc/get | bash -s {{< param stable_version >}}  # Pin current public stable release
+curl -fsSL https://repo.pigsty.cc/get | bash -s {{< param version >}}
 ```
 
-You can also [download a release](https://github.com/pgsty/pigsty/releases) or clone the source repository.
-If you use Git, select a released version before deployment:
-
-```bash {title="Terminal" copy="all" label="Install Pigsty from Git"}
-git clone https://github.com/pgsty/pigsty; cd pigsty;
-git checkout {{< param stable_version >}};  # Always checkout a released tag when using git
-```
-
-If you download or clone the source manually, run [bootstrap](/docs/setup/offline#bootstrap) to install the dependencies:
-
-```bash {title="Terminal" copy="all"}
-./bootstrap           # Install ansible for subsequent deployment
-```
-
-You can also [install Ansible manually](/docs/setup/playbook#install-ansible).
+For a manual installation, follow the [source installation steps](/docs/deploy/install/#source-v47) to download the archive, extract it, and run `./bootstrap`. Then configure the node.
 
 ## Configure
 
@@ -161,29 +143,14 @@ You can also edit `pigsty.yml` directly without the wizard.
 Bare names are searched in `conf/ → ha/ → fork/ → app/ → demo/ → build/` order, with all subdirectories under `conf/`.
 The first match wins; explicit directory paths do not fall back. See [template lookup rules](/docs/concept/iac/configure#configuration-templates).
 
-The following output is from `v4.6.0`; other releases show their own version on the first line.
+`configure` prints its version at startup and the next step after writing `pigsty.yml`. The excerpt below shows both.
 {{< eg num="1" id="configure-output" caption="Example configure output" >}}
 
 > [!DETAILS]- Example configure output
 > ```console {title="configure output" copy="command" collapse=12 label="Example configure output"}
-> vagrant@meta:~/pigsty$ ./configure
-> configure pigsty v4.6.0 begin
-> [ OK ] region = china
-> [ OK ] kernel  = Linux
-> [ OK ] machine = x86_64
-> [ OK ] package = deb,apt
-> [ OK ] vendor  = ubuntu (Ubuntu)
-> [ OK ] version = 22 (22.04)
-> [ OK ] sudo = vagrant ok
-> [ OK ] ssh = vagrant@127.0.0.1 ok
-> [WARN] Multiple IP address candidates found:
->     (1) 192.168.121.38	    inet 192.168.121.38/24 metric 100 brd 192.168.121.255 scope global dynamic eth0
->     (2) 10.10.10.10	    inet 10.10.10.10/24 brd 10.10.10.255 scope global eth1
-> [ OK ] primary_ip = 10.10.10.10 (from demo)
-> [ OK ] admin = vagrant@10.10.10.10 ok
-> [ OK ] mode = meta (ubuntu22.04)
-> [ OK ] locale  = C.UTF-8
-> [ OK ] ansible = ready
+> $ ./configure
+> configure pigsty {{< param version >}} begin
+> ...
 > [ OK ] pigsty configured
 > [WARN] don't forget to check it and change passwords!
 > proceed with ./deploy.yml
@@ -202,7 +169,7 @@ The following output is from `v4.6.0`; other releases show their own version on 
   {{< /field >}}
 
   {{< field name="-v | --version" type="integer" >}}
-  Select a PostgreSQL major version from `14` through `19`.
+  Choose a PostgreSQL major supported by the template and platform. Native PostgreSQL supports 15–19, with 18 as the upper limit on EL8.
   PostgreSQL 19 uses the stable `pgsql` repositories.
   Use the dedicated [`pg19` template](/docs/conf/pg19/) for that version.
   {{< /field >}}

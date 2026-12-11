@@ -12,7 +12,7 @@ Pigsty provides the `app/electric` template (`conf/app/electric.yml`). It config
 
 ## Quick Start
 
-Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+[Install Pigsty](/docs/deploy/install/) on the admin node.
 
 ```bash
 cd ~/pigsty

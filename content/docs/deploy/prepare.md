@@ -173,46 +173,14 @@ It is the [administration node](/docs/concept/arch/node#admin-node) that runs An
 
 ## Pigsty
 
-Use one of these commands to [install](/docs/deploy/install#install) the current default Pigsty source:
+Install Pigsty **{{< param version >}}** on a fresh admin node using either mirror. The argument to `bash -s` selects the version.
 
 ```bash {tab="pigsty.io (Global)" group="pigstyio-global-pigstycc-china" value="pigstyio-global"}
-curl -fsSL https://repo.pigsty.io/get | bash;
+curl -fsSL https://repo.pigsty.io/get | bash -s {{< param version >}}
 ```
 
 ```bash {tab="pigsty.cc (China)" value="pigstycc-china"}
-curl -fsSL https://repo.pigsty.cc/get | bash;
+curl -fsSL https://repo.pigsty.cc/get | bash -s {{< param version >}}
 ```
 
-Pass the version to `bash -s` to install a particular release. These examples select the current stable release.
-
-```bash {tab="pigsty.io (Global)" group="pigstyio-global-pigstycc-china" value="pigstyio-global"}
-curl -fsSL https://repo.pigsty.io/get | bash -s {{< param stable_version >}}
-```
-
-```bash {tab="pigsty.cc (China)" value="pigstycc-china"}
-curl -fsSL https://repo.pigsty.cc/get | bash -s {{< param stable_version >}}
-```
-
-To try the [v4.7 preview](/docs/deploy/install/#source-v47), pass the source package version explicitly.
-
-```bash {tab="pigsty.io (Global)" group="pigstyio-global-pigstycc-china" value="pigstyio-global"}
-curl -fsSL https://pigsty.io/beta | bash -s v4.7.0
-```
-
-```bash {tab="pigsty.cc (China)" value="pigstycc-china"}
-curl -fsSL https://pigsty.cc/beta | bash -s v4.7.0
-```
-
-For development, you can clone the repository directly:
-
-```bash
-git clone https://github.com/pgsty/pigsty.git;
-cd pigsty; git checkout <tag>  # Use a released version (current stable tag: {{< param stable_version >}})
-```
-
-For an environment without Internet access, obtain the source tarball from [GitHub Releases](https://github.com/pgsty/pigsty/releases/) or a Pigsty repository:
-
-```bash
-wget https://repo.pigsty.io/src/pigsty-v<version>.tgz
-wget https://repo.pigsty.cc/src/pigsty-v<version>.tgz
-```
+For a manual installation, [download and extract the source archive](/docs/deploy/install/#source-v47). For an isolated environment, prepare the matching source and [offline package](/docs/setup/offline/) on a connected host before transferring both to the admin node.

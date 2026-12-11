@@ -14,7 +14,7 @@ Pigsty includes [**Docker**](https://www.docker.com/) support. Use it to deploy 
 
 Docker is an **optional module**. The [`docker_enabled`](/docs/docker/param#docker_enabled) parameter controls Docker installation. It is disabled by default.
 
-Since `v4.6.0`, the official `docker-ce` repository belongs to the separate `docker` module instead of `infra`. Default `repo_packages` includes `docker-ce` and `docker-compose-plugin` through `extra-modules`. To cache Docker locally, explicitly add `docker` to `repo_modules` and use the `docker` alias in `repo_extra_packages`, which maps to both packages.
+The official `docker-ce` repository belongs to the separate `docker` module instead of `infra`. Default `repo_packages` includes `docker-ce` and `docker-compose-plugin` through `extra-modules`. To cache Docker locally, explicitly add `docker` to `repo_modules` and use the `docker` alias in `repo_extra_packages`, which maps to both packages.
 
 ```yaml
 repo_modules: infra,node,pgsql,docker  # explicitly include the separate docker repository module

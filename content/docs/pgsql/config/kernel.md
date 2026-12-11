@@ -9,7 +9,7 @@ categories: [Reference]
 
 > Choosing a "kernel" in Pigsty means determining the PostgreSQL major version, mode/distribution, packages to install, and tuning templates to load.
 
-Pigsty v4.7 supports PostgreSQL 15–19 and defaults to PostgreSQL 18, with release baseline `18.7`. The sections below show how to select these through configuration.
+Pigsty v4.7.0 supports PostgreSQL 15–19 and defaults to PostgreSQL 18, with release baseline `18.7`. The sections below show how to select these through configuration.
 
 ----------------
 
@@ -31,7 +31,7 @@ all:
 > Database initialization scripts can then run `CREATE EXTENSION`.
 
 Extension availability differs between versions in Pigsty's offline repository.
-Extension availability depends on the major, distribution, and architecture. Native package aliases cover PG15–18 on EL8 and PG15–19 on the other supported platforms. Older inventories can still pass `-v 14` to `configure`, but v4.7 no longer maintains the PG14 package groups. Check the [extension matrix](https://pgext.cloud/matrix) for the target.
+Extension availability depends on the major, distribution, and architecture. Native package aliases cover PG15–18 on EL8 and PG15–19 on the other supported platforms. Older inventories can still pass `-v 14` to `configure`, but v4.7.0 no longer maintains the PG14 package groups. Check the [extension matrix](https://pgext.cloud/matrix) for the target.
 If an extension is not included, add it through `repo_extra_packages`.
 
 

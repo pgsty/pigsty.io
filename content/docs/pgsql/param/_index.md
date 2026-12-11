@@ -947,7 +947,7 @@ Parameter Name: `pg_dbsu_ssh_exchange`, Type: `bool`, Level: `C`
 
 Whether to exchange OS dbsu ssh keys within the same PostgreSQL cluster?
 
-Default is `true`, meaning database superusers in the same cluster can ssh to each other. Pigsty generates an ECDSA P-384 key (`~/.ssh/id_ecdsa`) for the database superuser whether or not exchange is enabled, and only hosts with this parameter enabled take part. An existing `id_rsa` on older nodes is left untouched but is not exchanged. For clusters created before v4.7, run `./pgsql.yml -l <cls> -t pg_dbsu_create,pg_ssh` once to generate `id_ecdsa` and exchange keys. Running `-t pg_ssh` alone fails on hosts without `~/.ssh/id_ecdsa.pub`.
+Default is `true`, meaning database superusers in the same cluster can ssh to each other. Pigsty generates an ECDSA P-384 key (`~/.ssh/id_ecdsa`) for the database superuser whether or not exchange is enabled, and only hosts with this parameter enabled take part. An existing `id_rsa` on older nodes is left untouched but is not exchanged. For clusters created before v4.7.0, run `./pgsql.yml -l <cls> -t pg_dbsu_create,pg_ssh` once to generate `id_ecdsa` and exchange keys. Running `-t pg_ssh` alone fails on hosts without `~/.ssh/id_ecdsa.pub`.
 
 `pg_cluster_members` selects hosts with the same `pg_cluster` across the current inventory for key exchange.
 It does not require an Ansible group with the cluster name, and keys are never exchanged across clusters.
@@ -1224,7 +1224,9 @@ You can use placeholders in this variable, for example: `'${ip},${lo}'` or `'${i
 - `${vip}`: If [`pg_vip_enabled`](#pg_vip_enabled) is enabled, will use the host part of [`pg_vip_address`](#pg_vip_address).
 - `${lo}`: Will be replaced with `127.0.0.1`
 
-v4.7 drops empty and duplicate entries; if only `${vip}` is specified without an active VIP, the listener falls back to `127.0.0.1`. On the `v4.7.0-b1` tag, an explicitly empty `pg_listen: ''` makes both PostgreSQL and PgBouncer listen on `0.0.0.0`. Use `127.0.0.1` explicitly if TCP must stay local. Starting with mainline commit `daf31708`, an empty string has separate effects on the two services. PgBouncer renders an empty `listen_addr` (disabling TCP and keeping only the `/run/postgresql` Unix socket, which startup and reload probes also use), while Patroni-managed PostgreSQL falls back to `127.0.0.1`. Compatible protocol listeners in IvorySQL, OpenHalo, and Babelfish inherit the resolved PostgreSQL listen addresses by default; set `ivorysql.listen_addresses`, `mysql.listen_addresses`, or `babelfishpg_tds.listen_addresses` in `pg_parameters` to override them independently.
+`pg_listen` drops empty and duplicate addresses. If `${vip}` is the only entry and no VIP is available, the listener falls back to `127.0.0.1`.
+An explicitly empty `pg_listen: ''` binds PostgreSQL to `127.0.0.1` and disables TCP on PgBouncer. PgBouncer accepts connections through its Unix socket in `/run/postgresql` and uses that socket for startup and reload probes.
+The compatibility protocols in IvorySQL, OpenHalo, and Babelfish inherit the PostgreSQL listen addresses. To override them independently, set `ivorysql.listen_addresses`, `mysql.listen_addresses`, or `babelfishpg_tds.listen_addresses` in `pg_parameters`.
 
 
 
@@ -2644,7 +2646,7 @@ Pigsty merges these entries with the following inventory-derived SANs and remove
 - The cluster [`pg_vip_address`](#pg_vip_address) and this node's [`vip_address`](/docs/node/param#vip_address) when enabled.
 - Each proxy node's IP and enabled node VIP in the dedicated [`pg_service_provider`](#pg_service_provider) group.
 
-`pg_sans` was added after v4.6.0. Update the `pgsql` role on a v4.6.0 control node before using it. Certificate issuance with all three input types has been verified on representative Ansible releases from 2.9 through 2.22. Minimal installations from 2.10 onward require a compatible `community.crypto` collection.
+Use the matching `pgsql` role on the admin node to issue certificates with additional SANs. Issuance for DNS names, IPv4, and IPv6 has been verified on representative Ansible releases from 2.9 through 2.22. Minimal installations from 2.10 onward require a compatible `community.crypto` collection.
 
 After the SAN set changes, reissue the certificates with the cluster's existing key and CA and reload PostgreSQL.
 

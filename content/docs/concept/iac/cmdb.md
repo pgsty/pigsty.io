@@ -15,7 +15,7 @@ Use a PostgreSQL **metabase** as a dynamic configuration source instead of stati
 
 ## Overview
 
-In v4.7, `pigsty.inventory` returns `"hosts": []` for each declared empty group. An empty database returns an empty `all.children` array and `_meta.hostvars` object. New CMDBs get the corrected view at initialization. For an existing CMDB, save the rollback SQL as the view owner, apply the view-only migration, and validate it with `pig inv cmdb check`. The full `files/cmdb.sql` initializer recreates the `pigsty` and `pglog` schemas. Follow the [CMDB view migration guide](https://github.com/pgsty/pigsty/tree/7390cc171a758ca751d98617768400e226b31028/files/migration/cmdb-inventory).
+In v4.7.0, `pigsty.inventory` returns `"hosts": []` for each declared empty group. An empty database returns an empty `all.children` array and `_meta.hostvars` object. New CMDBs get the corrected view at initialization. For an existing CMDB, save the rollback SQL as the view owner, apply the view-only migration, and validate it with `pig inv cmdb check`. The full `files/cmdb.sql` initializer recreates the `pigsty` and `pglog` schemas. Follow the [CMDB view migration guide](https://github.com/pgsty/pigsty/tree/7390cc171a758ca751d98617768400e226b31028/files/migration/cmdb-inventory).
 
 A **CMDB** (Configuration Management Database) stores configuration in database tables.
 

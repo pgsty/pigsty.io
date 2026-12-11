@@ -83,7 +83,7 @@ Pigsty converts the aliases to package names through the same process:
 
 ## Alias List
 
-In v4.7 the PG19 groups include Citus in `pg19-olap`, PL/JS in `pg19-lang`, and tds_fdw in `pg19-fdw`. The Debian and Ubuntu mappings also cover jsquery, PL/Lua, PL/Profiler, pgpool, and pg_failover_slots. Native PG19 package groups are available on EL9/10, Debian 12/13, and Ubuntu 22.04/24.04/26.04. EL8 uses PG15–18. `pg19-fts` includes `pg_search`. EL9/10 has a PG19 alias for `db2_fdw`, which is omitted from the default `pg19-fdw` group. On EL9/10 x86_64, enable `extra` and request the package explicitly if needed.
+In v4.7.0 the PG19 groups include Citus in `pg19-olap`, PL/JS in `pg19-lang`, and tds_fdw in `pg19-fdw`. The Debian and Ubuntu mappings also cover jsquery, PL/Lua, PL/Profiler, pgpool, and pg_failover_slots. Native PG19 package groups are available on EL9/10, Debian 12/13, and Ubuntu 22.04/24.04/26.04. EL8 uses PG15–18. `pg19-fts` includes `pg_search`. EL9/10 has a PG19 alias for `db2_fdw`, which is omitted from the default `pg19-fdw` group. On EL9/10 x86_64, enable `extra` and request the package explicitly if needed.
 
 The common `node-package2` group adds `wg`. Some dependency-heavy tools are optional in the default cache. For offline use of OpenBao, KES, JuiceFS, DuckDB, or vray, specify the corresponding packages or `infra-extra` in `repo_extra_packages`. Comments at the end of package group definitions identify excluded packages.
 

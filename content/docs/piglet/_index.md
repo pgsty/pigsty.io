@@ -36,7 +36,7 @@ PIGLET combines PostgreSQL, JuiceFS distributed storage, Code Server, JupyterLab
 [**Prepare**](/docs/deploy/prepare) a [**node**](/docs/deploy/prepare#node) with [**SSH access**](/docs/deploy/admin#ssh) and a [**compatible Linux distribution**](/docs/ref/linux/). Run these commands as an [**admin user**](/docs/deploy/admin) with passwordless [**`ssh`**](/docs/deploy/admin#ssh) and [**`sudo`**](/docs/deploy/admin#sudo):
 
 ```bash
-curl -fsSL https://repo.pigsty.io/get | bash; cd ~/pigsty
+curl -fsSL https://repo.pigsty.io/get | bash -s {{< param version >}}; cd ~/pigsty
 ./configure -c vibe -g # Use vibe mode, generate random passwords!
 ./deploy.yml           # Deploy infrastructure and PostgreSQL
 ./juice.yml            # Deploy JuiceFS filesystem

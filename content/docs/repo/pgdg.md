@@ -36,7 +36,7 @@ In 2025-05, PGDG closed the rsync/ftp synchronization channel. As a result, almo
 
 Currently, Pigsty, Yandex, and Xtom provide regularly synchronized mirrors.
 
-Pigsty mirrors a subset of PGDG. The v4.7 `pgsql` module provides PG15–18 on EL8 and PG15–19 on EL9/10, Debian 12/13, and Ubuntu 22.04/24.04/26.04. Native PG19 uses the stable repositories.
+Pigsty mirrors a subset of PGDG. The v4.7.0 `pgsql` module provides PG15–18 on EL8 and PG15–19 on EL9/10, Debian 12/13, and Ubuntu 22.04/24.04/26.04. Native PG19 uses the stable repositories.
 
 > [!NOTE] 2025-11 Update Notice: Aliyun/Tsinghua TUNA Resumed
 > Currently, the Aliyun/Tsinghua TUNA mirror sites have resumed PGDG repository synchronization.

@@ -58,7 +58,7 @@ Pigsty supports RHEL / Rocky / Alma / Anolis / CentOS 8, 9, 10.
 > PGDG builds RPMs separately for EL9 and EL10 minor releases. Match offline packages and local repositories to the host's EL minor version. Differences in system libraries such as OpenSSL can prevent installation. [PGDG RPM repository policy](https://www.postgresql.org/about/news/postgresql-rpm-repository-now-supports-multiple-rhel-minor-versions-3202/)
 
 > [!NOTE] PostgreSQL versions on EL8
-> Pigsty v4.7 retains PG15–18 packages on both EL8 architectures. Use EL9 or EL10 for new deployments that require native PG19.
+> Pigsty v4.7.0 retains PG15–18 packages on both EL8 architectures. Use EL9 or EL10 for new deployments that require native PG19.
 
 > [!CAUTION] EL 7 EOL @ 2024-06
 > RHEL 7 reached end of life in June 2024. PGDG stopped providing binary packages for PG 16/17/18 on EL7.

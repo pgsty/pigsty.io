@@ -206,7 +206,7 @@ Public portals without a custom `cert` or `key` enroll with lego by default. Set
   --skip-tags nginx_clean,nginx_firewall -e acme_sign=true
 ```
 
-[`acme_sign`](/docs/infra/param/#acme_sign) enables issuance during deployment. After first issuance, `lego.timer` checks twice daily. See [certificate verification and v4.6 migration](/docs/infra/admin/cert/#nginx-and-lets-encrypt).
+[`acme_sign`](/docs/infra/param/#acme_sign) enables issuance during deployment. After first issuance, `lego.timer` checks twice daily. See [certificate verification and migration from Certbot](/docs/infra/admin/cert/#nginx-and-lets-encrypt).
 
 ----------------
 

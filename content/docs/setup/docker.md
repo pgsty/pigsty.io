@@ -14,7 +14,7 @@ If you use macOS or Windows, use Docker to try a local single-node installation.
 
 ## Quick Start
 
-Start with a [v4.7 Git checkout](/docs/deploy/install/#source-v47). The Dockerfile pins PIG 1.12.0 by default. The build below selects 1.12.2, which the build’s APT repository currently provides. On macOS the build also requires GNU tar (`gtar`).
+Use the Git option in [manual installation](/docs/deploy/install/#source-v47) to clone Pigsty. `make build` uses Git to enumerate the files to package and requires a Git working tree. The Dockerfile pins PIG 1.12.0 by default. The build below selects 1.12.2, which the build’s APT repository currently provides. On macOS the build also requires GNU tar (`gtar`).
 
 ```bash
 cd ~/pigsty/docker
@@ -73,7 +73,7 @@ Pigsty supplies the `pgsty/pigsty` image on [Docker Hub](https://hub.docker.com/
 | `pgsty/pigsty` | ~500MB | 1.3GB | Debian 13.8 + systemd + SSH + pig CLI + Ansible |
 
 - Supports both **amd64** (x86_64) and **arm64** (Apple Silicon, AWS Graviton)
-- Local builds from the v4.7 sources default to the `v4.7.0` tag. When pulling, select a tag already published on Docker Hub.
+- Local builds from the v4.7.0 sources default to the `v4.7.0` tag. When pulling, select a tag already published on Docker Hub.
 - The image includes a generated `docker` configuration; run `./deploy.yml` directly to deploy **PostgreSQL 18.7** by default
 
 Images use **Debian 13.8 (Trixie)**, include [**`pig`**](https://pig.pgsty.com/docs/) at the selected `PIG_VERSION` and Ansible, and initialize the Pigsty source tree.

@@ -20,15 +20,13 @@ Pigsty supports self-hosted Dify with single-command deployment. Critical state 
 - [Upgrading](#upgrading)
 - [File Backup](#file-backup)
 
-> The v4.7 template uses Dify `1.20.0`, plugin daemon `0.6.15-local`, and sandbox `0.2.15`. The API and Socket.IO handshake passed the 2026-11-30 startup check on amd64 with PostgreSQL 18.7.
+> The v4.7.0 template uses Dify `1.20.0`, plugin daemon `0.6.15-local`, and code execution sandbox `0.2.15`. The API and Socket.IO handshake passed the 2026-11-30 startup check on amd64 with PostgreSQL 18.7.
 
 ------
 
 ## Quick Start
 
-On a fresh Linux x86/ARM server running a [**compatible operating system**](/docs/deploy/prepare):
-
-Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+On a fresh x86_64 or ARM64 host running a [supported Linux distribution](/docs/deploy/prepare/), [install Pigsty](/docs/deploy/install/) and run the following commands.
 
 ```bash
 cd ~/pigsty

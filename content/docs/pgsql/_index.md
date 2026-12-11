@@ -1,7 +1,7 @@
 ---
 title: "Module: PGSQL"
 weight: 1000
-description: Declare, deploy, expose, observe, back up, and manage PostgreSQL clusters with Pigsty v4.7.
+description: Declare, deploy, expose, observe, back up, and manage PostgreSQL clusters with Pigsty v4.7.0.
 icon: fab fa-postgresql
 module: [PGSQL]
 categories: [Reference]

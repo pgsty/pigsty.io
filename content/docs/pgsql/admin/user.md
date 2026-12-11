@@ -58,7 +58,7 @@ Deletion followed by creation is not a lossless rename.
 
 ## Create User
 
-In v4.7, role provisioning connects to a writable instance. The generated SQL selects `CREATE USER` or `ALTER USER` and applies declared attributes, grants, and memberships in one transaction. An error rolls back that transaction. Memberships in `roles` accept names and, on PG16 and later, objects with membership options.
+In v4.7.0, role provisioning connects to a writable instance. The generated SQL selects `CREATE USER` or `ALTER USER` and applies declared attributes, grants, and memberships in one transaction. An error rolls back that transaction. Memberships in `roles` accept names and, on PG16 and later, objects with membership options.
 
 During PostgreSQL [**cluster creation**](/docs/pgsql/admin/cluster#create-cluster), the `pg_user` task automatically creates users defined in [**`pg_users`**](/docs/pgsql/param#pg_users).
 

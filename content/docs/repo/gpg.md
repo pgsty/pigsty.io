@@ -54,16 +54,28 @@ curl -fsSL https://repo.pigsty.cc/key | sudo gpg --dearmor -o /etc/apt/keyrings/
 
 ## GitHub Release Asset Verification
 
-Source archives, offline packages, and `checksums` downloaded from the [**v4.6.0 GitHub release**](https://github.com/pgsty/pigsty/releases/tag/v4.6.0) have matching `.asc` signatures. Download the target file, its `.asc` signature, and the tag's `KEYS` file, then verify:
+Select v4.7.0 in [GitHub Releases](https://github.com/pgsty/pigsty/releases). Compare each downloaded file with its SHA-256 digest on the release page. Source and offline archives have separate digests. If an asset has a matching `.asc` signature, download it and verify it with the Pigsty GPG key. The example below uses the source archive.
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/pgsty/pigsty/v4.6.0/KEYS
-gpg --import KEYS
-gpg --fingerprint B9BD8B20
-gpg --verify pigsty-v4.6.0.tgz.asc pigsty-v4.6.0.tgz
+curl -fsSLo pigsty-release-key.asc https://repo.pigsty.io/key
+gpg --show-keys --with-fingerprint pigsty-release-key.asc
 ```
 
-The full fingerprint must match `9592A7BC7A682E7333376E09E7935D8DB9BD8B20` above. Verify offline packages with `gpg --verify <package>.asc <package>`, and check their SHA-256 digests against the release assets or `checksums` file. See [**offline installation**](/docs/setup/offline/#offline-packages).
+Confirm the full fingerprint is `9592A7BC7A682E7333376E09E7935D8DB9BD8B20` before importing the key and verifying the signature.
+
+```bash
+gpg --import pigsty-release-key.asc
+gpg --verify pigsty-{{< param version >}}.tgz.asc pigsty-{{< param version >}}.tgz
+```
+
+When the source archive has a `.sig` and `.pem` pair, use Cosign to verify the signing workflow and issuer.
+
+```bash
+asset=pigsty-{{< param version >}}.tgz
+cosign verify-blob --certificate "$asset.pem" --signature "$asset.sig" \
+  --certificate-identity 'https://github.com/pgsty/pigsty/.github/workflows/release-sign.yml@refs/heads/main' \
+  --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$asset"
+```
 
 ---------
 

@@ -9,7 +9,7 @@ categories: [Reference]
 main_menu: True
 ---
 
-The templates below come from the [Pigsty v4.7 source tree](/docs/deploy/install/#source-v47).
+The templates below come from the [Pigsty v4.7.0 source tree](/docs/deploy/install/#source-v47).
 
 Use `-c` with [**`configure`**](/docs/concept/iac/configure) to select a template; the default is [**`meta`**](/docs/conf/meta/).
 `configure` accepts bare names (such as `full`) and searches in this order: `conf/ → ha/ → fork/ → app/ → demo/ → build/`.

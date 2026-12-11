@@ -9,7 +9,7 @@ categories: [Concept]
 
 [PostgreSQL](https://www.postgresql.org/) is a widely used open-source database.
 
-PostgreSQL 18 is the default, with `18.7` as the v4.7 baseline. Native packages cover PG15–18 on EL8 and PG15–19 on the other supported platforms. The [extension matrix](https://pgext.cloud/matrix) lists the operating systems and majors available for each of the {{< param pgext_count >}} packaged extensions.
+PostgreSQL 18 is the default, with `18.7` as the v4.7.0 baseline. Native packages cover PG15–18 on EL8 and PG15–19 on the other supported platforms. The [extension matrix](https://pgext.cloud/matrix) lists the operating systems and majors available for each of the {{< param pgext_count >}} packaged extensions.
 
 ------
 

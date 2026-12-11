@@ -1,4 +1,5 @@
 {{- .Page.Store.Set "tdOutputFormat" "html" -}}
+{{- $installCommand := printf "curl -fsSL https://repo.pigsty.io/get | bash -s %s" .Site.Params.version -}}
 <!DOCTYPE html>
 <html{{ partial "shell/document-attrs.html" (dict "page" . "theme_init" false) }} data-bs-theme="light" data-theme="light" class="no-js">
 <head>
@@ -38,7 +39,7 @@
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Linux",
     "url": "https://pigsty.io",
-    "softwareVersion": "{{ strings.TrimPrefix "v" .Site.Params.stable_version }}",
+    "softwareVersion": "{{ strings.TrimPrefix "v" .Site.Params.version }}",
     "license": "https://www.apache.org/licenses/LICENSE-2.0",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "description": "{{ .Site.Params.description }}"
@@ -163,8 +164,8 @@
 
           <div class="command-box anim" style="--d:4">
             <span class="command-prompt">$</span>
-            <code class="command-text">curl -fsSL https://repo.pigsty.io/get | bash</code>
-            <button class="command-copy" data-copy-text="curl -fsSL https://repo.pigsty.io/get | bash" title="Copy install command" aria-label="Copy install command">
+            <code class="command-text">{{ $installCommand }}</code>
+            <button class="command-copy" data-copy-text="{{ $installCommand }}" title="Copy install command" aria-label="Copy install command">
               <i class="fas fa-copy"></i>
             </button>
           </div>
@@ -1073,7 +1074,7 @@
             <a href="/docs/setup/install/#install" class="step-title">Install</a>
           </div>
           <div class="step-cmd">
-            <code class="step-cmd-text" data-copy="curl -fsSL https://repo.pigsty.io/get | bash">curl https://pigsty.io/get | bash</code>
+            <code class="step-cmd-text" data-copy="{{ $installCommand }}">{{ $installCommand }}</code>
             <button class="step-cmd-copy" title="Copy command" aria-label="Copy command"><i class="fas fa-copy"></i></button>
           </div>
         </div>

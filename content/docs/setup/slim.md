@@ -33,7 +33,7 @@ It does not install [INFRA](/docs/infra/), monitoring services, or a [local soft
 3. Run `./slim.yml` instead of `./deploy.yml`.
 
 ```bash
-curl https://repo.pigsty.io/get | bash
+curl -fsSL https://repo.pigsty.io/get | bash -s {{< param version >}}
 cd ~/pigsty
 ./configure -g -c slim
 ./slim.yml

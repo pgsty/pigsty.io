@@ -16,9 +16,7 @@ Pigsty's `app/maybe` template connects stateless Maybe Web / Worker containers t
 
 ## Quick Start
 
-Run the following on a fresh Linux x86 / ARM server with a [compatible operating system](/docs/deploy/prepare/):
-
-Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+On a fresh x86_64 or ARM64 host running a [supported Linux distribution](/docs/deploy/prepare/), [install Pigsty](/docs/deploy/install/) and run the following commands.
 
 ```bash
 cd ~/pigsty

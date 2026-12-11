@@ -27,9 +27,7 @@ The template creates no PostgreSQL container and publishes neither Redis nor HTT
 
 ## Quick Start
 
-On a **fresh host** running a compatible OS:
-
-Prepare the admin node using the [v4.7 source installation instructions](/docs/deploy/install/#source-v47).
+On a fresh host running a [supported Linux distribution](/docs/deploy/prepare/), [install Pigsty](/docs/deploy/install/) and run the following commands.
 
 ```bash
 cd ~/pigsty

@@ -7,7 +7,7 @@ module: [SOFTWARE]
 categories: [Reference]
 ---
 
-`app/silo/` contains the Docker Compose files for a single Silo host. Pigsty v4.7 retires its `conf/app/silo.yml` inventory. Use the [MINIO module](/docs/minio/) for a shared backup repository, bucket and user provisioning, TLS, monitoring, or a multi-node cluster.
+`app/silo/` contains the Docker Compose files for a single Silo host. Pigsty v4.7.0 retires its `conf/app/silo.yml` inventory. Use the [MINIO module](/docs/minio/) for a shared backup repository, bucket and user provisioning, TLS, monitoring, or a multi-node cluster.
 
 ## Run Compose Directly
 

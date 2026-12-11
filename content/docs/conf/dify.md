@@ -44,7 +44,7 @@ Source: [`pigsty/conf/app/dify.yml`](https://github.com/pgsty/pigsty/blob/main/c
 ## Explanation
 
 The `app/dify` template supplies the Dify deployment configuration.
-The v4.7 template uses Dify `1.20.0`, plugin daemon `0.6.15-local`, and sandbox `0.2.15`. The API and Socket.IO handshake passed the 2026-11-30 startup check on amd64 with PostgreSQL 18.7.
+The v4.7.0 template uses Dify `1.20.0`, plugin daemon `0.6.15-local`, and code execution sandbox `0.2.15`. The API and Socket.IO handshake passed the 2026-11-30 startup check on amd64 with PostgreSQL 18.7.
 
 **What is Dify**:
 - Open-source LLM application development platform

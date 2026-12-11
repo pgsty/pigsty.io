@@ -31,38 +31,32 @@ It also avoids online installation failures caused by upstream changes:
 > [!WARNING] Limitations
 > - Offline packages target **specific OS minor versions** and generally cannot be reused across versions.
 > - Their contents reflect the creation date and can omit later updates or security patches.
-> - Public `v4.6.0` packages are about 1.6–2.0 GiB compressed; online installation downloads only what is needed.
+> - Each archive contains packages and their dependencies. Online installation downloads only the packages a node needs.
 
 ## Offline Packages
 
-Stable [**v4.6.0**](https://github.com/pgsty/pigsty/releases/tag/v4.6.0) provides **14 offline packages**, covering seven OS baselines on `x86_64` and `aarch64`. The table lists release-time validated baselines. Match the Pigsty version, OS minor version, and CPU architecture.
+The v4.7.0 offline build inventory covers seven Linux platforms on two CPU architectures. Check `uname -m` for the architecture and `/etc/os-release` for the OS minor version. Use a platform code from the table with `bin/get-pkg -o`.
 
-| Linux Distribution | System Code | v4.6.0 Package OS Version | x86_64 | aarch64 |
-|:------------|:---------|:-----------|:-------|:--------|
-| Rocky Linux 9 | `el9` | `9.8` | [**x86_64**](https://github.com/pgsty/pigsty/releases/download/v4.6.0/pigsty-pkg-v4.6.0.el9.x86_64.tgz) | [**aarch64**](https://github.com/pgsty/pigsty/releases/download/v4.6.0/pigsty-pkg-v4.6.0.el9.aarch64.tgz) |
-| Rocky Linux 10 | `el10` | `10.2` | [**x86_64**](https://github.com/pgsty/pigsty/releases/download/v4.6.0/pigsty-pkg-v4.6.0.el10.x86_64.tgz) | [**aarch64**](https://github.com/pgsty/pigsty/releases/download/v4.6.0/pigsty-pkg-v4.6.0.el10.aarch64.tgz) |
-| Debian 12 | `d12` | `12.15` | [**x86_64**](https://github.com/pgsty/pigsty/releases/download/v4.6.0/pigsty-pkg-v4.6.0.d12.x86_64.tgz) | [**aarch64**](https://github.com/pgsty/pigsty/releases/download/v4.6.0/pigsty-pkg-v4.6.0.d12.aarch64.tgz) |
-| Debian 13 | `d13` | `13.7` | [**x86_64**](https://github.com/pgsty/pigsty/releases/download/v4.6.0/pigsty-pkg-v4.6.0.d13.x86_64.tgz) | [**aarch64**](https://github.com/pgsty/pigsty/releases/download/v4.6.0/pigsty-pkg-v4.6.0.d13.aarch64.tgz) |
-| Ubuntu 22.04 | `u22` | `22.04.5` | [**x86_64**](https://github.com/pgsty/pigsty/releases/download/v4.6.0/pigsty-pkg-v4.6.0.u22.x86_64.tgz) | [**aarch64**](https://github.com/pgsty/pigsty/releases/download/v4.6.0/pigsty-pkg-v4.6.0.u22.aarch64.tgz) |
-| Ubuntu 24.04 | `u24` | `24.04.5` | [**x86_64**](https://github.com/pgsty/pigsty/releases/download/v4.6.0/pigsty-pkg-v4.6.0.u24.x86_64.tgz) | [**aarch64**](https://github.com/pgsty/pigsty/releases/download/v4.6.0/pigsty-pkg-v4.6.0.u24.aarch64.tgz) |
-| Ubuntu 26.04 | `u26` | `26.04.1` | [**x86_64**](https://github.com/pgsty/pigsty/releases/download/v4.6.0/pigsty-pkg-v4.6.0.u26.x86_64.tgz) | [**aarch64**](https://github.com/pgsty/pigsty/releases/download/v4.6.0/pigsty-pkg-v4.6.0.u26.aarch64.tgz) |
-{.full-width .wide .expand}
+| Target OS | x86_64 | aarch64 |
+|:---|:---|:---|
+| Rocky Linux 9 | `el9.x86_64` | `el9.aarch64` |
+| Rocky Linux 10 | `el10.x86_64` | `el10.aarch64` |
+| Debian 12 | `d12.x86_64` | `d12.aarch64` |
+| Debian 13 | `d13.x86_64` | `d13.aarch64` |
+| Ubuntu 22.04 | `u22.x86_64` | `u22.aarch64` |
+| Ubuntu 24.04 | `u24.x86_64` | `u24.aarch64` |
+| Ubuntu 26.04 | `u26.x86_64` | `u26.aarch64` |
 
-If the jump host has Internet access, extract the sources and run [**`bin/get-pkg`**](https://github.com/pgsty/pigsty/blob/main/bin/get-pkg) to detect the system or select a platform and download to `/var/tmp/pkg.tgz`:
+On a connected host, open [GitHub Releases](https://github.com/pgsty/pigsty/releases), select v4.7.0, and check the available assets and their build OS minor versions. If a matching asset is unavailable, [build an offline package](#making-offline-packages) on the target OS minor version and architecture. Dependencies such as OpenSSL can differ even within the same EL major version.
+
+Once the asset is available, run this example from the Pigsty source directory to download the Rocky Linux 9 x86_64 package. Omit `-o` to detect the current platform.
 
 ```bash
-bin/get-pkg -v v4.6.0                                   # detect platform and download v4.6.0 from GitHub to /var/tmp/pkg.tgz
-bin/get-pkg -v v4.6.0 -o el9.x86_64 -p /var/tmp/pkg.tgz  # download the selected platform from GitHub
+bin/get-pkg -v {{< param version >}} -o el9.x86_64 -p /var/tmp/pkg.tgz
+sha256sum /var/tmp/pkg.tgz
 ```
 
-In the v4.7 source tree, `bin/get-pkg` defaults to `v4.7.0`. The commands above select the published `v4.6.0` archives explicitly. Use the matching source release, OS minor version, and architecture.
-
-On a fresh, Internet-connected admin node, `curl -fsSL https://pigsty.io/pkg | bash -s v4.6.0` installs the v4.6.0 source and attempts to fetch the matching offline package. The global wrapper can continue if that download fails. Before disconnecting the host, compare the SHA-256 of `/var/tmp/pkg.tgz` with the release digest for that platform. If the file is missing or the digest differs, run `bin/get-pkg -v v4.6.0` from the source directory and verify the download.
-
-The release also includes sources, `checksums`, and corresponding `.asc` GPG signatures. Each asset has a SHA-256 digest on the [**GitHub release page**](https://github.com/pgsty/pigsty/releases/tag/v4.6.0). See [**GPG Verification**](/docs/repo/gpg/#github-release-asset-verification). Older packages remain under [**historical releases**](https://github.com/pgsty/pigsty/releases).
-
-> [!WARNING] Offline packages target specific OS minor versions
-> For Rocky Linux 10.3, Rocky Linux 9.9, or Debian 13.8, build an offline package on the target OS minor version and architecture. Differences in OpenSSL or other system libraries can prevent installation across minor releases. [Build an offline package](#making-offline-packages) · [Recommended Linux releases](/docs/ref/linux/) · [Support for custom packages](/docs/about/service/)
+Compare the digest with the release entry for `pigsty-pkg-v4.7.0.el9.x86_64.tgz`. Download the matching `pigsty-v4.7.0.tgz` source archive and verify its digest separately. Transfer both files to the isolated environment after both digests match. [Release asset verification](/docs/repo/gpg/#github-release-asset-verification)
 
 ## Using Offline Packages
 
@@ -127,9 +121,9 @@ Override these main `cache.yml` parameters with extra variables:
 
 If `dist/<version>/pigsty-<version>.tgz` exists on the admin node and the main repository is included, `cache_src` copies the source archive into that repository.
 
-When building a v4.7 offline repository, check the target OS, architecture, and modules. Public Nginx certificates require lego 5 or later. VAULT needs OpenBao, which `demo/vault` caches through `repo_extra_packages: [openbao]`. Include KES or JuiceFS explicitly when needed. See [package aliases](/docs/pgsql/config/alias/) and the [VAULT inventory](/docs/conf/vault/).
+When building a v4.7.0 offline repository, check the target OS, architecture, and modules. Public Nginx certificates require lego 5 or later. VAULT needs OpenBao, which `demo/vault` caches through `repo_extra_packages: [openbao]`. Include KES or JuiceFS explicitly when needed. See [package aliases](/docs/pgsql/config/alias/) and the [VAULT inventory](/docs/conf/vault/).
 
-**Verify custom archives.** In v4.7, `cache_info` calculates a SHA-256 digest for each `*.tgz` in the admin node’s output directory and writes two identical regular files, `SHA256SUMS` and `checksums`. Run `sha256sum -c SHA256SUMS` in that directory, or `shasum -a 256 -c SHA256SUMS` on macOS. If you transfer a single archive and rename it to `/var/tmp/pkg.tgz`, run `sha256sum /var/tmp/pkg.tgz` on the target and compare the digest with the entry for its original filename.
+**Verify custom archives.** In v4.7.0, `cache_info` calculates a SHA-256 digest for each `*.tgz` in the admin node’s output directory and writes two identical regular files, `SHA256SUMS` and `checksums`. Run `sha256sum -c SHA256SUMS` in that directory, or `shasum -a 256 -c SHA256SUMS` on macOS. If you transfer a single archive and rename it to `/var/tmp/pkg.tgz`, run `sha256sum /var/tmp/pkg.tgz` on the target and compare the digest with the entry for its original filename.
 
 `cache_create` cleans up old packages in the target repository. When packaging the main DEB repository alone, it keeps `pinentry-curses` for `gpg-agent` and removes alternative frontends and their exclusive dependencies when no other package or inventory request needs them. Multi-repository builds keep all frontends. Running `-t cache_tgz` alone packages the repository as it stands and replaces the archive after `gzip -t` succeeds.
 

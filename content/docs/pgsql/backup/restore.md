@@ -34,7 +34,7 @@ To recover into another cluster without changes to production, see [Clone a PG C
 
 ## Quick Start
 
-Target verification and parallel replica rejoin require mainline commit `c196eaef` or later. The public `v4.7.0-b1` preview can hand control back to Patroni even when PostgreSQL fails to reach an explicit target. On b1, keep application writes closed until you verify this attempt’s recovery log and application data on both sides of the target. To reproduce the workflow below, use the pinned mainline revision in the [source installation guide](/docs/deploy/install/#source-v47).
+`pgsql-pitr.yml` verifies an explicit recovery target before returning control to Patroni. If the target is unreachable, the cluster stays in maintenance. To check application data before reopening writes, pause at the target in the [staged procedure](#step-by-step-execution).
 
 To roll `pg-meta` back to an earlier time, declare [`pg_pitr`](#pitr-parameter-definition):
 

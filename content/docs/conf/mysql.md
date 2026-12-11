@@ -9,7 +9,7 @@ categories: [Reference]
 
 The `halo` template (`conf/fork/halo.yml`, selected with `-c halo` or `-c fork/halo`) replaces native PostgreSQL with OpenHalo, which provides MySQL wire protocol and SQL syntax compatibility.
 
-Since Pigsty `v4.6.0`, `-c mysql` (or `-c demo/mysql`) selects the native MySQL 8.4 example [`conf/demo/mysql.yml`](/docs/conf/mysql84/). Use `-c halo` for OpenHalo.
+`-c mysql` (or `-c demo/mysql`) selects the native MySQL 8.4 example [`conf/demo/mysql.yml`](/docs/conf/mysql84/). Use `-c halo` for OpenHalo.
 
 --------
 
