@@ -74,6 +74,16 @@ The current public stable release is [**Pigsty v4.6.0**](#v460), released on **2
 
 ------
 
+## v4.7.0 {#v470}
+
+### Upgrading to v4.7.0 {#v470-upgrade}
+
+| Deployment | Upgrade action |
+|:---|:---|
+| Instance parameters (`pg_parameters`) | Pigsty now escapes ordinary scalar values. On upgrade, change manually escaped values such as `O''Brien` back to `O'Brien` and restore any backslashes you doubled by hand. Legacy list values can keep their PostgreSQL single quotes. Run `bin/validate <inventory>` to check parameter mappings, key names, non-scalar values, and NUL bytes in group and host variables at every level. [Instance parameters](/docs/pgsql/config/param/) |
+
+------
+
 ## v4.6.0
 
 [Chinese](https://pigsty.cc/docs/about/release/#v460-zh) · [English](#v460-en) · [Packages](#v460-packages) · [Offline](#v460-offline)

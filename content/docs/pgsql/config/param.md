@@ -192,22 +192,7 @@ SELECT pg_reload_conf();
 
 ### List-Type Parameters
 
-Some PostgreSQL parameters accept comma-separated lists.
-In YAML, **quote the entire value**.
-Otherwise, YAML parses it as an array:
-
-```yaml
-# Correct: quote the entire value
-pg_parameters:
-  shared_preload_libraries: 'timescaledb, pg_stat_statements'
-  search_path: '"$user", public, app'
-
-# Wrong: unquoted causes YAML parse error
-pg_parameters:
-  shared_preload_libraries: timescaledb, pg_stat_statements   # YAML parses as array!
-```
-
-Pigsty auto-detects these list parameters and renders them **without outer quotes**:
+Set list-valued parameters such as `shared_preload_libraries` to a single comma-separated string in `pg_parameters`. Commas are valid in a plain scalar in a YAML block mapping. In an inline mapping, commas separate entries. The quoted strings below work in both forms. Pigsty adds the single quotes required by PostgreSQL when writing `postgresql.auto.conf` and accepts older inventory values that already include those quotes.
 
 | Parameter                   | Description              | Example Value                       |
 |-----------------------------|--------------------------|-------------------------------------|
@@ -224,7 +209,7 @@ Pigsty auto-detects these list parameters and renders them **without outer quote
 **Rendering Example**:
 
 ```yaml
-# pigsty.yml config (quotes required in YAML)
+# pigsty.yml
 pg_parameters:
   shared_preload_libraries: 'timescaledb, pg_stat_statements'
   search_path: '"$user", public, app'
@@ -232,9 +217,9 @@ pg_parameters:
 ```
 
 ```ini
-# Rendered postgresql.auto.conf (list params unquoted)
-shared_preload_libraries = timescaledb, pg_stat_statements
-search_path = "$user", public, app
+# postgresql.auto.conf
+shared_preload_libraries = 'timescaledb, pg_stat_statements'
+search_path = '"$user", public, app'
 work_mem = '64MB'
 ```
 
@@ -262,7 +247,7 @@ pg_databases:
       search_path: '"$user", public, mart'         # list param needs quotes
 ```
 
-> Like instance-level params, list-type values must be quoted in YAML.
+> As with instance-level parameters, put single quotes around the entire YAML value if it begins with a double quote (such as `"$user", public`) or contains a comma in an inline mapping.
 
 
 ### Rendering Rules
