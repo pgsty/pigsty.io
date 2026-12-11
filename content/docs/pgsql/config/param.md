@@ -193,20 +193,33 @@ SELECT pg_reload_conf();
 
 ### List-Type Parameters
 
-Commas are valid in plain strings in YAML block mappings. In a flow mapping (`{…}`), quote values containing commas because commas separate fields. When rendering `pg_parameters` to `postgresql.auto.conf`, the role writes list settings such as `search_path` and `shared_preload_libraries` verbatim. For multiple entries, keep PostgreSQL’s enclosing single quotes inside the parsed YAML string.
+Set list-valued parameters such as `shared_preload_libraries` to a single comma-separated string in `pg_parameters`. Commas are valid in a plain scalar in a YAML block mapping. In an inline mapping, commas separate entries. The quoted strings below work in both forms. Pigsty adds the single quotes required by PostgreSQL when writing `postgresql.auto.conf` and accepts older inventory values that already include those quotes.
+
+| Parameter                   | Description              | Example Value                       |
+|-----------------------------|--------------------------|-------------------------------------|
+| `shared_preload_libraries`  | Preload shared libs      | `'timescaledb, pg_stat_statements'` |
+| `search_path`               | Schema search path       | `'"$user", public, app'`            |
+| `local_preload_libraries`   | Local preload libs       | `'auto_explain'`                    |
+| `session_preload_libraries` | Session preload libs     | `'pg_hint_plan'`                    |
+| `log_destination`           | Log output targets       | `'csvlog, stderr'`                  |
+| `unix_socket_directories`   | Unix socket dirs         | `'/var/run/postgresql, /tmp'`       |
+| `temp_tablespaces`          | Temp tablespaces         | `'ssd_space, hdd_space'`            |
+| `debug_io_direct`           | Direct I/O mode (PG16+)  | `'data, wal'`                       |
+{.full-width}
+
+**Rendering Example**:
 
 ```yaml
+# pigsty.yml
 pg_parameters:
-  shared_preload_libraries: "'pg_stat_statements, auto_explain'"
-  search_path: |-
-    '"$user", public, app'
+  shared_preload_libraries: 'timescaledb, pg_stat_statements'
+  search_path: '"$user", public, app'
   work_mem: 64MB
 ```
 
-This inventory produces the following `postgresql.auto.conf`.
-
 ```ini
-shared_preload_libraries = 'pg_stat_statements, auto_explain'
+# postgresql.auto.conf
+shared_preload_libraries = 'timescaledb, pg_stat_statements'
 search_path = '"$user", public, app'
 work_mem = '64MB'
 ```
@@ -235,7 +248,7 @@ pg_databases:
       search_path: '"$user", public, mart'         # list param needs quotes
 ```
 
-> This `search_path` is set with `ALTER DATABASE ... SET`. Put single quotes around the entire YAML value if it begins with a double quote (such as `"$user", public`) or contains a comma in an inline mapping. The template writes the parsed value as a list of SQL identifiers.
+> As with instance-level parameters, put single quotes around the entire YAML value if it begins with a double quote (such as `"$user", public`) or contains a comma in an inline mapping.
 
 
 ### Rendering Rules
