@@ -23,7 +23,7 @@ The [`node.yml`](https://github.com/pgsty/pigsty/blob/main/node.yml) playbook fo
 
 ```text
 node-id       : generate node identity
-node_name     : setup hostname
+node_name     : set the hostname and disable sudo FQDN lookups via /etc/sudoers.d/no-fqdn
 node_hosts    : setup /etc/hosts records
 node_resolv   : setup DNS resolver /etc/resolv.conf
 node_firewall : setup firewall & selinux
@@ -111,7 +111,7 @@ bin/node-add 10.10.10.10               # Initialize node '10.10.10.10'
 
 # Specific tasks
 ./node.yml -t node-id                  # Generate node identity
-./node.yml -t node_name                # Setup hostname
+./node.yml -t node_name                # Set hostname and disable sudo FQDN lookups
 ./node.yml -t node_hosts               # Setup node /etc/hosts records
 ./node.yml -t node_resolv              # Setup node DNS resolver /etc/resolv.conf
 ./node.yml -t node_firewall            # Setup firewall & selinux

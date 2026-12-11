@@ -82,7 +82,12 @@ all:
       home : { domain: demo.pigsty.io }
 ```
 
-Once public DNS and TCP port 80 reach the signing node, run `make cert` on a single-node deployment. For multiple INFRA nodes, target the node that answers HTTP-01 requests as shown in [certificate issuance](/docs/infra/admin/cert/#nginx-and-lets-encrypt).
+Once public DNS and TCP port 80 reach the signing node, run `make cert` on a single-node deployment. With multiple INFRA nodes, replace `10.10.10.10` with the inventory address that receives HTTP-01 requests. See [certificate issuance](/docs/infra/admin/cert/#nginx-and-lets-encrypt).
+
+```bash
+./infra.yml -i pigsty.yml -l 10.10.10.10 \
+  -t nginx_config,nginx_reload,nginx_acme -e acme_sign=true
+```
 
 Before public issuance, and for internal domains such as `i.pigsty` or portals with `acme: false`, the default HTTPS certificate is signed by the local CA.
 Add the Pigsty CA to your browser trust store before you use that certificate.

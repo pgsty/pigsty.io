@@ -149,8 +149,7 @@ web.cc:
 ./infra.yml -t nginx_cert      # Regenerate SSL certificates
 # A single-node deployment can use make cert. With multiple INFRA nodes, select the HTTP-01 responder.
 ./infra.yml -i pigsty.yml -l 10.10.10.10 \
-  -t nginx_config,nginx_cert_copy,nginx_reload,nginx_acme \
-  --skip-tags nginx_clean,nginx_firewall -e acme_sign=true
+  -t nginx_config,nginx_reload,nginx_acme -e acme_sign=true
 ./infra.yml -t nginx_reload    # Reload Nginx configuration
 ```
 
@@ -202,8 +201,7 @@ Public portals without a custom `cert` or `key` enroll with lego by default. Set
 ```bash
 # A single-node deployment can use make cert. With multiple INFRA nodes, select the HTTP-01 responder.
 ./infra.yml -i pigsty.yml -l 10.10.10.10 \
-  -t nginx_config,nginx_cert_copy,nginx_reload,nginx_acme \
-  --skip-tags nginx_clean,nginx_firewall -e acme_sign=true
+  -t nginx_config,nginx_reload,nginx_acme -e acme_sign=true
 ```
 
 [`acme_sign`](/docs/infra/param/#acme_sign) enables issuance during deployment. After first issuance, `lego.timer` checks twice daily. See [certificate verification and migration from Certbot](/docs/infra/admin/cert/#nginx-and-lets-encrypt).

@@ -191,7 +191,7 @@ This playbook contains the following subtasks:
 **Notes**
 
 * Before you run this playbook on one replica, verify that the **cluster primary is initialized**.
-* After you scale out, [reload services](/docs/pgsql/admin/cluster/#reload-service) and [reload HBA](/docs/pgsql/admin/cluster/#reload-hba). The `bin/pgsql-add` wrapper does this automatically.
+* After adding replicas, [reload services](/docs/pgsql/admin/cluster/#reload-service) on the existing members. The `bin/pgsql-add` wrapper runs `-t pg_service` on those members automatically. The default HBA rules already cover new members in address ranges such as `intra`. If a custom rule uses `addr: cluster`, [reload HBA](/docs/pgsql/admin/cluster/#reload-hba) to include the new addresses.
 
 During cluster expansion, the Ansible playbook may time out while Patroni creates a replica.
 * The `wait for postgres/patroni replica` task typically runs for a long time before it stops.

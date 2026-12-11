@@ -1023,7 +1023,7 @@ pg_packages:
 - `pgsql-main`: Maps to PostgreSQL kernel, client, PL languages, and core extensions like `pg_repack`, `wal2json`, `pgvector` on the current platform.
 - `pgsql-common`: Maps to companion components required for running the database, such as Patroni, Pgbouncer, pgBackRest, pg_exporter, vip-manager, and other daemons.
 
-Find aliases in `pg_package_map` under [`roles/node_id/vars/`](https://github.com/pgsty/pigsty/tree/main/roles/node_id/vars).
+Find aliases in `package_map` under [`roles/node_id/vars/`](https://github.com/pgsty/pigsty/tree/main/roles/node_id/vars).
 Pigsty first resolves aliases for the operating system and architecture.
 It then replaces `$v` or `${pg_version}` with [`pg_version`](#pg_version) and installs the packages.
 This hides package-name differences between distributions.
@@ -1055,7 +1055,7 @@ pg_extensions:
   - pgsql-fdw     # use alias to install common FDWs at once
 ```
 
-`pg_package_map` aliases hide package-name differences between distributions.
+`package_map` aliases hide package-name differences between distributions.
 These examples use extension aliases and category groups from the current EL9 map.
 Availability can differ by platform and PostgreSQL major version:
 

@@ -225,8 +225,7 @@ Run the following from the Pigsty source directory on the admin node. Each INFRA
 # A single-node deployment can use make cert. With multiple INFRA nodes, confirm the target first.
 ./infra.yml -i pigsty.yml -l 10.10.10.10 --list-hosts
 ./infra.yml -i pigsty.yml -l 10.10.10.10 \
-  -t nginx_config,nginx_cert_copy,nginx_reload,nginx_acme \
-  --skip-tags nginx_clean,nginx_firewall -e acme_sign=true
+  -t nginx_config,nginx_reload,nginx_acme -e acme_sign=true
 ```
 
 [`acme_sign`](/docs/infra/param/#acme_sign) enables issuance during deployment and defaults to `false`. After initial issuance, `lego.timer` checks at midnight and noon local time with up to one hour of random delay. It renews only groups already issued on that host. Check the timer, its logs, and the certificate served to clients.

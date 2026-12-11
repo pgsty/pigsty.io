@@ -936,7 +936,7 @@ Nginx SSL listen port. The default is `443`. We recommend that you keep the defa
 
 ### `acme_sign`
 
-Boolean, default `false`. Set to `true` to request certificates for enrolled [`infra_portal`](#infra_portal) entries during deployment. The INFRA package set includes lego 5+. On a single-node installation, run `make cert` for first issuance after deployment. With multiple INFRA nodes, target the node serving HTTP-01. The old name `certbot_sign` still works. See [issuance, renewal, and migration](/docs/infra/admin/cert/#nginx-and-lets-encrypt).
+Boolean, default `false`. Set to `true` to request certificates for enrolled [`infra_portal`](#infra_portal) entries during deployment. The INFRA package set includes lego 5+. On a single-node installation, run `make cert` for first issuance after deployment. With multiple INFRA nodes, run `./infra.yml -i pigsty.yml -l <ip> -t nginx_config,nginx_reload,nginx_acme -e acme_sign=true` on the admin node, using the inventory address of the HTTP-01 responder for `<ip>`. The old name `certbot_sign` still works. See [issuance, renewal, and migration](/docs/infra/admin/cert/#nginx-and-lets-encrypt).
 
 ### `acme_curve`
 
