@@ -1,5 +1,6 @@
 ---
-title: Pigsty Docs v4.7.0
+title: Pigsty Docs v4.7
+body_class: pigsty-docs-home
 linkTitle: Docs
 icon: fa-solid fa-book
 sidebar_root_for: self
@@ -35,7 +36,7 @@ Press {{< kbd "⌘" "K" >}} on macOS, or {{< kbd "Ctrl" "K" >}}, to open local s
 
 ## Version Scope
 
-This manual covers installation, configuration, and operation of **Pigsty {{< param version >}}**. For existing deployments, see the [upgrade guidance](/docs/about/release/#v470-upgrade).
+This manual covers installation, configuration, and operation of **Pigsty {{< param docs_version >}}**. For existing deployments, see the [upgrade guidance](/docs/about/release/#v470-upgrade).
 
 ## Getting Started
 
@@ -79,7 +80,7 @@ cd ~/pigsty      # enter source dir
 
 Next, explore the [**Web UI**](/docs/setup/webui). Access [**PostgreSQL services**](/docs/pgsql/service/) on port `5432` and Grafana dashboards on port `3000`. The Grafana username and password are `admin` and `pigsty`.
 
-You can also run various [**PostgreSQL kernels and solutions**](/docs/pgsql/kernel/) as RDS services: [**Supabase**](/docs/pgsql/kernel/supabase), [**Citus**](/docs/pgsql/kernel/citus), [**Mimus**](/docs/pgsql/kernel/mimus), [**WiltonDB**](/docs/pgsql/kernel/babelfish), [**IvorySQL**](/docs/pgsql/kernel/ivorysql), [**OpenHalo**](/docs/pgsql/kernel/openhalo), [**DocumentDB**](/docs/pgsql/kernel/documentdb), [**OrioleDB**](/docs/pgsql/kernel/orioledb), [**pgEdge**](/docs/pgsql/kernel/pgedge), [**Percona**](/docs/pgsql/kernel/percona), [**PolarDB**](/docs/pgsql/kernel/polardb), [**AgensGraph**](/docs/pgsql/kernel/agensgraph), and [**Cloudberry**](/docs/pgsql/kernel/cloudberry).
+You can also run various [**PostgreSQL kernels and solutions**](/docs/pgsql/kernel/) as RDS services: [**Supabase**](/docs/pgsql/kernel/supabase), [**Mimus**](/docs/pgsql/kernel/mimus), [**WiltonDB**](/docs/pgsql/kernel/babelfish), [**IvorySQL**](/docs/pgsql/kernel/ivorysql), [**OpenHalo**](/docs/pgsql/kernel/openhalo), [**DocumentDB**](/docs/pgsql/kernel/documentdb), [**OrioleDB**](/docs/pgsql/kernel/orioledb), [**pgEdge**](/docs/pgsql/kernel/pgedge), [**Percona**](/docs/pgsql/kernel/percona), [**PolarDB**](/docs/pgsql/kernel/polardb), [**AgensGraph**](/docs/pgsql/kernel/agensgraph), and [**Cloudberry**](/docs/pgsql/kernel/cloudberry).
 
 ## Modules
 

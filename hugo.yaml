@@ -60,7 +60,7 @@ menus:
         mono: true
   - identifier: docs-docs
     parent: docs
-    name: Pigsty v4.7.0
+    name: Pigsty v4.7
     url: /docs/
     weight: 10
     params:
@@ -228,7 +228,7 @@ menus:
     params:
       icon: fa-brands fa-docker
       pigsty_group: Modules
-      pigsty_column: 1
+      pigsty_column: 2
   - identifier: docs-docs-juice
     parent: docs
     name: JUICE
@@ -272,15 +272,6 @@ menus:
     weight: 235
     params:
       icon: fas fa-vault
-      pigsty_group: Modules
-      pigsty_column: 2
-  - identifier: docs-docs-pilot
-    parent: docs
-    name: PILOT
-    url: /docs/pilot/
-    weight: 240
-    params:
-      icon: fas fa-flask-vial
       pigsty_group: Modules
       pigsty_column: 2
   - identifier: ext
@@ -662,13 +653,14 @@ cascade:
 params:
   # metadata
   description: 'Pigsty is a free and open-source PostgreSQL distribution, a local-first RDS with battery-included monitoring, HA, PITR, IaC, 632 packaged PG extensions, and 12 kernels and solutions'
-  version: v4.7.0           # Pigsty version for documentation, install commands, and homepage metadata
+  version: v4.7.0           # Exact release tag for install commands, downloads, and software metadata.
+  docs_version: v4.7        # The manual covers the vX.Y release series.
   pg_version: '18.7'        # Latest PostgreSQL minor release, {{< param pg_version >}} in content
-  pgext_count: 632          # pgsty/pgext v1.9.2
-  pg_kernel_count: 12      # Homepage variants and solutions; excludes vanilla PG, includes Supabase, Citus, DocumentDB
-  # v4.7.0 dashboard definitions in files/grafana/ and rules in files/victoria/rules/*.yml
+  pgext_count: 632          # pgsty/pgext v1.10.0
+  pg_kernel_count: 12      # PostgreSQL forks and the Supabase and DocumentDB solutions shown on the homepage
+  # Dashboard and rule counts follow /docs/concept/monitor/.
   dashboard_count: 68
-  recording_rule_count: 776
+  recording_rule_count: 791  # 776 static rules plus 15 availability rules from agent.yml.
   alert_rule_count: 80
   pgext_url: https://pgext.cloud  # PG extension catalog site; link prefix for the landing-page extension index and metric cards
   copyright:

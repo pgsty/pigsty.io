@@ -1,5 +1,6 @@
 {{- .Page.Store.Set "tdOutputFormat" "html" -}}
-{{- $installCommand := printf "curl -fsSL https://repo.pigsty.io/get | bash -s %s" .Site.Params.version -}}
+{{- $installCommandBase := "curl -fsSL https://repo.pigsty.io/get | bash" -}}
+{{- $installCommand := printf "%s -s %s" $installCommandBase .Site.Params.version -}}
 <!DOCTYPE html>
 <html{{ partial "shell/document-attrs.html" (dict "page" . "theme_init" false) }} data-bs-theme="light" data-theme="light" class="no-js">
 <head>
@@ -164,7 +165,7 @@
 
           <div class="command-box anim" style="--d:4">
             <span class="command-prompt">$</span>
-            <code class="command-text">{{ $installCommand }}</code>
+            <code class="command-text">{{ $installCommandBase }}</code>
             <button class="command-copy" data-copy-text="{{ $installCommand }}" title="Copy install command" aria-label="Copy install command">
               <i class="fas fa-copy"></i>
             </button>
@@ -330,8 +331,8 @@
           <h3 class="module-title"><a href="/ext/">Batteries Included</a></h3>
           <p class="module-motto"><i class="fas fa-cubes"></i> Fully packed. Plug and play</p>
           <ul class="module-list">
-            <li><strong>{{ .Site.Params.pgext_count }}</strong> packaged PG extensions across <strong>16</strong> Linux platforms</li>
-            <li><strong>{{ .Site.Params.pg_kernel_count }} PG kernels and solutions</strong>, one meta-distribution to rule them all</li>
+            <li><strong>{{ .Site.Params.pgext_count }}</strong> packaged PG extensions in a build matrix spanning <strong>16</strong> Linux targets</li>
+            <li><strong>{{ .Site.Params.pg_kernel_count }} kernels</strong> with support for the Oracle, SQL Server, MySQL, and MongoDB wire protocols</li>
             <li>Modules: MinIO, Redis, Docker, Vault, Kafka, MySQL</li>
           </ul>
           <p class="module-value">Install what you want. Full freedom, full control</p>
@@ -366,10 +367,10 @@
           <span class="kernel-name">Supabase</span>
           <span class="kernel-desc">Backend as a Service</span>
         </a>
-        <a href="/docs/pgsql/kernel/citus/" class="kernel-card">
-          <span class="kernel-icon"><img src="/img/icon/citus.svg" alt="Citus" loading="lazy"></span>
-          <span class="kernel-name">Citus</span>
-          <span class="kernel-desc">Horizontally Distributed</span>
+        <a href="/docs/pgsql/kernel/mimus/" class="kernel-card">
+          <span class="kernel-icon"><img src="/img/icon/mimus.svg" alt="Mimus" loading="lazy"></span>
+          <span class="kernel-name">Mimus</span>
+          <span class="kernel-desc">Multiple protocols and TDE</span>
         </a>
         <a href="/docs/pgsql/kernel/babelfish/" class="kernel-card">
           <span class="kernel-icon"><img src="/img/icon/babelfish.svg" alt="Babelfish" loading="lazy"></span>
@@ -572,21 +573,20 @@
 
       <div class="stats-grid" data-reveal>
         <a href="https://github.com/pgsty/pigsty/stargazers" target="_blank" rel="noopener" class="stat-item">
-          {{ $pigsty := index (where hugo.Data.star_history.repositories "repo" "pgsty/pigsty") 0 }}
-          <span class="stat-value" data-count="{{ $pigsty.current }}" title="GitHub snapshot: {{ hugo.Data.star_history.updated_at }}">{{ $pigsty.current }}</span>
+          <span class="stat-value" title="GitHub snapshot: {{ hugo.Data.star_history.updated_at }}">{{ partial "landing/github-stars.html" . }}</span>
           <span class="stat-label">GitHub Stars</span>
         </a>
-        <div class="stat-item">
-          <span class="stat-value" data-count="25000">25000</span>
-          <span class="stat-label">vCPUs Battle-Tested</span>
-        </div>
-        <a href="/docs/about/release/" class="stat-item">
-          <span class="stat-value">6+</span>
+        <a href="/docs/about/faq/#what-scale-of-customers-is-pigsty-suitable-for" class="stat-item">
+          <span class="stat-value">25,000</span>
+          <span class="stat-label">vCPUs in Largest Known Deployment</span>
+        </a>
+        <a href="/docs/about/history/" class="stat-item">
+          <span class="stat-value">7+</span>
           <span class="stat-label">Years in Development</span>
         </a>
-        <a href="/ext/" class="stat-item">
+        <a href="/docs/about/compare/impact/" class="stat-item">
           <span class="stat-value">#1</span>
-          <span class="stat-label">PG Extension Catalog</span>
+          <span class="stat-label">Star Rank Among Listed Chinese PG Projects</span>
         </a>
       </div>
     </div>
@@ -1120,7 +1120,7 @@
       </div>
 
       <p class="platforms silkscreen" data-reveal>
-        Supported Platforms: Linux x86_64 / Arm64 · EL 8 / 9 / 10 · Ubuntu 22 / 24 / 26 · Debian 12 / 13
+        Supported Platforms: Linux x86_64 / Arm64 · EL 9 / 10 · Ubuntu 22 / 24 / 26 · Debian 12 / 13
       </p>
 
       <div class="final-cta" data-reveal>

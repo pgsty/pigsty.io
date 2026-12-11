@@ -9,7 +9,7 @@
 - label: Kernels & Solutions
   param: pg_kernel_count
   href: /docs/pgsql/kernel/
-  title: Excludes vanilla PostgreSQL; includes kernel forks, Supabase, Citus, and DocumentDB
+  title: Counts PostgreSQL forks and the Supabase and DocumentDB solutions
 - label: Extensions Catalogued
   value: 2938
   href: https://pgext.cloud/

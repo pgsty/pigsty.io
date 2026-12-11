@@ -80,7 +80,7 @@ curl -fsSL https://repo.pigsty.io/get | bash -s {{< param version >}}
 curl -fsSL https://repo.pigsty.cc/get | bash -s {{< param version >}}
 ```
 
-### Install v4.7.0 manually {#source-v47}
+### Install v4.7 manually {#source-v47}
 
 For a fresh installation, download and extract the source archive in the admin user’s home directory.
 
