@@ -431,7 +431,7 @@ all:
         bundle_size: 128MiB               # Target size for file bundles, 128MiB for object storage
         cipher_type: aes-256-cbc          # enable AES encryption for remote backup repo
         cipher_pass: pgBackRest.MyPass    # Set encryption password for pgBackRest backup repo
-        retention_full_type: time         # retention full backup by time on minio repo
+        retention_full_type: time         # retain full backups by time in this S3 repository
         retention_full: 14                # keep full backup for the last 14 days
 ```
 

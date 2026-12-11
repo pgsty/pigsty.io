@@ -474,7 +474,7 @@ The pre-upgrade backup was restored into an independent PostgreSQL database and 
 - [Official JumpServer v5.1.0 release](https://github.com/jumpserver/jumpserver/releases/tag/v5.1.0)
 - [Official JumpServer v5.0.0 release](https://github.com/jumpserver/jumpserver/releases/tag/v5.0.0)
 - [Pinned installer source](https://github.com/jumpserver/installer/tree/83facb768be7b60e7d38d498ed24214538899c67)
-- [Official upgrade guide](https://docs.jumpserver.org/zh/v4/installation/upgrade/)
+- [Official upgrade guide](https://www.jumpserver.com/docs/upgrade/)
 - JumpServer project: https://github.com/jumpserver/jumpserver
 - JumpServer installer: https://github.com/jumpserver/installer
 - Pigsty JumpServer template: https://github.com/pgsty/pigsty/blob/main/conf/app/jumpserver.yml

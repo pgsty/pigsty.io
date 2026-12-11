@@ -192,7 +192,7 @@ If you need password-complexity checks, configure it explicitly:
 pg_libs: '$libdir/passwordcheck, pg_stat_statements, auto_explain'
 ```
 
-[**`ha/safe`**](/docs/conf/safe) includes this override.
+[**`ha/safe`**](/docs/conf/safe) includes a similar override (using `$libdir/passwordcheck_cracklib`).
 To use `pgaudit`, also add it to `pg_libs` and configure the audit scope:
 
 ```yaml

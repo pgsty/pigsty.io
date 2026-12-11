@@ -401,7 +401,7 @@ bin/etcd-add <ip1> <ip2> ...   # add multiple new members
 ```
 
 Script features:
-- Validates IP addresses in config inventory
+- Validates IP address format
 - Auto-sets `etcd_init=existing` parameter
 - Executes `etcd.yml` playbook to complete member addition
 - Shows configuration refresh commands after completion

@@ -15,7 +15,7 @@ Use a PostgreSQL **metabase** as a dynamic configuration source instead of stati
 
 ## Overview
 
-In v4.7.0, `pigsty.inventory` returns `"hosts": []` for each declared empty group. An empty database returns an empty `all.children` array and `_meta.hostvars` object. New CMDBs get the corrected view at initialization. For an existing CMDB, save the rollback SQL as the view owner, apply the view-only migration, and validate it with `pig inv cmdb check`. The full `files/cmdb.sql` initializer recreates the `pigsty` and `pglog` schemas. Follow the [CMDB view migration guide](https://github.com/pgsty/pigsty/tree/7390cc171a758ca751d98617768400e226b31028/files/migration/cmdb-inventory).
+The `pigsty.inventory` view emits `"hosts": []` for each declared empty group. With an empty inventory, `all.children` is an empty array and `_meta.hostvars` is an empty object. New CMDBs get the view from `files/cmdb.sql`. For an existing CMDB, save rollback SQL as the view owner, apply the view migration, and run `pig inv cmdb check`. The full initializer recreates the `pigsty` and `pglog` schemas. [CMDB view migration guide](https://github.com/pgsty/pigsty/tree/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/migration/cmdb-inventory)
 
 A **CMDB** (Configuration Management Database) stores configuration in database tables.
 
@@ -171,7 +171,7 @@ These views expose configuration data:
 | `pigsty.group_config` | Group config view, includes host list and group vars |
 | `pigsty.host_config` | Host config view, merges group and host-level vars |
 | `pigsty.pg_cluster` | PostgreSQL cluster view |
-| `pigsty.pg_instance` | PostgreSQL instance view |
+| `pigsty.pg_instance` | Builds the instance name from the group name and the host’s `pg_seq`. Reads `seq` and `role` from host variables and exposes those variables in `instance`. |
 | `pigsty.pg_database` | PostgreSQL database definition view |
 | `pigsty.pg_users` | PostgreSQL user definition view |
 | `pigsty.pg_service` | PostgreSQL service definition view |

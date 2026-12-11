@@ -63,11 +63,11 @@ The default administration homepage is `i.pigsty`. Its endpoints proxy these com
 |:-------------|:------------------------------------|:------------|:----------------------------------|----------------------------------------------------------------|
 | `/`          | [**Nginx**](/docs/infra/)           | `80/443`    | Homepage, local repo, file server | [`demo.pigsty.io`](https://demo.pigsty.io)                     |
 | `/ui/`       | [**Grafana**](#grafana)             | `3000`      | Grafana dashboard entry           | [`demo.pigsty.io/ui/`](https://demo.pigsty.io/ui/)             |
-| `/vmetrics/` | [**VictoriaMetrics**](/docs/infra/) | `8428`      | Time series DB Web UI             | [`demo.pigsty.io/vmetrics/`](https://demo.pigsty.io/vmetrics/) |
+| `/vmetrics/` | [**VictoriaMetrics**](/docs/infra/) | `8428`      | Time series DB Web UI             | — |
 | `/vlogs/`    | [**VictoriaLogs**](/docs/infra/)    | `9428`      | Log DB Web UI                     | [`demo.pigsty.io/vlogs/`](https://demo.pigsty.io/vlogs/)       |
 | `/vtraces/`  | [**VictoriaTraces**](/docs/infra/)  | `10428`     | Tracing Web UI                    | [`demo.pigsty.io/vtraces/`](https://demo.pigsty.io/vtraces/)   |
 | `/vmalert/`  | [**VMAlert**](/docs/infra/)         | `8880`      | Alert rule management             | [`demo.pigsty.io/vmalert/`](https://demo.pigsty.io/vmalert/)   |
-| `/alertmgr/` | [**AlertManager**](/docs/infra/)    | `9059`      | Alert management Web UI           | [`demo.pigsty.io/alertmgr/`](https://demo.pigsty.io/alertmgr/) |
+| `/alertmgr/` | [**AlertManager**](/docs/infra/)    | `9059`      | Alert management Web UI           | — |
 | `/blackbox/` | [**Blackbox**](/docs/infra/)        | `9115`      | Blackbox probe                    |                                                                |
 {.full-width .wide .expand}
 
@@ -128,18 +128,18 @@ For more information, see: [**Config: INFRA - GRAFANA**](/docs/infra/param/#graf
 
 ## VictoriaMetrics
 
-**VictoriaMetrics** collects and stores Pigsty monitoring metrics as time-series data. See the [**Live Demo**](https://demo.pigsty.io/vmetrics/).
+**VictoriaMetrics** collects and stores Pigsty monitoring metrics as time-series data.
 
-The default port is `8428`. Access it through **Nginx** at `/vmetrics` or the `p.pigsty` domain:
+The default port is `8428`. Access it through **Nginx** at `/vmetrics`:
 
-|                       IP Access (replace)                        |              Domain (HTTP)               |                        Domain (HTTPS)                        |                               Public Demo                                |
-|:----------------------------------------------------------------:|:----------------------------------------:|:------------------------------------------------------------:|:------------------------------------------------------------------------:|
-| [**`http://10.10.10.10/vmetrics`**](http://10.10.10.10/vmetrics) | [**`http://p.pigsty`**](http://p.pigsty) | [**`https://i.pigsty/vmetrics`**](https://i.pigsty/vmetrics) | [**`https://demo.pigsty.io/vmetrics`**](https://demo.pigsty.io/vmetrics) |
+|                       IP Access (replace)                        |                     Domain (HTTP)                     |                        Domain (HTTPS)                        |                               Public Demo                                |
+|:----------------------------------------------------------------:|:-----------------------------------------------------:|:------------------------------------------------------------:|:------------------------------------------------------------------------:|
+| [**`http://10.10.10.10/vmetrics`**](http://10.10.10.10/vmetrics) | [**`http://i.pigsty/vmetrics`**](http://i.pigsty/vmetrics) | [**`https://i.pigsty/vmetrics`**](https://i.pigsty/vmetrics) | — |
 {.full-width .wide}
 
 **VictoriaMetrics** supports the **Prometheus** API, PromQL, remote read/write protocols, and the Alertmanager API. Its **VMUI** supports direct queries for metric exploration. It also supplies data to **Grafana**.
 
-[![vmetrics](/img/pigsty/vmetrics.webp)](https://demo.pigsty.io/vmetrics/vmui)
+![vmetrics](/img/pigsty/vmetrics.webp)
 
 For more information, see: [**Config: INFRA - VMETRICS**](/docs/infra/param/#vmetrics_enabled)
 
@@ -206,18 +206,18 @@ For more information, see: [**Config: INFRA - VMALERT**](/docs/infra/param/#vmal
 
 ## AlertManager
 
-**AlertManager** handles alert event aggregation, deduplication, grouping, and dispatch. [**Live Demo**](https://demo.pigsty.io/alertmgr/)
+**AlertManager** handles alert event aggregation, deduplication, grouping, and dispatch.
 
-It listens on port `9059` by default, mounted at **Nginx** `/alertmgr` path, and also accessible via the `a.pigsty` domain:
+It listens on port `9059` by default, mounted at **Nginx** `/alertmgr` path:
 
-|                       IP Access (replace)                        |              Domain (HTTP)               |                        Domain (HTTPS)                        |                               Public Demo                                |
-|:----------------------------------------------------------------:|:----------------------------------------:|:------------------------------------------------------------:|:------------------------------------------------------------------------:|
-| [**`http://10.10.10.10/alertmgr`**](http://10.10.10.10/alertmgr) | [**`http://a.pigsty`**](http://a.pigsty) | [**`https://i.pigsty/alertmgr`**](https://i.pigsty/alertmgr) | [**`https://demo.pigsty.io/alertmgr`**](https://demo.pigsty.io/alertmgr) |
+|                       IP Access (replace)                        |                     Domain (HTTP)                     |                        Domain (HTTPS)                        |                               Public Demo                                |
+|:----------------------------------------------------------------:|:-----------------------------------------------------:|:------------------------------------------------------------:|:------------------------------------------------------------------------:|
+| [**`http://10.10.10.10/alertmgr`**](http://10.10.10.10/alertmgr) | [**`http://i.pigsty/alertmgr`**](http://i.pigsty/alertmgr) | [**`https://i.pigsty/alertmgr`**](https://i.pigsty/alertmgr) | — |
 {.full-width .wide}
 
 **AlertManager** supports email, Webhook, Slack, PagerDuty, WeChat Work, and other notification channels. Routing rules select destinations by severity and module. Silencing and inhibition are also supported.
 
-[![alertmanager](/img/pigsty/alertmanager.webp)](https://demo.pigsty.io/alertmgr/)
+![alertmanager](/img/pigsty/alertmanager.webp)
 
 For more information, see: [**Config: INFRA - AlertManager**](/docs/infra/param/#alertmanager_enabled)
 

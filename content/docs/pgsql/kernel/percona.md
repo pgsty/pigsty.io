@@ -61,6 +61,8 @@ pg-meta:
 Pigsty's `pgsql` repository module supplies the `pgtde` packages.
 The legacy `percona` module is not required by this template.
 
+Keep the principal key used when a `pg_tde` backup was taken. If you also enable WAL encryption, Percona requires `pg_tde_archive_decrypt` and `pg_tde_restore_encrypt` for archiving and recovery, with `archive-async`, `archive-header-check`, and `checksum-page` disabled in pgBackRest. Pigsty’s `pgtde` template leaves this configuration to the operator. [Percona WAL encryption guide](https://docs.percona.com/pg-tde/wal-encryption.html) · [Restoring encrypted backups](https://docs.percona.com/pg-tde/how-to/restore-backups.html)
+
 
 ------
 

@@ -23,7 +23,7 @@ The KAFKA module uses two complementary exporters:
 | JVM and Kafka internals | JMX Exporter Java agent `:9404` | `kafka` (with `role` label) | Kafka nodes with JMX enabled (all by default) | JVM, broker throughput, replication, request path, KRaft, controller |
 | Kafka protocol view | `kafka_exporter :9308` | `kafka` (no `role` label) | The one or two broker-capable nodes with the smallest `kafka_seq` | Broker, topic, partition, offset, consumer group, lag |
 | Host resources | node_exporter | `node` | Managed nodes | CPU, memory, disk, network, filesystem |
-| Logs | Journald → Vector → VictoriaLogs | `syslog` | Kafka nodes with JMX enabled (all by default) | Structured, searchable Kafka and exporter logs |
+| Logs | Journald → Vector → VictoriaLogs | `syslog` | All Kafka nodes | Structured, searchable Kafka and exporter logs |
 {.full-width .wide .expand}
 
 On each INFRA node, the role creates one discovery file per instance. JMX and any selected protocol target share that file and `kafka` scrape job:

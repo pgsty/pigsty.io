@@ -18,13 +18,13 @@ The ETCD module provides one monitoring dashboard: Etcd Overview.
 
 ### ETCD Overview Dashboard
 
-[ETCD Overview](https://demo.pigsty.io/d/etcd-overview): Overview of ETCD cluster
+[ETCD Overview](https://demo.pigsty.cc/ui/d/etcd-overview): Overview of ETCD cluster
 
 The dashboard shows key ETCD status information. The ETCD Aliveness panel shows the overall cluster service status.
 
 Red bands indicate instance downtime. A blue-gray area below the bands indicates that the cluster is unavailable.
 
-[![etcd-overview.jpg](/img/dashboard/etcd-overview.jpg)](https://demo.pigsty.io/d/etcd-overview)
+[![etcd-overview.jpg](/img/dashboard/etcd-overview.jpg)](https://demo.pigsty.cc/ui/d/etcd-overview)
 
 
 
@@ -53,13 +53,13 @@ Pigsty provides five preset alert rules for etcd, defined in [`files/victoria/ru
     summary: "CRIT EtcdServerDown {{ $labels.ins }}@{{ $labels.instance }}"
     description: |
       etcd_up[ins={{ $labels.ins }}, instance={{ $labels.instance }}] = {{ $value }} < 1
-      https://demo.pigsty.io/d/etcd-overview
+      /ui/d/etcd-overview
 
 #==============================================================#
 #                         Error                                #
 #==============================================================#
-# Etcd no Leader triggers P0 alert immediately
-# if dcs_failsafe mode not enabled, may cause global outage
+# Etcd no Leader triggers a P0 alert immediately
+# if dcs_failsafe mode is not enabled, this may lead to global outage
 - alert: EtcdNoLeader
   expr: min(etcd_server_has_leader) by (cls) < 1
   for: 15s
@@ -68,7 +68,7 @@ Pigsty provides five preset alert rules for etcd, defined in [`files/victoria/ru
     summary: "CRIT EtcdNoLeader: {{ $labels.cls }} {{ $value }}"
     description: |
       etcd_server_has_leader[cls={{ $labels.cls }}] = {{ $value }} < 1
-      https://demo.pigsty.io/d/etcd-overview?from=now-5m&to=now&var-cls={{$labels.cls}}
+      /ui/d/etcd-overview?from=now-5m&to=now&var-cls={{$labels.cls}}
 
 #==============================================================#
 #                        Saturation                            #
@@ -81,7 +81,6 @@ Pigsty provides five preset alert rules for etcd, defined in [`files/victoria/ru
     summary: "WARN EtcdQuotaFull: {{ $labels.cls }}"
     description: |
       etcd:cls:quota_usage[cls={{ $labels.cls }}] = {{ $value | printf "%.3f" }} > 90%
-      https://demo.pigsty.io/d/etcd-overview
 
 #==============================================================#
 #                         Latency                              #

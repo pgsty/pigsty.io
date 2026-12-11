@@ -144,8 +144,8 @@ For a non-local repository, Pigsty adds pgBackRest after `basebackup` in Patroni
 
 The pgBackRest template limits overhead during normal operation and prioritizes restore throughput:
 
-| Setting | v4.5.0 behavior | Rationale |
-|:--------|:----------------|:----------|
+| Setting | Default | Rationale |
+|:--------|:--------|:----------|
 | Compression | `compress-type=zst` | Balance compression ratio and throughput |
 | Backup/archive workers | One quarter of CPU, clamped to 2–4 | Limit competition with the database |
 | Restore workers | All detected CPU, capped at 8 | Minimize restore time |

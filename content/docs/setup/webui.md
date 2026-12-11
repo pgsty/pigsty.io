@@ -20,10 +20,10 @@ Replace `10.10.10.10` in these examples with your node IP address.
 
 |                Direct IP Access                |              Domain (HTTP)               |               Domain (HTTPS)               |                          Demo                          |
 |:----------------------------------------------:|:----------------------------------------:|:------------------------------------------:|:------------------------------------------------------:|
-| [**`http://10.10.10.10`**](http://10.10.10.10) | [**`http://i.pigsty`**](http://i.pigsty) | [**`https://i.pigsty`**](https://i.pigsty) | [**`https://demo.pigsty.io`**](https://demo.pigsty.io/zh) |
+| [**`http://10.10.10.10`**](http://10.10.10.10) | [**`http://i.pigsty`**](http://i.pigsty) | [**`https://i.pigsty`**](https://i.pigsty) | [**`https://demo.pigsty.io`**](https://demo.pigsty.io/) |
 {.full-width}
 
-[![Pigsty demonstration homepage](/img/pigsty/home.png)](https://demo.pigsty.io/zh)
+[![Pigsty demonstration homepage](/img/pigsty/home.png)](https://demo.pigsty.io/)
 
 ## Monitoring
 

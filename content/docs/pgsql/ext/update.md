@@ -18,10 +18,10 @@ Use package managers to update extension packages:
 
 ```bash
 # EL systems
-sudo yum update pgvector_18*
+sudo yum update pgvector_18
 
 # Debian/Ubuntu systems
-sudo apt update && sudo apt upgrade postgresql-18-pgvector
+sudo apt update && sudo apt install --only-upgrade postgresql-18-pgvector
 ```
 
 Use Pigsty to update packages on multiple nodes:
@@ -31,8 +31,10 @@ Use Pigsty to update packages on multiple nodes:
 ./pgsql.yml -l pg-meta -t pg_extension -e '{"pg_extensions":["pgvector"]}'
 
 # Using pig package manager
-pig update pgvector
+pig ext update pgvector -v 18
 ```
+
+[PIG extension update command](https://pig.pgsty.com/ext/#ext-update)
 
 
 --------
@@ -50,27 +52,28 @@ FROM pg_available_extensions
 WHERE installed_version IS NOT NULL;
 
 -- View upgradable extensions
-SELECT name, installed_version, default_version
-FROM pg_available_extensions
-WHERE installed_version IS NOT NULL
-  AND installed_version <> default_version;
+SELECT e.name, e.installed_version, e.default_version
+FROM pg_available_extensions e
+WHERE e.installed_version <> e.default_version
+  AND EXISTS (
+    SELECT 1 FROM pg_extension_update_paths(e.name) p
+    WHERE p.source = e.installed_version AND p.target = e.default_version
+      AND p.path IS NOT NULL
+  );
 ```
 
 ### Execute Extension Update
 
 ```sql
 -- Update to latest version
-ALTER EXTENSION pgvector UPDATE;
-
--- Update to specific version
-ALTER EXTENSION pgvector UPDATE TO '0.8.0';
+ALTER EXTENSION vector UPDATE;
 ```
 
 ### View Update Paths
 
 ```sql
 -- View available upgrade paths for extension
-SELECT * FROM pg_extension_update_paths('pgvector');
+SELECT * FROM pg_extension_update_paths('vector');
 ```
 
 
@@ -86,7 +89,7 @@ SELECT * FROM pg_extension_update_paths('pgvector');
 
 4. **Dependencies**: If other extensions depend on the updated extension, update them in dependency order.
 
-5. **Replication environments**: Test updates on replicas first. After you verify the results, update the primary.
+5. **Physical replication.** Test the update on a separate cluster and install compatible packages on the primary and all standbys. Run the SQL update in each target database on the primary. Standbys replay the changes through WAL.
 
 
 --------
@@ -102,14 +105,10 @@ If `ALTER EXTENSION UPDATE` fails, it may be because:
 - Insufficient permissions
 
 ```sql
--- View extension dependencies
-SELECT * FROM pg_depend WHERE refobjid = (SELECT oid FROM pg_extension WHERE extname = 'pgvector');
+-- Direct dependencies on the extension, including member objects
+SELECT * FROM pg_depend WHERE refclassid = 'pg_extension'::regclass AND refobjid = (SELECT oid FROM pg_extension WHERE extname = 'vector');
 ```
 
 ### Rollback Update
 
-PostgreSQL extensions usually do not support direct rollback.
-To roll back, use one of these methods:
-
-1. Restore from backup
-2. Uninstall the new extension version, install the old package version, and recreate the extension.
+Check the extension’s documented downgrade paths. If it has no supported path, restore a pre-upgrade backup on a separate instance using matching extension binaries and verify the restored database.

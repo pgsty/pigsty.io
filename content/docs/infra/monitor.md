@@ -18,19 +18,19 @@ The current [`files/grafana/infra`](https://github.com/pgsty/pigsty/tree/main/fi
 
 | Dashboard | Description |
 |:-----|:-----|
-| [Pigsty Home](https://demo.pigsty.io/d/pigsty) | Pigsty monitoring system homepage |
-| [INFRA Overview](https://demo.pigsty.io/d/infra-overview) | Pigsty infrastructure self-monitoring overview |
-| [Nginx Instance](https://demo.pigsty.io/d/nginx-instance) | Nginx metrics and logs |
-| [Grafana Instance](https://demo.pigsty.io/d/grafana-instance) | Grafana metrics and logs |
-| [VictoriaMetrics Instance](https://demo.pigsty.io/d/vmetrics-instance) | VictoriaMetrics scraping/query status |
-| [VMAlert Instance](https://demo.pigsty.io/d/vmalert-instance) | Alert rule execution status |
-| [Alertmanager Instance](https://demo.pigsty.io/d/alertmanager-instance) | Alert aggregation and notifications |
-| [VictoriaLogs Instance](https://demo.pigsty.io/d/vlogs-instance) | Log ingestion, querying, and indexing |
-| [Logs Instance](https://demo.pigsty.io/d/logs-instance) | View log information on a single node |
-| [VictoriaTraces Instance](https://demo.pigsty.io/d/vtraces-instance) | Trace storage and querying |
-| [Inventory CMDB](https://demo.pigsty.io/d/inventory-cmdb) | CMDB visualization |
-| [ETCD Overview](https://demo.pigsty.io/d/etcd-overview) | etcd cluster monitoring |
-| [Vault Overview](https://demo.pigsty.io/d/vault-overview) | Vault (OpenBao) secrets cluster monitoring |
+| [Pigsty Home](https://demo.pigsty.cc/ui/d/pigsty) | Pigsty monitoring system homepage |
+| [INFRA Overview](https://demo.pigsty.cc/ui/d/infra-overview) | Pigsty infrastructure self-monitoring overview |
+| [Nginx Instance](https://demo.pigsty.cc/ui/d/nginx-instance) | Nginx metrics and logs |
+| [Grafana Instance](https://demo.pigsty.cc/ui/d/grafana-instance) | Grafana metrics and logs |
+| [VictoriaMetrics Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/vmetrics-instance.json) | VictoriaMetrics scraping/query status |
+| [VMAlert Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/vmalert-instance.json) | Alert rule execution status |
+| [Alertmanager Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/alertmanager-instance.json) | Alert aggregation and notifications |
+| [VictoriaLogs Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/vlogs-instance.json) | Log ingestion, querying, and indexing |
+| [Logs Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/logs-instance.json) | View log information on a single node |
+| [VictoriaTraces Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/vtraces-instance.json) | Trace storage and querying |
+| [Inventory CMDB (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/inventory-cmdb.json) | CMDB visualization |
+| [ETCD Overview](https://demo.pigsty.cc/ui/d/etcd-overview) | etcd cluster monitoring |
+| [Vault Overview](https://demo.pigsty.cc/ui/d/vault-overview) | Vault (OpenBao) secrets cluster monitoring |
 {.wide .expand}
 
 ----------------

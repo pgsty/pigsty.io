@@ -3,6 +3,7 @@ title: Parameters
 description: The MINIO module exposes 22 parameters for deploying, configuring, and removing Silo object-storage clusters.
 weight: 3630
 icon: fa-solid fa-sliders
+module: [MINIO]
 categories: [Reference]
 ---
 
@@ -104,6 +105,8 @@ minio_rm_data: true               # remove minio data during removal? true by de
 minio_rm_pkg: false               # uninstall minio packages during removal? false by default
 # MINIO (reference)
 minio_type: silo                  # object-storage engine; currently must be silo
+minio_user: minio                 # minio os user, `minio` by default
+minio_data: '/data/minio'         # minio data dir, use `{x...y}` for multiple disks
 ```
 
 
@@ -240,7 +243,7 @@ Parameter: `minio_volumes`, Type: `string`, Level: `C`
 Silo core volume parameter. It is unset by default and generated with this rule:
 
 ```yaml
-minio_volumes: "{% if minio_cluster_size|int > 1 %}https://{{ minio_node|replace('${minio_cluster}', minio_cluster)|replace('${minio_seq}',minio_seq_range) }}:{{ minio_port|default(9000) }}{% endif %}{{ minio_data }}"
+minio_volumes: "{% if minio_cluster_size|int > 1 %}{% if minio_https|bool %}https{% else %}http{% endif %}://{{ minio_node|replace('${minio_cluster}', minio_cluster)|replace('${minio_seq}',minio_seq_range) }}:{{ minio_port|default(9000) }}{% endif %}{{ minio_data }}"
 ```
 
 - In single-node deployment (single or multi-drive), `minio_volumes` directly uses the [`minio_data`](#minio_data) value.
@@ -501,7 +504,7 @@ Parameter: `minio_rm_data`, Type: `bool`, Level: `G/C/A`
 
 Specifies whether to delete Silo data and configuration during removal. The default is `true`.
 
-When enabled, the [`minio-rm.yml`](/docs/minio/playbook/#minio-rmyml) playbook deletes data directories, `/etc/default/silo`, the `.minio` user directory, and `/etc/systemd/system/silo.service`. If set to `false`, it preserves data and configuration. It does not prevent service deregistration, shutdown, or disabling.
+When enabled, the [`minio-rm.yml`](/docs/minio/playbook/#minio-rmyml) playbook deletes data directories, `/etc/default/silo`, the `.minio` user directory, and `/etc/systemd/system/silo.service`, as well as legacy `/etc/default/minio` and `/etc/systemd/system/minio.service` files. If set to `false`, it preserves data and configuration. It does not prevent service deregistration, shutdown, or disabling.
 
 
 

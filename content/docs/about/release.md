@@ -96,134 +96,142 @@ Pigsty v4.7.0 uses PostgreSQL **18.7** as its default baseline. Inventories sele
 
 ### Extensions and repositories {#v470-packages}
 
-The PIG catalog grows from **625 to 632 entries**. The new `pg_plan_advice`, `pg_stash_advice`, and `pg_plan_guard` describe, store, or check query plans. `pg_promise_guard` checks constraints and indexes, `pgq_node` manages cascaded PgQ nodes, and `iban` and `postcode` provide validated data types. The PGEXT 1.9.2 package matrix covers **462 independent non-contrib package families**. The December updates fill 26 PG19 platform and architecture gaps for `pg_variables`, `jsquery`, `pg_failover_slots`, `pllua`, and `plprofiler`. [Extension matrix](https://pgext.cloud/matrix) · [PGEXT 1.9.2](https://github.com/pgsty/pgext/releases/tag/v1.9.2)
+The PIG 1.11.0 extension catalog contains **625 entries**. Versions 1.12.0, 1.12.2, and 1.13.0 each contain **632**. Across those releases, seven extensions were added and the versions of 118 existing entries changed. `pg_plan_advice`, `pg_stash_advice`, and `pg_plan_guard` describe, store, or check query plans. `pg_promise_guard` checks constraints and indexes, `pgq_node` manages cascaded PgQ nodes, and `iban` and `postcode` provide validated data types.
 
-The Pigsty container build moves from PIG **1.11.0** to **1.12.2** by default. Compared with 1.11.0, **98** existing entries changed version in 1.12.0 and **112** in 1.12.2. The table gives the catalog's `version` field at each tag. Package versions depend on the platform. For example, PIG 1.12.2 lists `vector` 1.0.0, with RPM at 1.0.0 and DEB at 0.8.7. [PIG 1.12.0](https://pig.pgsty.com/release/pig-1.12.0/) · [PIG 1.12.2](https://pig.pgsty.com/release/pig-1.12.2/)
+The number of independent non-contrib package families grew from 457 to 462. The PGEXT 1.10.0 matrix lists availability across PG15–19 and 16 Linux targets. [Extension matrix](https://pgext.cloud/matrix) · [PGEXT 1.10.0 release notes](https://github.com/pgsty/pgext/releases/tag/v1.10.0)
+
+PIG 1.13.0 adds package groups and instance tool selection for Mimus 19. The table compares the `extension.csv` catalogs shipped with each PIG version. [PIG 1.13.0 release notes](https://github.com/pgsty/pig/releases/tag/v1.13.0)
 
 <details>
-<summary>Version details for the 7 additions and 112 updated entries</summary>
+<summary>Version details for the 7 additions and 118 updated entries</summary>
 
-| Extension | PIG 1.11.0 | PIG 1.12.0 | PIG 1.12.2 |
-|:---|:---|:---|:---|
-| `anon` | `3.3.2` | `3.3.2` | `3.4.0` |
-| `aux_mysql` | `1.5` | `2.0` | `2.0` |
-| `babelfishpg_common` | `6.2.0` | `6.2.0` | `7.0.0` |
-| `babelfishpg_tsql` | `6.2.0` | `6.2.0` | `7.0.0` |
-| `biscuit` | `3.1.0` | `3.1.1` | `3.1.1` |
-| `btree_gin` | `1.3` | `1.4` | `1.4` |
-| `btree_gist` | `1.8` | `1.9` | `1.9` |
-| `citus` | `14.3.0` | `14.3.0` | `15.0.0` |
-| `citus_columnar` | `14.3.0` | `14.3.0` | `15.0.0` |
-| `db2_fdw` | `18.2.0` | `18.2.0` | `19.0.0` |
-| `ddlx` | `0.31` | `0.32` | `0.32` |
-| `decoderbufs` | `3.7.0` | `3.7.1` | `3.7.1` |
-| `documentdb` | `1.0` | `1.2` | `1.2` |
-| `documentdb_core` | `1.0` | `1.2` | `1.2` |
-| `documentdb_extended_rum` | `1.0` | `1.2` | `1.2` |
-| `edtf_postgres` | `1.3.2` | `2.0.0` | `2.0.1` |
-| `fsm_core` | `1.1.0` | `1.2.0` | `1.4.0` |
-| `iban` | — | `1.2.0` | `1.2.0` |
-| `ivorysql_ora` | `1.0` | `1.0` | `1.1` |
-| `kafgres` | `0.3.2` | `0.3.3` | `0.3.3` |
-| `logerrors` | `2.1.5` | `2.1.6` | `2.1.6` |
-| `macavity` | `0.2.0` | `0.2.1` | `0.2.1` |
-| `mobilitydb` | `1.3.1` | `1.3.2` | `1.3.3` |
-| `mobilitydb_datagen` | `1.3.1` | `1.3.2` | `1.3.3` |
-| `mongo_fdw` | `5.5.3` | `5.6.0` | `5.6.0` |
-| `mysql_fdw` | `2.9.3` | `2.10.0` | `2.10.0` |
-| `orafce` | `4.17.1` | `4.17.3` | `4.17.3` |
-| `pg_agent_gate` | `0.4.1` | `0.4.4` | `0.4.5` |
-| `pg_background` | `2.0.4` | `2.0.5` | `2.0.5` |
-| `pg_buffercache` | `1.6` | `1.7` | `1.7` |
-| `pg_cardano` | `1.2.0` | `1.2.1` | `1.2.3` |
-| `pg_dbms_job` | `2.0` | `2.0` | `2.1.0` |
-| `pg_dbms_metadata` | `1.0.0` | `1.1.0` | `1.1.0` |
-| `pg_duckdb` | `1.2.0` | `1.2.2` | `1.2.2` |
-| `pg_eviltransform` | `0.0.7` | `0.0.9` | `0.0.9` |
-| `pg_extension_base` | `3.6` | `3.7` | `3.7` |
-| `pg_extension_updater` | `3.6` | `3.7` | `3.7` |
-| `pg_fts` | `1.16.0` | `1.18.1` | `1.18.6` |
-| `pg_grammar_guard` | `0.4.9` | `0.4.10` | `0.5.0` |
-| `pg_hint_plan` | `1.8.1` | `1.9.0` | `1.9.0` |
-| `pg_improv` | `0.14.0` | `0.15.0` | `0.15.0` |
-| `pg_integrity_checksums` | `2.2.0` | `2.9.2` | `2.9.2` |
-| `pg_kpart` | `1.0` | `1.0` | `2.0` |
-| `pg_lake` | `3.6` | `3.7` | `3.7` |
-| `pg_lake_copy` | `3.6` | `3.7` | `3.7` |
-| `pg_lake_engine` | `3.6` | `3.7` | `3.7` |
-| `pg_lake_iceberg` | `3.6` | `3.7` | `3.7` |
-| `pg_lake_table` | `3.6` | `3.7` | `3.7` |
-| `pg_later` | `0.4.0` | `0.5.0` | `0.5.0` |
-| `pg_living_assertions` | `0.5.10` | `0.5.11` | `0.5.12` |
-| `pg_local_cache` | `3.1.0` | `3.1.0` | `3.1.1` |
-| `pg_map` | `3.6` | `3.7` | `3.7` |
-| `pg_mentat` | `1.20.0` | `1.22.0` | `1.22.0` |
-| `pg_mooncake` | `0.3.0` | `0.3.4` | `0.3.4` |
-| `pg_nanotime` | `0.3.0` | `0.4.0` | `0.4.0` |
-| `pg_orca` | `1.0.0` | `1.1.0` | `1.1.0` |
-| `pg_parquet` | `0.5.1` | `0.6.2` | `0.6.2` |
-| `pg_partman` | `5.5.0` | `5.5.1` | `5.5.1` |
-| `pg_permissions` | `1.4.1` | `1.6` | `1.6` |
-| `pg_pinyin` | `0.0.8` | `0.0.9` | `0.0.10` |
-| `pg_plan_advice` | — | `-` | `-` |
-| `pg_plan_guard` | — | `1.1.12` | `1.2.0` |
-| `pg_promise_guard` | — | `0.2.11` | `0.2.12` |
-| `pg_regresql` | `2.1.0` | `2.2.1` | `2.2.1` |
-| `pg_render` | `0.1.3` | `0.1.4` | `0.1.4` |
-| `pg_search` | `0.26.6` | `0.27.1` | `0.28.0` |
-| `pg_squeeze` | `1.9.4` | `1.9.6` | `1.9.6` |
-| `pg_stash_advice` | — | `1.0` | `1.0` |
-| `pg_stat_ch` | `0.4.0` | `0.4.2` | `0.4.3` |
-| `pg_stat_monitor` | `2.4.0` | `2.4.1` | `2.4.1` |
-| `pg_stat_statements` | `1.12` | `1.13` | `1.13` |
-| `pg_statecharts` | `0.1.0` | `0.2.0` | `0.2.0` |
-| `pg_statecharts_dev` | `0.1.0` | `0.2.0` | `0.2.0` |
-| `pg_strict` | `1.0.5` | `1.1.0` | `1.1.0` |
-| `pg_tde` | `2.2.2` | `2.3.0` | `2.3.0` |
-| `pg_textsearch` | `1.5.1` | `1.6.0` | `1.6.1` |
-| `pg_tokenizer` | `1.1.0` | `1.3.0` | `1.3.0` |
-| `pg_tre` | `4.6.2` | `4.6.6` | `4.6.7` |
-| `pg_turbovec` | `2.15.0` | `2.16.4` | `2.17.1` |
-| `pg_uuidv7` | `1.7.0` | `1.8.0` | `1.8.0` |
-| `pg_vectorsearch` | `0.1.0` | `0.2.0` | `0.2.0` |
-| `pg_when` | `0.1.10` | `0.1.11` | `0.1.11` |
-| `pgactive` | `2.1.9` | `2.1.10` | `2.1.10` |
-| `pgaudit` | `18.0` | `19.0` | `19.0` |
-| `pgclone` | `4.4.2` | `4.10.0` | `4.10.0` |
-| `pglite_fusion` | `0.0.7` | `0.0.8` | `0.0.8` |
-| `pgmq` | `1.13.1` | `1.13.2` | `1.13.2` |
-| `pgq_node` | — | `3.5` | `3.5` |
-| `pgrdf` | `0.6.40` | `0.6.41` | `0.6.41` |
-| `pgrouting` | `4.0.2` | `4.0.3` | `4.0.3` |
-| `pgs3` | `0.1.1` | `0.1.2` | `0.1.2` |
-| `pgx_ulid` | `0.2.3` | `0.3.0` | `0.3.1` |
-| `pldbgapi` | `1.10` | `1.11` | `1.11` |
-| `pljs` | `1.0.5` | `1.0.5` | `1.0.6` |
-| `plpgsql_check` | `2.10` | `2.11` | `2.12` |
-| `plr` | `8.4.8.10` | `8.4.8.12` | `8.4.8.12` |
-| `plx` | `2.0.1` | `3.1.0` | `3.1.0` |
-| `postcode` | — | `2.1.1` | `2.1.1` |
-| `postgres_fdw` | `1.2` | `1.3` | `1.3` |
-| `pre_prepare` | `0.9` | `0.10` | `0.10` |
-| `provsql` | `1.13.1` | `1.14.0` | `1.14.1` |
-| `rdkit` | `202609.2` | `202609.3` | `202609.3` |
-| `redis_fdw` | `2.0` | `2.0` | `2.1` |
-| `repmgr` | `5.5.1` | `5.5.2` | `5.5.2` |
-| `semver` | `0.42.0` | `0.43.0` | `0.43.0` |
-| `snowflake` | `2.6.0` | `2.6.1` | `2.6.1` |
-| `spock` | `5.0.13` | `5.0.15` | `5.0.15` |
-| `sslutils` | `1.4.1` | `1.4.2` | `1.4.2` |
-| `supautils` | `4.0.0` | `4.0.1` | `4.0.1` |
-| `tds_fdw` | `2.0.5` | `2.0.5` | `2.0.6` |
-| `timescaledb` | `2.31.0` | `2.32.1` | `2.32.2` |
-| `timescaledb_toolkit` | `1.27.0` | `1.29.0` | `1.30.0` |
-| `tzf` | `0.3.1` | `0.4.0` | `0.4.0` |
-| `uint128` | `1.2.0` | `1.4.0` | `1.4.0` |
-| `ulak` | `0.2.0` | `0.3.0` | `0.3.0` |
-| `unit` | `7.10` | `7.11` | `7.11` |
-| `vchord` | `1.3.0` | `1.5.0` | `1.5.0` |
-| `vchord_bm25` | `1.1.0` | `1.3.0` | `1.3.0` |
-| `vector` | `0.8.7` | `0.8.7` | `1.0.0` |
+| Extension | PIG 1.11.0 | PIG 1.12.0 | PIG 1.12.2 | PIG 1.13.0 |
+| :--- | :--- | :--- | :--- | :--- |
+| `anon` | `3.3.2` | `3.3.2` | `3.4.0` | `3.4.0` |
+| `aux_mysql` | `1.5` | `2.0` | `2.0` | `2.0` |
+| `babelfishpg_common` | `6.2.0` | `6.2.0` | `7.0.0` | `7.0.0` |
+| `babelfishpg_tsql` | `6.2.0` | `6.2.0` | `7.0.0` | `7.0.0` |
+| `biscuit` | `3.1.0` | `3.1.1` | `3.1.1` | `3.1.1` |
+| `btree_gin` | `1.3` | `1.4` | `1.4` | `1.4` |
+| `btree_gist` | `1.8` | `1.9` | `1.9` | `1.9` |
+| `citus` | `14.3.0` | `14.3.0` | `15.0.0` | `15.0.0` |
+| `citus_columnar` | `14.3.0` | `14.3.0` | `15.0.0` | `15.0.0` |
+| `db2_fdw` | `18.2.0` | `18.2.0` | `19.0.0` | `19.0.0` |
+| `ddlx` | `0.31` | `0.32` | `0.32` | `0.32` |
+| `decoderbufs` | `3.7.0` | `3.7.1` | `3.7.1` | `3.7.1` |
+| `documentdb` | `1.0` | `1.2` | `1.2` | `1.2` |
+| `documentdb_core` | `1.0` | `1.2` | `1.2` | `1.2` |
+| `documentdb_extended_rum` | `1.0` | `1.2` | `1.2` | `1.2` |
+| `edtf_postgres` | `1.3.2` | `2.0.0` | `2.0.1` | `2.0.4` |
+| `fsm_core` | `1.1.0` | `1.2.0` | `1.4.0` | `1.4.1` |
+| `hypopg` | `1.4.5` | `1.4.5` | `1.4.5` | `1.4.6` |
+| `iban` | — | `1.2.0` | `1.2.0` | `1.2.0` |
+| `ivorysql_ora` | `1.0` | `1.0` | `1.1` | `1.1` |
+| `kafgres` | `0.3.2` | `0.3.3` | `0.3.3` | `0.3.3` |
+| `logerrors` | `2.1.5` | `2.1.6` | `2.1.6` | `2.1.6` |
+| `macavity` | `0.2.0` | `0.2.1` | `0.2.1` | `0.2.1` |
+| `mobilitydb` | `1.3.1` | `1.3.2` | `1.3.3` | `1.3.3` |
+| `mobilitydb_datagen` | `1.3.1` | `1.3.2` | `1.3.3` | `1.3.3` |
+| `mongo_fdw` | `5.5.3` | `5.6.0` | `5.6.0` | `5.6.0` |
+| `mysql_fdw` | `2.9.3` | `2.10.0` | `2.10.0` | `2.10.0` |
+| `orafce` | `4.17.1` | `4.17.3` | `4.17.3` | `4.17.3` |
+| `pg_agent_gate` | `0.4.1` | `0.4.4` | `0.4.5` | `0.4.5` |
+| `pg_background` | `2.0.4` | `2.0.5` | `2.0.5` | `2.0.5` |
+| `pg_buffercache` | `1.6` | `1.7` | `1.7` | `1.7` |
+| `pg_cardano` | `1.2.0` | `1.2.1` | `1.2.3` | `1.3.0` |
+| `pg_dbms_job` | `2.0` | `2.0` | `2.1.0` | `2.1.0` |
+| `pg_dbms_metadata` | `1.0.0` | `1.1.0` | `1.1.0` | `1.1.0` |
+| `pg_duckdb` | `1.2.0` | `1.2.2` | `1.2.2` | `1.2.2` |
+| `pg_eviltransform` | `0.0.7` | `0.0.9` | `0.0.9` | `0.0.9` |
+| `pg_extension_base` | `3.6` | `3.7` | `3.7` | `3.7` |
+| `pg_extension_updater` | `3.6` | `3.7` | `3.7` | `3.7` |
+| `pg_fts` | `1.16.0` | `1.18.1` | `1.18.6` | `1.18.6` |
+| `pg_grammar_guard` | `0.4.9` | `0.4.10` | `0.5.0` | `0.5.0` |
+| `pg_hint_plan` | `1.8.1` | `1.9.0` | `1.9.0` | `1.9.0` |
+| `pg_improv` | `0.14.0` | `0.15.0` | `0.15.0` | `0.15.0` |
+| `pg_integrity_checksums` | `2.2.0` | `2.9.2` | `2.9.2` | `2.9.2` |
+| `pg_kpart` | `1.0` | `1.0` | `2.0` | `2.0` |
+| `pg_lake` | `3.6` | `3.7` | `3.7` | `3.7` |
+| `pg_lake_copy` | `3.6` | `3.7` | `3.7` | `3.7` |
+| `pg_lake_engine` | `3.6` | `3.7` | `3.7` | `3.7` |
+| `pg_lake_iceberg` | `3.6` | `3.7` | `3.7` | `3.7` |
+| `pg_lake_table` | `3.6` | `3.7` | `3.7` | `3.7` |
+| `pg_later` | `0.4.0` | `0.5.0` | `0.5.0` | `0.5.0` |
+| `pg_living_assertions` | `0.5.10` | `0.5.11` | `0.5.12` | `0.5.12` |
+| `pg_local_cache` | `3.1.0` | `3.1.0` | `3.1.1` | `3.1.1` |
+| `pg_map` | `3.6` | `3.7` | `3.7` | `3.7` |
+| `pg_mentat` | `1.20.0` | `1.22.0` | `1.22.0` | `1.22.0` |
+| `pg_mooncake` | `0.3.0` | `0.3.4` | `0.3.4` | `0.3.4` |
+| `pg_nanotime` | `0.3.0` | `0.4.0` | `0.4.0` | `0.4.0` |
+| `pg_orca` | `1.0.0` | `1.1.0` | `1.1.0` | `1.1.0` |
+| `pg_parquet` | `0.5.1` | `0.6.2` | `0.6.2` | `0.6.2` |
+| `pg_partman` | `5.5.0` | `5.5.1` | `5.5.1` | `5.5.1` |
+| `pg_permissions` | `1.4.1` | `1.6` | `1.6` | `1.6` |
+| `pg_pinyin` | `0.0.8` | `0.0.9` | `0.0.10` | `0.0.10` |
+| `pg_plan_advice` | — | `-` | `-` | `-` |
+| `pg_plan_guard` | — | `1.1.12` | `1.2.0` | `1.2.0` |
+| `pg_promise_guard` | — | `0.2.11` | `0.2.12` | `0.2.12` |
+| `pg_regresql` | `2.1.0` | `2.2.1` | `2.2.1` | `2.2.1` |
+| `pg_render` | `0.1.3` | `0.1.4` | `0.1.4` | `0.1.4` |
+| `pg_search` | `0.26.6` | `0.27.1` | `0.28.0` | `0.28.0` |
+| `pg_squeeze` | `1.9.4` | `1.9.6` | `1.9.6` | `1.9.6` |
+| `pg_stash_advice` | — | `1.0` | `1.0` | `1.0` |
+| `pg_stat_ch` | `0.4.0` | `0.4.2` | `0.4.3` | `0.4.3` |
+| `pg_stat_monitor` | `2.4.0` | `2.4.1` | `2.4.1` | `2.4.1` |
+| `pg_stat_statements` | `1.12` | `1.13` | `1.13` | `1.13` |
+| `pg_statecharts` | `0.1.0` | `0.2.0` | `0.2.0` | `0.2.0` |
+| `pg_statecharts_dev` | `0.1.0` | `0.2.0` | `0.2.0` | `0.2.0` |
+| `pg_strict` | `1.0.5` | `1.1.0` | `1.1.0` | `1.1.0` |
+| `pg_tde` | `2.2.2` | `2.3.0` | `2.3.0` | `2.3.0` |
+| `pg_textsearch` | `1.5.1` | `1.6.0` | `1.6.1` | `1.6.1` |
+| `pg_tokenizer` | `1.1.0` | `1.3.0` | `1.3.0` | `1.3.0` |
+| `pg_tre` | `4.6.2` | `4.6.6` | `4.6.7` | `4.6.7` |
+| `pg_turbovec` | `2.15.0` | `2.16.4` | `2.17.1` | `2.17.1` |
+| `pg_uuidv7` | `1.7.0` | `1.8.0` | `1.8.0` | `1.8.0` |
+| `pg_vectorsearch` | `0.1.0` | `0.2.0` | `0.2.0` | `0.2.0` |
+| `pg_when` | `0.1.10` | `0.1.11` | `0.1.11` | `0.1.11` |
+| `pgactive` | `2.1.9` | `2.1.10` | `2.1.10` | `2.1.10` |
+| `pgaudit` | `18.0` | `19.0` | `19.0` | `19.0` |
+| `pgclone` | `4.4.2` | `4.10.0` | `4.10.0` | `4.10.0` |
+| `pglite_fusion` | `0.0.7` | `0.0.8` | `0.0.8` | `0.0.8` |
+| `pgmq` | `1.13.1` | `1.13.2` | `1.13.2` | `1.13.2` |
+| `pgpool_adm` | `4.7.3` | `4.7.3` | `4.7.3` | `4.7.4` |
+| `pgpool_recovery` | `4.7.3` | `4.7.3` | `4.7.3` | `4.7.4` |
+| `pgpool_regclass` | `4.7.3` | `4.7.3` | `4.7.3` | `4.7.4` |
+| `pgq_node` | — | `3.5` | `3.5` | `3.5` |
+| `pgrdf` | `0.6.40` | `0.6.41` | `0.6.41` | `0.6.41` |
+| `pgroonga` | `4.1.0` | `4.1.0` | `4.1.0` | `4.1.1` |
+| `pgroonga_database` | `4.1.0` | `4.1.0` | `4.1.0` | `4.1.1` |
+| `pgrouting` | `4.0.2` | `4.0.3` | `4.0.3` | `4.0.3` |
+| `pgs3` | `0.1.1` | `0.1.2` | `0.1.2` | `0.1.2` |
+| `pgx_ulid` | `0.2.3` | `0.3.0` | `0.3.1` | `0.3.1` |
+| `pldbgapi` | `1.10` | `1.11` | `1.11` | `1.11` |
+| `pljs` | `1.0.5` | `1.0.5` | `1.0.6` | `1.0.6` |
+| `plpgsql_check` | `2.10` | `2.11` | `2.12` | `2.12` |
+| `plr` | `8.4.8.10` | `8.4.8.12` | `8.4.8.12` | `8.4.8.12` |
+| `plx` | `2.0.1` | `3.1.0` | `3.1.0` | `3.1.0` |
+| `postcode` | — | `2.1.1` | `2.1.1` | `2.1.1` |
+| `postgres_fdw` | `1.2` | `1.3` | `1.3` | `1.3` |
+| `pre_prepare` | `0.9` | `0.10` | `0.10` | `0.10` |
+| `provsql` | `1.13.1` | `1.14.0` | `1.14.1` | `1.14.1` |
+| `rdkit` | `202609.2` | `202609.3` | `202609.3` | `202609.3` |
+| `redis_fdw` | `2.0` | `2.0` | `2.1` | `2.1` |
+| `repmgr` | `5.5.1` | `5.5.2` | `5.5.2` | `5.5.2` |
+| `semver` | `0.42.0` | `0.43.0` | `0.43.0` | `0.43.0` |
+| `snowflake` | `2.6.0` | `2.6.1` | `2.6.1` | `2.6.1` |
+| `spock` | `5.0.13` | `5.0.15` | `5.0.15` | `5.0.15` |
+| `sslutils` | `1.4.1` | `1.4.2` | `1.4.2` | `1.4.2` |
+| `supautils` | `4.0.0` | `4.0.1` | `4.0.1` | `4.0.1` |
+| `tds_fdw` | `2.0.5` | `2.0.5` | `2.0.6` | `2.0.6` |
+| `timescaledb` | `2.31.0` | `2.32.1` | `2.32.2` | `2.32.3` |
+| `timescaledb_toolkit` | `1.27.0` | `1.29.0` | `1.30.0` | `1.30.0` |
+| `tzf` | `0.3.1` | `0.4.0` | `0.4.0` | `0.4.0` |
+| `uint128` | `1.2.0` | `1.4.0` | `1.4.0` | `1.4.0` |
+| `ulak` | `0.2.0` | `0.3.0` | `0.3.0` | `0.3.0` |
+| `unit` | `7.10` | `7.11` | `7.11` | `7.11` |
+| `vchord` | `1.3.0` | `1.5.0` | `1.5.0` | `1.5.0` |
+| `vchord_bm25` | `1.1.0` | `1.3.0` | `1.3.0` | `1.3.0` |
+| `vector` | `0.8.7` | `0.8.7` | `1.0.0` | `1.0.0` |
 
 </details>
 

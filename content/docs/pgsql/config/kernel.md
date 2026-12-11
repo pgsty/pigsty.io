@@ -24,7 +24,7 @@ all:
   vars:
     pg_version: 18
     pg_packages: [ pgsql-main, pgsql-common ]
-    pg_extensions: [ postgis, timescaledb, pgvector, pgml ]
+    pg_extensions: [ postgis, timescaledb, pgvector ]
 ```
 
 > During installation, Ansible downloads packages for `pg_version=18` and installs extension files on the system.
@@ -49,7 +49,7 @@ Pigsty supports these modes:
 | `citus`  | Citus distributed cluster, requires additional `pg_shard / pg_group` |
 | `gpsql`  | Cloudberry / Greenplum / MatrixDB                                    |
 | `mssql`  | Babelfish                                                            |
-| `mysql`  | OpenGauss/HaloDB compatible with MySQL protocol                      |
+| `mysql`  | OpenHalo/HaloDB compatible with MySQL protocol                       |
 | `polar`  | Alibaba PolarDB (based on pg `polar` distribution)                   |
 | `ivory`  | IvorySQL (Oracle-compatible syntax)                                  |
 | `pgtde`  | Percona PostgreSQL with pg_tde under `/usr/pgtde-$v`                 |
@@ -164,7 +164,7 @@ pg-rag:
     pg_mode: pgsql
     pg_conf: olap.yml
     pg_packages: [ pgsql-main, pgsql-common ]
-    pg_extensions: [ pgvector, pgml, postgis ]
+    pg_extensions: [ pgvector, postgis ]
     pg_libs: 'pg_stat_statements, auto_explain'
     pg_parameters:
       max_parallel_workers: 8

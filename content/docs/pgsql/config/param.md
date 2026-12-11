@@ -60,7 +60,7 @@ This keeps all members configured consistently.
 **Storage Structure**:
 
 ```text
-/pigsty/                          # namespace (patroni_namespace)
+/pg/                              # namespace (pg_namespace)
   └── pg-meta/                    # cluster name (pg_cluster)
       ├── config                  # cluster config (shared)
       ├── leader                  # current primary info
@@ -78,7 +78,7 @@ This keeps all members configured consistently.
 
 **Local Cache**:
 
-Each Patroni instance caches DCS config locally at `/pg/conf/<instance>.yml`:
+The rendered Patroni config file lives at `/pg/conf/<instance>.yml` (symlinked to `/etc/patroni/patroni.yml`), while Patroni caches dynamic DCS config locally at `/pg/data/patroni.dynamic.json`:
 
 - On start: Load from DCS, cache locally
 - Runtime: Periodically sync DCS to local cache
@@ -193,49 +193,21 @@ SELECT pg_reload_conf();
 
 ### List-Type Parameters
 
-Some PostgreSQL parameters accept comma-separated lists.
-In YAML, **quote the entire value**.
-Otherwise, YAML parses it as an array:
+Commas are valid in plain strings in YAML block mappings. In a flow mapping (`{…}`), quote values containing commas because commas separate fields. When rendering `pg_parameters` to `postgresql.auto.conf`, the role writes list settings such as `search_path` and `shared_preload_libraries` verbatim. For multiple entries, keep PostgreSQL’s enclosing single quotes inside the parsed YAML string.
 
 ```yaml
-# Correct: quote the entire value
 pg_parameters:
-  shared_preload_libraries: 'timescaledb, pg_stat_statements'
-  search_path: '"$user", public, app'
-
-# Wrong: unquoted causes YAML parse error
-pg_parameters:
-  shared_preload_libraries: timescaledb, pg_stat_statements   # YAML parses as array!
-```
-
-Pigsty auto-detects these list parameters and renders them **without outer quotes**:
-
-| Parameter                   | Description              | Example Value                       |
-|-----------------------------|--------------------------|-------------------------------------|
-| `shared_preload_libraries`  | Preload shared libs      | `'timescaledb, pg_stat_statements'` |
-| `search_path`               | Schema search path       | `'"$user", public, app'`            |
-| `local_preload_libraries`   | Local preload libs       | `'auto_explain'`                    |
-| `session_preload_libraries` | Session preload libs     | `'pg_hint_plan'`                    |
-| `log_destination`           | Log output targets       | `'csvlog, stderr'`                  |
-| `unix_socket_directories`   | Unix socket dirs         | `'/var/run/postgresql, /tmp'`       |
-| `temp_tablespaces`          | Temp tablespaces         | `'ssd_space, hdd_space'`            |
-| `debug_io_direct`           | Direct I/O mode (PG16+)  | `'data, wal'`                       |
-{.full-width}
-
-**Rendering Example**:
-
-```yaml
-# pigsty.yml config (quotes required in YAML)
-pg_parameters:
-  shared_preload_libraries: 'timescaledb, pg_stat_statements'
-  search_path: '"$user", public, app'
+  shared_preload_libraries: "'pg_stat_statements, auto_explain'"
+  search_path: |-
+    '"$user", public, app'
   work_mem: 64MB
 ```
 
+This inventory produces the following `postgresql.auto.conf`.
+
 ```ini
-# Rendered postgresql.auto.conf (list params unquoted)
-shared_preload_libraries = timescaledb, pg_stat_statements
-search_path = "$user", public, app
+shared_preload_libraries = 'pg_stat_statements, auto_explain'
+search_path = '"$user", public, app'
 work_mem = '64MB'
 ```
 
@@ -263,7 +235,7 @@ pg_databases:
       search_path: '"$user", public, mart'         # list param needs quotes
 ```
 
-> Like instance-level params, list-type values must be quoted in YAML.
+> This `search_path` is set with `ALTER DATABASE ... SET`. Put single quotes around the entire YAML value if it begins with a double quote (such as `"$user", public`) or contains a comma in an inline mapping. The template writes the parsed value as a list of SQL identifiers.
 
 
 ### Rendering Rules

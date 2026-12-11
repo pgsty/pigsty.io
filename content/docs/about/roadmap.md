@@ -42,7 +42,7 @@ Here are our [**Active Issues**](https://github.com/pgsty/pigsty/issues) and [**
 
 ## Extensions and Packages
 
-The extension roadmap is at /ext/e/roadmap.
+The [extension matrix](https://pgext.cloud/matrix) lists supported platforms and PostgreSQL versions. Request a missing extension or package in the [PGEXT issue tracker](https://github.com/pgsty/pgext/issues).
 
 
 ### Under Consideration

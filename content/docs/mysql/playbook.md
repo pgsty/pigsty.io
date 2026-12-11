@@ -128,9 +128,9 @@ Removal requires explicit `-l` targets (one HA member, a full cluster, or a stan
 | Tag | Description |
 |:---|:---|
 | `mysql_remove` | Root role tag for the complete removal workflow |
-| `mysql_safeguard` | Validate -l scope, mysql_safeguard=false, parameters, and data ownership marker |
-| `mysql_leave` | Single-member removal: delegate cluster-leave.js to a survivor, switch primary if needed, then remove with force: false |
-| `mysql_deregister` | Remove /infra/targets/mysql/<ins>.yml on Infra nodes; aliases: deregister, rm_metrics |
+| `mysql_safeguard` | Identity, target scope, and safeguard checks carry the `always` tag. Data removal also checks the data directory and ownership marker under `mysql_data` and `mysql_safeguard`. |
+| `mysql_leave` | Single-member removal: delegate `cluster-leave.js` to a survivor, switch primary if needed, then remove with `force: false` (also tagged `mysql_data`) |
+| `mysql_deregister` | Remove `/infra/targets/mysql/<ins>.yml` on Infra nodes; aliases: `deregister`, `rm_metrics` |
 | `mysql` | Stop and disable `mysql-backup.timer/service`, `mysqlrouter`, `mysqld_exporter`, and `mysqld` (also tagged `mysql_data`) |
 | `mysql_data` | With mysql_rm_data=true, remove data and managed configuration/certificates/state; -t mysql_data still checks ownership, leaves the cluster, and stops services first |
 | `mysql_pkg` | With mysql_rm_pkg=true, uninstall MySQL / Router / XtraBackup / Exporter packages |

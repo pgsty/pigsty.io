@@ -101,7 +101,7 @@ This calculation gives each connection sufficient sort/hash memory without exces
 OLTP template moderately limits parallel queries to prevent resource contention:
 
 ```yaml
-max_worker_processes: max(cpu + 16, 24)
+max_worker_processes: max(cpu + 8, 16)
 max_parallel_workers: 50% × cpu (min 2)
 max_parallel_workers_per_gather: 20% × cpu (2-8)
 max_parallel_maintenance_workers: 33% × cpu (min 2)
@@ -128,7 +128,7 @@ wal_writer_flush_after: 1MB
 commit_delay: 20
 commit_siblings: 10
 checkpoint_timeout: 15min
-checkpoint_completion_target: 0.80
+checkpoint_completion_target: 0.95
 ```
 
 These settings balance data safety and write performance.

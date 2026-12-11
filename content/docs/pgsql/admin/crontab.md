@@ -101,7 +101,7 @@ sudo vi /var/spool/cron/postgres           # EL series
 sudo vi /var/spool/cron/crontabs/postgres  # Debian/Ubuntu
 ```
 
-When `pg_crontab` is non-empty, each playbook execution **fully overwrites** the crontab file. Setting `pg_crontab: []` skips the `pg_crontab` task and does **not** clear existing cron jobs on the host.
+A nonempty `pg_crontab` replaces the database OS user’s entire crontab. Setting `pg_crontab: []` skips this step and preserves existing jobs.
 
 
 ----------------
@@ -310,7 +310,7 @@ Handle these objects manually.
 **Execution Requirements**
 
 - Script must run on **primary** as **postgres** user
-- Requires `pg_repack` extension installed (installed by default in Pigsty)
+- This script requires `pg_repack`. The default initialization creates it in `template1` except when `pg_mode: ivory` and `pg_version` is 19 or later.
 - Requires `pg_table_bloat` and `pg_index_bloat` views in `monitor` schema
 - Uses file lock `/tmp/pg-repack.lock` to prevent concurrent execution
 - Auto-skips `template0`, `template1`, `postgres` system databases
@@ -337,11 +337,10 @@ For more details see: [**Managing Relation Bloat**](https://vonng.com/pg/bloat/)
 
 ## Remove Cron Jobs
 
-When [**`pgsql-rm.yml`**](/docs/pgsql/playbook#pgsql-rmyml) removes a PostgreSQL cluster, it automatically deletes the postgres user crontab file.
+To clear the database OS user’s entire crontab, run the `pg_crontab` task in [`pgsql-rm.yml`](/docs/pgsql/playbook#pgsql-rmyml). The playbook aborts if `pg_safeguard` is `true`. To remove individual jobs, keep the other entries in `pg_crontab` and reapply the configuration.
 
 ```bash
 ./pgsql-rm.yml -l <cls> -t pg_crontab    # Remove cron jobs only
-./pgsql-rm.yml -l <cls> --check          # Preflight full removal; execute only after backup and target confirmation
 ```
 
 

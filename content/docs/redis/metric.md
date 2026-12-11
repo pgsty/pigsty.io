@@ -2,7 +2,6 @@
 title: Metrics
 weight: 3860
 description: Current REDIS recording rules, raw metric sources, and historical scrape samples.
-  with explanations
 icon: fa-solid fa-list-check
 module: [REDIS]
 categories: [Reference]

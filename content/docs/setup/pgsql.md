@@ -35,8 +35,8 @@ Type "help" for help.
 postgres=#
 ```
 
-The command uses `p` as a shortcut for the `pig` command-line tool.
-You can also use the `postgres` operating system account to run `psql`.
+`pp` is a shell alias that runs `psql` as the `postgres` superuser.
+You can also switch to the `postgres` operating system account and run `psql` directly.
 This connects to the default `postgres` administration database.
 
 ## Connecting to Database

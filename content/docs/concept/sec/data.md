@@ -46,7 +46,7 @@ Select the backup repository with [`pgbackrest_method`](/docs/pgsql/param#pgback
 Two additional controls reduce damage from accidental deletion:
 
 - [**Delayed replica**](/docs/pgsql/config/cluster#delayed-cluster): For a critical cluster, declare `pg_delay: 1h`. Before the error replays, pause replication and extract the required data. A delayed replica eventually catches up and does not replace backup.
-- **Removal safeguards**: Enabling [`pg_safeguard`](/docs/pgsql/param#pg_safeguard) or [`etcd_safeguard`](/docs/etcd/param#etcd_safeguard) blocks the corresponding removal playbook. This reduces accidental cluster removal.
+- **Removal safeguards**. Setting a module’s `*_safeguard` to `true` blocks its removal playbook. [`pg_safeguard`](/docs/pgsql/param#pg_safeguard) and [`etcd_safeguard`](/docs/etcd/param#etcd_safeguard) default to `false`. [`vault_safeguard`](/docs/vault/param#vault_safeguard) defaults to `true`.
 
 Test that backups can restore data through routine recovery exercises. See [**Backup and Recovery**](/docs/concept/pitr/) for mechanisms and procedures.
 

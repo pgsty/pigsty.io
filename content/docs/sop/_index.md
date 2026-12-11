@@ -38,8 +38,8 @@ categories: [Tutorial, Reference]
 | Choose a config template | [**Config Templates**](/docs/concept/iac/template/), [**Template List**](/docs/conf/) | `./configure -c <template>` |
 | Plan cluster, database, and user names | [**PGSQL Cluster Model**](/docs/concept/model/pgsql/) | `pg_cluster`, `pg_databases`, `pg_users` |
 | Create a PostgreSQL cluster | [**Cluster Instance Config**](/docs/pgsql/config/cluster/) | [**Cluster Management**](/docs/pgsql/admin/cluster/), `./pgsql.yml -l <cluster>` |
-| Add business users | [**User/Role Config**](/docs/pgsql/config/user/) | [**User Management**](/docs/pgsql/admin/user/), `./pgsql-user.yml -l <cluster>` |
-| Add business databases | [**Database Config**](/docs/pgsql/config/db/) | [**Database Management**](/docs/pgsql/admin/db/), `./pgsql-db.yml -l <cluster>` |
+| Add business users | [**User/Role Config**](/docs/pgsql/config/user/) | [**User Management**](/docs/pgsql/admin/user/), `./pgsql-user.yml -l <cluster> -e username=<name>` |
+| Add business databases | [**Database Config**](/docs/pgsql/config/db/) | [**Database Management**](/docs/pgsql/admin/db/), `./pgsql-db.yml -l <cluster> -e dbname=<name>` |
 | Configure access endpoints | [**Service/Access**](/docs/pgsql/service/) | `pg_services`, `pg_default_services` |
 | Modify HBA | [**HBA Config**](/docs/pgsql/config/hba/) | [**HBA Management**](/docs/pgsql/admin/hba/) |
 | Switchover | [**Patroni Management**](/docs/pgsql/admin/patroni/) | `patronictl switchover` |
@@ -140,7 +140,7 @@ Background article: [**How Should PostgreSQL High Availability Be Done?**](https
 
 ## Backup And Recovery
 
-For PITR, read [**Point-in-Time Recovery**](/docs/concept/pitr/) first, then [**Mechanism**](/docs/concept/pitr/mechanism/), [**Architecture**](/docs/concept/pitr/arch/), [**Tradeoffs**](/docs/concept/pitr/tradeoff/), and [**Scenarios**](/docs/concept/pitr/scenarios/).
+For PITR, read [**Point-in-Time Recovery**](/docs/concept/pitr/) first, then [**Mechanism**](/docs/concept/pitr/mechanism/), [**Architecture**](/docs/concept/pitr/arch/), [**Tradeoffs**](/docs/concept/pitr/tradeoff/), [**Declarative Restore**](/docs/concept/pitr/restore/), and [**Scenarios**](/docs/concept/pitr/scenarios/).
 
 For configuration and maintenance, see [**Backup & Restore**](/docs/pgsql/backup/), [**Backup Policy**](/docs/pgsql/backup/policy/), [**Backup Mechanism**](/docs/pgsql/backup/mechanism/), [**Backup Repository**](/docs/pgsql/backup/repository/), and [**Backup Admin Commands**](/docs/pgsql/backup/admin/).
 

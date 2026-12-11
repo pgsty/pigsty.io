@@ -118,8 +118,8 @@ The Pigsty Infra repository provides `openbao` (currently `2.7.3`, official nati
 
 | Architecture | Supported Systems |
 |:---|:---|
-| `x86_64` | EL 8/9/10、Debian 12/13、Ubuntu 22/24/26 |
-| `aarch64` | EL 8/9/10、Debian 12/13、Ubuntu 22/24/26 |
+| `x86_64` | EL 8/9/10, Debian 12/13, Ubuntu 22/24/26 |
+| `aarch64` | EL 8/9/10, Debian 12/13, Ubuntu 22/24/26 |
 {.full-width}
 
 

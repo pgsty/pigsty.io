@@ -171,7 +171,7 @@ gpg --full-generate-key
 If you have a GPG private key, import it with:
 
 ```bash
-gpg --import mykey.sec.as
+gpg --import mykey.sec.asc
 ```
 
 ### List GPG Key

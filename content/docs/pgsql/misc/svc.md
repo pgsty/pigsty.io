@@ -89,7 +89,7 @@ psql postgres://dbuser_dba:DBUser.DBA@pg-meta:5436/meta     # pg-meta-default : 
 psql postgres://dbuser_stats:DBUser.Stats@pg-meta:5438/meta # pg-meta-offline : direct connection via offline postgres(5432)
 ```
 
-You can see how these four services work from the sample cluster [architecture diagram](/docs/pgsql/config):
+You can see how these four services work from the sample cluster [architecture diagram](/docs/concept/arch):
 
 [![pigsty-ha.png](/img/pigsty/ha.png)](/docs/concept/ha)
 
@@ -231,7 +231,7 @@ Use this setting when you do not need pooling.
 >     option http-keep-alive
 >     http-check send meth OPTIONS uri /primary # <--- primary service defaults to Patroni RestAPI /primary health check
 >     http-check expect status 200
->     default-server inter 3s fastinter 1s downinter 5s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100
+>     default-server inter 2s fastinter 1s downinter 2s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100
 >     # servers
 >     server pg-test-1 10.10.10.11:6432 check port 8008 weight 100
 >     server pg-test-3 10.10.10.13:6432 check port 8008 weight 100
@@ -280,7 +280,7 @@ Its definition is:
 >     option http-keep-alive
 >     http-check send meth OPTIONS uri /read-only
 >     http-check expect status 200
->     default-server inter 3s fastinter 1s downinter 5s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100
+>     default-server inter 2s fastinter 1s downinter 2s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100
 >     # servers
 >     server pg-test-1 10.10.10.11:6432 check port 8008 weight 100 backup
 >     server pg-test-3 10.10.10.13:6432 check port 8008 weight 100
@@ -324,7 +324,7 @@ In this case, you can remove Default from the default services.
 >     option http-keep-alive
 >     http-check send meth OPTIONS uri /primary
 >     http-check expect status 200
->     default-server inter 3s fastinter 1s downinter 5s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100
+>     default-server inter 2s fastinter 1s downinter 2s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100
 >     # servers
 >     server pg-test-1 10.10.10.11:5432 check port 8008 weight 100
 >     server pg-test-3 10.10.10.13:5432 check port 8008 weight 100
@@ -365,7 +365,7 @@ It can also use normal [read-only instances](/docs/pgsql/config/cluster/#replica
 >     option http-keep-alive
 >     http-check send meth OPTIONS uri /replica
 >     http-check expect status 200
->     default-server inter 3s fastinter 1s downinter 5s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100
+>     default-server inter 2s fastinter 1s downinter 2s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100
 >     # servers
 >     server pg-test-3 10.10.10.13:5432 check port 8008 weight 100
 >     server pg-test-2 10.10.10.12:5432 check port 8008 weight 100 backup

@@ -6,7 +6,7 @@ weight: 1704
 categories: [Task]
 ---
 
-On a database node, run backup commands as the database superuser ([**`pg_dbsu`**](/docs/pgsql/param#pg_dbsu), which defaults to `postgres`.
+On a database node, run backup commands as the database superuser ([**`pg_dbsu`**](/docs/pgsql/param#pg_dbsu), which defaults to `postgres`).
 Use one of these interfaces:
 
 - **`pig pb`**: the [**PIG CLI wrapper**](https://pig.pgsty.com/pb/), with automatic stanza detection, DBSU switching, and safety checks; this is the recommended interface

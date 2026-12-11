@@ -173,7 +173,10 @@ pgbackrest_repo:                  # pgbackrest repo: https://pgbackrest.org/conf
     path: /pgbackrest             # backup path, `/pgbackrest` by default
     storage_port: 9000            # Silo service port, 9000 by default
     storage_ca_file: /etc/pki/ca.crt  # CA path, `/etc/pki/ca.crt` by default
+    block: y                      # enable block incremental backup
     bundle: y                     # bundle small files into a single file
+    bundle_limit: 20MiB           # limit for file bundles, 20MiB for object storage
+    bundle_size: 128MiB           # target size for file bundles, 128MiB for object storage
     cipher_type: aes-256-cbc      # enable AES encryption for remote backup repo
     cipher_pass: pgBackRest       # AES encryption password, default is 'pgBackRest'
     retention_full_type: time     # retain full backups by time on the remote repository

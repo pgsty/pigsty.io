@@ -126,7 +126,7 @@ minio:
 
 
 
-For example, the Vagrant object-storage [sandbox](https://github.com/pgsty/pigsty/blob/main/vagrant/spec/minio.rb) defines a single-node Silo cluster with four disks: `/data1`, `/data2`, `/data3`, and `/data4`. Before starting Silo, mount them correctly and format them with `xfs`:
+For example, the Vagrant object-storage [sandbox](https://github.com/pgsty/pigsty/blob/main/vagrant/spec/minio.rb) defines four Silo nodes, each with four disks: `/data1`, `/data2`, `/data3`, and `/data4`. Before starting Silo, mount them correctly and format them with `xfs`:
 
 ```bash
 mkfs.xfs /dev/vdb; mkdir /data1; mount -t xfs /dev/vdb /data1;   # mount disk 1...
@@ -264,7 +264,7 @@ minio1:
     10.10.10.12: { minio_seq: 3 }
     10.10.10.13: { minio_seq: 4 }
   vars:
-    minio_cluster: minio2
+    minio_cluster: minio1
     minio_data: "/data{1...4}"
 
 minio2:
@@ -278,7 +278,7 @@ minio2:
     minio_data: "/data{1...4}"
     minio_alias: sss2
     minio_domain: sss2.pigsty
-    minio_endpoint: sss2.pigsty:9000
+    minio_endpoint: https://sss2.pigsty:9000
 ```
 
 `minio_cluster` has no default and must be defined for every cluster. Each cluster must use distinct `minio_alias`, `minio_domain`, and `minio_endpoint` values. Otherwise, shared client aliases and domains on INFRA nodes overwrite each other.
@@ -366,9 +366,9 @@ proxy:
     vip_address: 10.10.10.20
     vip_vrid: 20
 
-    haproxy_services:      # expose minio service : sss.pigsty:9000
+    haproxy_services:      # expose minio service : sss.pigsty:9002
       - name: minio        # [REQUIRED] service name, unique
-        port: 9000         # [REQUIRED] service port, unique
+        port: 9002         # [REQUIRED] service port, unique
         balance: leastconn # Use leastconn algorithm and minio health check
         options: [ "option httpchk", "option http-keep-alive", "http-check send meth OPTIONS uri /minio/health/live", "http-check expect status 200" ]
         servers:           # reload service with ./node.yml -t haproxy_config,haproxy_reload
@@ -428,7 +428,7 @@ Exposing the administration interface externally may pose security risks. If req
 ```yaml
 # ./infra.yml -t nginx
 infra_portal:
-  home         : { domain: h.pigsty }
+  home         : { domain: i.pigsty }
   # Object-storage administration UI requires HTTPS / WebSocket
   minio        : { domain: m.pigsty     ,endpoint: "10.10.10.10:9001" ,scheme: https ,websocket: true }
   minio10      : { domain: m10.pigsty   ,endpoint: "10.10.10.10:9001" ,scheme: https ,websocket: true }

@@ -348,7 +348,7 @@ Kafka protects data through replicas in separate failure domains, correct min-IS
 
 When a disk or node fails:
 
-1. Inspect Kafka Overview/Node dashboards, quorum, ISR, offline partitions, and under-min-ISR partitions.
+1. Inspect Kafka Overview/Instance dashboards, quorum, ISR, offline partitions, and under-min-ISR partitions.
 2. Preserve `journalctl -u kafka`, node metrics, the manifest, `server.properties`, and `meta.properties`.
 3. Confirm the node role, `node.id`, cluster ID, directory ID, and remaining replica availability.
 4. If the node is unrecoverable, follow [**Replace Failed Node**](#replace-failed-node): `kafka-rm.yml` retirement, `node.yml` provisioning, then `kafka.yml` join. If its disk survives and only the service fails, first try ordinary convergence. Do **not** immediately retire it or delete `meta.properties`.

@@ -261,7 +261,7 @@ Use these parameters to identify PGSQL [entities](/docs/concept/model/pgsql/), s
 ```yaml
 # pg_cluster:           #CLUSTER  # pgsql cluster name, required identity parameter
 # pg_seq: 0             #INSTANCE # pgsql instance seq number, required identity parameter
-# pg_role: replica      #INSTANCE # pgsql role, required, could be primary,replica,offline
+# pg_role: replica      #INSTANCE # required instance role: primary, replica, standby, offline, delayed
 # pg_instances: {}      #INSTANCE # define multiple pg instances on node in `{port:ins_vars}` format
 # pg_upstream:          #INSTANCE # repl upstream ip addr for standby cluster or cascade replica
 # pg_shard:             #CLUSTER  # pgsql shard name, optional identity for sharding clusters
@@ -571,6 +571,7 @@ Each array element is a [user/role](/docs/pgsql/config/user) definition, for exa
 
 ```yaml
 - name: dbuser_meta               # required, `name` is the only required field for user definition
+  state: create                   # optional, user state: create (default), absent (drop user)
   password: DBUser.Meta           # optional, password, can be scram-sha-256 hash string or plaintext
   login: true                     # optional, can login by default
   superuser: false                # optional, default false, is superuser?
@@ -579,16 +580,16 @@ Each array element is a [user/role](/docs/pgsql/config/user) definition, for exa
   inherit: true                   # optional, by default, can this role use inherited privileges?
   replication: false              # optional, default false, can this role do replication?
   bypassrls: false                # optional, default false, can this role bypass row-level security?
-  pgbouncer: true                 # optional, default false, add this user to pgbouncer user list? (production users using connection pool should explicitly set to true)
   connlimit: -1                   # optional, user connection limit, default -1 disables limit
   expire_in: 3650                 # optional, this role expires: calculated from creation + n days (higher priority than expire_at)
   expire_at: '2030-12-31'         # optional, when this role expires, use YYYY-MM-DD format string to specify a specific date (lower priority than expire_in)
   comment: pigsty admin user      # optional, description and comment string for this user/role
   roles: [dbrole_admin]           # optional, default roles are: dbrole_{admin,readonly,readwrite,offline}
-  parameters: {}                  # optional, use `ALTER ROLE SET` for this role, configure role-level database parameters
+  parameters:                     # optional, role-level config parameters set via `ALTER ROLE SET`
+    search_path: public
+  pgbouncer: true                 # optional, default false, add this user to pgbouncer user list? (production users using connection pool should explicitly set to true)
   pool_mode: transaction          # optional, pgbouncer pool mode at user level, default transaction
   pool_connlimit: 100             # optional, user-level pool connection limit; omitted values inherit Pigsty's global default of 100
-  search_path: public             # optional, key-value config parameter per postgresql docs (e.g., use pigsty as default search_path)
 ```
 
 > User-level pool quota is consistently defined by `pool_connlimit` (mapped to Pgbouncer `max_user_connections`).
@@ -608,6 +609,7 @@ Each array element is a [business database](/docs/pgsql/config/db) definition, f
 
 ```yaml
 - name: meta                      # required, `name` is the only required field for database definition
+  state: create                   # optional, database state: create (default), absent (drop), recreate
   baseline: cmdb.sql              # optional, database sql baseline file path (relative path in ansible search path, e.g., files/)
   pgbouncer: true                 # optional, add this database to pgbouncer database list? default true
   schemas: [pigsty]               # optional, additional schemas to create, array of schema name strings
@@ -617,16 +619,25 @@ Each array element is a [business database](/docs/pgsql/config/db) definition, f
   comment: pigsty meta database   # optional, description and comment for the database
   owner: postgres                 # optional, database owner, default is postgres
   template: template1             # optional, template to use, default is template1, target must be a template database
-  encoding: UTF8                  # optional, database encoding, default UTF8 (must match template database)
-  locale: C                       # optional, database locale setting, default C (must match template database)
-  lc_collate: C                   # optional, database collate rule, default C (must match template database), no reason to change
-  lc_ctype: C                     # optional, database ctype character set, default C (must match template database)
+  strategy: FILE_COPY             # optional, clone strategy: FILE_COPY or WAL_LOG (PG15+), default uses PG default
+  encoding: UTF8                  # optional, inherits template/cluster setting (UTF8) if omitted
+  locale: C                       # optional, inherits template/cluster setting (C) if omitted
+  lc_collate: C                   # optional, inherits template/cluster setting (C) if omitted
+  lc_ctype: C                     # optional, inherits template/cluster setting (C) if omitted
+  locale_provider: libc           # optional, locale provider: libc, icu, builtin (PG15+)
+  icu_locale: en-US               # optional, ICU locale rules (PG15+)
+  icu_rules: ''                   # optional, ICU collation rules (PG16+)
+  builtin_locale: C.UTF-8         # optional, builtin locale provider rule (PG17+)
   tablespace: pg_default          # optional, default tablespace, default is 'pg_default'
+  is_template: false              # optional, mark as template database allowing any CREATEDB user to clone
   allowconn: true                 # optional, allow connections, default true. Explicitly set false to completely forbid connections
   revokeconn: false               # optional, revoke public connect privileges. default false, when true, CONNECT privilege revoked from users other than owner and admin
   register_datasource: true       # optional, register this database to grafana datasource? default true, explicitly false skips registration
   connlimit: -1                   # optional, database connection limit, default -1 means no limit, positive integer limits connections
-  pool_auth_user: dbuser_meta     # optional, all connections to this pgbouncer database will authenticate using this user (useful when pgbouncer_auth_query enabled)
+  parameters:                     # optional, database-level parameters set via ALTER DATABASE SET
+    work_mem: '64MB'
+    statement_timeout: '30s'
+  pool_auth_user: dbuser_meta     # optional, role PgBouncer uses for auth_query
   pool_mode: transaction          # optional, database-level pgbouncer pooling mode, default transaction
   pool_size: 50                   # optional, database-level pgbouncer default pool size, default 50
   pool_reserve: 30                # optional, database-level pgbouncer pool reserve, default 30, max additional burst connections when default pool insufficient
@@ -668,7 +679,9 @@ This example shows a complete definition:
   check: /sync                    # optional, health check URL path, default is /, here uses Patroni API: /sync, only sync standby and primary return 200 health status
   maxconn: 5000                   # optional, max frontend connections allowed, default 5000
   balance: roundrobin             # optional, haproxy load balancing algorithm (default roundrobin, other option: leastconn)
-  options: 'inter 3s fastinter 1s downinter 5s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100'
+  #options: 'inter 2s fastinter 1s downinter 2s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100'
+  # Note: health-check timers (inter, fastinter, downinter, rise, fall) are now controlled centrally by pg_rto_plan
+  # Default norm mode timers: inter 2s fastinter 1s downinter 2s rise 3 fall 3
 ```
 
 This parameter adds cluster-level services.
@@ -762,6 +775,8 @@ This parameter writes cron jobs to the postgres user's personal crontab file:
 > **Note**: This parameter replaces the former use of [`node_crontab`](/docs/node/param#node_crontab) for postgres user tasks.
 > NODE initialization writes `node_crontab` to `/etc/crontab`.
 > At that time, the `postgres` user may not exist, which causes cron errors.
+
+Removing the cluster also removes this crontab file.
 
 
 
@@ -1390,11 +1405,9 @@ The connection string printed after PGSQL installation also uses this database n
 
 ### `pg_parameters`
 
-Parameter Name: `pg_parameters`, Type: `dict`, Level: `G/C/I`
+Parameter Name: `pg_parameters`, Type: `dict`, Level: `C`
 
-Used to specify and manage configuration parameters in `postgresql.auto.conf`.
-
-After all instances initialize, `pg_param` writes this dictionary's key-value pairs in order to `/pg/data/postgresql.auto.conf`.
+The `pg_param` task rewrites `/pg/data/postgresql.auto.conf` from the inventory. [`pg_listen`](#pg_listen) manages the listen addresses. List values are written verbatim. See the [instance parameter examples](/docs/pgsql/config/param/) for comma-separated values and quoting.
 
 > Do not edit this file manually or change cluster parameters with `ALTER SYSTEM`.
 > The next configuration synchronization overwrites those changes.
@@ -1476,7 +1489,7 @@ Parameter Name: `pg_conf`, Type: `enum`, Level: `C`
 
 Configuration template: `{oltp,olap,crit,tiny}.yml`, default is `oltp.yml`.
 
-- `tiny.yml`: Optimized for small nodes, VMs, small demos (1-8 cores, 1-16GB)
+- `tiny.yml`: Optimized for small nodes, VMs, small demos (1-3C)
 - `oltp.yml`: Optimized for OLTP workloads and latency-sensitive applications (4C8GB+) (default template)
 - `olap.yml`: Optimized for OLAP workloads and throughput (4C8G+)
 - `crit.yml`: Optimized for data consistency and critical applications (4C8G+)
@@ -1499,13 +1512,13 @@ Select a value from 50 to 5000, or use `auto` for the recommended value.
 
 Default is `auto`, which sets max connections based on [`pg_conf`](#pg_conf) and [`pg_default_service_dest`](#pg_default_service_dest).
 
-- tiny: 100
-- olap: 200
-- oltp: 200 (pgbouncer) / 1000 (postgres)
-    - pg_default_service_dest = pgbouncer : 200
+- tiny: 250
+- olap: 500
+- oltp: 500 (pgbouncer) / 1000 (postgres)
+    - pg_default_service_dest = pgbouncer : 500
     - pg_default_service_dest = postgres : 1000
-- crit: 200 (pgbouncer) / 1000 (postgres)
-    - pg_default_service_dest = pgbouncer : 200
+- crit: 500 (pgbouncer) / 1000 (postgres)
+    - pg_default_service_dest = pgbouncer : 500
     - pg_default_service_dest = postgres : 1000
 
 Values above 5000 are not recommended.
@@ -1904,7 +1917,7 @@ pg_default_hba_rules:             # postgres default HBA rules, ordered by `orde
   - {user: '${repl}'    ,db: postgres    ,addr: intra     ,auth: pwd   ,title: 'replicator postgres db from intranet' ,order: 300}
   - {user: '${monitor}' ,db: all         ,addr: localhost ,auth: pwd   ,title: 'monitor from localhost with password' ,order: 350}
   - {user: '${monitor}' ,db: all         ,addr: infra     ,auth: pwd   ,title: 'monitor from infra host with password',order: 400}
-  - {user: '${admin}'   ,db: all         ,addr: infra     ,auth: ssl   ,title: 'admin @ infra nodes with pwd & ssl'   ,order: 450}
+  - {user: '${admin}'   ,db: all         ,addr: intra     ,auth: pwd   ,title: 'admin @ intranet nodes with pwd'      ,order: 450}
   - {user: '${admin}'   ,db: all         ,addr: world     ,auth: ssl   ,title: 'admin @ everywhere with ssl & pwd'    ,order: 500}
   - {user: '+dbrole_readonly',db: all    ,addr: localhost ,auth: pwd   ,title: 'pgbouncer read/write via local socket',order: 550}
   - {user: '+dbrole_readonly',db: all    ,addr: intra     ,auth: pwd   ,title: 'read/write biz user via password'     ,order: 600}
@@ -2048,7 +2061,7 @@ pg_default_extensions: # default extensions to be created
 ```
 
 `pg_repack` is the only third-party extension in this list. PostgreSQL Contrib supplies the other entries.
-The IvorySQL 6.0 (PG19) default omits `pg_repack`. PG19 provides the native `REPACK` command.
+When `pg_mode: ivory` and `pg_version` is 19 or later, the default list omits `pg_repack`. The kernel provides the native `REPACK` command.
 
 By default, Pigsty installs monitoring extensions in `monitor`.
 [`pg_default_schemas`](#pg_default_schemas) creates this schema.
@@ -2086,7 +2099,7 @@ pg_default_hba_rules:             # postgres default host-based authentication r
   - {user: '${repl}'    ,db: postgres    ,addr: intra     ,auth: pwd   ,title: 'replicator postgres db from intranet' ,order: 300}
   - {user: '${monitor}' ,db: all         ,addr: localhost ,auth: pwd   ,title: 'monitor from localhost with password' ,order: 350}
   - {user: '${monitor}' ,db: all         ,addr: infra     ,auth: pwd   ,title: 'monitor from infra host with password',order: 400}
-  - {user: '${admin}'   ,db: all         ,addr: infra     ,auth: ssl   ,title: 'admin @ infra nodes with pwd & ssl'   ,order: 450}
+  - {user: '${admin}'   ,db: all         ,addr: intra     ,auth: pwd   ,title: 'admin @ intranet nodes with pwd'      ,order: 450}
   - {user: '${admin}'   ,db: all         ,addr: world     ,auth: ssl   ,title: 'admin @ everywhere with ssl & pwd'    ,order: 500}
   - {user: '+dbrole_readonly',db: all    ,addr: localhost ,auth: pwd   ,title: 'pgbouncer read/write via local socket',order: 550}
   - {user: '+dbrole_readonly',db: all    ,addr: intra     ,auth: pwd   ,title: 'read/write biz user via password'     ,order: 600}
@@ -2411,7 +2424,7 @@ Pgbouncer connection pool pooling mode: `transaction`, `session`, `statement`, d
 
 - `session`: Session-level pooling with best feature compatibility.
 - `transaction`: Transaction-level pooling with better performance (many small connections), may break some session-level features like `NOTIFY/LISTEN`, etc.
-- `statements`: Statement-level pooling for simple read-only queries.
+- `statement` returns the server connection to the pool after each statement. Transactions spanning multiple statements are disallowed.
 
 If your application has feature compatibility issues, consider changing this parameter to `session`.
 
@@ -2744,7 +2757,7 @@ ttl_slowest: "{{ pg_exporter_cache_ttls.split(',')[3]|int }}"      # ver slow qu
 ```
 
 With the default configuration, liveness metrics remain cached for at most `1s`.
-Most common metrics have a `10s` TTL, which should match [`victoria_scrape_interval`](/docs/infra/param/#vmetrics_scrape_interval).
+Most common metrics have a `10s` TTL, which should match [`vmetrics_scrape_interval`](/docs/infra/param/#vmetrics_scrape_interval).
 A few queries with slowly changing results have a `60s` TTL.
 A small number of expensive monitoring queries have a `300s` TTL.
 

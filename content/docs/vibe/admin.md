@@ -152,13 +152,10 @@ Update config:
 ./vibe.yml -l <host> -t claude_config
 ```
 
-Reinstall or upgrade Claude CLI:
+The installation task removes the legacy `claude` package and ensures `claude-code` is installed.
 
 ```bash
 ./vibe.yml -l <host> -t claude_install
-# Or upgrade with the system package manager (EL / Debian)
-yum install -y claude-code # EL
-apt install -y claude-code # Debian/Ubuntu
 ```
 
 

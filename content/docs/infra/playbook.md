@@ -62,9 +62,9 @@ This playbook performs the following tasks:
 
 **Playbook notes:**
 
-- This is an idempotent playbook - repeated execution will overwrite infrastructure components on Infra nodes
-- To preserve historical monitoring data, set `vmetrics_clean`, `vlogs_clean`, `vtraces_clean` to `false` beforehand
-- Unless `grafana_clean` is set to `false`, Grafana dashboards and configuration changes will be lost
+- This is an idempotent playbook; repeated execution does not wipe historical data or Grafana data by default
+- To preserve historical monitoring data, keep `vmetrics_clean`, `vlogs_clean`, and `vtraces_clean` set to `false` (default)
+- `grafana_clean` defaults to `false`. When enabled, the task deletes the local SQLite database `/var/lib/grafana/grafana.db` and the dashboard provisioning file `/etc/grafana/provisioning/dashboards/pigsty.yml`. Dashboards and user settings stored in that SQLite database are lost.
 - If `/www/pigsty/repo_complete` exists, the playbook skips internet downloads. SOW generates this SHA-256 manifest and completion marker.
 - Complete execution takes approximately 1-3 minutes, depending on machine configuration and network conditions
 

@@ -13,8 +13,8 @@ categories: [Reference]
 
 ## Overview
 
-GitHub Repository: [https://github.com/pgsty/pigsty-app/tree/master/db](https://github.com/pgsty/pigsty-app/tree/master/db)
+GitHub Repository: [https://github.com/Vonng/pigsty-app/tree/master/dbeng](https://github.com/Vonng/pigsty-app/tree/master/dbeng)
 
-Online Demo: [https://demo.pigsty.io/d/db-engine](https://demo.pigsty.io/d/db-engine)
+[Grafana dashboard definition](https://github.com/Vonng/pigsty-app/blob/master/dbeng/ui/app/dbeng-overview.json)
 
-[![Database engine monitoring dashboard](/img/docs/app/db-engine.jpg)](https://demo.pigsty.io/d/db-engine)
+[![Database engine monitoring dashboard](/img/docs/app/db-engine.jpg)](https://github.com/Vonng/pigsty-app/blob/master/dbeng/ui/app/dbeng-overview.json)

@@ -64,6 +64,8 @@ Plan and prepare a multi-node, high-availability Pigsty deployment. Then deploy 
 {{< /card >}}
 {{< /cards >}}
 
+## Install
+
 [**Get Started**](/docs/setup/install): [**Prepare**](/docs/deploy/prepare) a node with a fresh [**Linux**](/docs/ref/linux) installation. Run these commands as a user with passwordless `ssh` and `sudo` privileges:
 
 ```bash {title="Terminal" copy="all" label="Pigsty Quick Install"}

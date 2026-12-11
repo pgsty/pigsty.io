@@ -18,7 +18,7 @@ categories: [Reference]
 
 - [**Extensibility**](/img/pigsty/ecosystem.png): Powerful [**extensions**](/ext/list) out of the box: deep integration of **PostGIS**, **TimescaleDB**, **Citus**, **PGVector**, [**{{< param pgext_count >}}**](/ext/list/) plugins, and [**{{< param pg_kernel_count >}} kernel variants and solutions**](/docs/pgsql/kernel).
 - [**Reliability**](/img/pigsty/arch.png): Quickly create [**high-availability**](/docs/concept/ha/), self-healing [**PostgreSQL**](/docs/pgsql) clusters with built-in [**point-in-time recovery**](/docs/concept/pitr/), [**access control**](/docs/concept/sec/ac), a self-signed [**CA**](/docs/concept/sec/ca), and [**TLS**](/docs/concept/sec/ca).
-- [**Observability**](/img/pigsty/dashboard.jpg): [**Prometheus**](/docs/infra#victoria-observability-suite) and [**Grafana**](/docs/infra#grafana) provide a modular monitoring stack that can operate independently. See the [**Gallery**](https://github.com/pgsty/pigsty/wiki/Gallery) and [**Demo**](https://demo.pigsty.io).
+- [**Observability**](/img/pigsty/dashboard.jpg): [**Victoria**](/docs/infra#victoria-observability-suite) and [**Grafana**](/docs/infra#grafana) provide a modular monitoring stack that can operate independently. See the [**Gallery**](https://github.com/pgsty/pigsty/wiki/Gallery) and [**Demo**](https://demo.pigsty.io).
 - [**Availability**](/img/pigsty/ha.png): Deliver stable, reliable, auto-routed, transaction-pooled, read-write separated high-performance database [**services**](/docs/pgsql/service#default-service), with flexible [**access**](/docs/pgsql/service#access-service) modes via HAProxy, Pgbouncer, and VIP.
 - [**Maintainability**](/img/pigsty/iac.jpg): [**Easy to use**](/docs/setup/install), [**Infrastructure as Code**](/docs/pgsql/config), [**Management SOPs**](/docs/pgsql/admin/), auto-tuning, local software repository, [**Vagrant**](/docs/deploy/vagrant) [**sandbox**](/docs/deploy/sandbox) and [**OpenTofu**](/docs/deploy/terraform) templates, zero-downtime [**migration**](/docs/pgsql/migration) solutions.
 - [**Composable**](/img/pigsty/sandbox.png): a [**modular**](/docs/concept/arch#modules) architecture with reusable [**Infra**](/docs/infra) and optional [**modules**](/docs/ref/module/): [**Vault**](/docs/vault), [**Redis**](/docs/redis), [**Silo object storage**](/docs/minio), [**ETCD**](/docs/etcd), [**DuckDB**](/docs/pilot/duckdb/), [**Docker**](/docs/app/), and [**Supabase**](https://github.com/pgsty/pigsty/tree/main/app/supabase).
@@ -35,7 +35,7 @@ Pigsty is a local, open-source alternative to PostgreSQL RDS:
 - [Battery-Included RDS](#battery-included-rds): From kernel to RDS distribution, providing production-grade PG database services for versions 15–19 on EL/Debian/Ubuntu.
 - [Rich Extensions](#rich-extensions): {{< param pgext_count >}} extensions provide distributed, time-series, geospatial, graph, vector, and multi-model capabilities.
 - [Flexible modular architecture](#flexible-modular-architecture): combine Vault, Redis, Etcd, Silo object storage, and PostgreSQL modes such as Mongo; independently monitor existing RDS instances, hosts, and databases.
-- [Stunning Observability](#stunning-observability): Monitor databases with the Prometheus/Grafana observability stack.
+- [Stunning Observability](#stunning-observability): Monitor databases with the Victoria/Grafana observability stack (Prometheus-compatible metrics and ecosystem tools).
 - [Battle-Tested Reliability](#battle-tested-reliability): Self-healing high-availability architecture: automatic failover on hardware failure, seamless traffic switching. With auto-configured PITR as safety net for accidental data deletion!
 - [Easy to Use and Maintain](#easy-to-use-and-maintain): Declarative APIs, GitOps, Database/Infra-as-Code, and management SOPs simplify operations.
 - [Solid Security Practices](#solid-security-practices): HBA, ACL, TLS, backup, logging, and host-firewall foundations, with explicit default boundaries and production hardening requirements.
@@ -173,7 +173,7 @@ Pigsty can install with one command and prepackaged dependencies, without intern
 
 Pigsty provides the security foundations required for database deployment. Access controls include layered HBA, built-in roles and default privileges, and SCRAM-SHA-256. Other mechanisms include page checksums, a local CA, component certificates, backup, PITR, centralized logs, and firewall configuration.
 
-The defaults target development, testing, and demonstrations on a trusted intranet. Production deployments must replace public credentials, review network boundaries, enforce TLS where required, configure server-certificate verification, and establish backup recovery, privilege review, and incident-response processes.
+The defaults target development, testing, and demonstrations on a trusted intranet. Production deployments must replace public credentials, review network boundaries, enforce TLS where required, configure client and server certificate verification, and establish backup recovery, privilege review, and incident-response processes.
 
 [**Security and Compliance**](/docs/concept/sec/) documents each mechanism's default state and boundary. [**Security Considerations**](/docs/deploy/security/) provides production hardening guidance, and [**Compliance**](/docs/concept/sec/compliance) maps relevant controls to MLPS and SOC 2. Whether a deployment meets a specific requirement depends on scope, organizational process, continuous evidence, and the auditor's conclusion.
 
@@ -195,7 +195,7 @@ Pigsty includes PGAdmin4, PGWeb, ByteBase, PostgREST, and Kong development tools
 
 Pigsty provides a runtime for AI applications. Agents can use PostgreSQL and observability services to build data-driven applications.
 
-[![pigsty-app.jpg](/img/pigsty/app.jpg)](/docs/docker/)
+[![pigsty-app.jpg](/img/pigsty/app.jpg)](/docs/app/)
 
 
 

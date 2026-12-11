@@ -25,9 +25,10 @@ The [`redis.yml`](https://github.com/pgsty/pigsty/blob/main/redis.yml) playbook 
 ```bash
 redis-id          : Validate identity parameters (always)
 redis_node        : Init redis node
-  - redis_install : Install Redis and the `redis-exporter` package
+  - redis_install : Install Redis or Valkey according to `redis_type`, plus `redis-exporter`
   - redis_user    : Create OS user redis
   - redis_dir     : Configure redis FHS directory structure
+  - redis_selinux : Configure SELinux file contexts for redis data and run directories
 redis_exporter    : Configure redis_exporter monitoring
   - redis_exporter_config  : Generate redis_exporter config
   - redis_exporter_launch  : Launch redis_exporter

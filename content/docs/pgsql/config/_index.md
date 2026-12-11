@@ -22,7 +22,7 @@ The configuration includes instances, users, databases, access control, extensio
 2. **Define Parameters**: Override the required [`PGSQL` parameters](/docs/pgsql/param) in `vars`. The override order is global → cluster → host. The last applicable setting determines the value.
 3. **Generate and Apply Inventory**: `./configure -c <conf>` generates `pigsty.yml` from the selected template. Then run `./pgsql.yml -l <cls>` or `bin/pgsql-add <cls>` against uninitialized targets to deploy services. Use the corresponding dedicated playbooks or tags for maintenance of initialized clusters.
 
-The PostgreSQL kernel example inventory, `conf/pgsql.yml`, provides a minimal example.
+The PostgreSQL kernel example inventory, `conf/fork/pgsql.yml`, provides a minimal example.
 It defines one `pg-meta` cluster, global `pg_version: 18`, and a few application users and databases.
 You can add more clusters to this configuration.
 
@@ -38,7 +38,7 @@ Use the following pages to configure each part of a PostgreSQL deployment:
 - **[Users/Roles](/docs/pgsql/config/user)**: Declare system roles, business accounts, password policies, and connection pool attributes in `pg_default_roles` and `pg_users`.
 - **[Database Objects](/docs/pgsql/config/db)**: Create databases as needed using `pg_databases`, `baseline`, `schemas`, `extensions`, `pool_*` fields and automatically integrate with pgbouncer/Grafana.
 - **[Access Control (HBA)](/docs/pgsql/config/hba)**: Maintain host-based authentication policies using `pg_default_hba_rules` and `pg_hba_rules` to ensure access boundaries for different roles/networks.
-- **[Privilege Model (ACL)](/docs/pgsql/config/acl)**: Converge object privileges through `pg_default_privileges`, `pg_default_roles`, `pg_revoke_public` parameters, providing an out-of-the-box layered role system.
+- **[Privilege Model (ACL)](/docs/pgsql/config/acl)**: Converge object privileges through `pg_default_privileges` and `pg_default_roles`, providing an out-of-the-box layered role system.
 
 Use these parameters to declare infrastructure in the inventory for your application requirements.
 Pigsty performs the operations and ensures idempotency.

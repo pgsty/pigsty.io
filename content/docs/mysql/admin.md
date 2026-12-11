@@ -151,7 +151,7 @@ Router follows the switch automatically. Rerun `./mysql.yml -l <cluster>` afterw
 | A damaged host is replaced | Prepare a fresh machine at the same IP, run `./node.yml`, then `./mysql.yml -l <cluster>`; see [Replace a Failed Member](#replace-a-failed-member) |
 {.full-width}
 
-Matching alerts: `MySQLClusterDegraded` (WARN), `MySQLClusterDown`（CRIT）、`MySQLDown` (CRIT).
+Matching alerts: `MySQLClusterDegraded` (WARN), `MySQLClusterDown` (CRIT), `MySQLDown` (CRIT).
 
 --------
 

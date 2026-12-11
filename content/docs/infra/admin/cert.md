@@ -18,6 +18,7 @@ Pigsty maintains a self-signed Certificate Authority (CA) on the admin node by d
 The `ca` stage of `infra.yml` creates or reuses the CA **locally on the admin node running Ansible**. It does not create the CA on a remote Infra node. The default layout is:
 
 ```text
+files/pki/
 ├── ca/                       # CA key, certificate, and OpenSSL CA state
 │   ├── ca.key
 │   └── ca.crt
@@ -27,7 +28,6 @@ The `ca` stage of `infra.yml` creates or reuses the CA **locally on the admin no
 ├── infra/
 ├── kafka/
 ├── minio/                    # MINIO module (Silo) certificates
-├── mongo/
 ├── mysql/
 ├── nginx/
 ├── pgsql/

@@ -94,7 +94,7 @@ Configure domain records resolved by dnsmasq via [`dns_records`](/docs/infra/par
 ```yaml
 dns_records:
   - "${admin_ip} i.pigsty"
-  - "${admin_ip} m.pigsty sss.pigsty api.pigsty adm.pigsty cli.pigsty ddl.pigsty"
+  - "${admin_ip} m.pigsty supa.pigsty api.pigsty adm.pigsty cli.pigsty ddl.pigsty"
 ```
 
 ### Public Domain Names
@@ -126,7 +126,7 @@ Default DNS records:
 ```yaml
 dns_records:
   - "${admin_ip} i.pigsty"
-  - "${admin_ip} m.pigsty sss.pigsty api.pigsty adm.pigsty cli.pigsty ddl.pigsty"
+  - "${admin_ip} m.pigsty supa.pigsty api.pigsty adm.pigsty cli.pigsty ddl.pigsty"
 ```
 
 By default, dnsmasq forwards the queries it cannot answer to the DNS servers in `/etc/resolv.conf`.

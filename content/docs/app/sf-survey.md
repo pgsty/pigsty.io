@@ -14,8 +14,7 @@ categories: [Reference]
 
 ## Overview
 
-GitHub Repository: [https://github.com/pgsty/pigsty-app/tree/master/db](https://github.com/pgsty/pigsty-app/tree/master/db)
+[Stack Overflow Developer Survey data](https://survey.stackoverflow.co/)
 
-Online Demo: [https://demo.pigsty.io/d/sf-survey](https://demo.pigsty.io/d/sf-survey)
 
-[![Stack Overflow database survey dashboard](/img/docs/app/sf-survey.jpg)](https://demo.pigsty.io/d/sf-survey)
+![Stack Overflow database survey dashboard](/img/docs/app/sf-survey.jpg)

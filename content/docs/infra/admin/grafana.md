@@ -222,7 +222,7 @@ Then restart Grafana:
 systemctl restart grafana-server
 ```
 
-Activity in the new [`grafana`](http://g.pigsty/d/pgsql-database/pgsql-database?var-cls=pg-meta&var-ins=pg-meta-1&var-datname=grafana) database indicates that Grafana now uses PostgreSQL as its main backend.
+Activity in the new [`grafana`](http://i.pigsty/ui/d/pgsql-database/pgsql-database?var-cls=pg-meta&var-ins=pg-meta-1&var-datname=grafana) database indicates that Grafana now uses PostgreSQL as its main backend.
 
 The original Grafana dashboards and datasources are absent from this new backend. Import the [dashboards](#manage-grafana-dashboards) and [Postgres datasources](#manage-postgres-datasources) again.
 

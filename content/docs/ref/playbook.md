@@ -213,7 +213,7 @@ bin/pgmon-add <cls>              # monitor remote cluster (wrapper)
 
 ```bash
 ./minio.yml -l <cls>                       # initialize the MINIO module's Silo cluster
-./minio-rm.yml -l <cls> -e minio_type=silo # remove Silo; this value must be confirmed explicitly
+./minio-rm.yml -l <cls> -e minio_type=silo # remove Silo; minio_type already defaults to silo
 ```
 
 ### DOCKER Module

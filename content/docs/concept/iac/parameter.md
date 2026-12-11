@@ -68,7 +68,7 @@ Set parameters at these levels, listed from highest to lowest priority:
 | **Host/Instance** | `<group>.hosts.<host>`     | Parameters specific to a single host | Higher (4) |
 | **Group/Cluster** | `<group>.vars`             | Parameters shared by hosts in group/cluster | Medium (3) |
 | **Global**    | `all.vars`                     | Parameters shared by all hosts  | Lower (2)   |
-| **Default**   | `<roles>/default/main.yml`     | Role implementation defaults    | Lowest (1)  |
+| **Default**   | `<roles>/defaults/main.yml`    | Role implementation defaults    | Lowest (1)  |
 {.wide .expand}
 
 These examples show parameter priority:
@@ -77,7 +77,7 @@ These examples show parameter priority:
 - Set host variable `pg_role` to override the PostgreSQL instance role.
 - Set group variable `pg_cluster` to override the PostgreSQL cluster name.
 - Set global variable `node_ntp_servers` to specify NTP servers.
-- If you do not set [**`pg_version`**](/docs/pgsql/param#pg_version), Pigsty uses the [**`pgsql`**](https://github.com/pgsty/pigsty/blob/main/roles/pgsql/defaults/main.yml#L42) role default, `18`.
+- If you do not set [**`pg_version`**](/docs/pgsql/param#pg_version), Pigsty uses the [**`pgsql`**](https://github.com/pgsty/pigsty/blob/main/roles/pgsql/defaults/main.yml#L43) role default, `18`.
 
 Except for **identity parameters**, all parameters have defaults. You do not need to set them explicitly.
 

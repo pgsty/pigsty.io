@@ -65,12 +65,12 @@ If you use other domains or public domains, you can modify them here:
 infra_portal:  # domain names and upstream servers
   home         : { domain: i.pigsty }
   grafana      : { domain: g.pigsty ,endpoint: "${admin_ip}:3000" , websocket: true }
-  prometheus   : { domain: p.pigsty ,endpoint: "${admin_ip}:8428" }   # VMUI
+  vmetrics     : { domain: p.pigsty ,endpoint: "${admin_ip}:8428" }   # VMUI
   alertmanager : { domain: a.pigsty ,endpoint: "${admin_ip}:9059" }
   blackbox     : { endpoint: "${admin_ip}:9115" }
   vmalert      : { endpoint: "${admin_ip}:8880" }
   #logs         : { domain: logs.pigsty ,endpoint: "${admin_ip}:9428" }
-  #minio        : { domain: sss.pigsty  ,endpoint: "${admin_ip}:9001" ,scheme: https ,websocket: true }
+  #minio        : { domain: m.pigsty    ,endpoint: "${admin_ip}:9001" ,scheme: https ,websocket: true }
 ```
 
 Pigsty strongly recommends using domain names to access Pigsty UI systems rather than direct IP+port access, for these reasons:
@@ -93,11 +93,7 @@ Nginx serves this repository. Its default directory is `/www/pigsty`, and its UR
 
 A Pigsty offline bundle is a compressed prebuilt RPM/APT repository directory. The current source uses SOW to create repositories. If `/www/pigsty/repo_complete` exists, Pigsty treats the local repository as complete and skips upstream downloads. This file contains SHA-256 checksums. It is not an empty marker.
 
-The repo definition file is at `/www/pigsty.repo`, accessible by default via `http://${admin_ip}/pigsty.repo`
-
-```bash
-curl -L http://i.pigsty/pigsty.repo -o /etc/yum.repos.d/pigsty.repo
-```
+Pigsty no longer generates a static `/www/pigsty.repo` file. Managed nodes use the `local` module in [`node_repo_modules`](/docs/node/param#node_repo_modules) by default, which writes the repository definition from the `pigsty-local` entry (`http://${admin_ip}/pigsty`) in `repo_upstream`.
 
 You can also use the file local repo directly without Nginx:
 
@@ -324,8 +320,9 @@ The INFRA module playbook [`infra.yml`](https://github.com/pgsty/pigsty/blob/mai
 
 **Notes about this playbook**
 
-* This playbook is idempotent. Repeated execution wipes infrastructure components on meta nodes.
-* To preserve historical monitoring data, first set `vmetrics_clean`, `vlogs_clean`, `vtraces_clean` to `false`.
+* This playbook is idempotent; repeated execution does not wipe historical monitoring or Grafana data by default.
+* To preserve historical monitoring data, keep `vmetrics_clean`, `vlogs_clean`, and `vtraces_clean` set to `false` (default).
+* Setting `vmetrics_clean`, `vlogs_clean`, `vtraces_clean`, or `grafana_clean` to `true` cleans the corresponding component data during execution.
 * If `/www/pigsty/repo_complete` exists, the playbook skips internet downloads. Full execution takes about 5-8 minutes, depending on machine configuration.
 * Downloading directly from upstream internet sources without offline package may take 10-20 minutes depending on your network conditions.
 
@@ -367,57 +364,57 @@ This playbook is described in more detail in [Playbook: One-Time Installation](/
 ## Monitoring
 
 
-[Pigsty Home](https://demo.pigsty.io/d/pigsty): Pigsty monitoring system homepage
+[Pigsty Home](https://demo.pigsty.cc/ui/d/pigsty): Pigsty monitoring system homepage
 
 > [!DETAILS]- Pigsty Home Dashboard
-> [![pigsty.jpg](/img/dashboard/pigsty.jpg)](https://demo.pigsty.io/d/pigsty/)
+> [![pigsty.jpg](/img/dashboard/pigsty.jpg)](https://demo.pigsty.cc/ui/d/pigsty/)
 
 
-[INFRA Overview](https://demo.pigsty.io/d/infra-overview): Pigsty infrastructure self-monitoring overview
+[INFRA Overview](https://demo.pigsty.cc/ui/d/infra-overview): Pigsty infrastructure self-monitoring overview
 
 > [!DETAILS]- INFRA Overview Dashboard
-> [![infra-overview.jpg](/img/dashboard/infra-overview.jpg)](https://demo.pigsty.io/d/infra-overview/)
+> [![infra-overview.jpg](/img/dashboard/infra-overview.jpg)](https://demo.pigsty.cc/ui/d/infra-overview/)
 
 
-[Nginx Instance](https://demo.pigsty.io/d/nginx-instance): Nginx metrics and logs
+[Nginx Instance](https://demo.pigsty.cc/ui/d/nginx-instance): Nginx metrics and logs
 
-> [!DETAILS]- Nginx Overview Dashboard
-> [![nginx-overview.jpg](/img/dashboard/nginx-overview.jpg)](https://demo.pigsty.io/d/nginx-overview)
-
-
-[Grafana Instance](https://demo.pigsty.io/d/grafana-instance): Grafana metrics and logs
-
-> [!DETAILS]- Grafana Overview Dashboard
-> [![grafana-overview.jpg](/img/dashboard/grafana-overview.jpg)](https://demo.pigsty.io/d/grafana-overview)
+> [!DETAILS]- Nginx Instance Dashboard
+> [![nginx-overview.jpg](/img/dashboard/nginx-overview.jpg)](https://demo.pigsty.cc/ui/d/nginx-instance)
 
 
-[VictoriaMetrics Instance](https://demo.pigsty.io/d/vmetrics-instance): VictoriaMetrics scraping, querying, and storage metrics
+[Grafana Instance](https://demo.pigsty.cc/ui/d/grafana-instance): Grafana metrics and logs
 
-[VMAlert Instance](https://demo.pigsty.io/d/vmalert-instance): Alert rule evaluation and queue status
-
-[Alertmanager Instance](https://demo.pigsty.io/d/alertmanager-instance): Alert aggregation, notification pipelines, and Silences
-
-[VictoriaLogs Instance](https://demo.pigsty.io/d/vlogs-instance): Log ingestion rate, query load, and index hits
-
-[VictoriaTraces Instance](https://demo.pigsty.io/d/vtraces-instance): Trace/KV storage and Jaeger interface
+> [!DETAILS]- Grafana Instance Dashboard
+> [![grafana-overview.jpg](/img/dashboard/grafana-overview.jpg)](https://demo.pigsty.cc/ui/d/grafana-instance)
 
 
-[Logs Instance](https://demo.pigsty.io/d/logs-instance): Node log search based on Vector + VictoriaLogs
+[VictoriaMetrics Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/vmetrics-instance.json): VictoriaMetrics scraping, querying, and storage metrics
+
+[VMAlert Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/vmalert-instance.json): Alert rule evaluation and queue status
+
+[Alertmanager Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/alertmanager-instance.json): Alert aggregation, notification pipelines, and Silences
+
+[VictoriaLogs Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/vlogs-instance.json): Log ingestion rate, query load, and index hits
+
+[VictoriaTraces Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/vtraces-instance.json): Trace/KV storage and Jaeger interface
+
+
+[Logs Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/logs-instance.json): Node log search based on Vector + VictoriaLogs
 
 > [!DETAILS]- Logs Instance Dashboard
-> [![logs-instance.jpg](/img/dashboard/logs-instance.jpg)](https://demo.pigsty.io/d/logs-instance)
+> [![logs-instance.jpg](/img/dashboard/logs-instance.jpg)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/logs-instance.json)
 
 
-[CMDB Overview](https://demo.pigsty.io/d/inventory-cmdb): CMDB visualization
+[CMDB Overview (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/inventory-cmdb.json): CMDB visualization
 
 > [!DETAILS]- CMDB Overview Dashboard
-> [![cmdb-overview.jpg](/img/dashboard/cmdb-overview.jpg)](https://demo.pigsty.io/d/inventory-cmdb)
+> [![cmdb-overview.jpg](/img/dashboard/cmdb-overview.jpg)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/inventory-cmdb.json)
 
 
-[ETCD Overview](https://demo.pigsty.io/d/etcd-overview): etcd metrics and logs
+[ETCD Overview](https://demo.pigsty.cc/ui/d/etcd-overview): etcd metrics and logs
 
 > [!DETAILS]- ETCD Overview Dashboard
-> [![etcd-overview.jpg](/img/dashboard/etcd-overview.jpg)](https://demo.pigsty.io/d/etcd-overview)
+> [![etcd-overview.jpg](/img/dashboard/etcd-overview.jpg)](https://demo.pigsty.cc/ui/d/etcd-overview)
 
 
 

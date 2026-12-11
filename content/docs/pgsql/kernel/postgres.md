@@ -25,7 +25,7 @@ PostgreSQL 18 is the default, with `18.7` as the v4.7.0 baseline. Native package
 Most [configuration templates](/docs/conf/) use the PostgreSQL kernel by default.
 Examples include:
 
-- [`meta`](https://github.com/pgsty/pigsty/blob/main/conf/meta.yml) : **Default**, postgres with core extensions (vector, postgis, timescale)
+- [`meta`](https://github.com/pgsty/pigsty/blob/main/conf/meta.yml) : **Default**, postgres with core extensions (vector, postgis)
 - [`rich`](https://github.com/pgsty/pigsty/blob/main/conf/rich.yml) : postgres with all extensions installed
 - [`slim`](https://github.com/pgsty/pigsty/blob/main/conf/slim.yml) : postgres only, no monitoring infrastructure
 - [`ha/full`](https://github.com/pgsty/pigsty/blob/main/conf/ha/full.yml) : 4-node sandbox for HA demonstration

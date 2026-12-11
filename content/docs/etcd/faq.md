@@ -149,8 +149,8 @@ To use external etcd, define the cluster as usual. Skip `etcd.yml` because the c
 
 ```bash
 # First add new member to config inventory, then:
-bin/etcd-add <ip>      # add single new member
-bin/etcd-add <ip1>     # add multiple new members
+bin/etcd-add <ip>             # add single new member
+bin/etcd-add <ip1> <ip2> ...  # add multiple new members
 ```
 
 **Manual method:**

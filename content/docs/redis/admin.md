@@ -293,7 +293,7 @@ redis-cli -h 10.10.10.10 -p 6379 -a <password> BGSAVE
 redis-cli -h 10.10.10.10 -p 6379 -a <password> LASTSAVE
 
 # Copy RDB file (default location)
-cp /data/redis/redis-ms-1-6379/dump.rdb /backup/redis-ms-$(date +%Y%m%d).rdb
+cp /data/redis/redis-ms-1-6379/redis-ms-1-6379.rdb /backup/redis-ms-$(date +%Y%m%d).rdb
 ```
 
 ### Data Restore
@@ -303,8 +303,8 @@ cp /data/redis/redis-ms-1-6379/dump.rdb /backup/redis-ms-$(date +%Y%m%d).rdb
 sudo systemctl stop redis-ms-1-6379
 
 # 2. Replace RDB file
-cp /backup/redis-ms-20241231.rdb /data/redis/redis-ms-1-6379/dump.rdb
-chown redis:redis /data/redis/redis-ms-1-6379/dump.rdb
+cp /backup/redis-ms-20241231.rdb /data/redis/redis-ms-1-6379/redis-ms-1-6379.rdb
+chown redis:redis /data/redis/redis-ms-1-6379/redis-ms-1-6379.rdb
 
 # 3. Start Redis instance
 sudo systemctl start redis-ms-1-6379

@@ -17,9 +17,9 @@ This is a fully functional data application that can query meteorological observ
 
 Project URL: [https://github.com/Vonng/isd](https://github.com/Vonng/isd)
 
-Online Demo: [https://demo.pigsty.io/d/isd-overview](https://demo.pigsty.io/d/isd-overview)
+[Grafana dashboard definition](https://github.com/Vonng/isd/blob/main/ui/isd/isd-overview.json)
 
-[![isd-overview.jpg](/img/docs/app/isd-overview.jpg)](https://demo.pigsty.io/d/isd-overview)
+[![isd-overview.jpg](/img/docs/app/isd-overview.jpg)](https://github.com/Vonng/isd/blob/main/ui/isd/isd-overview.json)
 
 
 ## Quick Start

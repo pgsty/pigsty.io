@@ -14,11 +14,11 @@ If you use macOS or Windows, use Docker to try a local single-node installation.
 
 ## Quick Start
 
-Use the Git option in [manual installation](/docs/deploy/install/#source-v47) to clone Pigsty. `make build` uses Git to enumerate the files to package and requires a Git working tree. The Dockerfile installs PIG 1.12.2 by default (set by `PIG_VERSION`). On macOS the build also requires GNU tar (`gtar`).
+Clone Pigsty using the Git option in [manual installation](/docs/deploy/install/#source-v47), then enter `docker/`. The `make source` target packages files from the Git working tree. On macOS it needs GNU tar (`gtar`). The public Dockerfile and Makefile default `PIG_VERSION` to `1.12.0`. The Dockerfile installs that version from APT. The examples select `1.13.0`, which is available in the repository. [Build argument](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/docker/Makefile#L47) · [PIG installation step](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/docker/Dockerfile#L101-L106)
 
 ```bash
 cd ~/pigsty/docker
-make build
+make build PIG_VERSION=1.13.0
 make launch
 ```
 
@@ -68,9 +68,7 @@ If a port is in use, change its mapping in [`.env`](#config) before launch.
 
 Pigsty supplies the `pgsty/pigsty` image on [Docker Hub](https://hub.docker.com/r/pgsty/pigsty).
 
-| Image | Download Size | Extracted Size | Contents |
-|:---------------|:-------|:------|:-------------------------------------------------|
-| `pgsty/pigsty` | ~500MB | 1.3GB | Debian 13.8 + systemd + SSH + pig CLI + Ansible |
+Download size varies by tag and architecture. To see the local image size in bytes, run `docker image inspect pgsty/pigsty:v4.7.0 --format '{{.Size}}'`.
 
 - Supports both **amd64** (x86_64) and **arm64** (Apple Silicon, AWS Graviton)
 - Local builds from the v4.7.0 sources default to the `v4.7.0` tag. When pulling, select a tag already published on Docker Hub.
@@ -102,7 +100,7 @@ To build the image locally, use these commands:
 
 ```bash
 cd ~/pigsty/docker
-make build           # Build image locally
+make build PIG_VERSION=1.13.0           # Build image locally
 make launch          # Start container + generate config + deploy
 ```
 
@@ -175,9 +173,9 @@ Use these commands to build images:
 
 ```bash
 make source       # archive the current Git checkout as pigsty.tgz
-make build        # build locally; depends on make source
-make buildnc      # build without cache; depends on make source
-make push         # build and push multi-architecture images; depends on make source
+make build PIG_VERSION=1.13.0        # build locally; depends on make source
+make buildnc PIG_VERSION=1.13.0      # build without cache; depends on make source
+make push PIG_VERSION=1.13.0         # build and push multi-architecture images; depends on make source
 ```
 
 Before invoking `docker build` directly, run `make source` to create the required `pigsty.tgz` source archive under `docker/`.
@@ -248,7 +246,7 @@ The image build runs these initialization steps:
 
 ```dockerfile
 # Install a pinned pig CLI version
-RUN echo "deb [trusted=yes] https://repo.pigsty.io/apt/infra/ generic main" \
+RUN echo "deb [trusted=yes] https://repo.pigsty.cc/apt/infra/ generic main" \
     > /etc/apt/sources.list.d/pigsty.list \
     && apt-get update \
     && apt-get install -y --no-install-recommends "pig=${PIG_VERSION}-*" \

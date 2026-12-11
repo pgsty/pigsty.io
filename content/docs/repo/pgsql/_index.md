@@ -7,6 +7,8 @@ weight: 5460
 
 The `pigsty-pgsql` repository contains packages for specific PostgreSQL major versions. These packages often also depend on the Linux distribution major version. They include extensions and some kernel forks.
 
+Native extension packages cover **PG15–19**, with EL8 up to PG18. See the [**Extension Matrix**](https://pgext.cloud/matrix) for per-extension platform and major-version availability.
+
 You can check the [**Release - RPM Changelog**](/docs/repo/pgsql/rpm/) / [**Release - DEB Changelog**](/docs/repo/pgsql/deb/) for the latest updates.
 
 ---------

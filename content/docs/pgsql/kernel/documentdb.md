@@ -50,7 +50,7 @@ mongosh 'mongodb://mongod:DBUser.Mongo@127.0.0.1:27017/'
 
 ## Configuration
 
-Source: [`pigsty/conf/fork/mongo.yml`](https://github.com/pgsty/pigsty/blob/main/conf/fork/mongo.yml). See the [**Mongo configuration template**](https://github.com/pgsty/pigsty/blob/main/conf/fork/mongo.yml) documentation for the complete template.
+Source: [`pigsty/conf/fork/mongo.yml`](https://github.com/pgsty/pigsty/blob/main/conf/fork/mongo.yml). See the [**Mongo configuration template**](/docs/conf/mongo/) documentation for the complete template.
 
 The key PostgreSQL settings are the `documentdb` extension and its preload libraries, plus the backend superuser used by FerretDB:
 

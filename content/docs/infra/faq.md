@@ -41,7 +41,7 @@ VictoriaMetrics uses static service discovery through the `/infra/targets/<job>/
 ./redis.yml  -t redis_register   # Re-render Redis targets
 ```
 
-Other modules (such as `pg_monitor.yml` and `mysql.yml`) also provide corresponding `*_register` tags that can be executed as needed.
+Other modules (such as `pgsql-monitor.yml` and `mysql.yml`) also provide corresponding `*_register` tags that can be executed as needed.
 
 
 
@@ -59,7 +59,7 @@ If you accidentally delete postgres datasources registered in Grafana, you can r
 
 ```bash
 # Register all pgsql databases (defined in pg_databases) as grafana datasources
-./pgsql.yml -t register_grafana
+./pgsql.yml -t add_ds
 ```
 
 
@@ -136,12 +136,12 @@ For example, here's the Infra portal configuration used by Pigsty's official dem
 infra_portal:
   home         : { domain: home.pigsty.cc }
   grafana      : { domain: demo.pigsty.io ,endpoint: "${admin_ip}:3000" ,websocket: true }
-  prometheus   : { domain: p.pigsty.cc ,endpoint: "${admin_ip}:8428" }
+  vmetrics     : { domain: p.pigsty.cc ,endpoint: "${admin_ip}:8428" }
   alertmanager : { domain: a.pigsty.cc ,endpoint: "${admin_ip}:9059" }
   blackbox     : { endpoint: "${admin_ip}:9115" }
   vmalert      : { endpoint: "${admin_ip}:8880" }
   # Additional web portals
-  minio        : { domain: sss.pigsty  ,endpoint: "${admin_ip}:9001" ,scheme: https ,websocket: true }
+  minio        : { domain: m.pigsty.cc ,endpoint: "${admin_ip}:9001" ,scheme: https ,websocket: true }
   postgrest    : { domain: api.pigsty.cc  ,endpoint: "127.0.0.1:8884"   }
   pgadmin      : { domain: adm.pigsty.cc  ,endpoint: "127.0.0.1:8885"   }
   pgweb        : { domain: cli.pigsty.cc  ,endpoint: "127.0.0.1:8886"   }

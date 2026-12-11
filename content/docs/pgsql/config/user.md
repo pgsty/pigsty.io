@@ -120,9 +120,9 @@ All other parameters have defaults.
 This required string specifies the username.
 The username must be unique within the cluster.
 
-Use a valid PostgreSQL identifier that matches **`^[a-z_][a-z0-9_]{0,62}$`**.
+Use a valid PostgreSQL identifier that matches **`^[a-z_][a-z0-9_@.-]{0,62}$`**.
 Start with a lowercase letter or underscore.
-Use only lowercase letters, digits, and underscores.
+Use only lowercase letters, digits, underscores, hyphens, dots, and `@` signs.
 The maximum length is 63 characters.
 
 ```yaml
@@ -138,7 +138,7 @@ Enum for user operation: `create` or `absent`. Default `create`.
 | State    | Description                                |
 |----------|--------------------------------------------|
 | `create` | Default, create user, update if exists     |
-| `absent` | Delete user with `DROP ROLE`               |
+| `absent` | Delete user via `/pg/bin/pg-drop-role` (reassigning and cleaning up owned objects before running `DROP ROLE`) |
 {.full-width}
 
 ```yaml

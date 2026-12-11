@@ -137,7 +137,7 @@ The `simu.rb` specification defines a 20-node production simulation:
 Use [`vagrant/config`](https://github.com/pgsty/pigsty/blob/main/vagrant/config) to generate the `Vagrantfile` from a specification and options:
 
 ```bash
-cd ~/pigsty/vagrant
+cd ~/pigsty
 vagrant/config [spec] [image] [scale] [provider]
 
 # Examples

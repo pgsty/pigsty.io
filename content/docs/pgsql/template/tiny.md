@@ -100,7 +100,7 @@ Smaller `work_mem` limit (256MB vs OLTP's 1GB) prevents memory exhaustion.
 TINY template completely disables parallel queries:
 
 ```yaml
-max_worker_processes: max(cpu + 12, 20)     # OLTP: max(cpu + 16, 24)
+max_worker_processes: max(cpu + 4, 12)     # OLTP: max(cpu + 8, 16)
 max_parallel_workers: 50% × cpu (min 1)      # OLTP: 50% (min 2)
 max_parallel_workers_per_gather: 0           # parallel queries disabled
 max_parallel_maintenance_workers: 33% × cpu (min 1)
@@ -183,7 +183,7 @@ This saves approximately 75% of its memory use.
 |:----------|:-----------------|:-----------------|:-------|
 | max_connections | **250** | 500-1000 | Reduce connection overhead |
 | work_mem limit | **256MB** | 1GB | Prevent memory exhaustion |
-| max_worker_processes | max(cpu+12, 20) | max(cpu+16, 24) | Fewer background processes |
+| max_worker_processes | max(cpu+4, 12) | max(cpu+8, 16) | Fewer background processes |
 | max_parallel_workers_per_gather | **0** | 20% cpu | Disable parallel queries |
 | autovacuum_max_workers | **2** | 3 | Reduce background load |
 | default_statistics_target | **200** | 400 | Save space |
@@ -204,7 +204,7 @@ shared_buffers: ~256MB
 work_mem: ~16MB
 maintenance_work_mem: ~64MB
 max_connections: 250
-max_worker_processes: 20
+max_worker_processes: 12
 ```
 
 **PostgreSQL process memory**: ~400-600MB
@@ -213,10 +213,10 @@ max_worker_processes: 20
 
 ```yaml
 shared_buffers: ~1GB
-work_mem: ~32MB
+work_mem: ~16MB
 maintenance_work_mem: ~256MB
 max_connections: 250
-max_worker_processes: 20
+max_worker_processes: 12
 ```
 
 **PostgreSQL process memory**: ~1.5-2GB

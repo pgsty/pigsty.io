@@ -135,7 +135,7 @@ Also set `ca_create: false`. Deployment then stops if the private key is missing
 
 ## Key Protection and Rotation
 
-- The CA private key resides only on the admin node. Together with `pigsty.yml`, it has the highest trust level in the deployment; see [**Trust Boundaries**](/docs/concept/sec/level#trust-boundaries). Keep an offline backup. With VAULT enabled, control-node `files/pki/vault/` (`0700`) also holds `unseal.key`, root initialization credentials in `init.json`, snapshots under `backup/`, and server private keys. Protect and back up it together with `files/pki/ca/` at the same trust level.
+- The CA private key resides only on the admin node. Together with `pigsty.yml`, it has the highest trust level in the deployment; see [**Trust Boundaries**](/docs/concept/sec/level#trust-boundaries). Keep an offline backup. With VAULT enabled, control-node `files/pki/vault/` (`0700`) also holds `unseal.key`, root initialization credentials in `init.json`, snapshots under `backup/`, and server private keys. Protect and back it up together with `files/pki/ca/` at the same trust level.
 - If the CA key is compromised, establish a new trust root and reissue every component and client certificate. Plan a period of trust in both CAs to avoid interrupting all connections together.
 - Certificate sources reside under `files/pki/<component>/` on the admin node; copies on service nodes are deployment artifacts. Deleting only a node copy recopies the original certificate rather than reissuing it. For rotation or SAN changes, update/remove the admin-node source, rerun the appropriate playbook, and reload or roll services as required.
 

@@ -200,7 +200,7 @@ With `action: shutdown`, the instance stops at the target. Check the target and 
 ./pgsql-pitr.yml -i pigsty.yml -l pg-meta -e @pitr.yml -t up
 ```
 
-The `up` stage finishes recovery at the verified target, promotes the primary as needed, clears the destination’s old etcd metadata, and verifies that Patroni owns a writable leader. The primary’s restored directory and port must match its Patroni configuration.
+The `up` stage finishes recovery at the verified target, promotes the primary as needed, clears the destination’s old etcd metadata, and starts Patroni. It waits for Patroni’s `/primary` endpoint to return 200 and confirms over a local SQL connection that PostgreSQL has left recovery and `transaction_read_only` is `off`. The primary’s restored directory and port must match its Patroni configuration.
 
 Choose the replica policy per member.
 

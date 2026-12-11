@@ -2,7 +2,7 @@
 title: Get Started
 linkTitle: Get Started
 weight: 100
-description: Install Pigsty on one Linux node. Read the setup guide in an ASD-STE100-inspired style.
+description: Install Pigsty on one Linux node and explore the database services and Web UI.
 icon: fas fa-rocket
 module: [PIGSTY]
 categories: [Tutorial]

@@ -188,10 +188,10 @@ node-test:
 Pigsty monitoring also uses two node identity parameters. [`nodename`](#nodename) supplies the **instance identity** (`ins`). [`node_cluster`](#node_cluster) supplies the **cluster identity** (`cls`).
 
 ```yaml
-node_load1{cls="pg-meta", ins="pg-meta-1", ip="10.10.10.10", job="nodes"}
-node_load1{cls="pg-test", ins="pg-test-1", ip="10.10.10.11", job="nodes"}
-node_load1{cls="pg-test", ins="pg-test-2", ip="10.10.10.12", job="nodes"}
-node_load1{cls="pg-test", ins="pg-test-3", ip="10.10.10.13", job="nodes"}
+node_load1{cls="pg-meta", ins="pg-meta-1", ip="10.10.10.10", job="node"}
+node_load1{cls="pg-test", ins="pg-test-1", ip="10.10.10.11", job="node"}
+node_load1{cls="pg-test", ins="pg-test-2", ip="10.10.10.12", job="node"}
+node_load1{cls="pg-test", ins="pg-test-3", ip="10.10.10.13", job="node"}
 ```
 
 Pigsty defaults to one exclusive PostgreSQL instance per node. Enable [`node_id_from_pg`](#node_id_from_pg) to derive the node's `ins` and `cls` labels from database identity parameters such as [`pg_cluster`](/docs/pgsql/param#pg_cluster).
@@ -392,13 +392,15 @@ If [`node_dns_method`](#node_dns_method) is `add` or `overwrite`, Pigsty writes 
 
 ## `NODE_PACKAGE`
 
-Pigsty configures software repositories and installs packages on managed nodes.
+Pigsty configures software repositories, installs packages, and sets up a `uv` Python virtual environment on managed nodes.
 
 ```yaml
-node_repo_modules: local          # upstream repo to be added on node, local by default.
+node_repo_modules: local          # upstream repo to be added on node, local by default
 node_repo_remove: true            # remove existing repo on node?
 node_packages: [openssh-server]   # packages to be installed current nodes with latest version
 #node_default_packages:           # default packages to be installed on all nodes
+node_uv_env: /data/venv           # uv venv path, /data/venv by default, empty to skip
+node_pip_packages: ''             # pip packages to be installed in uv venv
 ```
 
 
@@ -845,7 +847,7 @@ name: `node_data`, type: `path`, level: `C`
 
 Node's main data directory. Default is `/data`.
 
-Pigsty creates this directory if it does not exist. The directory should belong to `root` with `777` permissions.
+Pigsty creates this directory if it does not exist. The directory is owned by `root:root` with `0755` permissions.
 
 
 
@@ -1353,7 +1355,7 @@ haproxy_services:                   # list of haproxy service
     ip: "*"                         # [OPTIONAL] service listen addr, "*" by default
     protocol: tcp                   # [OPTIONAL] service protocol, 'tcp' by default
     balance: leastconn              # [OPTIONAL] load balance algorithm, roundrobin by default (or leastconn)
-    maxconn: 20000                  # [OPTIONAL] max allowed front-end connection, 20000 by default
+    maxconn: 20000                  # [OPTIONAL] max allowed front-end connection, 10000 by default
     default: 'inter 3s fastinter 1s downinter 5s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100'
     options:
       - option httpchk

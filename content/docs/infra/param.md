@@ -957,7 +957,7 @@ String, empty by default. Specify additional lego options using lego's command-l
 
 ## `DNS`
 
-Pigsty enables DNSMASQ on Infra nodes by default. It resolves auxiliary names such as `i.pigsty`, `m.pigsty`, and `api.pigsty`. The optional `sss.pigsty` name can provide the Silo endpoint.
+Pigsty enables DNSMASQ on Infra nodes by default. It resolves auxiliary names such as `i.pigsty`, `m.pigsty`, `supa.pigsty`, and `api.pigsty`.
 
 Resolution records are stored in the `/etc/dnsmasq.d/pigsty/default` file on Infra nodes. To use this DNS server, you must add `nameserver <ip>` to `/etc/resolv.conf`. The [`node_dns_servers`](/docs/node/param#node_dns_servers) parameter handles this.
 

@@ -44,7 +44,7 @@ The **`configure`** script makes these adjustments from your environment and inp
 
 
 
-For `-v`, `fat` accepts 15–18, `fork/mssql` accepts 17/18, `fork/ivory` and `fork/pgtde` accept 18/19, and `fork/halo` accepts only 19. An unsupported explicit major fails before host probing.
+The `-v` range depends on the template. `fat`, `rich`, `vibe`, `docker`, `supabase`, `app/supa`, `fork/pgsql`, `fork/pgedge`, `demo/demo`, and `demo/saas` accept PG15–18. `ha/citus` and `build/oss` accept PG15–19, `fork/mongo` and `app/jumpserver` accept PG16–19, `fork/oriole` accepts PG16–18, and `fork/mssql` accepts PG17–18. `fork/polar` requires PG17 and `fork/agens` requires PG18. `fork/ivory` and `fork/pgtde` accept PG18–19, while `fork/halo` and `pg19` require PG19. `demo/kernel` sets a major per cluster and rejects `-v`. On EL8, native PostgreSQL supports PG15–18 and `fork/ivory` also supports PG19.
 
 -----------------
 
@@ -98,7 +98,7 @@ For `-v`, `fat` accepts 15–18, `fork/mssql` accepts 17/18, `fork/ivory` and `f
 ./configure
     [-c|--conf <template>]      # Configuration template name (meta|rich|slim|full|ha/full|...)
     [-i|--ip <ipaddr>]          # Specify primary IP address
-    [-v|--version <pgver>]      # PostgreSQL major version (14|15|16|17|18|19)
+    [-v|--version <pgver>]      # PostgreSQL major (15–19, subject to template and OS)
     [-r|--region <region>]      # Upstream software repo region (default|china|europe)
     [-o|--output <file>]        # Output configuration file path (default: pigsty.yml)
     [-s|--skip]                 # Skip IP address detection and replacement
@@ -115,7 +115,7 @@ For `-v`, `fat` accepts 15–18, `fork/mssql` accepts 17/18, `fork/ivory` and `f
 |:------------------------|:-----------------------------------------------------------------------------------------------------------|
 | `-c, --conf`            | Select a template: probe bare names such as `full`, or select explicit paths such as `ha/full`                         |
 | `-i, --ip`              | Replace placeholder `10.10.10.10` in config template with specified IP                                     |
-| `-v, --version`         | Specify PostgreSQL major version (14-19); PG19 uses the stable `pgsql` repositories           |
+| `-v, --version` | Select a PostgreSQL major (15–19). On EL8 the maximum native major is 18. The `fork/ivory` template also supports 19. |
 | `-r, --region`          | Set software repo mirror region: `default`, `china` (Chinese mirrors), `europe` (European)                 |
 | `-o, --output`          | Output path, default `pigsty.yml`; relative paths use Pigsty home, absolute paths are used as given        |
 | `-s, --skip`            | Skip IP probing, target SSH/Sudo checks, and effective IP replacement; keep `10.10.10.10`                 |
@@ -309,7 +309,7 @@ Distinguish `-c halo` (OpenHalo, a MySQL-compatible PostgreSQL kernel in `conf/f
 
 `configure` checks the template’s version constraints before host probing. The `demo/kernel` inventory sets each cluster’s version separately, so a global `-v` is invalid. During host probing, EL8 accepts native PostgreSQL up to 18 and also supports IvorySQL 19. Supported RPM and DEB platforms reject an explicit PG14. The offline `-s` mode still checks the template’s version range.
 
-Run `bin/validate pigsty.yml` to check the generated inventory. It handles Citus groups organized by shard or cluster, instance-level VIPs, and PG16+ role membership options. `pg_services[].dest` accepts `default`, `postgres`, `pgbouncer`, or an integer port from 1 through 65535. Use YAML integers for ports and sequence numbers.
+Run `bin/validate pigsty.yml` to check the inventory. Each PostgreSQL host must specify a nonnegative integer `pg_seq` and a `pg_role` of `primary`, `replica`, `standby`, `offline`, or `delayed`. For `pg_services[].dest`, use `default`, `postgres`, `pgbouncer`, or an integer port from 1 through 65535.
 
 ### Core Templates
 
@@ -432,11 +432,9 @@ The script supports the following environment variables:
 
 | Environment Variable | Description                   |     Default      |
 |:--------------------:|:------------------------------|:----------------:|
-|    `PIGSTY_HOME`     | Pigsty installation directory |    `~/pigsty`    |
-|     `METADB_URL`     | Metabase connection URL       |  `service=meta`  |
 |     `HTTP_PROXY`     | HTTP proxy                    |        -         |
 |    `HTTPS_PROXY`     | HTTPS proxy                   |        -         |
-|     `ALL_PROXY`      | Universal proxy               |        -         |
+|     `ALL_PROXY`      | General proxy                 |        -         |
 |      `NO_PROXY`      | Proxy whitelist               | Built-in default |
 
 

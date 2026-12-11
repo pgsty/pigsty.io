@@ -25,15 +25,15 @@ catlog | pglog                       # Analyze current node's log for today
 catlog node-1 '2021-07-15' | pglog   # Analyze node-1's csvlog for 2021-07-15
 ```
 
-Use these links to view the sample log analysis:
+The screenshots show the dashboards with sample logs loaded. Each panel name and screenshot links to its Grafana dashboard definition.
 
-* [PGLOG Overview](https://demo.pigsty.io/d/pglog-overview):  Present the entire CSV log sample details, aggregated by multiple dimensions.
+* [PGLOG Overview](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/app/pglog-overview.json):  Present the entire CSV log sample details, aggregated by multiple dimensions.
 
-[![PGLOG overview dashboard](/img/dashboard/pglog-overview.jpg)](https://demo.pigsty.io/d/pglog-overview)
+[![PGLOG overview dashboard](/img/dashboard/pglog-overview.jpg)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/app/pglog-overview.json)
 
-* [PGLOG Session](https://demo.pigsty.io/d/pglog-session):  Present detailed information about a specific connection in the log sample.
+* [PGLOG Session](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/app/pglog-session.json):  Present detailed information about a specific connection in the log sample.
 
-[![PGLOG session dashboard](/img/dashboard/pglog-session.jpg)](https://demo.pigsty.io/d/pglog-session)
+[![PGLOG session dashboard](/img/dashboard/pglog-session.jpg)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/app/pglog-session.json)
 
 The `catlog` command retrieves CSV database logs for a node and date, then writes them to `stdout`.
 

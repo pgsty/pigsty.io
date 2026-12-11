@@ -158,7 +158,7 @@ localectl set-locale LANG=en_US.UTF-8
 ```
 
 For PostgreSQL 17 and later, we strongly recommend the built-in `C.UTF-8` collation as the default.
-The [configuration wizard](/docs/setup/config/) selects `C.UTF-8` when the PostgreSQL version and operating system support it.
+The [configuration wizard](/docs/concept/iac/configure/) selects `C.UTF-8` when the PostgreSQL version and operating system support it.
 
 ## Ansible
 

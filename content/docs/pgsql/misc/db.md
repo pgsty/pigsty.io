@@ -71,7 +71,7 @@ The following `meta` definition shows the available fields:
   revokeconn: false               # optional, revoke public connection privilege. false by default, when set to true, CONNECT privilege will be revoked from users other than owner and admin
   register_datasource: true       # optional, register this database to grafana datasources? true by default, explicitly set to false to skip registration
   connlimit: -1                   # optional, database connection limit, default -1 disable limit, set to positive integer will limit connections
-  pool_auth_user: dbuser_meta     # optional, all connections to this pgbouncer database will be authenticated using this user (only useful when pgbouncer_auth_query is enabled)
+  pool_auth_user: dbuser_meta     # optional, role PgBouncer uses for auth_query
   pool_mode: transaction          # optional, pgbouncer pool mode at database level, default transaction
   pool_size: 50                   # optional, pgbouncer pool size at database level, default 50
   pool_reserve: 30                # optional, pgbouncer reserve pool at database level, default 30
@@ -99,7 +99,7 @@ Other parameters have defaults.
 - `parameters`: KV object, each KV defines a parameter that needs to be modified for the database through `ALTER DATABASE`.
 - `pgbouncer`: Boolean option, whether to add this database to Pgbouncer. All databases will be added to Pgbouncer list unless explicitly specified as `pgbouncer: false`.
 - `comment`: Database comment information.
-- `pool_auth_user`: When [`pgbouncer_auth_query`](/docs/pgsql/param#pgbouncer_auth_query) is enabled, all connections to this pgbouncer database will use the user specified here to execute authentication queries. You need to use a user with access to the `pg_shadow` table.
+- `pool_auth_user` selects the role PgBouncer uses for [`auth_query`](/docs/pgsql/param#pgbouncer_auth_query) when the login is absent from `auth_file`. Pigsty uses the `SECURITY DEFINER` function `monitor.pgbouncer_auth(text)`. The lookup role needs `CONNECT` on the lookup database, `USAGE` on the `monitor` schema, and `EXECUTE` on that function.
 - `pool_mode`: Database level pgbouncer pool mode, default is transaction, i.e., transaction pooling. If left empty, will use [`pgbouncer_poolmode`](/docs/pgsql/param#pgbouncer_poolmode) parameter as default value.
 - `pool_size`: Database-level Pgbouncer default pool size, default `50`.
 - `pool_reserve`: Database-level Pgbouncer reserve pool, default `30`; when the regular pool is exhausted, at most this many burst connections can be added.
@@ -158,8 +158,8 @@ The Pgbouncer database list is in `/etc/pgbouncer/database.txt`.
 This file includes pool parameters from each database definition:
 
 ```yaml
-meta                        = host=/var/run/postgresql mode=session
-grafana                     = host=/var/run/postgresql mode=transaction
+meta                        = host=/var/run/postgresql pool_mode=session
+grafana                     = host=/var/run/postgresql pool_mode=transaction
 bytebase                    = host=/var/run/postgresql auth_user=dbuser_meta
 kong                        = host=/var/run/postgresql pool_size=32 reserve_pool=64
 gitea                       = host=/var/run/postgresql min_pool_size=10

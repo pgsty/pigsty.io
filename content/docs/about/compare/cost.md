@@ -40,7 +40,7 @@ The following data shows approximate differences in cost. Cloud prices and disco
 | IDC Self-Hosted (2-3 Machines for HA)  | ¥150K / 5 years       | 3.0 ~ 4.5 |
 | Aliyun RDS On-Demand      | ¥87.36/hour        | 76.5      |
 | Aliyun RDS Monthly (Baseline)  | ¥42K / month       | 50        |
-| Aliyun RDS Annual (85% off) | ¥425,095 / year     | 42.5      |
+| Aliyun RDS Annual (15% off) | ¥425,095 / year     | 42.5      |
 | Aliyun RDS 3-Year Prepaid (50% off) | ¥750,168 / 3 years    | 25        |
 | AWS On-Demand          | $25,817 / month     | 217       |
 | AWS 1-Year No Prepaid       | $22,827 / month     | 191.7     |
@@ -72,11 +72,11 @@ For Aliyun, the monthly price for compute alone is 5-7x the self-hosted baseline
 |:----------:|:---------:|:-------:|:----------:|
 | On-Demand (1.5x) |   ¥ 202   |  160 %  | 9.2 ~ 11.2 |
 |  Monthly (Standard)  |   ¥ 126   |  100 %  | 5.7 ~ 7.0  |
-| 1-Year Prepaid (65% off)  |  ¥ 83.7   |  66 %   | 3.8 ~ 4.7  |
-| 2-Year Prepaid (55% off)  |  ¥ 70.6   |  56 %   | 3.2 ~ 3.9  |
-| 3-Year Prepaid (44% off)  |  ¥ 55.1   |  44 %   | 2.5 ~ 3.1  |
-| 4-Year Prepaid (35% off)  |   ¥ 45    |  35 %   | 2.0 ~ 2.5  |
-| 5-Year Prepaid (30% off)  |  ¥ 38.5   |  30 %   | 1.8 ~ 2.1  |
+| 1-Year Prepaid (35% off)  |  ¥ 83.7   |  66 %   | 3.8 ~ 4.7  |
+| 2-Year Prepaid (45% off)  |  ¥ 70.6   |  56 %   | 3.2 ~ 3.9  |
+| 3-Year Prepaid (56% off)  |  ¥ 55.1   |  44 %   | 2.5 ~ 3.1  |
+| 4-Year Prepaid (65% off)  |   ¥ 45    |  35 %   | 2.0 ~ 2.5  |
+| 5-Year Prepaid (70% off)  |  ¥ 38.5   |  30 %   | 1.8 ~ 2.1  |
 |            |           |         |            |
 | DHH @ 2023 |  ¥ 22.0   |         |            |
 | Tantan IDC Self-Hosted  |  ¥ 18.0   |         |            |
@@ -91,11 +91,11 @@ With common NVMe SSD specifications included, the monthly price is 11-14x the se
 |:----------:|:---------:|:---------------:|:-----------:|
 | On-Demand (1.5x) |   ¥ 202   |      ¥ 362      | 14.3 ~ 18.6 |
 |  Monthly (Standard)  |   ¥ 126   |      ¥ 286      | 11.3 ~ 14.7 |
-| 1-Year Prepaid (65% off)  |  ¥ 83.7   |      ¥ 244      | 9.6 ~ 12.5  |
-| 2-Year Prepaid (55% off)  |  ¥ 70.6   |      ¥ 230      | 9.1 ~ 11.8  |
-| 3-Year Prepaid (44% off)  |  ¥ 55.1   |      ¥ 215      | 8.5 ~ 11.0  |
-| 4-Year Prepaid (35% off)  |   ¥ 45    |      ¥ 205      | 8.1 ~ 10.5  |
-| 5-Year Prepaid (30% off)  |  ¥ 38.5   |      ¥ 199      | 7.9 ~ 10.2  |
+| 1-Year Prepaid (35% off)  |  ¥ 83.7   |      ¥ 244      | 9.6 ~ 12.5  |
+| 2-Year Prepaid (45% off)  |  ¥ 70.6   |      ¥ 230      | 9.1 ~ 11.8  |
+| 3-Year Prepaid (56% off)  |  ¥ 55.1   |      ¥ 215      | 8.5 ~ 11.0  |
+| 4-Year Prepaid (65% off)  |   ¥ 45    |      ¥ 205      | 8.1 ~ 10.5  |
+| 5-Year Prepaid (70% off)  |  ¥ 38.5   |      ¥ 199      | 7.9 ~ 10.2  |
 |            |           |                 |             |
 | DHH @ 2023 |  ¥ 25.3   |                 |             |
 | Tantan IDC Self-Hosted  |  ¥ 19.5   |                 |             |

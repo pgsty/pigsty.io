@@ -2,14 +2,13 @@
 title: WHO COVID-19 Pandemic Dashboard
 date: 2022-01-18
 weight: 680
-description: A sample Applet included with Pigsty for visualizing World Health Organization
-  official pandemic data
+description: Visualize World Health Organization COVID-19 data in PostgreSQL and Grafana
 module: [APP]
 categories: [Reference]
 ---
 
 
-Covid is a sample applet included with Pigsty. It visualizes the World Health Organization's official pandemic data.
+The `covid` example in the `pigsty-app` repository uses PostgreSQL and Grafana to visualize World Health Organization pandemic data.
 
 Browse COVID-19 infections and deaths by country and region, and view global pandemic trends.
 
@@ -19,18 +18,18 @@ Browse COVID-19 infections and deaths by country and region, and view global pan
 
 ## Overview
 
-GitHub Repository: [https://github.com/pgsty/pigsty-app/tree/master/covid](https://github.com/pgsty/pigsty-app/tree/master/covid)
+GitHub Repository: [https://github.com/Vonng/pigsty-app/tree/master/covid](https://github.com/Vonng/pigsty-app/tree/master/covid)
 
-Online Demo: [https://demo.pigsty.io/d/covid](https://demo.pigsty.io/d/covid)
+[Grafana dashboard definition](https://github.com/Vonng/pigsty-app/blob/master/covid/ui/covid/covid-overview.json)
 
-[![COVID-19 analytics dashboard](/img/docs/app/covid.jpg)](https://demo.pigsty.io/d/covid)
+[![COVID-19 analytics dashboard](/img/docs/app/covid.jpg)](https://github.com/Vonng/pigsty-app/blob/master/covid/ui/covid/covid-overview.json)
 
 
 -----------
 
 ## Installation
 
-On the administration node, enter the application directory. Run `make` to complete installation.
+On the admin node, fetch the example repository linked above, enter its `covid/` directory, and run `make`.
 
 ```bash
 make            # Complete all configuration

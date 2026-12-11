@@ -173,7 +173,7 @@ Grafana uses two password parameters. [**`grafana_admin_password`**](/docs/infra
 
 | Parameter | Rendered configuration |
 |:----------|:-----------------------|
-| `grafana_admin_password` | `/etc/grafana/grafana.ini` and `/infra/env/pigsty` |
+| `grafana_admin_password` | `/etc/grafana/grafana.ini` and `~/.pigsty` |
 | `grafana_view_password` | `/etc/grafana/provisioning/datasources/pigsty.yml` |
 {.full-width}
 

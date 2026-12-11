@@ -27,8 +27,7 @@ This extensive use of PostgreSQL features required strong engineering and DBA sk
 
 Pigsty started as an internal PostgreSQL monitoring system, with a smaller scope than today. We evaluated open-source, commercial, and cloud tools, including datadog and pgwatch. None met our observability requirements. I built a Grafana and Prometheus solution that became the Pigsty prototype. This monitoring system helped resolve many management problems.
 
-Developers then requested the same monitoring on local machines. We wrote Ansible provisioning playbooks to make deployment repeatable. Later versions used Vagrant and Terraform for Infrastructure as Code. Users could create local DevBox machines or production servers with PostgreSQL and monitoring deployed automatically.
-The new release lets users use Vagrant and OpenTofu (with Terraform compatibility) to provision local development VMs or production servers as infrastructure as code, automatically deploying PostgreSQL and monitoring.
+Developers then requested the same monitoring on local machines. We wrote Ansible provisioning playbooks to make deployment repeatable. Users can now use Vagrant and OpenTofu (Terraform-compatible) to provision local development VMs or production servers as infrastructure as code, automatically deploying PostgreSQL and monitoring.
 
 We then redesigned production PostgreSQL architecture around Patroni and pgBackRest. They provided [**high availability**](/docs/concept/ha) and [**point-in-time recovery**](/docs/concept/pitr). We developed a zero-downtime [**migration**](/docs/pgsql/migration) method with logical replication and blue-green deployment. We used it to upgrade two hundred production database clusters to the latest major version. These capabilities became part of Pigsty.
 

@@ -28,7 +28,7 @@ Expressions retain their source semantics. `ins`, `cls`, and `env` generally ind
 | `etcd:ins:network_peer_rt_p95_5m` | `histogram_quantile(0.95, rate(etcd_network_peer_round_trip_time_seconds_bucket{job="etcd"}[5m]))` |
 {.full-width}
 
-In addition, `etcd_up` come from Infra's [**shared liveness recording rules**](/docs/infra/metric#shared-liveness-recording-rules). They are excluded from the module rule count above and are not raw exporter metrics. They reflect scrape status and do not replace functional service checks.
+In addition, `etcd_up` comes from Infra's [**shared liveness recording rules**](/docs/infra/metric#shared-liveness-recording-rules). It is excluded from the module rule count above and is not a raw exporter metric. It reflects scrape status and does not replace functional service checks.
 
 ## Historical Scrape Sample
 

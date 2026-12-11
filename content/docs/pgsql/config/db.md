@@ -79,7 +79,7 @@ Only `name` is required:
   parameters:                     # Optional, database-level params via ALTER DATABASE SET
     work_mem: '64MB'
     statement_timeout: '30s'
-  pool_auth_user: dbuser_meta     # Optional, auth user for pgbouncer auth_query
+  pool_auth_user: dbuser_meta     # optional, role PgBouncer uses for auth_query
   pool_mode: transaction          # Optional, database-level pgbouncer pool mode
   pool_size: 50                   # Optional, database-level pgbouncer default pool size
   pool_reserve: 30                # Optional, database-level pgbouncer reserve pool
@@ -688,9 +688,9 @@ Cluster initialization parameters determine its encoding settings:
 | Cluster Param                                            | Default               | Description         |
 |----------------------------------------------------------|-----------------------|---------------------|
 | [**`pg_encoding`**](/docs/pgsql/param#pg_encoding)       | `UTF8`                | Cluster encoding    |
-| [**`pg_locale`**](/docs/pgsql/param#pg_locale)           | `C` / `C-UTF-8` (if supported) | Cluster locale |
-| [**`pg_lc_collate`**](/docs/pgsql/param#pg_lc_collate)   | `C` / `C-UTF-8` (if supported) | Cluster collation |
-| [**`pg_lc_ctype`**](/docs/pgsql/param#pg_lc_ctype)       | `C` / `C-UTF-8` (if supported) | Cluster ctype |
+| [**`pg_locale`**](/docs/pgsql/param#pg_locale)           | `C` / `C.UTF-8` (if supported) | Cluster locale |
+| [**`pg_lc_collate`**](/docs/pgsql/param#pg_lc_collate)   | `C` / `C.UTF-8` (if supported) | Cluster collation |
+| [**`pg_lc_ctype`**](/docs/pgsql/param#pg_lc_ctype)       | `C` / `C.UTF-8` (if supported) | Cluster ctype |
 {.full-width}
 
 Unless you select another template, new databases clone `template1`.
@@ -769,8 +769,8 @@ Set [**`pgbouncer: false`**](#pgbouncer) to exclude specific databases.
 Pgbouncer database list and config params are defined in `/etc/pgbouncer/database.txt`:
 
 ```yaml
-meta                        = host=/var/run/postgresql mode=session
-grafana                     = host=/var/run/postgresql mode=transaction
+meta                        = host=/var/run/postgresql pool_mode=session
+grafana                     = host=/var/run/postgresql pool_mode=transaction
 bytebase                    = host=/var/run/postgresql auth_user=dbuser_meta
 kong                        = host=/var/run/postgresql pool_size=32 reserve_pool=64
 gitea                       = host=/var/run/postgresql min_pool_size=10

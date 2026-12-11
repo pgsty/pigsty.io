@@ -19,70 +19,70 @@ The NODE dashboard directory currently contains 10 dashboards. The JuiceFS and C
 
 Shows all host nodes in the current environment.
 
-[![node-overview.jpg](/img/dashboard/node-overview.jpg)](https://demo.pigsty.io/d/node-overview)
+[![node-overview.jpg](/img/dashboard/node-overview.jpg)](https://demo.pigsty.cc/ui/d/node-overview)
 
 
 ### NODE Cluster
 
 Shows detailed monitoring data for a specific host cluster.
 
-[![node-cluster.jpg](/img/dashboard/node-cluster.jpg)](https://demo.pigsty.io/d/node-cluster)
+[![node-cluster.jpg](/img/dashboard/node-cluster.jpg)](https://demo.pigsty.cc/ui/d/node-cluster)
 
 
 ### Node Instance
 
 Shows detailed monitoring data for one host node.
 
-[![node-instance.jpg](/img/dashboard/node-instance.jpg)](https://demo.pigsty.io/d/node-instance)
+[![node-instance.jpg](/img/dashboard/node-instance.jpg)](https://demo.pigsty.cc/ui/d/node-instance)
 
 
 ### NODE Alert
 
 Shows alerts for all hosts in the environment.
 
-[![node-alert.jpg](/img/dashboard/node-alert.jpg)](https://demo.pigsty.io/d/node-alert)
+[![node-alert.jpg](/img/dashboard/node-alert.jpg)](https://demo.pigsty.cc/ui/d/node-alert)
 
 
 ### NODE VIP
 
 Monitors detailed status of L2 virtual IPs.
 
-[![node-vip.jpg](/img/dashboard/node-vip.jpg)](https://demo.pigsty.io/d/node-vip)
+[![node-vip.jpg](/img/dashboard/node-vip.jpg)](https://demo.pigsty.cc/ui/d/node-vip)
 
 
 ### Node Haproxy
 
 Shows the status of HAProxy load balancers.
 
-[![node-haproxy.jpg](/img/dashboard/node-haproxy.jpg)](https://demo.pigsty.io/d/node-haproxy)
+[![node-haproxy.jpg](/img/dashboard/node-haproxy.jpg)](https://demo.pigsty.cc/ui/d/node-haproxy)
 
 
 ### Node Disk
 
 Focuses on per-disk I/O latency, throughput, queue depth, and other storage metrics.
 
-[![node-disk.webp](/img/panel/node-disk.webp)](https://demo.pigsty.io/d/node-disk)
+[![node-disk.webp](/img/panel/node-disk.webp)](https://demo.pigsty.cc/ui/d/node-disk)
 
 
 ### Node Vector
 
 Shows Vector collection and forwarding status, plus log-pipeline health.
 
-[![node-vector.webp](/img/dashboard/node-vector.webp)](https://demo.pigsty.io/d/node-vector)
+[![node-vector.webp](/img/dashboard/node-vector.webp)](https://demo.pigsty.cc/ui/d/node-vector)
 
 
 ### Node JuiceFS
 
 Shows JuiceFS client cache, object storage, metadata operations, and read/write performance.
 
-[Open the Node JuiceFS Dashboard](https://demo.pigsty.io/d/node-juice)
+[Open the Node JuiceFS Dashboard](https://demo.pigsty.cc/ui/d/node-juice)
 
 
 ### Claude Code
 
 Shows sessions, tokens, costs, and logs reported by Claude Code through OpenTelemetry.
 
-[Open the Claude Code Dashboard](https://demo.pigsty.io/d/claude-code)
+[Claude Code dashboard definition](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/node/claude-code.json)
 
 
 ----------------
@@ -132,7 +132,7 @@ Pigsty implements the following alerting rules for NODE:
 
 | Rule           | Level | Description                   |
 |----------------|:-----:|-------------------------------|
-| `NodeDiskSlow` | WARN  | Read/write latency exceeds 32ms |
+| `NodeDiskSlow` | INFO  | Read/write latency exceeds 32ms |
 
 ### Network Protocol Alerts
 

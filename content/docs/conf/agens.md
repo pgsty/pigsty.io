@@ -56,8 +56,6 @@ It installs the `agensgraph` kernel package instead of standard PostgreSQL.
 - Social graph, risk linkage, knowledge graph scenarios
 - Workloads requiring graph queries within PostgreSQL operations
 
-**Caveats**:
-
 **Notes**:
 - The template defaults to `pg_version: 18`; the `agensgraph` package alias resolves to `agensgraph-18`.
 - This default applies to new deployments. Existing PG17 clusters require a major upgrade and cannot reuse their data directory directly.

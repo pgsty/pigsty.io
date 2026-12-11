@@ -54,8 +54,8 @@ There are three different working modes for Redis, specified by the [`redis_mode
 Here are three examples of Redis cluster definitions:
 
 * A 1-node, one master & one slave Redis Standalone cluster: `redis-ms`
-* A 1-node, 3-instance Redis Sentinel cluster: `redis-sentinel`
-* A 2-node, 6-instance Redis Cluster: `redis-cluster`
+* A 1-node, 3-instance Redis Sentinel cluster: `redis-meta`
+* A 2-node, 6-instance Redis Cluster: `redis-test`
 
 ```yaml
 redis-ms: # redis classic primary & replica

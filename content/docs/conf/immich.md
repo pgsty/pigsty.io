@@ -6,11 +6,9 @@ icon: fa-solid fa-images
 categories: [Reference]
 ---
 
-The `app/immich` template deploys Immich.
+The `app/immich` template deploys Immich. It uses Pigsty-managed PostgreSQL 18 for metadata and vector indexes. The template follows `v3`. On 2026-10-08, validation of Immich 3.3.0 on Linux amd64 with PostgreSQL 18.6 used a new media library and covered uploads, thumbnails, and machine-learning inference.
 
 On 2026-11-30, `v3` resolved to `v3.4.2` on arm64 and both the server and ML services passed their startup health checks.
-It uses Pigsty-managed PostgreSQL 18 for metadata and vector indexes.
-The template follows `v3`. On 2026-10-08, validation of Immich 3.3.0 on Linux amd64 with PostgreSQL 18.6 used a new media library and covered uploads, thumbnails, and machine-learning inference.
 
 
 --------

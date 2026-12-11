@@ -239,7 +239,7 @@ Pigsty stores generated service fragments in `/etc/haproxy/conf.d/`.
 HAProxy provides a web admin interface, default port 9101:
 
 ```text
-http://<node_ip>:9101/haproxy
+http://<node_ip>:9101/haproxy/<nodename>/
 ```
 
 The default administration username is `admin`.
@@ -380,7 +380,7 @@ systemctl status vip-manager
 journalctl -u vip-manager -f
 ```
 
-**Config file**: `/etc/default/vip-manager`
+**Config file**: `/etc/default/vip-manager.yml`
 
 **Verify VIP Binding**
 

@@ -100,7 +100,7 @@ Pigsty adds the rule when the instance [`pg_role`](/docs/pgsql/param#pg_role) ma
 
 The alias form simplifies HBA rule maintenance.
 It replaces `rules` with the `addr`, `auth`, `user`, and `db` fields.
-The `title` and `role` fields still apply.
+The `title`, `role`, and `order` fields still apply.
 
 ```yaml
 - addr: 'intra'    # world|intra|infra|admin|local|localhost|cluster|<cidr>
@@ -109,6 +109,7 @@ The `title` and `role` fields still apply.
   db: 'all'        # all|replication|....
   rules: []        # raw hba string precedence over above all
   title: allow intranet password access
+  order: 100       # Sort weight, lower numbers first (optional, appended by default)
 ```
 
 - `addr`: **where** - Which IP address ranges are affected by this rule?
@@ -148,7 +149,7 @@ The `title` and `role` fields still apply.
 ### 3. Definition Location
 
 Usually, global HBA rules belong in `all.vars`.
-To change the defaults, copy them from [`conf/ha/full.yml`](https://github.com/pgsty/pigsty/blob/main/conf/ha/full.yml) to `all.vars`, then edit them.
+To change the defaults, copy them from [`conf/demo/el.yml`](https://github.com/pgsty/pigsty/blob/main/conf/demo/el.yml) to `all.vars`, then edit them.
 
 - [`pg_default_hba_rules`](/docs/pgsql/param#pg_default_hba_rules): postgres global default HBA rules
 - [`pgb_default_hba_rules`](/docs/pgsql/param#pgb_default_hba_rules): pgbouncer global default HBA rules
@@ -192,11 +193,10 @@ bin/pgsql-hba <cls>                 # Reload hba rules for cluster `<cls>`
 bin/pgsql-hba <cls> ip1 ip2...      # Reload hba rules for specific instances
 ```
 
-The underlying Ansible playbook commands actually executed are:
+The underlying Ansible playbook command actually executed is:
 
 ```bash
-./pgsql.yml -l <cls> -e pg_reload=true -t pg_hba,pg_reload
-./pgsql.yml -l <cls> -e pg_reload=true -t pgbouncer_hba,pgbouncer_reload
+./pgsql.yml -l <cls> -t pg_hba,pg_reload,pgbouncer_hba,pgbouncer_reload
 ```
 
 
@@ -210,28 +210,30 @@ Pigsty provides default HBA rules with sufficient security for most uses.
 The rules use the alias form to make their purpose clear.
 
 ```yaml
-pg_default_hba_rules:             # postgres global default HBA rules 
-  - {user: '${dbsu}'    ,db: all         ,addr: local     ,auth: ident ,title: 'dbsu access via local os user ident'  }
-  - {user: '${dbsu}'    ,db: replication ,addr: local     ,auth: ident ,title: 'dbsu replication from local os ident' }
-  - {user: '${repl}'    ,db: replication ,addr: localhost ,auth: pwd   ,title: 'replicator replication from localhost'}
-  - {user: '${repl}'    ,db: replication ,addr: intra     ,auth: pwd   ,title: 'replicator replication from intranet' }
-  - {user: '${repl}'    ,db: postgres    ,addr: intra     ,auth: pwd   ,title: 'replicator postgres db from intranet' }
-  - {user: '${monitor}' ,db: all         ,addr: localhost ,auth: pwd   ,title: 'monitor from localhost with password' }
-  - {user: '${monitor}' ,db: all         ,addr: infra     ,auth: pwd   ,title: 'monitor from infra host with password'}
-  - {user: '${admin}'   ,db: all         ,addr: infra     ,auth: ssl   ,title: 'admin @ infra nodes with pwd & ssl'   }
-  - {user: '${admin}'   ,db: all         ,addr: world     ,auth: ssl   ,title: 'admin @ everywhere with ssl & pwd'   }
-  - {user: '+dbrole_readonly',db: all    ,addr: localhost ,auth: pwd   ,title: 'pgbouncer read/write via local socket'}
-  - {user: '+dbrole_readonly',db: all    ,addr: intra     ,auth: pwd   ,title: 'read/write biz user via password'     }
-  - {user: '+dbrole_offline' ,db: all    ,addr: intra     ,auth: pwd   ,title: 'allow etl offline tasks from intranet'}
-pgb_default_hba_rules:            # pgbouncer global default HBA rules 
-  - {user: '${dbsu}'    ,db: pgbouncer   ,addr: local     ,auth: peer  ,title: 'dbsu local admin access with os ident'}
-  - {user: 'all'        ,db: all         ,addr: localhost ,auth: pwd   ,title: 'allow all user local access with pwd' }
-  - {user: '${monitor}' ,db: pgbouncer   ,addr: intra     ,auth: pwd   ,title: 'monitor access via intranet with pwd' }
-  - {user: '${monitor}' ,db: all         ,addr: world     ,auth: deny  ,title: 'reject all other monitor access addr' }
-  - {user: '${admin}'   ,db: all         ,addr: intra     ,auth: pwd   ,title: 'admin access via intranet with pwd'   }
-  - {user: '${admin}'   ,db: all         ,addr: world     ,auth: deny  ,title: 'reject all other admin access addr'   }
-  - {user: 'all'        ,db: all         ,addr: intra     ,auth: pwd   ,title: 'allow all user intra access with pwd' }
+pg_default_hba_rules:             # postgres global default HBA rules, ordered by `order`
+  - {user: '${dbsu}'    ,db: all         ,addr: local     ,auth: ident ,title: 'dbsu access via local os user ident'  ,order: 100}
+  - {user: '${dbsu}'    ,db: replication ,addr: local     ,auth: ident ,title: 'dbsu replication from local os ident' ,order: 150}
+  - {user: '${repl}'    ,db: replication ,addr: localhost ,auth: pwd   ,title: 'replicator replication from localhost',order: 200}
+  - {user: '${repl}'    ,db: replication ,addr: intra     ,auth: pwd   ,title: 'replicator replication from intranet' ,order: 250}
+  - {user: '${repl}'    ,db: postgres    ,addr: intra     ,auth: pwd   ,title: 'replicator postgres db from intranet' ,order: 300}
+  - {user: '${monitor}' ,db: all         ,addr: localhost ,auth: pwd   ,title: 'monitor from localhost with password' ,order: 350}
+  - {user: '${monitor}' ,db: all         ,addr: infra     ,auth: pwd   ,title: 'monitor from infra host with password',order: 400}
+  - {user: '${admin}'   ,db: all         ,addr: intra     ,auth: pwd   ,title: 'admin @ intranet nodes with pwd'      ,order: 450}
+  - {user: '${admin}'   ,db: all         ,addr: world     ,auth: ssl   ,title: 'admin @ everywhere with ssl & pwd'    ,order: 500}
+  - {user: '+dbrole_readonly',db: all    ,addr: localhost ,auth: pwd   ,title: 'pgbouncer read/write via local socket',order: 550}
+  - {user: '+dbrole_readonly',db: all    ,addr: intra     ,auth: pwd   ,title: 'read/write biz user via password'     ,order: 600}
+  - {user: '+dbrole_offline' ,db: all    ,addr: intra     ,auth: pwd   ,title: 'allow etl offline tasks from intranet',order: 650}
+pgb_default_hba_rules:            # pgbouncer global default HBA rules, ordered by `order`
+  - {user: '${dbsu}'    ,db: pgbouncer   ,addr: local     ,auth: peer  ,title: 'dbsu local admin access with os ident',order: 100}
+  - {user: 'all'        ,db: all         ,addr: localhost ,auth: pwd   ,title: 'allow all user local access with pwd' ,order: 150}
+  - {user: '${monitor}' ,db: pgbouncer   ,addr: intra     ,auth: pwd   ,title: 'monitor access via intranet with pwd' ,order: 200}
+  - {user: '${monitor}' ,db: all         ,addr: world     ,auth: deny  ,title: 'reject all other monitor access addr' ,order: 250}
+  - {user: '${admin}'   ,db: all         ,addr: intra     ,auth: pwd   ,title: 'admin access via intranet with pwd'   ,order: 300}
+  - {user: '${admin}'   ,db: all         ,addr: world     ,auth: deny  ,title: 'reject all other admin access addr'   ,order: 350}
+  - {user: 'all'        ,db: all         ,addr: intra     ,auth: pwd   ,title: 'allow all user intra access with pwd' ,order: 400}
 ```
+
+> **Note**: The `order` field controls rule rendering order. `0-99` is for high-priority rules (such as blacklists), `100-650` is for default rules, and `1000+` is for appended rules. See [HBA Configuration](/docs/pgsql/config/hba/).
 
 > [!DETAILS]- Example: Rendered pg_hba.conf
 > ```ini
@@ -267,6 +269,7 @@ pgb_default_hba_rules:            # pgbouncer global default HBA rules
 > # replicator replication from localhost [default]
 > local    replication        replicator                            scram-sha-256
 > host     replication        replicator         127.0.0.1/32       scram-sha-256
+> host     replication        replicator         ::1/128            scram-sha-256
 >
 > # replicator replication from intranet [default]
 > host     replication        replicator         10.0.0.0/8         scram-sha-256
@@ -281,19 +284,24 @@ pgb_default_hba_rules:            # pgbouncer global default HBA rules
 > # monitor from localhost with password [default]
 > local    all                dbuser_monitor                        scram-sha-256
 > host     all                dbuser_monitor     127.0.0.1/32       scram-sha-256
+> host     all                dbuser_monitor     ::1/128            scram-sha-256
 >
 > # monitor from infra host with password [default]
 > host     all                dbuser_monitor     10.10.10.10/32     scram-sha-256
 >
-> # admin @ infra nodes with pwd & ssl [default]
-> hostssl  all                dbuser_dba         10.10.10.10/32     scram-sha-256
+> # admin @ intranet nodes with pwd [default]
+> host     all                dbuser_dba         10.0.0.0/8         scram-sha-256
+> host     all                dbuser_dba         172.16.0.0/12      scram-sha-256
+> host     all                dbuser_dba         192.168.0.0/16     scram-sha-256
 >
 > # admin @ everywhere with ssl & pwd [default]
 > hostssl  all                dbuser_dba         0.0.0.0/0          scram-sha-256
+> hostssl  all                dbuser_dba         ::/0               scram-sha-256
 >
 > # pgbouncer read/write via local socket [default]
 > local    all                +dbrole_readonly                      scram-sha-256
 > host     all                +dbrole_readonly   127.0.0.1/32       scram-sha-256
+> host     all                +dbrole_readonly   ::1/128            scram-sha-256
 >
 > # read/write biz user via password [default]
 > host     all                +dbrole_readonly   10.0.0.0/8         scram-sha-256
@@ -348,6 +356,7 @@ pgb_default_hba_rules:            # pgbouncer global default HBA rules
 > # allow all user local access with pwd [default]
 > local    all                all                                   scram-sha-256
 > host     all                all                127.0.0.1/32       scram-sha-256
+> host     all                all                ::1/128            scram-sha-256
 >
 > # monitor access via intranet with pwd [default]
 > host     pgbouncer          dbuser_monitor     10.0.0.0/8         scram-sha-256
@@ -356,6 +365,7 @@ pgb_default_hba_rules:            # pgbouncer global default HBA rules
 >
 > # reject all other monitor access addr [default]
 > host     all                dbuser_monitor     0.0.0.0/0          reject
+> host     all                dbuser_monitor     ::/0               reject
 >
 > # admin access via intranet with pwd [default]
 > host     all                dbuser_dba         10.0.0.0/8         scram-sha-256
@@ -364,6 +374,7 @@ pgb_default_hba_rules:            # pgbouncer global default HBA rules
 >
 > # reject all other admin access addr [default]
 > host     all                dbuser_dba         0.0.0.0/0          reject
+> host     all                dbuser_dba         ::/0               reject
 >
 > # allow all user intra access with pwd [default]
 > host     all                all                10.0.0.0/8         scram-sha-256
@@ -384,27 +395,27 @@ For higher security, use the hardened [`conf/ha/safe.yml`](https://github.com/pg
 It uses these default HBA rules:
 
 ```yaml
-pg_default_hba_rules:             # postgres host-based auth rules by default
-  - {user: '${dbsu}'    ,db: all         ,addr: local     ,auth: ident ,title: 'dbsu access via local os user ident'  }
-  - {user: '${dbsu}'    ,db: replication ,addr: local     ,auth: ident ,title: 'dbsu replication from local os ident' }
-  - {user: '${repl}'    ,db: replication ,addr: localhost ,auth: ssl   ,title: 'replicator replication from localhost'}
-  - {user: '${repl}'    ,db: replication ,addr: intra     ,auth: ssl   ,title: 'replicator replication from intranet' }
-  - {user: '${repl}'    ,db: postgres    ,addr: intra     ,auth: ssl   ,title: 'replicator postgres db from intranet' }
-  - {user: '${monitor}' ,db: all         ,addr: localhost ,auth: pwd   ,title: 'monitor from localhost with password' }
-  - {user: '${monitor}' ,db: all         ,addr: infra     ,auth: ssl   ,title: 'monitor from infra host with password'}
-  - {user: '${admin}'   ,db: all         ,addr: infra     ,auth: ssl   ,title: 'admin @ infra nodes with pwd & ssl'   }
-  - {user: '${admin}'   ,db: all         ,addr: world     ,auth: cert  ,title: 'admin @ everywhere with ssl & cert'   }
-  - {user: '+dbrole_readonly',db: all    ,addr: localhost ,auth: ssl   ,title: 'pgbouncer read/write via local socket'}
-  - {user: '+dbrole_readonly',db: all    ,addr: intra     ,auth: ssl   ,title: 'read/write biz user via password'     }
-  - {user: '+dbrole_offline' ,db: all    ,addr: intra     ,auth: ssl   ,title: 'allow etl offline tasks from intranet'}
-pgb_default_hba_rules:            # pgbouncer host-based authentication rules
-  - {user: '${dbsu}'    ,db: pgbouncer   ,addr: local     ,auth: peer  ,title: 'dbsu local admin access with os ident'}
-  - {user: 'all'        ,db: all         ,addr: localhost ,auth: pwd   ,title: 'allow all user local access with pwd' }
-  - {user: '${monitor}' ,db: pgbouncer   ,addr: intra     ,auth: ssl   ,title: 'monitor access via intranet with pwd' }
-  - {user: '${monitor}' ,db: all         ,addr: world     ,auth: deny  ,title: 'reject all other monitor access addr' }
-  - {user: '${admin}'   ,db: all         ,addr: intra     ,auth: ssl   ,title: 'admin access via intranet with pwd'   }
-  - {user: '${admin}'   ,db: all         ,addr: world     ,auth: deny  ,title: 'reject all other admin access addr'   }
-  - {user: 'all'        ,db: all         ,addr: intra     ,auth: ssl   ,title: 'allow all user intra access with pwd' }
+pg_default_hba_rules:             # postgres host-based auth rules by default, order by `order`
+  - {user: '${dbsu}'    ,db: all         ,addr: local     ,auth: ident ,title: 'dbsu access via local os user ident'  ,order: 100}
+  - {user: '${dbsu}'    ,db: replication ,addr: local     ,auth: ident ,title: 'dbsu replication from local os ident' ,order: 150}
+  - {user: '${repl}'    ,db: replication ,addr: localhost ,auth: ssl   ,title: 'replicator replication from localhost',order: 200}
+  - {user: '${repl}'    ,db: replication ,addr: intra     ,auth: ssl   ,title: 'replicator replication from intranet' ,order: 250}
+  - {user: '${repl}'    ,db: postgres    ,addr: intra     ,auth: ssl   ,title: 'replicator postgres db from intranet' ,order: 300}
+  - {user: '${monitor}' ,db: all         ,addr: localhost ,auth: pwd   ,title: 'monitor from localhost with password' ,order: 350}
+  - {user: '${monitor}' ,db: all         ,addr: infra     ,auth: ssl   ,title: 'monitor from infra host with password',order: 400}
+  - {user: '${admin}'   ,db: all         ,addr: infra     ,auth: ssl   ,title: 'admin @ infra nodes with pwd & ssl'   ,order: 450}
+  - {user: '${admin}'   ,db: all         ,addr: world     ,auth: cert  ,title: 'admin @ everywhere with ssl & cert'   ,order: 500}
+  - {user: '+dbrole_readonly',db: all    ,addr: localhost ,auth: ssl   ,title: 'pgbouncer read/write via local socket',order: 550}
+  - {user: '+dbrole_readonly',db: all    ,addr: intra     ,auth: ssl   ,title: 'read/write biz user via password'     ,order: 600}
+  - {user: '+dbrole_offline' ,db: all    ,addr: intra     ,auth: ssl   ,title: 'allow etl offline tasks from intranet',order: 650}
+pgb_default_hba_rules:            # pgbouncer host-based authentication rules, order by `order`
+  - {user: '${dbsu}'    ,db: pgbouncer   ,addr: local     ,auth: peer  ,title: 'dbsu local admin access with os ident',order: 100}
+  - {user: 'all'        ,db: all         ,addr: localhost ,auth: pwd   ,title: 'allow all user local access with pwd' ,order: 150}
+  - {user: '${monitor}' ,db: pgbouncer   ,addr: intra     ,auth: ssl   ,title: 'monitor access via intranet with pwd' ,order: 200}
+  - {user: '${monitor}' ,db: all         ,addr: world     ,auth: deny  ,title: 'reject all other monitor access addr' ,order: 250}
+  - {user: '${admin}'   ,db: all         ,addr: intra     ,auth: ssl   ,title: 'admin access via intranet with pwd'   ,order: 300}
+  - {user: '${admin}'   ,db: all         ,addr: world     ,auth: deny  ,title: 'reject all other admin access addr'   ,order: 350}
+  - {user: 'all'        ,db: all         ,addr: intra     ,auth: ssl   ,title: 'allow all user intra access with pwd' ,order: 400}
 ```
 
 See [**Authentication**](/docs/concept/sec/auth) for methods and default boundaries, and [**Security Considerations**](/docs/deploy/security) for production hardening.

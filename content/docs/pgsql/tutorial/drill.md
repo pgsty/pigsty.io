@@ -168,7 +168,7 @@ For example, replace the original administration node `10.10.10.10` with the sur
 all:
   vars:
     admin_ip: 10.10.10.12               # Use new admin node address
-    node_etc_hosts: [10.10.10.12 h.pigsty a.pigsty p.pigsty g.pigsty sss.pigsty]
+    node_etc_hosts: [10.10.10.12 i.pigsty sss.pigsty]
     infra_portal: {}                    # Also modify other configs referencing old admin IP (10.10.10.10)
 
   children:

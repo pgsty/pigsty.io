@@ -59,16 +59,19 @@ monitor       : setup node monitoring: node_exporter & vector
 The [`node-rm.yml`](https://github.com/pgsty/pigsty/blob/main/node-rm.yml) playbook for removing nodes from Pigsty contains the following subtasks:
 
 ```text
-register       : remove registration from prometheus & nginx
-  - prometheus : remove registered prometheus monitoring target
-  - nginx      : remove nginx proxy record for haproxy admin
+node_deregister   : deregister node from monitoring (VictoriaMetrics / Vector / DNS)
+  - rm_metrics    : remove registered VictoriaMetrics monitoring targets
+  - rm_logs       : remove registered Vector log collection config
+  - rm_dns        : remove registered Node VIP DNS records
+haproxy_deregister: remove Nginx proxy records for HAProxy admin UI
+  - rm_proxy      : remove Nginx upstream/location records
 vip            : remove keepalived & L2 VIP (if VIP enabled)
 haproxy        : remove haproxy load balancer
 node_exporter  : remove node monitoring: Node Exporter
 vip_exporter   : remove keepalived_exporter (if VIP enabled)
 vector         : remove log collection agent vector
 node_crontab   : restore default /etc/crontab (if node_crontab_overwrite=true)
-profile        : remove /etc/profile.d/node.sh
+profile        : remove /etc/profile.d/node.sh and node.alias.sh
 ```
 
 `node-rm.yml` removes Pigsty management and stops NODE services. It does not remove the operating system or perform a full uninstall:

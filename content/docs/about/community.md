@@ -20,7 +20,7 @@ Contribute feature suggestions, [new issues](https://github.com/pgsty/pigsty/iss
 
 [![Star History Chart](https://api.star-history.com/svg?repos=pgsty/pigsty&type=Date)](https://star-history.com/#pgsty/pigsty&Date)
 
-For documentation problems, submit [issues](https://github.com/pgsty/pigsty.cc/issues) to [github.com/pgsty/pigsty.cc](https://github.com/pgsty/pigsty.cc).
+For documentation problems, submit [issues](https://github.com/pgsty/pigsty.io/issues) to [github.com/pgsty/pigsty.io](https://github.com/pgsty/pigsty.io).
 
 Press {{< kbd "⌘" "K" >}} on macOS, or {{< kbd "Ctrl" "K" >}}, to search the documentation, extension catalog, and blog directly.
 

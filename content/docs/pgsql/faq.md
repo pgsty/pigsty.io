@@ -54,17 +54,10 @@ Check `/pg/log` to find the actual cause.
 **Failure after some time**: The source instance may have corrupted data.
 See the FAQ about replica creation when data is corrupted.
 
-**Timeout after a long time**: The `wait for postgres replica` task can time out after 30 minutes or more.
-This is common for large clusters.
-For example, replica creation for a cluster larger than 1TB may take hours.
-
-In this case, replica creation continues in the background.
-Use `pg list <cls>` to check cluster status.
-Wait until the replica catches up with the primary.
-Then run the remaining tasks to complete replica initialization:
+**Replica timeout.** The `wait for patroni replica` task waits up to 30 seconds for the Patroni port. The subsequent `wait for postgres replica` task waits up to 86,400 seconds (24 hours) for the PostgreSQL port. A large base backup can take hours. Check the Patroni logs and `pg list <cls>` for progress. Once the standby accepts connections and catches up with its primary, run the remaining tasks from the admin node. Replace `10.10.10.12` with that standby’s inventory address.
 
 ```bash
-./pgsql.yml -t pg_hba,pg_reload,pg_backup,pgbouncer,pg_vip,pg_dns,pg_service,pg_exporter,pg_register -l <problematic_replica>
+./pgsql.yml -t pg_file,pg_hba,pg_param,pg_reload,patroni_reload,pg_patroni,pg_backup,pg_crontab,pg_access,monitor -l 10.10.10.12
 ```
 
 
@@ -111,8 +104,8 @@ For more details, see the intro in [Security Considerations - Availability](/doc
 
 If the disk is full and shell commands cannot run, use `rm -rf /pg/dummy` to release emergency space.
 
-The default [`pg_dummy_filesize`](/docs/pgsql/param#pg_dummy_filesize) is `64MB`.
-For production, increase it to `8GB` or more.
+The default [`pg_dummy_filesize`](/docs/pgsql/param#pg_dummy_filesize) is `64MiB`.
+Size the reserve for your disk capacity and recovery needs, for example `8GiB`.
 
 Pigsty creates `/pg/dummy` on the main PGSQL data disk.
 Delete this file to release emergency space.
@@ -163,7 +156,7 @@ The overhead is usually negligible for a production database instance with multi
 Pigsty monitors in-database objects by default.
 For a database with hundreds of thousands of tables or indexes, a scrape may take several seconds.
 
-You can change the Prometheus scrape frequency.
+You can change the VictoriaMetrics scrape frequency ([`vmetrics_scrape_interval`](/docs/infra/param#vmetrics_scrape_interval)).
 Keep the scrape interval significantly longer than the time required for one scrape.
 
 

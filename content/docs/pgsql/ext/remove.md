@@ -18,10 +18,10 @@ Use `DROP EXTENSION` to remove extensions from the database:
 
 ```sql
 -- Drop extension
-DROP EXTENSION pgvector;
+DROP EXTENSION vector;
 
 -- If there are dependent objects, cascade delete is required
-DROP EXTENSION pgvector CASCADE;
+DROP EXTENSION vector CASCADE;
 ```
 
 > **Warning**: `CASCADE` will drop all objects that depend on this extension (tables, functions, views, etc.). Use with caution.
@@ -31,13 +31,21 @@ DROP EXTENSION pgvector CASCADE;
 We recommend that you check dependencies before you drop an extension:
 
 ```sql
--- View objects that depend on an extension
-SELECT
-    classid::regclass,
-    objid,
-    deptype
-FROM pg_depend
-WHERE refobjid = (SELECT oid FROM pg_extension WHERE extname = 'pgvector');
+-- External objects with a direct normal dependency on an extension member
+WITH members AS (
+    SELECT classid, objid
+    FROM pg_depend
+    WHERE refclassid = 'pg_extension'::regclass
+      AND refobjid = (SELECT oid FROM pg_extension WHERE extname = 'vector')
+      AND deptype = 'e'
+)
+SELECT DISTINCT pg_describe_object(d.classid, d.objid, d.objsubid) AS dependent_object
+FROM members m
+JOIN pg_depend d ON d.refclassid = m.classid AND d.refobjid = m.objid
+WHERE d.deptype = 'n'
+  AND NOT EXISTS (
+    SELECT 1 FROM members own WHERE own.classid = d.classid AND own.objid = d.objid
+  );
 
 -- View tables using extension types
 SELECT
@@ -59,7 +67,8 @@ If the extension is in `shared_preload_libraries`, remove it from the preload li
 
 ```bash
 # Modify shared_preload_libraries, remove extension
-pg edit-config pg-meta --force -p shared_preload_libraries='pg_stat_statements, auto_explain'
+# Edit the existing list and remove only the target library
+pg edit-config pg-meta
 
 # Restart to apply configuration
 pg restart pg-meta
@@ -70,17 +79,17 @@ pg restart pg-meta
 
 ## Uninstall Packages
 
-After dropping the extension from the database, you can optionally uninstall the package:
+Uninstall the package only after every database and instance using that installation has stopped using the extension.
 
 ```bash
 # EL systems
-sudo yum remove pgvector_18*
+sudo yum remove pgvector_18
 
 # Debian/Ubuntu systems
 sudo apt remove postgresql-18-pgvector
 
 # Using pig package manager
-pig remove pgvector
+pig ext rm pgvector -v 18
 ```
 
 > You can usually keep the package without problems. Uninstall it only to free disk space or resolve conflicts.
@@ -96,7 +105,7 @@ pig remove pgvector
 
 3. **Preload order**: If you drop a preloaded extension, also remove it from `shared_preload_libraries`. Otherwise, the database may fail to start.
 
-4. **Replication environments**: In replication environments, `DROP EXTENSION` automatically replicates to replicas.
+4. **Replication.** Physical standbys replay extension DDL from the primary. With built-in logical replication, manage extensions separately on the subscriber.
 
 
 --------
@@ -107,17 +116,18 @@ Use this sequence to remove an extension completely:
 
 ```bash
 # 1. Check dependencies
-psql -d mydb -c "SELECT * FROM pg_depend WHERE refobjid = (SELECT oid FROM pg_extension WHERE extname = 'pgvector');"
+# Run the dependency query above in mydb and check other databases using the extension.
 
 # 2. Drop extension from database
-psql -d mydb -c "DROP EXTENSION pgvector;"
+psql -d mydb -c "DROP EXTENSION vector;"
 
 # 3. If it's a preloaded extension, remove from shared_preload_libraries
-pg edit-config pg-meta --force -p shared_preload_libraries='pg_stat_statements, auto_explain'
+# Edit the existing list and remove only the target library
+pg edit-config pg-meta
 
 # 4. Restart database (if preload configuration was modified)
 pg restart pg-meta
 
 # 5. Optional: Uninstall package
-sudo yum remove pgvector_18*
+sudo yum remove pgvector_18
 ```

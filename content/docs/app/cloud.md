@@ -13,10 +13,6 @@ categories: [Reference]
 
 ## Overview
 
-GitHub Repository: [https://github.com/pgsty/pigsty-app/tree/master/cloud](https://github.com/pgsty/pigsty-app/tree/master/cloud)
-
-Online Demo: [https://demo.pigsty.io/d/ecs](https://demo.pigsty.io/d/ecs)
-
 Article: [Analyzing Computing Costs: Has Aliyun Really Reduced Prices?](/blog/cloud/ecs)
 
 
@@ -155,10 +151,3 @@ SELECT id,
 FROM aws_ec2;
 
 ```
-
-
-
-
-## Visualization
-
-Browse the interactive panels in the online demo: [https://demo.pigsty.io/d/ecs](https://demo.pigsty.io/d/ecs)

@@ -90,11 +90,10 @@ rpm -q claude-code || dpkg -l claude-code
 ./vibe.yml -l <host> -t claude_install
 ```
 
-If `claude_enabled` is disabled, install manually through the system package manager:
+If `claude_enabled` is disabled in the inventory, enable it for this installation only. The role removes the legacy package before installing `claude-code`.
 
 ```bash
-yum install -y claude-code # EL
-apt install -y claude-code # Debian/Ubuntu
+./vibe.yml -l '<host>' -t claude_install -e claude_enabled=true
 ```
 
 
@@ -119,14 +118,15 @@ export ANTHROPIC_API_KEY=sk-ant-xxx
 
 ### Telemetry not showing
 
-Check VictoriaMetrics / VictoriaLogs reachability on the control plane (`<admin_ip>`, or `127.0.0.1` for a single-node deployment):
+1. **Check the `infra` group and `claude_env`.** `claude_config` merges the existing `env`, the role defaults, and explicit `claude_env` overrides in that order. A nonempty `infra` group supplies the default OTEL endpoints. A `null` override removes the key.
+2. **Verify `admin_ip` and control-plane reachability**: OTEL endpoints default to `admin_ip` (falling back to `127.0.0.1` when unset). Check VictoriaMetrics and VictoriaLogs reachability:
 
 ```bash
 curl http://<admin_ip>:8428/api/v1/status/buildinfo
 curl http://<admin_ip>:9428/select/logsql/stats_query
 ```
 
-Verify that the OTEL endpoints in `~/.claude/settings.json` are reachable: `http://<admin_ip>:8428/opentelemetry/v1/metrics` and `http://<admin_ip>:9428/insert/opentelemetry/v1/logs`.
+Verify that the OTEL endpoints in `~/.claude/settings.json` (`http://<admin_ip>:8428/opentelemetry/v1/metrics` and `http://<admin_ip>:9428/insert/opentelemetry/v1/logs`) are reachable and were not overridden or nulled out via `claude_env`.
 
 --------
 

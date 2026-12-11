@@ -56,7 +56,6 @@ etcd:
   vars: # cluster-level params
     etcd_cluster: etcd    # default cluster name: 'etcd', don't change unless deploying multiple etcd clusters
     etcd_safeguard: false # enable safeguard? Enable after prod init to prevent accidental deletion
-    etcd_clean: true      # force remove existing during init? Enable for testing for true idempotency
 ```
 
 
@@ -72,11 +71,11 @@ Example: Pigsty's production simulation template [`ha/simu`](/docs/conf/simu) us
 ```yaml
 etcd:
   hosts:
-    10.10.10.21 : { etcd_seq: 1 }
-    10.10.10.22 : { etcd_seq: 2 }
-    10.10.10.23 : { etcd_seq: 3 }
-    10.10.10.24 : { etcd_seq: 4 }
-    10.10.10.25 : { etcd_seq: 5 }
+    10.10.10.25 : { etcd_seq: 1 }
+    10.10.10.26 : { etcd_seq: 2 }
+    10.10.10.27 : { etcd_seq: 3 }
+    10.10.10.28 : { etcd_seq: 4 }
+    10.10.10.29 : { etcd_seq: 5 }
   vars: { etcd_cluster: etcd    }
 ```
 

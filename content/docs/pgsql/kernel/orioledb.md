@@ -16,7 +16,7 @@ You can run OrioleDB as an RDS with Pigsty.
 Current packages support PostgreSQL 16, 17, and 18 on supported Linux platforms.
 Set `pg_mode` to `oriole` to use the `/usr/oriole-$v` installation path.
 The `orioledb` package alias resolves to versioned kernel packages, such as `orioledb-16`, `orioledb-17`, and `orioledb-18`.
-The current Pigsty package line is OrioleDB 1.8 beta16.
+The current Pigsty package line is OrioleDB 1.10.3.
 
 
 ------

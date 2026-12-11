@@ -60,6 +60,7 @@ Pigsty enables these extensions in all databases by default through [`pg_default
 
 These extensions provide basic monitoring and operations tools.
 They also add database features.
+When `pg_mode: ivory` and `pg_version` is 19 or later, the default list omits `pg_repack`. The kernel provides the native `REPACK` command.
 
 
 --------
@@ -89,7 +90,6 @@ all:
     # Modify default extension packages
     pg_packages:
       - pgsql-main pgsql-common
-      - pg_repack_$v* wal2json_$v*
 
     # Modify default installed extensions
     pg_extensions: [ postgis, timescaledb, pgvector ]

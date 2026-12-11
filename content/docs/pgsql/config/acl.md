@@ -16,7 +16,7 @@ Pigsty provides a compact ACL model described by these parameters:
 - `pg_default_roles`: system roles and system users.
 - `pg_users`: application users and roles.
 - `pg_default_privileges`: default privileges on objects created by managed administrators and owners.
-- `pg_revoke_public`, `pg_default_schemas`, and `pg_default_extensions`: default behavior for `template1`.
+- `pg_default_schemas` and `pg_default_extensions`: default behavior for `template1`.
 
 Manage these parameters together with HBA and database definitions to produce reproducible access-control configuration.
 
