@@ -121,7 +121,7 @@ pg_default_privileges:
 
 Additional notes:
 
-- `pg_revoke_public` defaults to `true`, revoking `CREATE` from `PUBLIC` on databases and the `public` schema.
+- The initialization template revokes `CREATE` on the `public` schema from `PUBLIC`. For databases created from the inventory, `pg-db.sql` revokes `CREATE` on both the database and its `public` schema from `PUBLIC` and grants both privileges to `dbrole_admin`.
 - `pg_default_schemas` and `pg_default_extensions` control schemas and extensions created in `template1/postgres`, usually for monitoring objects such as the `monitor` schema and `pg_stat_statements`.
 
 

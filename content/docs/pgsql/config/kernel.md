@@ -30,8 +30,7 @@ all:
 > During installation, Ansible downloads packages for `pg_version=18` and installs extension files on the system.
 > Database initialization scripts can then run `CREATE EXTENSION`.
 
-Extension availability differs between versions in Pigsty's offline repository.
-Extension availability depends on the major, distribution, and architecture. Native package aliases cover PG15–18 on EL8 and PG15–19 on the other supported platforms. Older inventories can still pass `-v 14` to `configure`, but v4.7.0 no longer maintains the PG14 package groups. Check the [extension matrix](https://pgext.cloud/matrix) for the target.
+Extension availability depends on the major, distribution, and architecture. Native package aliases cover PG15–18 on EL8 and PG15–19 on the other supported platforms. With OS detection enabled on these platforms, `configure` rejects native PG14. Check the [extension matrix](https://pgext.cloud/matrix) for the target.
 If an extension is not included, add it through `repo_extra_packages`.
 
 
@@ -56,6 +55,7 @@ Pigsty supports these modes:
 | `oriole` | OrioleDB storage engine                                              |
 | `agens`  | AgensGraph graph database kernel                                     |
 | `pgedge` | pgEdge distributed replication kernel                                |
+| `mimus`  | Mimus 19 kernel installed under `/usr/mimus-19`                      |
 {.wide .expand}
 
 `pg_mode` selects binary paths, Patroni integration, and some kernel-specific behavior.

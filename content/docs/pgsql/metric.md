@@ -877,7 +877,7 @@ The following groups list every name and expression from the rule file. Use page
 
 On database nodes, the v4.7.0 `pg_monitor` role provides **73 PostgreSQL entries** and **13 PgBouncer entries**. For remote PostgreSQL and RDS targets, the `pg_exporters` role on INFRA nodes uses a separate **84-entry** template with additional queries for older versions. The exporter selects among variants according to version, server role, extensions, privileges, and `skip` settings.
 
-Each collector links to its SQL definition. Value-field counts exclude columns marked `LABEL` or `DISCARD`.
+Each collector links to its SQL definition at a fixed source revision so the line numbers stay valid. Value-field counts exclude columns marked `LABEL` or `DISCARD`.
 
 ### Local PostgreSQL
 
@@ -960,7 +960,7 @@ Each collector links to its SQL definition. Value-field counts exclude columns m
 
 ### Remote PostgreSQL
 
-These entries are unique to the remote template. Shared entries can also have different minimum versions and probe queries. Check the [remote collection template](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/roles/pg_exporters/templates/pg_exporter.yml) and the [monitoring role’s privileges](/docs/pgsql/monitor/#monitor-user) when adding an existing database.
+These entries are unique to the remote template. Shared entries can also have different minimum versions and probe queries. Check the [remote collection template](https://github.com/pgsty/pigsty/blob/main/roles/pg_exporters/templates/pg_exporter.yml) and the [monitoring role’s privileges](/docs/pgsql/monitor/#monitor-user) when adding an existing database.
 
 | Collector | Metric namespace | Minimum version (inclusive) | Upper bound (exclusive) | `tags` | Value fields |
 |:---|:---|:---|:---|:---|---:|

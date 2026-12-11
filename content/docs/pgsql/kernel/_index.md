@@ -120,7 +120,7 @@ Citus distributes tables across PostgreSQL workers by a distribution key. Co-loc
 
 ### Mimus {#about-mimus}
 
-Mimus exposes several client protocols on one PG19 instance. [Mimus manual](https://mimus.pgsty.com/docs/)
+Mimus exposes several client protocols on one PG19 instance. The Pigsty template combines `pg_mysql` and `pg_tde` so a MySQL client can create an encrypted table and a PostgreSQL client can read the same data. [Deployment guide](/docs/pgsql/kernel/mimus/) · [Configuration template](/docs/conf/mimus/) · [Mimus manual](https://mimus.pgsty.com/docs/)
 
 ### Babelfish {#about-babelfish}
 

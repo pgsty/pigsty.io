@@ -358,6 +358,7 @@ Run `bin/validate pigsty.yml` to check the inventory. Each PostgreSQL host must 
 
 |  Template  | Description                                               |
 |:----------:|:----------------------------------------------------------|
+|  `mimus`   | Mimus: PG 19 with MySQL protocol and `pg_tde` encryption  |
 |  `ivory`   | IvorySQL: Oracle-compatible PostgreSQL                    |
 |  `mssql`   | Babelfish: SQL Server-compatible PostgreSQL               |
 |  `polar`   | PolarDB: Alibaba Cloud open-source distributed PostgreSQL |

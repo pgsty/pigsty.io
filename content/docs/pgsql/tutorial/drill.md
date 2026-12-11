@@ -18,8 +18,7 @@ First, assess the two failed servers.
 If they can restart quickly, prioritize their recovery.
 Otherwise, use the **Emergency Recovery Procedure**.
 
-**The Emergency Recovery Procedure assumes that the administration node has failed** and only one regular database node survives.
-In this case, the fastest recovery procedure is:
+This example assumes that the administration node (`10.10.10.10`) and a second member (`10.10.10.11`) have failed, leaving the replica at `10.10.10.12`. Before manual promotion, fence both failed hosts and verify that the old primary cannot accept writes. Keep them fenced until controlled rejoin. Check the survivor’s replay position and confirm that any loss of unreplicated transactions is acceptable before proceeding.
 
 - Adjust HAProxy configuration to direct traffic to the primary.
 - Stop Patroni and manually promote the PostgreSQL replica to primary.
@@ -50,11 +49,11 @@ listen pg-meta-primary
     #http-check expect status 200                 # <---- remove this
 
     default-server inter 2s fastinter 1s downinter 2s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100
-    server pg-meta-1 10.10.10.10:6432 weight 100 # <---- remove `check port 8008` so checks don't fail when Patroni stops
+    server pg-meta-3 10.10.10.12:6432 weight 100 # <---- remove `check port 8008` so checks don't fail when Patroni stops
 
     # Comment out the other two failed machines
     #server pg-meta-2 10.10.10.11:6432 check port 8008 weight 100 <---- comment this
-    #server pg-meta-3 10.10.10.12:6432 check port 8008 weight 100 <---- comment this
+    #server pg-meta-1 10.10.10.10:6432 check port 8008 weight 100 <---- comment this
 ```
 
 After you change the configuration, wait until primary promotion before you run `systemctl reload haproxy`.
@@ -66,40 +65,40 @@ HAProxy then directs write traffic to the current primary.
 
 ## Manually Promote Replica
 
-Log in to the target server and switch to the dbsu user.
-Run `CHECKPOINT` to flush data to disk.
-Stop Patroni, restart PostgreSQL, then promote the replica:
+Run these commands on the surviving replica. The example uses the default data directory, `/pg/data`. After stopping Patroni, check the PostgreSQL status. If the instance is stopped, verify that the existing data directory contains `standby.signal` before starting it.
 
 ```bash
-sudo su - postgres                     # Switch to database dbsu user
-psql -c 'checkpoint; checkpoint;'      # Two Checkpoints to flush dirty pages, avoid long PG restart
-sudo systemctl stop patroni            # Stop Patroni
-pg-restart                             # Restart PostgreSQL
-pg-promote                             # Promote PostgreSQL replica to primary
-psql -c 'SELECT pg_is_in_recovery();'  # If result is f, it has been promoted to primary
+sudo systemctl stop patroni
+sudo -iu postgres pg_ctl -D /pg/data status
 ```
-
-If you changed the HAProxy configuration, now run `systemctl reload haproxy`.
-This applies the configuration and directs traffic to the new primary.
 
 ```bash
-systemctl reload haproxy                # Reload HAProxy configuration to direct write traffic to current instance
+# Only if PostgreSQL is stopped
+sudo -iu postgres test -f /pg/data/standby.signal && sudo -iu postgres pg_ctl -D /pg/data -w start
 ```
 
+```bash
+sudo -iu postgres psql -X -c 'SELECT pg_is_in_recovery();'
+```
 
+Verify that `pg_is_in_recovery()` returns `t` before promoting the replica. After promotion it should return `f`.
+
+```bash
+sudo -iu postgres pg_ctl -D /pg/data -w promote
+sudo -iu postgres psql -X -c 'SELECT pg_is_in_recovery();'
+```
+
+Test that the application account can commit a write over a direct connection. Strict synchronous replication can leave commits waiting if no synchronous standby is available. Once writes succeed, validate and reload the edited configuration on the HAProxy node.
+
+```bash
+sudo haproxy -c -f /etc/haproxy/haproxy.cfg -f /etc/haproxy/conf.d && sudo systemctl reload haproxy
+```
 
 --------
 
 ## Avoid Split Brain
 
-After emergency recovery, the next priority is to **Avoid Split Brain**.
-Prevent the other two servers from returning online and becoming competing primaries.
-Such a split brain can cause data inconsistency.
-
-Simple approaches:
-
-- **Power off/disconnect network** the other two servers to ensure they don't come online uncontrollably.
-- Adjust the database connection string used by applications to point directly to the surviving server's primary.
+Until the old nodes rejoin, keep their database services isolated from clients. Route applications only to the verified writable primary on `10.10.10.12`.
 
 Then decide the next steps based on the specific situation:
 
@@ -112,37 +111,9 @@ Then decide the next steps based on the specific situation:
 
 ## Recovery After Temporary Failure
 
-If the other two servers have temporary failures and can return to service, use these repair and rebuild steps:
+Recover one host at a time, starting with etcd on the administration node. Prevent Patroni and PostgreSQL from starting automatically before booting a returning host. Restore communication between the original etcd members to regain quorum while keeping their database instances fenced.
 
-- Handle one failed server at a time, prioritize the admin node / INFRA node.
-- Start the failed server and stop Patroni after startup.
-
-When ETCD regains quorum, it resumes operation.
-Start Patroni on the surviving server, which is the current primary.
-Patroni takes control of the existing PostgreSQL instance and regains cluster leadership.
-Then enter maintenance mode:
-
-```bash
-sudo systemctl restart patroni
-pg pause <pg_cluster>
-```
-
-On each of the other two instances, use the `postgres` account to run `touch /pg/data/standby.signal`.
-The marker identifies the instance as a replica.
-Then start Patroni:
-
-```bash
-sudo -iu postgres touch /pg/data/standby.signal
-sudo systemctl restart patroni
-```
-
-After confirming Patroni cluster identity/roles are correct, exit maintenance mode:
-
-```bash
-pg resume <pg_cluster>
-```
-
-
+Start Patroni on the surviving primary. Verify its leadership with `pg list` and check that it accepts writes before rejoining the other members one at a time. Save a copy of each old data directory. A diverged member can use `pg_rewind` if its prerequisites are met. Otherwise, [reinitialize the replica](/docs/pgsql/admin/patroni/#reinit-replica) from the new primary. Restore the Patroni health checks in HAProxy once the replicas connect and replay WAL from the new primary.
 
 --------
 
@@ -154,7 +125,7 @@ The essential files are `pigsty.yml` and `files/pki/ca/ca.key`.
 > If you cannot retrieve these two files or their backups, deploy a new Pigsty installation.
 > Migrate the existing cluster through [Backup Cluster](/docs/pgsql/config/cluster/#standby-cluster).
 >
-> Back up the `pigsty` directory regularly, for example with Git version control.
+> Keep regular encrypted backups of `pigsty.yml` and `files/pki/ca/`. Restrict access and test that you can restore the original CA certificate and private key.
 
 
 
@@ -197,18 +168,20 @@ all:
 ```
 
 
-#### ETCD Repair
+### ETCD Repair
 
-Then execute the following command to reset ETCD to a single-node cluster:
+This drill assumes the two failed members have been permanently fenced, the old DCS data has been saved separately, and you intend to create a fresh single-node etcd cluster. Check the edited inventory with `--list-hosts`. The `etcd` group should contain only the survivor, `10.10.10.12`. The removal playbook deletes its old etcd data.
 
 ```bash
-./etcd.yml -e etcd_safeguard=false -e etcd_clean=true
+./etcd.yml -l etcd --list-hosts
+./etcd-rm.yml -l 10.10.10.12 -e etcd_safeguard=false
+./etcd.yml -l 10.10.10.12
 ```
 
 Follow the instructions in [ETCD Reload Configuration](/docs/etcd/admin#reload-config) to adjust ETCD Endpoint references.
 
 
-#### INFRA Repair
+### INFRA Repair
 
 If the surviving node does not have the INFRA module, configure and install it on that node.
 Run this command:
@@ -220,15 +193,15 @@ Run this command:
 Repair monitoring on the current node:
 
 ```bash
-./node.yml -t monitor
+./node.yml -l 10.10.10.12 -t monitor
 ```
 
 
-#### PGSQL Repair
+### PGSQL Repair
 
 ```bash
-./pgsql.yml -t pg_conf                            # Regenerate PG configuration files
-systemctl reload patroni                          # Reload Patroni configuration on surviving node
+./pgsql.yml -l 10.10.10.12 -t pg_conf                            # Regenerate PG configuration files
+sudo systemctl start patroni                      # Start Patroni on the surviving primary
 ```
 
-After you repair each module, use the standard expansion procedure to add nodes and restore cluster high availability.
+Verify the leader with `pg list`, check writability and application connectivity, and restore the Patroni health checks in HAProxy. Then add replacement nodes using the standard expansion procedure.

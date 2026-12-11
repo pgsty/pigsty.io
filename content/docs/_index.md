@@ -79,7 +79,7 @@ cd ~/pigsty      # enter source dir
 
 Next, explore the [**Web UI**](/docs/setup/webui). Access [**PostgreSQL services**](/docs/pgsql/service/) on port `5432` and Grafana dashboards on port `3000`. The Grafana username and password are `admin` and `pigsty`.
 
-You can also run various [**PostgreSQL kernels and solutions**](/docs/pgsql/kernel/) as RDS services: [**Supabase**](/docs/pgsql/kernel/supabase), [**Citus**](/docs/pgsql/kernel/citus), [**WiltonDB**](/docs/pgsql/kernel/babelfish), [**IvorySQL**](/docs/pgsql/kernel/ivorysql), [**OpenHalo**](/docs/pgsql/kernel/openhalo), [**DocumentDB**](/docs/pgsql/kernel/documentdb), [**OrioleDB**](/docs/pgsql/kernel/orioledb), [**pgEdge**](/docs/pgsql/kernel/pgedge), [**Percona**](/docs/pgsql/kernel/percona), [**PolarDB**](/docs/pgsql/kernel/polardb), [**AgensGraph**](/docs/pgsql/kernel/agensgraph), and [**Cloudberry**](/docs/pgsql/kernel/cloudberry).
+You can also run various [**PostgreSQL kernels and solutions**](/docs/pgsql/kernel/) as RDS services: [**Supabase**](/docs/pgsql/kernel/supabase), [**Citus**](/docs/pgsql/kernel/citus), [**Mimus**](/docs/pgsql/kernel/mimus), [**WiltonDB**](/docs/pgsql/kernel/babelfish), [**IvorySQL**](/docs/pgsql/kernel/ivorysql), [**OpenHalo**](/docs/pgsql/kernel/openhalo), [**DocumentDB**](/docs/pgsql/kernel/documentdb), [**OrioleDB**](/docs/pgsql/kernel/orioledb), [**pgEdge**](/docs/pgsql/kernel/pgedge), [**Percona**](/docs/pgsql/kernel/percona), [**PolarDB**](/docs/pgsql/kernel/polardb), [**AgensGraph**](/docs/pgsql/kernel/agensgraph), and [**Cloudberry**](/docs/pgsql/kernel/cloudberry).
 
 ## Modules
 
@@ -132,7 +132,7 @@ Apache Kafka 4.x dynamic KRaft message queue clusters with security and monitori
 {{< card title="MYSQL" link="/docs/mysql/" icon="fa-solid fa-fish" badge="OPTIONAL" >}}
 Native MySQL 8.4 LTS, standalone or as a three-node InnoDB Cluster, with TLS, backups, and monitoring.
 {{< /card >}}
-{{< card title="VAULT" link="/docs/vault/" icon="fa-solid fa-vault" badge="Optional" >}}
+{{< card title="VAULT" link="/docs/vault/" icon="fa-solid fa-vault" badge="OPTIONAL" >}}
 An OpenBao secrets management cluster with centralized KMS, auto-unseal, TLS, and snapshot backups.
 {{< /card >}}
 {{< card title="PILOT" link="/docs/pilot/" icon="fa-solid fa-flask-vial" badge="PILOT" >}}

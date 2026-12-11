@@ -76,7 +76,7 @@ These single-node variants are available:
   It does not install database services.
 - **Alternative kernels** replace the standard PostgreSQL kernel with a derivative.
   Templates include [`pgsql`](/docs/conf/pgsql/), [`mssql`](/docs/conf/mssql/), [`polar`](/docs/conf/polar/), [`ivory`](/docs/conf/ivory/), and [`halo`](/docs/conf/mysql/).
-  Other templates include [`pgtde`](/docs/conf/pgtde/), [`oriole`](/docs/conf/oriole/), [`agens`](/docs/conf/agens/), and [`pgedge`](/docs/conf/pgedge/).
+  Other templates include [`pgtde`](/docs/conf/pgtde/), [`oriole`](/docs/conf/oriole/), [`agens`](/docs/conf/agens/), [`pgedge`](/docs/conf/pgedge/), and [`mimus`](/docs/conf/mimus/).
 
 ## Two-Node Setup
 

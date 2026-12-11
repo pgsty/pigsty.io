@@ -66,6 +66,9 @@ With weekly full backups, a 14-day setting therefore commonly retains three full
 
 PostgreSQL calls [**`archive-push`**](https://doc.pg.center/pgbackrest/v2.60/command/archive-push/) when a WAL segment fills or `archive_timeout` elapses.
 During recovery, `restore_command` calls [**`archive-get`**](https://doc.pg.center/pgbackrest/v2.60/command/archive-get/).
+
+For a new primary/replica cluster, the four built-in Patroni profiles set `restore_command` in `bootstrap.dcs.postgresql.recovery_conf` when pgBackRest is enabled, `pgbackrest_method` differs from `local`, and the inventory primary has no `pg_upstream` setting. Replicas can then use `archive-get` to fetch missing WAL from the cluster stanza. All members need access to the same repository. To enable this on an existing cluster, update `postgresql.recovery_conf.restore_command` in the Patroni DCS.
+
 Pigsty enables asynchronous archiving through `/pg/spool`.
 Thus, a temporary repository delay does not block the primary directly.
 

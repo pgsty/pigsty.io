@@ -13,6 +13,8 @@ categories: [Reference]
 
 ## Recent News
 
+See the [v4.7.0 development notes](/docs/about/release/#v470) and the public prerelease tag [`v4.7.0-b1`](https://github.com/pgsty/pigsty/tree/v4.7.0-b1).
+
 - **2026-11-13**: **Pigsty v4.6.0 released! 625 extensions, VAULT secrets management, and a redesigned native MySQL 8.4 HA module**
   - Release blog: [**Pigsty v4.6**](/blog/pigsty/v4.6)
   - Release notes: [**v4.6.0**](/docs/about/release#v460)

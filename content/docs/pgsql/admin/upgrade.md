@@ -292,7 +292,7 @@ When you upgrade PostgreSQL, you usually also need to upgrade its extensions.
 **Upgrade extension packages**
 
 ```bash {tab="EL" group="el-debian" value="el"}
-ansible <cls> -b -a 'yum upgrade -y postgis37_17 timescaledb-2-postgresql-17* pgvector_17*'
+ansible <cls> -b -a 'yum upgrade -y postgis37_17 timescaledb-tsl_17* pgvector_17*'
 ```
 
 ```bash {tab="Debian" value="debian"}

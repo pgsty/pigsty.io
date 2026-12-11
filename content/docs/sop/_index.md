@@ -6,6 +6,7 @@ description: "Pigsty and PostgreSQL operations documentation index for new users
 icon: fa-solid fa-list-check
 module: [PIGSTY, PGSQL]
 categories: [Tutorial, Reference]
+hide: true
 ---
 
 

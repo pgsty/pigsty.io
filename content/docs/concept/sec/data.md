@@ -74,7 +74,7 @@ Local backups have no encryption by default. Encryption reduces disclosure if so
 
 **Transport encryption.** Uploads to Silo or external S3 use HTTPS. HBA can require SSL for PostgreSQL clients and replication. Clients should also verify server certificates. See [**Encrypted Communication**](/docs/concept/sec/ca#server-identity-verification).
 
-**Encryption at rest.** Upstream PostgreSQL currently lacks general built-in transparent data encryption (TDE). Pigsty offers two options. Use `pg_tde` with Percona Distribution for PostgreSQL for table-level encryption; see [**pgtde**](/docs/conf/pgtde). Use [**security extensions**](/ext/cate/sec/) such as `pgsodium`, `pgcrypto`, and `anonymizer` for column encryption and masking. The safe template installs this category. Full-disk encryption, such as LUKS or dm-crypt, adds OS-level protection against stolen media.
+**Encryption at rest.** Upstream PostgreSQL currently lacks general built-in transparent data encryption (TDE). Pigsty offers two options. Use `pg_tde` with Percona Distribution for PostgreSQL ([**`pgtde`**](/docs/conf/pgtde)) or Mimus 19 ([**`mimus`**](/docs/conf/mimus)) for table-level encryption. Or use [**security extensions**](/ext/cate/sec/) such as `pgsodium`, `pgcrypto`, and `anonymizer` for column encryption and masking. The safe template installs this category. Full-disk encryption, such as LUKS or dm-crypt, adds OS-level protection against stolen media.
 
 
 ---------------------

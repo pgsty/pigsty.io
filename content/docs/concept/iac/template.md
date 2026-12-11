@@ -34,6 +34,7 @@ Use `./configure -c <conf>`, where `<conf>` is a path relative to `conf/` withou
 # Select different database kernels and compatibility stacks
 ./configure -c pgsql            # Native PostgreSQL kernel, basic features (15–18)
 ./configure -c pg19             # PostgreSQL 19 with PostGIS and pgvector
+./configure -c mimus            # Available in checkouts containing conf/fork/mimus.yml
 ./configure -c mssql            # Babelfish kernel, SQL Server protocol compatible (17/18)
 ./configure -c polar            # PolarDB PG kernel, Aurora/RAC style (17)
 ./configure -c ivory            # IvorySQL 6.0 with Oracle syntax support (PG19)
@@ -86,6 +87,7 @@ Templates for various database management systems and kernels:
 | [**`fork/oriole.yml`**](/docs/conf/oriole/) | OrioleDB, enhanced OLTP (16–18) |
 | [**`fork/agens.yml`**](/docs/conf/agens/) | AgensGraph graph database (18) |
 | [**`fork/pgedge.yml`**](/docs/conf/pgedge/) | pgEdge distributed database (15–18, default 18) |
+| [**`fork/mimus.yml`**](/docs/conf/mimus/) | Mimus 19 with all 17 extension packages and pg_tde and pg_mysql enabled in the demo database |
 | [**`fork/mongo.yml`**](/docs/conf/mongo/) | FerretDB / MongoDB compatibility example |
 | [**`supabase.yml`**](/docs/conf/supabase/) | Self-hosted Supabase (15–18) |
 {.wide .expand}
