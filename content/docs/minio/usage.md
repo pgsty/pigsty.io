@@ -172,7 +172,7 @@ pgbackrest_repo:                  # pgbackrest repo: https://pgbackrest.org/conf
     s3_uri_style: path            # use path-style rather than host-style URIs
     path: /pgbackrest             # backup path, `/pgbackrest` by default
     storage_port: 9000            # Silo service port, 9000 by default
-    storage_ca_file: /pg/cert/ca.crt  # CA path, `/pg/cert/ca.crt` by default
+    storage_ca_file: /etc/pki/ca.crt  # CA path, `/etc/pki/ca.crt` by default
     bundle: y                     # bundle small files into a single file
     cipher_type: aes-256-cbc      # enable AES encryption for remote backup repo
     cipher_pass: pgBackRest       # AES encryption password, default is 'pgBackRest'
