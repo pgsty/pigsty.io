@@ -3,21 +3,21 @@ set -o pipefail
 #==============================================================#
 # File      :   pig
 # Desc      :   download & install pig cli
-# Mtime     :   2026-12-09
+# Mtime     :   2026-12-11
 # Path      :   https://repo.pigsty.io/pig (global, default)
 # Usage     :   curl -fsSL https://repo.pigsty.io/pig | bash
 # Deps      :   curl
 # License   :   Apache-2.0
 # Copyright :   2018-2026  Ruohang Feng / Vonng (rh@vonng.com)
 #==============================================================#
-readonly DEFAULT_VERSION=1.12.2
+readonly DEFAULT_VERSION=1.13.0
 BASEURL="https://repo.pigsty.io"
 
 # To install the latest version of pig
 # curl -fsSL https://repo.pigsty.io/pig | bash
 
 # To install a specific version of pig
-# curl -fsSL https://repo.pigsty.io/pig | bash -s 1.12.2
+# curl -fsSL https://repo.pigsty.io/pig | bash -s 1.13.0
 
 #--------------------------------------------------------------#
 # Log Util
