@@ -20,7 +20,7 @@ Use this configuration for testing and development. It provides a complete softw
 - Description: Installs extension packages on one node and builds a local repository for PostgreSQL 15–18
 - OS Distro: `el8`, `el9`, `el10`, `d12`, `d13`, `u22`, `u24`, `u26`
 - OS Arch: `x86_64`, `aarch64`
-- Related: [`meta`](/docs/conf/meta/), [`slim`](/docs/conf/slim/), [`fat`](/docs/conf/fat/)
+- Related: [`meta`](/docs/conf/meta/), [`slim`](/docs/conf/slim/), [`rich`](/docs/conf/rich/)
 
 Usage:
 

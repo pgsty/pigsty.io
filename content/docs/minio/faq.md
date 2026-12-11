@@ -134,7 +134,7 @@ The `mcli` client retains the `mc` CLI. Its exact version can change with Pigsty
 
 Pigsty provides out-of-the-box monitoring for Silo. Dashboard and metric names retain MinIO-compatible naming:
 
-- **Grafana Dashboards**: [MinIO Overview](https://demo.pigsty.io/d/minio-overview) and [MinIO Instance](https://demo.pigsty.io/d/minio-instance)
+- **Grafana Dashboards**: [MinIO Overview](https://demo.pigsty.io/ui/d/minio-overview) and [MinIO Instance](https://demo.pigsty.io/ui/d/minio-instance)
 - **Alerting Rules**: MinIO-compatible server-down, node-offline, and disk-offline alerts
 - **Silo Built-in Console**: Access via `https://<minio-ip>:9001`
 

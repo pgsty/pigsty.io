@@ -72,7 +72,7 @@ The INFRA module deploys Pigsty infrastructure. This includes the local software
 | [`repo_upstream`](#repo_upstream)             | `upstream[]` |   `G`   | Upstream repo definitions                      |
 | [`repo_packages`](#repo_packages)             |  `string[]`  |   `G`   | Packages to download from upstream             |
 | [`repo_extra_packages`](#repo_extra_packages) |  `string[]`  | `G/C/I` | Extra packages to download                     |
-| [`repo_url_packages`](#repo_url_packages)     |  `string[]`  |   `G`   | Extra packages downloaded via URL              |
+| [`repo_url_packages`](#repo_url_packages)     | `(string|dict)[]` |   `G`   | Extra packages downloaded via URL              |
 {.wide .expand}
 
 [`INFRA_PACKAGE`](#infra_package) parameters define RPM/DEB packages to install on infrastructure nodes.
@@ -90,7 +90,7 @@ The INFRA module deploys Pigsty infrastructure. This includes the local software
 | [`nginx_exporter_enabled`](#nginx_exporter_enabled) |   `bool`   | `G/I` | Enable nginx_exporter on this infra node?                |
 | [`nginx_exporter_port`](#nginx_exporter_port)       |   `port`   |  `G`  | nginx_exporter listen port, default 9113                 |
 | [`nginx_sslmode`](#nginx_sslmode)                   |   `enum`   |  `G`  | Nginx SSL mode: disable,enable,enforce                   |
-| [`nginx_cert_validity`](#nginx_cert_validity)       | `duration` |  `G`  | Nginx self-signed cert validity, default 397d            |
+| [`nginx_cert_validity`](#nginx_cert_validity)       | `interval` |  `G`  | Nginx self-signed cert validity, default 397d            |
 | [`nginx_home`](#nginx_home)                         |   `path`   |  `G`  | Nginx content dir, default `/www`, symlink to nginx_data |
 | [`nginx_data`](#nginx_data)                         |   `path`   |  `G`  | Nginx actual data dir, default /data/nginx               |
 | [`nginx_users`](#nginx_users)                       |   `dict`   |  `G`  | Nginx basic auth users: username-password dict           |
@@ -415,10 +415,9 @@ Each record has a key and a value dictionary. The key, `name`, identifies the co
   - Default is http; if configured as https, it will force HTTPS connections to the upstream server
 - `index`: Whether to enable file index pages
   - Only local file servers can use this parameter. If enabled, autoindex generates directory index pages.
-- `log`: Nginx log file path
-  - If specified, Nginx writes access logs to this file. Otherwise, the server type determines the default log file.
-  - Reverse proxy servers use `/var/log/nginx/<name>.log` as the default log file path
-  - Local web servers use the default Access log
+- `log`: Nginx access log filename under `/var/log/nginx/` (**not** a full path)
+  - When specified, templates render `access_log /var/log/nginx/<log>;`; provide a filename only (such as `app.log`), without a directory prefix
+  - When omitted, reverse proxy servers default to `/var/log/nginx/<name>.log`, and local static web servers inherit the default access log
 - `conf`: Nginx template filename
   - Specifies a configuration template in [roles/infra/templates/nginx](https://github.com/pgsty/pigsty/tree/main/roles/infra/templates/nginx) or [templates/nginx](https://github.com/pgsty/pigsty/tree/main/templates/nginx).
   - Takes precedence over automatic `home` / `path` / `endpoint` selection. Dedicated templates include `repo.conf`, `beta.conf`, `demo.conf`, `pgext.conf`, and `pgweb.conf`; see [**Dedicated Site Templates**](/docs/infra/admin/portal#dedicated-site-templates).
@@ -623,7 +622,7 @@ Each upstream repository definition contains the following fields:
   baseurl:                        # repository URL, configured by region
     default: 'https://repo.pigsty.io/yum/pgsql/el$releasever.$basearch'
     china: 'https://repo.pigsty.cc/yum/pgsql/el$releasever.$basearch'
-  # meta: { module_hotfixes: 1 } # enable only when explicitly replacing an EL module stream
+  meta: { priority: 10, module_hotfixes: 1 } # optional DNF/YUM metadata (set module_hotfixes when replacing an EL module stream)
 ```
 
 RPM upstream repositories retain native DNF module filtering by default. Set `meta.module_hotfixes` only on a repository that must actually replace an EL module stream. Clients use `module_hotfixes=1` for Pigsty's aggregated local repository. Pigsty no longer generates artificial `modules.yaml` / ModuleMD metadata.
@@ -632,7 +631,7 @@ RPM upstream repositories retain native DNF module filtering by default. Set `me
 
 The default EL10 definitions select Rocky system repositories for both Rocky Linux and AlmaLinux. To install system packages from AlmaLinux while keeping the Pigsty, PGDG, and EPEL repositories, override the list in the inventory.
 
-1. Check `ID` and `VERSION_ID` in `/etc/os-release` on the target, and its architecture with `uname -m`. On the admin node, use the mapping from the installed Pigsty release. See the repository definitions for [x86_64](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/roles/node_id/vars/el10.x86_64.yml#L41) and [aarch64](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/roles/node_id/vars/el10.aarch64.yml#L41).
+1. Check `ID` and `VERSION_ID` in `/etc/os-release` on the target, and its architecture with `uname -m`. On the admin node, use the mapping from the installed Pigsty release. See the repository definitions for [x86_64](https://github.com/pgsty/pigsty/blob/main/roles/node_id/vars/el10.x86_64.yml#L42) and [aarch64](https://github.com/pgsty/pigsty/blob/main/roles/node_id/vars/el10.aarch64.yml#L42).
 2. Copy the **entire** `repo_upstream_default` list to `all.vars.repo_upstream` in `pigsty.yml`. For a mixed inventory, set it only on the appropriate AlmaLinux 10 group or hosts. An override replaces the full list. This command extracts the x86_64 list with indentation suitable for `all.vars`.
 
    ```bash
@@ -720,7 +719,7 @@ Users can typically specify PostgreSQL major version-related packages here witho
 
 ### `repo_url_packages`
 
-name: `repo_url_packages`, type: `object[] | string[]`, level: `G`
+name: `repo_url_packages`, type: `(string|dict)[]`, level: `G`
 
 Packages downloaded directly from the Internet using URLs, default is an empty array: `[]`
 
@@ -744,7 +743,7 @@ These RPM/DEB packages are installed only on INFRA nodes.
 
 name: `infra_packages`, type: `string[]`, level: `G`
 
-Packages to install on Infra nodes. Each array entry is a **space-separated** package list.
+Packages to install on Infra nodes. Each array entry is a **comma-separated** package list.
 
 The default varies by platform. If unset, Pigsty loads `infra_packages_default` from the matching file under [`roles/node_id/vars`](https://github.com/pgsty/pigsty/tree/main/roles/node_id/vars). It selects the file by operating-system version and CPU architecture.
 
@@ -848,15 +847,14 @@ Nginx SSL operating mode. The options are `disable`, `enable`, and `enforce`. Th
 
 * `disable`: Only listen on the port specified by [`nginx_port`](#nginx_port) to serve HTTP requests.
 * `enable`: Also listen on the port specified by [`nginx_ssl_port`](#nginx_ssl_port) to serve HTTPS requests.
-* `enforce`: All links will be rendered to use `https://` by default
-  * Generic static and reverse-proxy portals redirect ordinary HTTP requests to HTTPS and continue serving HTTP-01 over HTTP. The default home portal listens on both HTTP and HTTPS.
+* `enforce`: Redirect ordinary HTTP requests to HTTPS (301) on generic static and reverse-proxy portals while preserving HTTP-01 validation over HTTP. The default home portal continues listening on both HTTP and HTTPS, and portal templates use relative paths for internal links.
 
 
 
 
 ### `nginx_cert_validity`
 
-name: `nginx_cert_validity`, type: `duration`, level: `G`
+name: `nginx_cert_validity`, type: `interval`, level: `G`
 
 Nginx self-signed certificate validity, default value is `397d` (approximately 13 months).
 
@@ -936,9 +934,13 @@ Nginx SSL listen port. The default is `443`. We recommend that you keep the defa
 
 ### `acme_sign`
 
+name: `acme_sign`, type: `bool`, level: `G/A`
+
 Boolean, default `false`. Set to `true` to request certificates for enrolled [`infra_portal`](#infra_portal) entries during deployment. The INFRA package set includes lego 5+. On a single-node installation, run `make cert` for first issuance after deployment. With multiple INFRA nodes, run `./infra.yml -i pigsty.yml -l <ip> -t nginx_config,nginx_reload,nginx_acme -e acme_sign=true` on the admin node, using the inventory address of the HTTP-01 responder for `<ip>`. The old name `certbot_sign` still works. See [issuance, renewal, and migration](/docs/infra/admin/cert/#nginx-and-lets-encrypt).
 
 ### `acme_curve`
+
+name: `acme_curve`, type: `string`, level: `G/A`
 
 String, default `ec384` (ECDSA P-384). Other key types include `ec256` and `rsa2048`. Changes take effect at the next certificate request.
 
@@ -946,6 +948,8 @@ String, default `ec384` (ECDSA P-384). Other key types include `ec256` and `rsa2
 <a id="certbot_options"></a>
 
 ### `acme_options`
+
+name: `acme_options`, type: `arg`, level: `G/A`
 
 String, empty by default. Specify additional lego options using lego's command-line syntax and quote values containing spaces. Set the key type with `acme_curve`. An explicit empty string clears inherited options. Migrate legacy `certbot_email` and `certbot_options` to lego syntax.
 
@@ -1397,7 +1401,7 @@ name: `grafana_clean`, type: `bool`, level: `G/A`
 
 Specifies whether to delete Grafana data files during initialization. The default is `false`.
 
-This operation removes `/var/lib/grafana/grafana.db`, ensuring a fresh Grafana installation.
+When set to `true`, Grafana initialization stops the service and removes `/var/lib/grafana/grafana.db` and `/etc/grafana/provisioning/dashboards/pigsty.yml`, ensuring a fresh Grafana installation.
 
 If you want to preserve existing Grafana configuration (such as dashboards, users, data sources, etc.), set this parameter to `false`.
 

@@ -152,19 +152,14 @@ infra_portal:
   supa         : { domain: supa.pigsty.cc ,endpoint: "127.0.0.1:8000", websocket: true }
 ```
 
-After completing the Nginx upstream service definition, use the following configuration and commands to register new services to Nginx.
+After updating the Nginx upstream service definitions, regenerate and reload the Nginx configuration:
 
 ```bash
-./infra.yml -t nginx_config           # Regenerate Nginx configuration files
-./infra.yml -t nginx_launch           # Update and apply Nginx configuration
-
-# You can also manually reload Nginx config with Ansible
-ansible infra -b -a 'nginx -s reload'  # Reload Nginx config
+./infra.yml -t nginx_config,nginx_reload  # Regenerate Nginx config files and safely reload Nginx
 ```
 
-For HTTPS, delete `files/pki/csr/pigsty.csr` and `files/pki/nginx/pigsty.{key,crt}` to force Nginx SSL/TLS certificate regeneration. The new certificates include the new upstream domains.
-
-To use certificates from an authoritative CA instead of the Pigsty self-signed CA, put them in `/etc/nginx/conf.d/cert/`. Update the corresponding `/etc/nginx/conf.d/<name>.conf` configuration.
+For self-signed HTTPS on new domains, remove `files/pki/nginx/pigsty.{key,crt}` on the control node and run `./infra.yml -t nginx_cert,nginx_reload` to reissue certificates including the new domains.
+For public domains, use lego ACME to issue Let's Encrypt certificates (run `make cert` on single-node deployments, or `./infra.yml -l <ip> -t nginx_config,nginx_reload,nginx_acme -e acme_sign=true` on multi-node deployments). To use existing CA-signed certificates, specify `cert` and `key` directly in [`infra_portal`](/docs/infra/param#infra_portal) instead of manually editing `/etc/nginx/conf.d/<name>.conf`, then run `./infra.yml -t nginx_config,nginx_reload`.
 
 
 
@@ -176,7 +171,7 @@ Pigsty has a built-in wrapper script `bin/repo-add` that calls the ansible playb
 
 ```bash
 bin/repo-add <selector> [modules]
-bin/repo-add 10.10.10.10           # Add node repo for node 10.10.10.10
+bin/repo-add 10.10.10.10           # Add local repo (default) for node 10.10.10.10
 bin/repo-add infra   node,infra    # Add node and infra repos for infra group
 bin/repo-add infra   node,local    # Add node repo and local pigsty repo for infra group
 bin/repo-add pg-test node,pgsql    # Add node and pgsql repos for pg-test group

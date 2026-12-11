@@ -128,7 +128,7 @@ The CMDB registers 127 PGSQL parameters in 10 groups.
 | [`pg_parameters`](#pg_parameters)                   |   `dict`   | `C`   | extra parameters in postgresql.auto.conf                             |
 | [`pg_files`](#pg_files)                             |  `path[]`  | `C`   | extra files to be copied to PGDATA (e.g. license files)              |
 | [`pg_conf`](#pg_conf)                               |   `enum`   | `C`   | config template: oltp,olap,crit,tiny. `oltp.yml` by default          |
-| [`pg_max_conn`](#pg_max_conn)                       |   `int`    | `C`   | postgres max connections, `auto` will use recommended value          |
+| [`pg_max_conn`](#pg_max_conn)                       | `int\|string` | `C`   | postgres max connections, `auto` will use recommended value          |
 | [`pg_shared_buffer_ratio`](#pg_shared_buffer_ratio) |  `float`   | `C`   | postgres shared buffer memory ratio, 0.25 by default, 0.1~0.4        |
 | [`pg_rto`](#pg_rto)                                 |   `enum`   | `C`   | RTO mode: `fast`, `norm`, `safe`, or `wide`; default `norm`          |
 | [`pg_rto_plan`](#pg_rto_plan) | `dict` | `G/C` | RTO presets for Patroni HA and HAProxy health-check timeouts |
@@ -246,7 +246,7 @@ The 17 [`PG_ACCESS`](#pg_access) parameters configure service endpoints, connect
 | Parameter                       |  Type  |  Level  | Description                                              |
 |:--------------------------------|:------:|:-------:|:---------------------------------------------------------|
 | [`pg_rm_data`](#pg_rm_data)     | `bool` | `G/C/A` | remove postgres data directory when removing instance?   |
-| [`pg_rm_backup`](#pg_rm_backup) | `bool` | `G/C/A` | remove pgbackrest backup when removing primary?          |
+| [`pg_rm_backup`](#pg_rm_backup) | `bool` | `G/C/A` | remove pgBackRest backups and config when removing instances? (`stanza-delete` on primary only) |
 | [`pg_rm_pkg`](#pg_rm_pkg)       | `bool` | `G/C/A` | uninstall related packages when removing pgsql instance? |
 | [`pg_safeguard`](#pg_safeguard) | `bool` | `G/C/A` | prevent accidental pgsql cleanup operations? false       |
 
@@ -270,19 +270,18 @@ Use these parameters to identify PGSQL [entities](/docs/concept/model/pgsql/), s
 pg_offline_query: false #INSTANCE # set to true to enable offline query on this instance
 ```
 
-You must explicitly set these **identity parameters**.
-They have no defaults:
+Every instance requires the first three identity parameters. Sharded clusters also use `pg_shard` and `pg_group`.
 
 |             Name              |   Type   | Level | Description               |
 |:-----------------------------:|:--------:|:-----:|---------------------------|
 | [`pg_cluster`](#pg_cluster)   | `string` | **C** | **PG cluster name**       |
-|     [`pg_seq`](#pg_seq)       | `number` | **I** | **PG instance ID**        |
+|     [`pg_seq`](#pg_seq)       |  `int`   | **I** | **PG instance ID**        |
 |    [`pg_role`](#pg_role)      |  `enum`  | **I** | **PG instance role**      |
 |   [`pg_shard`](#pg_shard)     | `string` | **C** | **Shard name**            |
-|    [`pg_group`](#pg_group)    | `number` | **C** | **Shard index**           |
+|    [`pg_group`](#pg_group)    |  `int`   | **C** | **Shard index**           |
 
 - [`pg_cluster`](#pg_cluster): Identifies the cluster name, configured at cluster level.
-- [`pg_role`](#pg_role): Configured at instance level, identifies the role of the instance. Only `primary` role is treated specially. If not specified, defaults to `replica` role, with special `delayed` and `offline` roles.
+- [`pg_role`](#pg_role) identifies the instance role. You can set a common role in the cluster variables and override it for individual hosts, for example by setting `primary` on the leader.
 - [`pg_seq`](#pg_seq): Used to identify instances within a cluster, typically an integer starting from 0 or 1, once assigned it doesn't change.
 - `{{ pg_cluster }}-{{ pg_seq }}` uniquely identifies an instance, i.e., `pg_instance`.
 - `{{ pg_cluster }}-{{ pg_role }}` identifies services within the cluster, i.e., `pg_service`.
@@ -984,7 +983,7 @@ PostgreSQL binary directory, default is `/usr/pgsql/bin`.
 Installation creates this symlink manually.
 It points to the directory for the installed PostgreSQL version.
 
-For example `/usr/pgsql -> /usr/pgsql-15`. On Ubuntu/Debian it points to `/usr/lib/postgresql/15/bin`.
+For example, `/usr/pgsql -> /usr/pgsql-18` on EL, or `/usr/pgsql -> /usr/lib/postgresql/18` on Ubuntu/Debian (so `/usr/pgsql/bin` resolves to the active version's `bin` directory).
 
 For more details, see [PGSQL File Structure](/docs/ref/fhs/#postgresql-fhs).
 
@@ -1038,7 +1037,7 @@ Keep `pgsql-main pgsql-common` to ensure that core components remain installed.
 
 ### `pg_extensions`
 
-Parameter Name: `pg_extensions`, Type: `string[]`, Level: `G/C`
+Parameter Name: `pg_extensions`, Type: `string[]`, Level: `C`
 
 This array specifies PostgreSQL extension RPM or DEB packages to install.
 Use package names or aliases.
@@ -1327,7 +1326,7 @@ When Patroni SSL is enabled, health checks, metric collection, and API calls mus
 
 ### `patroni_watchdog_mode`
 
-Parameter Name: `patroni_watchdog_mode`, Type: `string`, Level: `C`
+Parameter Name: `patroni_watchdog_mode`, Type: `enum`, Level: `C`
 
 Patroni watchdog mode: `automatic`, `required`, `off`, default is `off`.
 
@@ -1493,7 +1492,7 @@ Set this parameter to the template name.
 
 ### `pg_max_conn`
 
-Parameter Name: `pg_max_conn`, Type: `int`, Level: `C`
+Parameter Name: `pg_max_conn`, Type: `int|string`, Level: `C`
 
 This parameter sets the maximum PostgreSQL connections.
 Select a value from 50 to 5000, or use `auto` for the recommended value.
@@ -2382,7 +2381,7 @@ Pgbouncer listen port, default is `6432`.
 
 Parameter Name: `pgbouncer_log_dir`, Type: `path`, Level: `C`
 
-Pgbouncer log directory, default is `/pg/log/pgbouncer`. The Vector log agent collects Pgbouncer logs based on this parameter.
+Pgbouncer log directory, default is `/pg/log/pgbouncer`.
 
 
 
@@ -2990,7 +2989,7 @@ These parameters control cleanup and help prevent accidental deletion.
 
 ```yaml
 pg_rm_data: true                  # remove postgres data during remove? true by default
-pg_rm_backup: true                # remove pgbackrest backup during primary remove? true by default
+pg_rm_backup: true                # remove pgbackrest stanza (primary) & local backup dir/config during remove? true by default
 pg_rm_pkg: true                   # uninstall postgres packages during remove? true by default
 pg_safeguard: false               # stop pg_remove running if pg_safeguard is enabled, false by default
 ```
@@ -3014,11 +3013,10 @@ Set it to `false` to keep the data directory for manual inspection or remounting
 
 Parameter Name: `pg_rm_backup`, Type: `bool`, Level: `G/C/A`
 
-Whether to also clean up the pgBackRest repository and configuration when removing the primary, default is `true`.
+Whether to also clean up pgBackRest backups and configuration when removing PGSQL instances, default is `true`.
 
-This parameter applies only to instances with `pg_role=primary`.
-`pg_remove` first stops pgBackRest, then deletes the current cluster stanza.
-If `pgbackrest_method == 'local'`, it also removes data in [`pg_fs_backup`](#pg_fs_backup).
+Stopping pgBackRest and deleting the cluster stanza (`stanza-delete`) run only on instances with `pg_role=primary`.
+Removing the local backup directory (`{{ pg_fs_backup }}/{{ pg_cluster }}-{{ pg_version }}` when `pgbackrest_method == 'local'`) and `/etc/pgbackrest/{pgbackrest.conf,initial.done}` runs on all removed instances.
 It does not affect standby clusters or upstream backups.
 
 
@@ -3028,7 +3026,7 @@ It does not affect standby clusters or upstream backups.
 
 Parameter Name: `pg_rm_pkg`, Type: `bool`, Level: `G/C/A`
 
-Whether to uninstall all packages installed by [`pg_packages`](#pg_packages) when cleaning up PGSQL instances, default is `true`.
+Whether to uninstall all packages installed by [`pg_packages`](#pg_packages) and [`pg_extensions`](#pg_extensions) when cleaning up PGSQL instances, default is `true`.
 
 To stop temporarily and keep the binaries, set this parameter to `false`.
 Otherwise, `pg_remove` uses the system package manager to uninstall PostgreSQL components completely.

@@ -16,16 +16,18 @@ The JUICE module provides the `juice.yml` playbook to deploy and remove JuiceFS 
 Task structure in [`juice.yml`](https://github.com/pgsty/pigsty/blob/main/juice.yml):
 
 ```bash
-juice_id        : validate cache path, instance fields, and conflicts (always)
-juice_install   : install juicefs package
-juice_cache     : create shared cache dir
-juice_clean     : stop and remove state=absent instances; refresh targets after successful unmount
-juice_instance  : create instance (state=create)
-  - juice_init  : format with --no-update and verify the existing metadata volume name
-  - juice_config: render the environment file (0600) and systemd unit without restarting
-  - juice_launch: start services and verify the real mount with findmnt and stat -f
-  - juice_dir   : set filesystem root ownership and mode after verifying the mount
-juice_register  : register VictoriaMetrics targets; remove the target file if no active instances remain
+id              : derive node identity via node_id (play-level role tag)
+juice           : run the full JUICE role (play-level role tag)
+  juice_id      : validate cache path, instance fields, and conflicts (always)
+  juice_install : install juicefs package
+  juice_cache   : create shared cache dir
+  juice_clean   : stop and remove state=absent instances; refresh targets after successful unmount
+  juice_instance: create instance (state=create)
+    - juice_init  : format with --no-update and verify the existing metadata volume name
+    - juice_config: render the environment file (0600) and systemd unit without restarting
+    - juice_launch: start services and verify the real mount with findmnt and stat -f
+    - juice_dir   : set filesystem root ownership and mode after verifying the mount
+  juice_register: register VictoriaMetrics targets (aliases register / add_metrics; also triggered by juice_clean; removes the target file if no active instances remain)
 ```
 
 --------
@@ -53,7 +55,9 @@ Hosts where `juice_instances` is undefined, `null`, or empty, or that lack the i
 
 | Tag | Description |
 |:-----------------|:------------------------------------------------------|
-| `juice_id` | Validate cache path, instance fields, and conflicts; always runs |
+| `id` | Derive node identity through `node_id` (play-level role tag) |
+| `juice` | Run the full `juice` role (play-level role tag) |
+| `juice_id` | Validate cache path, instance fields, and conflicts; always runs (`always`) |
 | `juice_install` | Install `juicefs` package |
 | `juice_cache` | Create shared cache dir |
 | `juice_clean` | Stop and remove `state: absent` instances; preserve configuration on unmount failure; refresh targets |
@@ -62,7 +66,7 @@ Hosts where `juice_instances` is undefined, `null`, or empty, or that lack the i
 | `juice_config` | Render `/etc/default/<unit>` (`0600`) and the unit (`0644`) without restarting |
 | `juice_launch` | Start services and wait up to 60 seconds for a real mount through `findmnt` and `stat -f` |
 | `juice_dir` | Set filesystem root ownership and mode after verifying mount readiness |
-| `juice_register` | Write or remove the VictoriaMetrics target file |
+| `juice_register` | Write or remove the VictoriaMetrics target file (aliases: `register`, `add_metrics`; also triggered by `juice_clean`) |
 {.full-width .wide .expand}
 
 --------

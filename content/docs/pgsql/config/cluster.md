@@ -342,7 +342,7 @@ bin/pgsql-add pg-test2    # create standby cluster
 
 A Delayed Cluster is a special type of [standby cluster](#standby-cluster) used to quickly recover "accidentally deleted" data.
 
-For example, define `pg-testdelay` to retain the state of `pg-test` from one hour earlier:
+For example, define `pg-testdelay` to retain the state of `pg-test` from one day earlier:
 
 ```yaml
 # pg-test is the original cluster

@@ -39,7 +39,7 @@ The [`MINIO`](#minio) group configures a Silo object-storage cluster, including 
 | [`minio_extra_vars`](#minio_extra_vars) |  `string`  |  `C`  | extra environment variables for minio server         |
 | [`minio_provision`](#minio_provision)   |   `bool`   | `G/C` | run minio provisioning tasks? true by default        |
 | [`minio_alias`](#minio_alias)           |  `string`  |  `G`  | minio client alias for the deployment                |
-| [`minio_endpoint`](#minio_endpoint)     |  `string`  |  `C`  | endpoint for the minio client alias                  |
+| [`minio_endpoint`](#minio_endpoint)     |   `url`    | `G/C` | endpoint for the minio client alias                  |
 | [`minio_buckets`](#minio_buckets)       | `bucket[]` |  `C`  | list of minio buckets to be created                  |
 | [`minio_users`](#minio_users)           |  `user[]`  |  `C`  | list of minio users to be created                    |
 {.wide .expand}
@@ -348,13 +348,16 @@ Parameter: `minio_extra_vars`, Type: `string`, Level: `C`
 
 Extra environment variables passed to Silo. Silo retains the `MINIO_*` variable names.
 
-Default is an empty string. You can use multiline strings to pass multiple environment variables:
+Default is an empty string. You can use multiline strings to pass multiple environment variables (appended to `/etc/default/silo`):
 
 ```yaml
 minio_extra_vars: |
   MINIO_BROWSER_REDIRECT_URL=https://minio.example.com
   MINIO_SERVER_URL=https://s3.example.com
 ```
+
+> [!WARNING] Cluster Scoping When Overriding `MINIO_PROMETHEUS_EXTRA_LABELS`
+> By default, `/etc/default/silo` sets `MINIO_PROMETHEUS_EXTRA_LABELS='cls="<minio_cluster>"'` so the embedded Silo Console queries `{job="minio",cls="<minio_cluster>"}`. If you override `MINIO_PROMETHEUS_EXTRA_LABELS` in `minio_extra_vars` while multiple clusters share the metrics backend, keep the `cls` matcher; otherwise the Console will mix metrics across clusters.
 
 
 
@@ -395,7 +398,7 @@ If deploying multiple Silo clusters, specify a different alias for each cluster 
 
 ### `minio_endpoint`
 
-Parameter: `minio_endpoint`, Type: `string`, Level: `C`
+Parameter: `minio_endpoint`, Type: `url`, Level: `G/C`
 
 Endpoint for the client alias. If specified, `minio_endpoint` overrides the automatic `<scheme>://<minio_domain>:<minio_port>` endpoint. For example, use `https://sss.pigsty:9002`. This override applies to aliases on Infra nodes and Silo members.
 

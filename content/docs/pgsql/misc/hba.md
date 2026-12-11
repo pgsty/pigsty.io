@@ -30,7 +30,7 @@ For details, see [`psql`](https://www.postgresql.org/docs/current/app-psql.html#
 ```bash
 psql 'host=<host> port=<port> dbname=<dbname> user=<username> password=<password>'
 psql postgres://<username>:<password>@<host>:<port>/<dbname>
-PGPASSWORD=<password>; psql -U <username> -h <host> -p <port> -d <dbname>
+PGPASSWORD=<password> psql -U <username> -h <host> -p <port> -d <dbname>
 ```
 
 For example, to connect to Pigsty's default `meta` database, you can use the following connection strings:
@@ -38,7 +38,7 @@ For example, to connect to Pigsty's default `meta` database, you can use the fol
 ```bash
 psql 'host=10.10.10.10 port=5432 dbname=meta user=dbuser_dba password=DBUser.DBA'
 psql postgres://dbuser_dba:DBUser.DBA@10.10.10.10:5432/meta
-PGPASSWORD=DBUser.DBA; psql -U dbuser_dba -h 10.10.10.10 -p 5432 -d meta
+PGPASSWORD=DBUser.DBA psql -U dbuser_dba -h 10.10.10.10 -p 5432 -d meta
 ```
 
 By default, Pigsty enables server-side SSL encryption but does not verify client SSL certificates.
@@ -168,7 +168,7 @@ pg-meta:
     pg_hba_rules:
       - { user: dbuser_view ,db: all    ,addr: infra        ,auth: pwd  ,title: 'Allow dbuser_view password access to all databases from infrastructure nodes'}
       - { user: all         ,db: all    ,addr: 100.0.0.0/8  ,auth: pwd  ,title: 'Allow all users password access to all databases from K8S network'          }
-      - { user: '${admin}'  ,db: world  ,addr: 0.0.0.0/0    ,auth: cert ,title: 'Allow admin user to login from anywhere with client certificate'       }
+      - { user: '${admin}'  ,db: all    ,addr: 0.0.0.0/0    ,auth: cert ,title: 'Allow admin user to login from anywhere with client certificate'       }
 ```
 
 

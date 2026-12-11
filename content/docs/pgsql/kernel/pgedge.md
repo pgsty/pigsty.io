@@ -1,7 +1,7 @@
 ---
 title: pgEdge
 weight: 2116
-description: Use the pgEdge (PG15-18) kernel in Pigsty to build distributed PostgreSQL for edge scenarios on top of Spock multi-master logical replication.
+description: Use the pgEdge kernel in Pigsty to build distributed PostgreSQL for edge scenarios on top of Spock multi-master logical replication.
 icon: fa-solid fa-network-wired
 module: [PGSQL]
 categories: [Concept]
@@ -17,13 +17,12 @@ It uses [**Spock**](https://docs.pgedge.com/spock-v5) multi-master logical repli
 
 Pigsty integrates pgEdge through `pg_mode: pgedge` and delivers it through the standard PostgreSQL cluster workflow:
 
-- `pgedge`: a PG15, PG16, PG17, and PG18 compatible kernel; the template defaults to PG18
+- The `fork/pgedge` template supports PG15–18 and defaults to PG18.
 - [`spock`](/ext/e/spock/): Active-active multi-master logical replication
 - [`snowflake`](/ext/e/snowflake/): Distributed unique sequences
 - [`lolor`](/ext/e/lolor/): Large object logical replication compatibility layer
 
-The current Pigsty repository supplies the versioned kernel packages `pgedge-15`, `pgedge-16`, `pgedge-17`, and `pgedge-18`.
-The template defaults to `pg_version: 18`.
+EL10 and Debian 13 carry `pgedge-15` through `pgedge-19`. Each reports `pgEdge 5.0.15` in SQL, identifying the bundled Spock version. [Server versions](/docs/pgsql/kernel/#pgedge) · [Spock 5.0.15 manual](https://doc.pg.center/pgedge/v5.0/)
 The `pgedge-$v` kernel package includes the control files, SQL files, and shared libraries for `spock`, `snowflake`, and `lolor`.
 Thus, these extensions are no longer separate packages in `pg_extensions`.
 pgEdge supports the PostgreSQL wire protocol, so `psql`, JDBC/ODBC, DBeaver, and similar tools work as usual.
@@ -45,7 +44,7 @@ Use Pigsty's [`fork/pgedge`](/docs/conf/pgedge/) template ([`conf/fork/pgedge.ym
 ./deploy.yml
 ```
 
-The template installs `spock`, `snowflake`, and `lolor` in `meta`. The current PG18 package is `pgedge-18` `18.6-3PGSTY`, including `Spock 5.0.13`. Verify versions and extensions after deployment:
+The template installs `spock`, `snowflake`, and `lolor` in `meta`. On EL10 and Debian 13, `pgedge-18` is based on PostgreSQL 18.7, package revision `2PGSTY`. Verify the instance and extension versions after deployment.
 
 ```bash
 psql -d meta -c "SELECT version();"
@@ -59,7 +58,7 @@ psql -d meta -c "SELECT extname, extversion FROM pg_extension WHERE extname IN (
 
 ## Configuration
 
-Key parameters in the `fork/pgedge` template (matching `conf/fork/fork/pgedge.yml`):
+Key parameters in the `fork/pgedge` template (matching `conf/fork/pgedge.yml`):
 
 ```yaml
 pg_mode: pgedge
@@ -135,11 +134,11 @@ Otherwise, primary key collisions between nodes are likely.
 
 ## Available Extensions
 
-The table lists selected non-Contrib extensions for reference. [Query the target instance](/docs/pgsql/kernel/#versions) to confirm actual availability and versions.
+The PG18 package bundles these three extensions. [Query the installed versions](/docs/pgsql/kernel/#extensions)
 
 | Extension | Version | Description |
 |:----------|:--------|:------------|
-| [lolor](/ext/e/lolor) | `1.2.2` | Large Objects support for logical replication |
-| [snowflake](/ext/e/snowflake) | `2.5.0` | Snowflake style IDs for PostgreSQL |
-| [spock](/ext/e/spock) | `5.0.10` | PostgreSQL Logical Replication |
+| [lolor](/ext/e/lolor) | `1.2.3` | Large Objects support for logical replication |
+| [snowflake](/ext/e/snowflake) | `2.6.1` | Snowflake style IDs for PostgreSQL |
+| [spock](/ext/e/spock) | `5.0.15` | PostgreSQL Logical Replication |
 {.full-width}

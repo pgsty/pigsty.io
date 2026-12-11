@@ -80,7 +80,7 @@ The data source categories are [PGSQL](#overview), [PGCAT](#pgcat), and [PGLOG](
 
 -------------------
 
-## Overview
+## Global Overview
 
 [PGSQL Overview](https://demo.pigsty.io/ui/d/pgsql-overview): Main dashboard for the PGSQL module
 
@@ -148,7 +148,7 @@ The data source categories are [PGSQL](#overview), [PGCAT](#pgcat), and [PGLOG](
 [PGSQL PITR](https://demo.pigsty.io/ui/d/pgsql-pitr): PITR context for point-in-time recovery assistance
 
 > [!DETAILS]- PGSQL PITR
-> [![pgsql-patroni.jpg](/img/dashboard/pgsql-pitr.jpg)](https://demo.pigsty.io/ui/d/pgsql-pitr)
+> [![pgsql-pitr.jpg](/img/dashboard/pgsql-pitr.jpg)](https://demo.pigsty.io/ui/d/pgsql-pitr)
 
 
 

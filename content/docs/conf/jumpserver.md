@@ -21,7 +21,7 @@ A fresh amd64 deployment of `v5.1.1-ce` on PG18.7 passed the 2026-11-30 startup 
 - SSH Port: `2222`
 - KoKo Website Proxy Port: `5001`
 - Image Namespace: `registry.cn-beijing.aliyuncs.com/jumpservice`
-- Tested Platform: Linux amd64; external PostgreSQL 18.6
+- Tested Platform: Linux amd64; startup check on external PostgreSQL 18.7 (`v5.1.1-ce`), full M3 test on external PostgreSQL 18.6 (`v5.0.0-ce`)
 - Related: [`meta`](/docs/conf/meta/)
 
 Usage:

@@ -17,7 +17,7 @@ categories: [Concept]
 Use Pigsty and PolarDB to create PostgreSQL clusters with "domestic innovation qualification" credentials.
 
 PolarDB for PostgreSQL now uses PostgreSQL 17 as its base.
-The Pigsty `polar` template, default path, and extension notes now use PG17.
+On EL10 and Debian 13, `polardb-17` is PolarDB 17.12.1.0, based on PostgreSQL 17.12 (build `479fdbb0`). The `fork/polar` template selects PG17. [Server versions](/docs/pgsql/kernel/#polardb) · [PolarDB PG17 manual](https://doc.pg.center/polardb/v17/)
 Any client tool that supports the PostgreSQL wire protocol can connect to PolarDB clusters.
 
 Pigsty's PGSQL repository provides PolarDB PG open-source installation packages.
@@ -30,7 +30,7 @@ Pigsty does not download these packages to the local software repository during 
 
 ## Installation
 
-Use Pigsty's [`fork/polar`](/docs/conf/polar/) template ([`conf/fork/polar.yml`](https://github.com/pgsty/pigsty/blob/main/conf/fork/polar.yml)); `-c polar` and `-c fork/polar` are equivalent. `configure` explicitly ignores `-v` overrides for this template and keeps `pg_version: 17`:
+Use Pigsty's [`fork/polar`](/docs/conf/polar/) template ([`conf/fork/polar.yml`](https://github.com/pgsty/pigsty/blob/main/conf/fork/polar.yml)); `-c polar` and `-c fork/polar` are equivalent. The template uses `pg_version: 17`. The `configure` command rejects other majors.
 
 ```bash
 ./configure -c fork/polar
@@ -89,7 +89,7 @@ Upstream PolarDB targets shared storage with a 1 GiB default WAL segment size, d
 
 ## Available Extensions
 
-The table lists selected non-Contrib extensions for reference. [Query the target instance](/docs/pgsql/kernel/#versions) to confirm actual availability and versions.
+The table lists selected non-Contrib extensions for reference. [Query the target instance](/docs/pgsql/kernel/#extensions) to confirm actual availability and versions.
 
 | Extension | Version | Description |
 |:----------|:--------|:------------|

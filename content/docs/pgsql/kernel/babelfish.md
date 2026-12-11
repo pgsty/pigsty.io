@@ -20,7 +20,7 @@ Deploy Babelfish in `mssql` mode to add these features to PostgreSQL:
 - T-SQL compatibility
 - Unified integration with Pigsty capabilities (HA, backup, monitoring, IaC)
 
-Pigsty provides Babelfish packages compatible with **PostgreSQL 17/18**. The current PG18 baseline is Babelfish `6.2.0` on PostgreSQL `18.6`; the default `conf/fork/mssql.yml` template selects `pg_version: 18`. See the [**package list**](/docs/repo/pgsql/) for platform availability.
+EL10 and Debian 13 offer Babelfish 5.7.0 (PostgreSQL 17.11), 6.2.0 (18.6), and the 7.0.0-alpha1 preview (19.0). The `fork/mssql` template supports PG17 and PG18. [Server versions](/docs/pgsql/kernel/#babelfish) · [Babelfish manual](https://doc.pg.center/babelfish/)
 
 Use `./configure -c fork/mssql -v 17` to select PG17. Both `mssql` and `fork/mssql` default to PG18 and write the selected major into the cluster and global inventory settings.
 
@@ -125,12 +125,12 @@ sqlcmd -S <any-node-ip>,5434 -U dbuser_mssql -P DBUser.MSSQL
 
 ## Available Extensions
 
-The table lists selected non-Contrib extensions for reference. [Query the target instance](/docs/pgsql/kernel/#versions) to confirm actual availability and versions.
+Babelfish 6.2.0 for PG18 bundles the following four extensions. [Query the installed versions](/docs/pgsql/kernel/#extensions)
 
 | Extension | Version | Description |
 |:----------|:--------|:------------|
-| [babelfishpg_common](/ext/e/babelfishpg_common) | `5.4.0` | Transact SQL Datatype Support |
+| [babelfishpg_common](/ext/e/babelfishpg_common) | `6.2.0` | Transact SQL Datatype Support |
 | [babelfishpg_money](/ext/e/babelfishpg_money) | `1.1.0` | babelfishpg_money |
 | [babelfishpg_tds](/ext/e/babelfishpg_tds) | `1.0.0` | TDS protocol extension |
-| [babelfishpg_tsql](/ext/e/babelfishpg_tsql) | `5.4.0` | Transact SQL compatibility |
+| [babelfishpg_tsql](/ext/e/babelfishpg_tsql) | `6.2.0` | Transact SQL compatibility |
 {.full-width}

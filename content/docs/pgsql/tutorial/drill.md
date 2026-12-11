@@ -49,8 +49,8 @@ listen pg-meta-primary
     #http-check send meth OPTIONS uri /primary    # <---- remove this
     #http-check expect status 200                 # <---- remove this
 
-    default-server inter 3s fastinter 1s downinter 5s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100
-    server pg-meta-1 10.10.10.10:6432 check port 8008 weight 100
+    default-server inter 2s fastinter 1s downinter 2s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100
+    server pg-meta-1 10.10.10.10:6432 weight 100 # <---- remove `check port 8008` so checks don't fail when Patroni stops
 
     # Comment out the other two failed machines
     #server pg-meta-2 10.10.10.11:6432 check port 8008 weight 100 <---- comment this

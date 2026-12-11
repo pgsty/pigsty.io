@@ -96,18 +96,25 @@ Services using etcd in Pigsty:
 
 After a permanent etcd membership change, [reload the related service configurations](/docs/etcd/admin#reload-config). This updates the endpoints that services use to access etcd.
 
+**Update existing etcd member endpoints and config:**
+
+Work on one existing member at a time. Replace `<member-ip>` with its inventory IP. After each restart, run `etcdctl endpoint health --cluster` on a node with etcd client credentials. Wait for every endpoint to report healthy before restarting the next member.
+
+```bash
+./etcd.yml -l '<member-ip>' -t etcd_conf,etcd_launch         # refresh config and restart this member
+./infra.yml -t env_etcd,env_patroni                          # refresh etcdctl and patronictl config on INFRA nodes
+```
+
 **Update Patroni's etcd endpoint ref:**
 
 ```bash
-./pgsql.yml -t pg_conf                            # regenerate patroni config
-ansible all -f 1 -b -a 'systemctl reload patroni' # reload patroni config
+./pgsql.yml -t pg_conf,patroni_reload -e pg_reload=true      # regenerate and reload patroni config
 ```
 
 **Update VIP-Manager's etcd endpoint ref** (only for PGSQL L2 VIP):
 
 ```bash
-./pgsql.yml -t pg_vip_config                           # regenerate vip-manager config
-ansible all -f 1 -b -a 'systemctl restart vip-manager' # restart vip-manager
+./pgsql.yml -t pg_vip -e pg_reload=true                      # regenerate and restart vip-manager
 ```
 
 

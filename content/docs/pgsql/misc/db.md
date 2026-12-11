@@ -119,7 +119,7 @@ For database access privileges, see [**Access Control: Database Isolation**](/do
 
 Pigsty creates databases [defined](#define-database) in [`pg_databases`](/docs/pgsql/param#pg_databases) during cluster initialization.
 To [create a database](/docs/pgsql/admin/db/#create-database) on an existing cluster, use `bin/pgsql-db`.
-Add the definition to `all.children.<cls>.pg_databases`, then run:
+Add the definition to `all.children.<cls>.vars.pg_databases`, then run:
 
 ```bash
 bin/pgsql-db <cls> <dbname>    # pgsql-db.yml -l <cls> -e dbname=<dbname>

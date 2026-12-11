@@ -161,10 +161,6 @@ loop\_wait + 2 \times retry\_timeout \leq ttl
 
 ------
 
-## Data Summary
-
-------
-
 ## Recommendations
 
 **fast** requires latency below 1ms and very low packet loss. Use it only within one rack or switch for strict RTO targets. Test it thoroughly in production before enabling it.

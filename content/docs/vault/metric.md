@@ -25,6 +25,7 @@ VAULT metrics use these labels:
 | `ins` | Instance name, `<vault_cluster>-<vault_seq>` | `vault-1` |
 | `ip` | Member address | `10.10.10.11` |
 | `instance` | Scrape address | `10.10.10.11:8200` |
+| `vip` | VAULT VIP address (attached only when `vip_enabled: true`) | `10.10.10.8` |
 {.full-width}
 
 Recording rules use `vault:ins:*` for instances and `vault:cls:*` for clusters.

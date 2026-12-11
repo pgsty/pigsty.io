@@ -138,8 +138,8 @@ Pigsty implements the following alerting rules for NODE:
 
 | Rule                 | Level | Description                          |
 |----------------------|:-----:|--------------------------------------|
-| `NodeTcpErrHigh`     | WARN  | TCP error rate exceeds 1/min         |
-| `NodeTcpRetransHigh` | WARN  | TCP retransmission rate exceeds 1%   |
+| `NodeTcpErrHigh`     | WARN  | TCP error rate exceeds 1/s           |
+| `NodeTcpRetransHigh` | INFO  | TCP retransmission rate exceeds 1%   |
 
 ### Time Synchronization Alerts
 

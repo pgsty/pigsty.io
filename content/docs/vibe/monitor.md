@@ -41,7 +41,7 @@ The defaults set `DISABLE_TELEMETRY=1` and `DISABLE_ERROR_REPORTING=1` to disabl
 Grafana includes `claude-code` dashboard by default:
 
 - Portal: `https://<domain>/ui/d/claude-code`
-- Direct: `http://<ip>:3000/d/claude-code`
+- Direct: `http://<ip>:3000/ui/d/claude-code`
 
 --------
 

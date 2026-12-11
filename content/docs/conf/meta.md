@@ -20,7 +20,7 @@ For compatibility across operating system distributions and architectures, `meta
 - Description: Default single-node installation template with extensive configuration parameter descriptions and minimum required feature set.
 - OS Distro: `el8`, `el9`, `el10`, `d12`, `d13`, `u22`, `u24`, `u26`
 - OS Arch: `x86_64`, `aarch64`
-- Related: [`meta`](/docs/conf/meta/), [`slim`](/docs/conf/slim/), [`fat`](/docs/conf/fat/)
+- Related: [`slim`](/docs/conf/slim/), [`rich`](/docs/conf/rich/), [`fat`](/docs/conf/fat/)
 
 Usage: This is the default template. You do not need to specify `-c meta` during [**configure**](/docs/setup/install#configure):
 

@@ -209,7 +209,7 @@ pgbench --select-only -nv -P1 -c10 -T500 postgres://dbuser_citus:DBUser.Citus@10
 For production, you usually need physical streaming-replication replicas for the Coordinator and each Worker cluster.
 
 The current [`conf/ha/citus.yml`](https://github.com/pgsty/pigsty/blob/main/conf/ha/citus.yml) defines one `pg-meta` instance and 12 Citus instances across 13 hosts.
-The Citus instances form six two-node physical clusters with `pg_group` values 0-5.
+The Citus instances form six two-node physical clusters (`pg-citus1..6`) with `pg_group` values 0-5.
 The following 10-node example shows a separate production topology.
 It is not the current template.
 
@@ -235,7 +235,7 @@ pg-citus: # citus group
     pg_vip_interface: auto                    # auto detect vip interface for every member
     pg_dbsu_password: DBUser.Postgres         # enable dbsu password access for citus
     pg_extensions: [ citus, postgis, pgvector, topn, pg_cron, hll ]  # install these extensions
-    pg_libs: 'citus, pg_cron, pg_stat_statements' # citus will be added by patroni automatically
+    pg_libs: 'citus, pg_cron, pg_stat_statements' # explicitly preload citus and keep it first
     pg_users: [{ name: dbuser_citus ,password: DBUser.Citus ,pgbouncer: true ,roles: [ dbrole_admin ]    }]
     pg_databases: [{ name: citus ,owner: dbuser_citus ,extensions: [ citus, vector, topn, pg_cron, hll ] }]
     pg_parameters:

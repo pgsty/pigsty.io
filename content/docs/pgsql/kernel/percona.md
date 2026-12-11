@@ -9,7 +9,7 @@ categories: [Concept]
 
 [Percona Postgres](https://www.percona.com/postgresql/software/postgresql-distribution) is a patched Postgres kernel with [`pg_tde`](https://docs.percona.com/pg-tde/index.html) (Transparent Data Encryption) extension.
 
-`fork/pgtde` defaults to Percona Server for PostgreSQL 19.0.1 (PG19 with `pg_tde` 2.3). Use `./configure -c fork/pgtde -v 18` for PG18, including on EL8. The `pgsql` repository module supplies the kernel and matching contrib packages under `/usr/pgtde-$v`.
+`fork/pgtde` defaults to Percona Server for PostgreSQL 19.0.1 (PG19 with `pg_tde` 2.3). Use `./configure -c fork/pgtde -v 18` for PG18, including on EL8. The `pgsql` repository module supplies the kernel and matching contrib packages under `/usr/pgtde-$v`. On PG18 the Percona distribution is 18.7.1. [Server versions](/docs/pgsql/kernel/#percona) · [pg_tde 2.3 manual](https://doc.pg.center/pg_tde/v2.3/)
 
 - [Performance Test for Percona Transparent Data Encryption (TDE)](https://andreas.scherbaum.la/post/2025-06-30_performance-test-for-percona-transparent-data-encryption-tde/)
 
@@ -50,7 +50,7 @@ pg-meta:
         schemas: [pigsty]
         extensions: [ vector, postgis, pg_tde ,pgaudit, { name: pg_stat_monitor, schema: monitor } ]
     pg_hba_rules:
-      - { user: dbuser_view , db: all ,addr: infra ,auth: pwd ,title: 'allow grafana dashboard access cmdb from infra nodes' }
+      - { user: all ,db: all ,addr: intra ,auth: pwd ,title: 'everyone intranet access with password' ,order: 800 }
     pg_crontab: [ '00 01 * * * /pg/bin/pg-backup full' ] # Full backup at 1 AM daily
 
     # Percona PostgreSQL TDE kernel settings
@@ -66,7 +66,7 @@ The legacy `percona` module is not required by this template.
 
 ## Available Extensions
 
-These examples come from an earlier PG18 package. [Query the target instance](/docs/pgsql/kernel/#versions) for its installed versions.
+These examples come from an earlier PG18 package. [Query the target instance](/docs/pgsql/kernel/#extensions) for its installed versions.
 
 | Extension | Version | Description |
 |:----------|:--------|:------------|

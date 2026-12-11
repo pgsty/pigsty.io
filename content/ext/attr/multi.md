@@ -92,8 +92,8 @@ Package [`pgroonga`](/ext/e/pgroonga) contains **2** extensions:
 
 | **ID** | **Extension** | **Version** | **Attr** | **Schema** | **Description** |
 |:------:|:-----------|:--------:|:--------:|:---------|:---------|
-| 2110 | [**`pgroonga`**](/ext/e/pgroonga) | `4.1.0` | `-bs-d--` | - | Use Groonga as index, fast full text search platform for all languages! |
-| 2111 | [`pgroonga_database`](/ext/e/pgroonga_database) | `4.1.0` | `--s-d--` | - | Recovery helper for removing a damaged PGroonga internal database |
+| 2110 | [**`pgroonga`**](/ext/e/pgroonga) | `4.1.1` | `-bs-d--` | - | Use Groonga as index, fast full text search platform for all languages! |
+| 2111 | [`pgroonga_database`](/ext/e/pgroonga_database) | `4.1.1` | `--s-d--` | - | Recovery helper for removing a damaged PGroonga internal database |
 {.ext-table .wide .expand}
 
 ## hunspell
@@ -305,9 +305,9 @@ Package [`pgpool`](/ext/e/pgpool_adm) contains **3** extensions:
 
 | **ID** | **Extension** | **Version** | **Attr** | **Schema** | **Description** |
 |:------:|:-----------|:--------:|:--------:|:---------|:---------|
-| 5900 | [**`pgpool_adm`**](/ext/e/pgpool_adm) | `4.7.3` | `--s-d-r` | - | Administrative functions for pgPool |
-| 5910 | [`pgpool_recovery`](/ext/e/pgpool_recovery) | `4.7.3` | `--s-d-r` | - | recovery functions for pgpool-II for V4.3 |
-| 5920 | [`pgpool_regclass`](/ext/e/pgpool_regclass) | `4.7.3` | `--s-d-r` | - | replacement for regclass |
+| 5900 | [**`pgpool_adm`**](/ext/e/pgpool_adm) | `4.7.4` | `--s-d-r` | - | Administrative functions for pgPool |
+| 5910 | [`pgpool_recovery`](/ext/e/pgpool_recovery) | `4.7.4` | `--s-d-r` | - | recovery functions for pgpool-II for V4.3 |
+| 5920 | [`pgpool_regclass`](/ext/e/pgpool_regclass) | `4.7.4` | `--s-d-r` | - | replacement for regclass |
 {.ext-table .wide .expand}
 
 ## pg_flight_recorder

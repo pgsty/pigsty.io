@@ -62,7 +62,7 @@ In v4.7.0, role provisioning connects to a writable instance. The generated SQL 
 
 During PostgreSQL [**cluster creation**](/docs/pgsql/admin/cluster#create-cluster), the `pg_user` task automatically creates users defined in [**`pg_users`**](/docs/pgsql/param#pg_users).
 
-To create a user on an existing cluster, add its [**definition**](/docs/pgsql/config/user) to `all.children.<cls>.pg_users`.
+To create a user on an existing cluster, add its [**definition**](/docs/pgsql/config/user) to `all.children.<cls>.vars.pg_users`.
 Then run:
 
 ```bash {tab="Script" group="script-playbook-example" value="script"}

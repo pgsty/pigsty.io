@@ -23,6 +23,7 @@ The REDIS module provides two playbooks for deploying/removing Redis clusters/no
 The [`redis.yml`](https://github.com/pgsty/pigsty/blob/main/redis.yml) playbook for deploying Redis contains the following subtasks:
 
 ```bash
+redis-id          : Validate identity parameters (always)
 redis_node        : Init redis node
   - redis_install : Install Redis and the `redis-exporter` package
   - redis_user    : Create OS user redis
@@ -33,9 +34,11 @@ redis_exporter    : Configure redis_exporter monitoring
 redis_instance    : Init and restart redis cluster/node/instance
   - redis_config  : Generate redis instance config
   - redis_launch  : Launch redis instance
-redis_register    : Register redis to infrastructure
-redis_ha          : Configure redis sentinel (sentinel mode only)
-redis_join        : Join redis native cluster (cluster mode only)
+redis_register    : Register redis to infrastructure (alias register)
+  - add_metrics   : Register redis targets to VictoriaMetrics
+  - add_logs      : Register redis logs to Vector
+redis-ha          : Configure redis sentinel (sentinel mode only)
+redis-join        : Join redis native cluster (cluster mode only)
 ```
 
 
@@ -157,8 +160,9 @@ After a timeout, first inspect instance logs, data size, disk I/O, and memory. D
 The [`redis-rm.yml`](https://github.com/pgsty/pigsty/blob/main/redis-rm.yml) playbook for removing Redis contains the following subtasks:
 
 ```bash
-redis_safeguard  : Safety check, abort if redis_safeguard=true
-redis_deregister : Remove registration from monitoring system
+redis-id         : Validate removal identity parameters (always)
+redis_safeguard  : Safety check, abort if redis_safeguard=true (always)
+redis_deregister : Remove registration from monitoring system (alias deregister)
   - rm_metrics   : Delete /infra/targets/redis/*.yml
   - rm_logs      : Revoke /etc/vector/redis.yaml
 redis_exporter   : Stop and disable redis_exporter

@@ -13,7 +13,7 @@ The VIBE module provides a **browser-based development environment**. It include
 
 VIBE depends on [`NODE`](/docs/node) and [`INFRA`](/docs/infra):
 
-- `NODE` provides base software and Python `uv` environment
+- `NODE` provides base node setup and repositories (`jupyter_install` installs `uv` automatically)
 - `INFRA` provides Nginx reverse proxy, Grafana and portal entry
 
 --------

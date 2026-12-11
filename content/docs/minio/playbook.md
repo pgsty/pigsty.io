@@ -28,18 +28,26 @@ Thus, `minio_cluster` determines module membership. Invalid `minio_seq` or `mini
 
 The main task tags are:
 
-- `minio-id`: Validate identity and compute actual members, node names, and volume parameters from `minio_cluster` across the inventory
+- `minio-id` (`always`): Validate identity and compute actual members, node names, and volume parameters from `minio_cluster` across the inventory
 - `minio_install`: Create the `minio` OS user, install Silo and `mcli`, and prepare data directories
-  - `minio_os_user`
-  - `minio_pkg`
-  - `minio_dir`
+  - `minio_os_user`: Create the `minio` system user
+  - `minio_pkg`: Install `silo` and `mcli` packages
+  - `minio_dir`: Create data and configuration directories
 - `minio_config`: Render `/etc/default/silo`, `/etc/systemd/system/silo.service`, certificates, and DNS
-  - `minio_conf`
-  - `minio_cert`
-  - `minio_dns`
+  - `minio_conf`: Render environment config and systemd service unit
+  - `minio_cert`: Issue and distribute TLS certificates
+    - `minio_cert_issue`: Sign certificates with Pigsty CA on the control node
+    - `minio_cert_copy`: Copy certificates and private keys to target nodes
+  - `minio_dns`: Configure DNS resolution
+    - `minio_dns_local`: Write `/etc/hosts` entries on cluster nodes
+    - `add_dns` (alias `register`): Register dnsmasq records on Infra nodes
 - `minio_launch`: Start or restart `silo.service`
-- `minio_register`: Write VictoriaMetrics FileSD targets
-- `minio_provision`: Have the cluster's first member provision `mcli` aliases, buckets, and users once
+- `minio_register` (aliases `register`, `add_metrics`): Write VictoriaMetrics FileSD targets
+- `minio_provision`: Have the cluster's first member provision resources once
+  - `minio_check`: Wait for `silo healthcheck ... cluster`
+  - `minio_alias`: Configure `mcli` aliases
+  - `minio_bucket`: Create buckets
+  - `minio_user`: Create users and access policies
 
 `minio_launch` restarts cluster members in parallel, waits for services to start, and checks cluster readiness before provisioning buckets and users. If startup times out, check service logs and connectivity between members.
 
@@ -59,11 +67,15 @@ If you run `minio.yml` again, it can restart a running object-storage service. I
 
 [`minio-rm.yml`](https://github.com/pgsty/pigsty/blob/main/minio-rm.yml) uses the same `minio_cluster` membership gate and identity validation, then runs:
 
-- `minio_safeguard`: Accidental-removal protection, default `false`
+- `minio-id` (`always`): Validate identity and calculate data paths
+- `minio_safeguard` (`always`): Accidental-removal protection, default `false`
 - `minio_pause`: Pause for 3 seconds so you can abort with Ctrl+C
-- `minio_deregister`: Remove VictoriaMetrics targets and DNS records
-- `minio_svc`: Stop and disable the Silo service
-- `minio_data`: Delete data and configuration according to [`minio_rm_data`](/docs/minio/param#minio_rm_data), also removing legacy `/etc/default/minio` and `minio.service` unit files
+- `minio_deregister` (alias `deregister`): Remove monitoring targets and DNS records
+  - `rm_metrics`: Remove VictoriaMetrics targets
+  - `rm_dns`: Remove dnsmasq and `/etc/hosts` records
+- `minio_svc` (aliases `minio_stop`, `minio`): Stop and disable the Silo service (also triggered by `minio_config` and `minio_data`)
+- `minio_config`: Stop the service and, when [`minio_rm_data`](/docs/minio/param#minio_rm_data) is `true`, remove `/etc/default/silo`, `silo.service`, `.minio`, and legacy `/etc/default/minio` and `minio.service` unit files
+- `minio_data`: Stop the service and delete all expanded data directories according to [`minio_rm_data`](/docs/minio/param#minio_rm_data)
 - `minio_pkg`: Uninstall Silo and `mcli` according to [`minio_rm_pkg`](/docs/minio/param#minio_rm_pkg)
 
 > [!CAUTION] Dangerous Operation

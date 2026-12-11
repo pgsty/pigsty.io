@@ -237,10 +237,12 @@ Since v4.0, Pigsty has enabled etcd RBAC (Role-Based Access Control) authenticat
 **Security Recommendations**:
 
 > [!WARNING] Production Security
-> In production environments, it is **strongly recommended to change the default password** `Etcd.Root`. Set it in global or cluster configuration:
+> In production environments, it is **strongly recommended to change the default password** `Etcd.Root`. Set it in global configuration (`all.vars`, Level `G`):
 >
 > ```yaml
-> etcd_root_password: 'YourSecurePassword'
+> all:
+>   vars:
+>     etcd_root_password: 'YourSecurePassword'
 > ```
 >
 > Run `configure -g` to generate and replace `etcd_root_password` automatically.

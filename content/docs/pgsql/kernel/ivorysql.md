@@ -19,7 +19,7 @@ IvorySQL 6.0 is based on PostgreSQL 19.0. Pigsty's `pgsql` repository provides x
 
 ![IvorySQL](/img/pigsty/ivory.jpg)
 
-On EL, Debian, and Ubuntu, the `ivorysql` package alias follows `pg_version`.
+On EL, Debian, and Ubuntu, the `ivorysql` package alias follows `pg_version`. EL10 and Debian 13 also offer IvorySQL 2.3 (PG15), 3.4 (PG16), and 4.6 (PG17). [Server versions](/docs/pgsql/kernel/#ivorysql) · [IvorySQL manual](https://doc.pg.center/ivorysql/)
 
 | `pg_version` | IvorySQL | Installed packages | Installation directory |
 |:--|:--|:--|:--|
@@ -76,7 +76,7 @@ On IvorySQL 6.0 with query ID computation enabled, `SELECT ROWNUM FROM DUAL` ret
 
 ## Available Extensions
 
-`ivorysql-19` bundles Oracle compatibility extensions including `ivorysql_ora`, `plisql`, `ora_btree_gin`, and `ora_btree_gist`. PG19 provides the native SQL command `REPACK`. Pigsty skips the external `pg_repack` extension during default initialization of IvorySQL 6.0. Query `pg_available_extensions` to see which extensions your instance provides. [Example query](/docs/pgsql/kernel/#versions)
+`ivorysql-19` bundles Oracle compatibility extensions including `ivorysql_ora`, `plisql`, `ora_btree_gin`, and `ora_btree_gist`. PG19 provides the native SQL command `REPACK`. Pigsty skips the external `pg_repack` extension during default initialization of IvorySQL 6.0. Query `pg_available_extensions` to see which extensions your instance provides. [Example query](/docs/pgsql/kernel/#extensions)
 
 The following table covers **IvorySQL 5.6 (PG18)** and includes third-party extensions from `ivorysql-18-contrib`.
 

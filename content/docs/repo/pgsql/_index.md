@@ -96,14 +96,14 @@ You can also enable this repo with `dnf`/`yum` directly on EL-compatible systems
 # Add Pigsty's GPG public key to your system keychain to verify package signatures
 curl -fsSL https://repo.pigsty.io/key | sudo tee /etc/pki/rpm-gpg/RPM-GPG-KEY-pigsty >/dev/null
 
-# Add Pigsty Repo definition files to /etc/yum.repos.d/ directory, including two repositories
+# Add Pigsty Repo definition file to /etc/yum.repos.d/ directory
 sudo tee /etc/yum.repos.d/pigsty-pgsql.repo > /dev/null <<-'EOF'
 [pigsty-pgsql]
 name=Pigsty PGSQL For el$releasever.$basearch
 baseurl=https://repo.pigsty.io/yum/pgsql/el$releasever.$basearch
 skip_if_unavailable = 1
 enabled = 1
-priority = 1
+priority = 10
 gpgcheck = 1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-pigsty
 module_hotfixes=1
@@ -125,7 +125,7 @@ name=Pigsty PGSQL For el$releasever.$basearch
 baseurl=https://repo.pigsty.cc/yum/pgsql/el$releasever.$basearch
 skip_if_unavailable = 1
 enabled = 1
-priority = 1
+priority = 10
 gpgcheck = 1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-pigsty
 module_hotfixes=1

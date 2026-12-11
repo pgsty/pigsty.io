@@ -25,7 +25,7 @@ weight: 1000
 
 | **Package** | **Version** | **Category** | **License** | **Language** |
 |:---------------------------------------------------:|:-------:|:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| [**`timescaledb`**](/ext/e/timescaledb) | `2.32.2` | <a class="ext-badge ext-badge--cate time" href="/ext/cate/time">TIME</a> | <a class="ext-badge ext-badge--license timescale" href="/ext/license#timescale">Timescale</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
+| [**`timescaledb`**](/ext/e/timescaledb) | `2.32.3` | <a class="ext-badge ext-badge--cate time" href="/ext/cate/time">TIME</a> | <a class="ext-badge ext-badge--license timescale" href="/ext/license#timescale">Timescale</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
 {.ext-table .wide .expand}
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
@@ -45,7 +45,7 @@ weight: 1000
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.32.2` | {{< pgvers "18,17,16" >}} | `timescaledb` | - |
+| [**EXT**](/ext/list#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.32.3` | {{< pgvers "18,17,16" >}} | `timescaledb` | - |
 | [**RPM**](/ext/rpm#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.32.2` | {{< pgvers "18,17,16,15" >}} | `timescaledb-tsl_$v` | - |
 | [**DEB**](/ext/deb#time) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `2.32.2` | {{< pgvers "18,17,16,15" >}} | `postgresql-$v-timescaledb-tsl` | - |
 {.ext-table .wide .expand}
@@ -381,6 +381,8 @@ CREATE EXTENSION "timescaledb";
 
 Sources:
 
+- [Official release source](https://github.com/timescale/timescaledb/releases/tag/2.32.3)
+
 - [2.32.1 historical release](https://github.com/timescale/timescaledb/releases/tag/2.32.1)
 
 
@@ -542,3 +544,7 @@ SELECT extversion FROM pg_extension WHERE extname = 'timescaledb';
 Version 2.32.2 fixes snapshot races, scheduler bookkeeping, trigger-related chunk creation and vectorized aggregation crashes. `create_hypertable` now requires table ownership. Background jobs owned by a superuser are blocked when the database owner is not a superuser; review job/database ownership after upgrading. Chunk constraint operators no longer depend on the caller's search path.
 
 Use matching binaries, the existing preload/restart procedure and a fresh psql session, then run `ALTER EXTENSION timescaledb UPDATE TO '2.32.2'`. PostgreSQL 16–18 support and the older minor-version migration warnings above still apply.
+
+### 2.32.3 Maintenance
+
+This release adds ownership checks before locking objects during drop, truncate, chunk and continuous-aggregate operations, alongside query and columnar-storage fixes. Review maintenance-role permissions and test affected operations after upgrading. Histogram aggregates reject invalid bucket counts.

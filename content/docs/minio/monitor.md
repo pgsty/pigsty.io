@@ -35,6 +35,8 @@ Silo registers one Metrics V3 root endpoint. It exposes cluster, system, API, an
 
 Pigsty drops samples with a non-empty `bucket` label. It does not register separate per-bucket or replication endpoints. These limits control the number of time series.
 
+By default, `/etc/default/silo` sets `MINIO_PROMETHEUS_EXTRA_LABELS='cls="<minio_cluster>"'`, so the embedded Silo Console queries `{job="minio",cls="<minio_cluster>"}` to scope metrics to its own cluster. External scrapers must attach the inventory's `minio_cluster` as `cls` to each Silo target. When overriding `MINIO_PROMETHEUS_EXTRA_LABELS` in [`minio_extra_vars`](/docs/minio/param#minio_extra_vars), include the `cls` matcher if multiple clusters share the metrics backend.
+
 
 ---------
 
@@ -42,7 +44,7 @@ Pigsty drops samples with a non-empty `bucket` label. It does not register separ
 
 Pigsty provides the compatibility-named **MinIO Overview / MinIO Instance** dashboards for Silo Metrics V3 data, system logs, and instance state.
 
-[![minio-overview.jpg](/img/dashboard/minio-overview.jpg)](https://demo.pigsty.io/d/minio-overview)
+[![minio-overview.jpg](/img/dashboard/minio-overview.jpg)](https://demo.pigsty.io/ui/d/minio-overview)
 
 ---------
 

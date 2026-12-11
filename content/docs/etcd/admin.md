@@ -116,9 +116,13 @@ Since v4.0, Pigsty enables etcd RBAC authentication by default. During cluster i
 
 Set the **root user password** with [`etcd_root_password`](/docs/etcd/param#etcd_root_password). The default is `Etcd.Root`. Pigsty stores it in `/etc/etcd/etcd.pass` with `0640` permissions. Root owns the file, and the etcd group can read it.
 
-**We strongly recommend that you change the default password in production:**
+**We strongly recommend that you change the default password in global configuration (`all.vars`) for production:**
 
 ```yaml
+all:
+  vars:
+    etcd_root_password: 'YourSecurePassword'  # global parameter (Level G), change default
+
 etcd:
   hosts:
     10.10.10.10: { etcd_seq: 1 }
@@ -126,7 +130,6 @@ etcd:
     10.10.10.12: { etcd_seq: 3 }
   vars:
     etcd_cluster: etcd
-    etcd_root_password: 'YourSecurePassword'  # change default
 ```
 
 **Client auth methods:**
@@ -141,7 +144,7 @@ etcdctl --user root:YourSecurePassword member list
 
 **Patroni and etcd auth:**
 
-Patroni uses [`pg_etcd_password`](/docs/pgsql/param#pg_etcd_password) as the etcd connection password. If it is empty, Patroni uses the cluster name as the password. We do not recommend this default. In production, set a separate etcd password for each PostgreSQL cluster.
+Patroni uses [`pg_etcd_password`](/docs/pgsql/param#pg_etcd_password) as the etcd connection password. When the value is empty, Citus uses `pg_shard` as the password. Other modes use `pg_cluster`. In production, set a separate etcd password for each PostgreSQL cluster.
 
 
 
@@ -153,37 +156,37 @@ After you add or remove etcd members, update the service endpoint references. Up
 
 | Config Location | Config File | Update Method |
 |:--------|:--------|:--------|
-| etcd member config | `/etc/etcd/etcd.conf` | `./etcd.yml -t etcd_conf` |
-| etcdctl env vars | `/etc/profile.d/etcdctl.sh` | `./etcd.yml -t etcd_config` |
-| Patroni DCS config | `/etc/patroni/patroni.yml` | `./pgsql.yml -t pg_conf` |
-| VIP-Manager config | `/etc/default/vip-manager.yml` | `./pgsql.yml -t pg_vip_config` |
+| etcd member config & env | `/etc/etcd/etcd.conf`, `/etc/profile.d/etcdctl.sh` | `./etcd.yml -l '<member-ip>' -t etcd_conf,etcd_launch` |
+| INFRA client config | `/etc/profile.d/etcdctl.sh`, `/infra/conf/patronictl.yml` | `./infra.yml -t env_etcd,env_patroni` |
+| Patroni DCS config | `/etc/patroni/patroni.yml` | `./pgsql.yml -t pg_conf,patroni_reload -e pg_reload=true` |
+| VIP-Manager config | `/etc/default/vip-manager.yml` | `./pgsql.yml -t pg_vip -e pg_reload=true` |
 {.wide .expand}
 
-**Refresh etcd member config:**
+**Refresh existing etcd member config and client env:**
+
+Work on one existing member at a time. Replace `<member-ip>` with its inventory IP. After each restart, run `etcdctl endpoint health --cluster` on a node with etcd client credentials. Wait for every endpoint to report healthy before restarting the next member.
 
 ```bash
-./etcd.yml -t etcd_conf                           # refresh /etc/etcd/etcd.conf
-ansible etcd -f 1 -b -a 'systemctl restart etcd'  # optional: restart etcd instances
+./etcd.yml -l '<member-ip>' -t etcd_conf,etcd_launch         # refresh config and restart this member
+./etcd.yml -t etcd_conf                                      # refresh /etc/etcd/etcd.conf, etcd.pass, etcd.service, and /etc/profile.d/etcdctl.sh only
 ```
 
-**Refresh etcdctl client env:**
+**Refresh INFRA node client config:**
 
 ```bash
-./etcd.yml -t etcd_config                         # refresh /etc/profile.d/etcdctl.sh
+./infra.yml -t env_etcd,env_patroni                          # refresh /etc/profile.d/etcdctl.sh and /infra/conf/patronictl.yml on INFRA nodes
 ```
 
 **Update Patroni DCS endpoint config:**
 
 ```bash
-./pgsql.yml -t pg_conf                            # regenerate patroni config
-ansible all -f 1 -b -a 'systemctl reload patroni' # reload patroni config
+./pgsql.yml -t pg_conf,patroni_reload -e pg_reload=true      # regenerate and reload patroni config
 ```
 
 **Update VIP-Manager endpoint config** (only for PGSQL L2 VIP):
 
 ```bash
-./pgsql.yml -t pg_vip_config                           # regenerate vip-manager config
-ansible all -f 1 -b -a 'systemctl restart vip-manager' # restart vip-manager
+./pgsql.yml -t pg_vip -e pg_reload=true                      # regenerate and restart vip-manager
 ```
 
 > [!NOTE] Tip

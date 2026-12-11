@@ -20,7 +20,7 @@ weight: 5920
 
 | **Package** | **Version** | **Category** | **License** | **Language** |
 |:---------------------------------------------------:|:-------:|:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| [**`pgpool`**](/ext/e/pgpool_adm) | `4.7.3` | <a class="ext-badge ext-badge--cate admin" href="/ext/cate/admin">ADMIN</a> | <a class="ext-badge ext-badge--license postgresql" href="/ext/license#postgresql">PostgreSQL</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
+| [**`pgpool`**](/ext/e/pgpool_adm) | `4.7.4` | <a class="ext-badge ext-badge--cate admin" href="/ext/cate/admin">ADMIN</a> | <a class="ext-badge ext-badge--license hpnd" href="/ext/license#hpnd">HPND</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
 {.ext-table .wide .expand}
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
@@ -35,14 +35,14 @@ weight: 5920
 {.ext-table .ext-table--rel}
 
 
-> Pgpool-II/PGDG package 4.7.3; pgpool_regclass SQL/control version 1.0. Verified RPM/DEB payload includes pgpool-regclass.so; standard native extension, no preload required.
+> SQL/control version 1.0.
 
 
 ## Version
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#admin) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `4.7.3` | {{< pgvers "19,18,17,16,15" >}} | `pgpool` | - |
+| [**EXT**](/ext/list#admin) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `4.7.4` | {{< pgvers "19,18,17,16,15" >}} | `pgpool` | - |
 | [**RPM**](/ext/rpm#admin) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `4.7.3` | {{< pgvers "19,18,17,16,15" >}} | `pgpool-II-pg$v-extensions` | - |
 | [**DEB**](/ext/deb#admin) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `4.7.3` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-pgpool2` | - |
 {.ext-table .wide .expand}
@@ -793,35 +793,33 @@ apt install -y postgresql-15-pgpool2   # PG 15
 CREATE EXTENSION "pgpool_regclass";
 ```
 
-
-
-
 ## Usage
 
-> [pgpool_regclass: replacement for regclass](https://pgpool.net/)
+Sources:
 
-The `pgpool_regclass` extension provides a replacement `regclass` function used internally by Pgpool-II to handle relation name resolution across multiple backends.
+- [Installation and supported use](https://github.com/pgpool/pgpool2/blob/V4_7_4/doc/src/sgml/installation.sgml)
+- [SQL control file](https://github.com/pgpool/pgpool2/blob/V4_7_4/src/sql/pgpool-regclass/pgpool_regclass.control)
+- [SQL function in 1.0](https://github.com/pgpool/pgpool2/blob/V4_7_4/src/sql/pgpool-regclass/pgpool_regclass--1.0.sql)
+- [Name resolution](https://github.com/pgpool/pgpool2/blob/V4_7_4/src/sql/pgpool-regclass/pgpool-regclass.c)
+- [Pgpool-II 4.7.4 release notes](https://github.com/pgpool/pgpool2/blob/V4_7_4/doc/src/sgml/release-4.7.sgml)
 
-### Function
+`pgpool_regclass` resolves relation names for legacy Pgpool-II backends. Pgpool-II recommends it for PostgreSQL 8.0–9.3 when schemas can contain relations with the same name. PostgreSQL 9.4 and later provide `to_regclass` in core.
+
+### Current PostgreSQL versions
 
 ```sql
--- Resolve a relation name to its OID, similar to PostgreSQL's regclass cast
-SELECT pgpool_regclass('my_table');
-SELECT pgpool_regclass('my_schema.my_table');
+SELECT pg_catalog.to_regclass('pg_catalog.pg_class');
 ```
 
-### Purpose
+The built-in function returns SQL NULL for a missing relation. The Pgpool-II 4.7.4 release fixes compilation of the optional helper on PostgreSQL 19. Its SQL version remains 1.0.
 
-In standard PostgreSQL, casting a string to `regclass` (e.g., `'my_table'::regclass`) resolves the relation name to an OID. However, Pgpool-II needs to determine whether a SQL statement references a temporary table or a regular table to route queries correctly.
+### Legacy helper
 
-The `pgpool_regclass` function provides this resolution capability as a regular function call rather than a type cast, allowing Pgpool-II to:
+On backends that support `CREATE EXTENSION` and need the helper, a superuser installs it in each database accessed through Pgpool-II. Installing it in `template1` also makes it available to databases subsequently created from that template.
 
-- Determine if a referenced table exists on the backend
-- Distinguish temporary tables from permanent tables for proper query routing
-- Handle schema-qualified table names correctly across pooled connections
+```sql
+CREATE EXTENSION pgpool_regclass;
+SELECT pg_catalog.pgpool_regclass('pg_catalog.pg_class');
+```
 
-### Notes
-
-- This extension is primarily used internally by Pgpool-II and is not typically called directly by applications
-- It should be installed on all PostgreSQL backend nodes managed by Pgpool-II
-- For Pgpool-II 3.0+, this function helps with the `check_temp_table` feature
+The function takes a relation name of type `cstring` and returns an `oid`. A missing relation or schema returns the invalid OID (zero). A schema-qualified name selects the intended relation regardless of the search path.

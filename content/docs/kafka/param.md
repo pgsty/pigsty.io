@@ -1,38 +1,54 @@
 ---
 title: Parameters
 weight: 4903
-description: 16 persistent public parameters and transient protected operational variables of the KAFKA module.
+description: 19 public parameters (16 deployment + 3 removal) and transient protected operational variables of the KAFKA module.
 icon: fa-solid fa-sliders
 module: [KAFKA]
 categories: [Reference]
 aliases: [/docs/pilot/kafka/param]
 ---
 
-KAFKA exposes 16 persistent parameters. The role derives topology, listeners, security, storage subdirectories, replication safety, and exporter placement consistently. Additional persistent variables cannot override these derived settings.
+KAFKA exposes **19** public CMDB parameters in two sections:
+
+- [**`KAFKA`**](#parameter-overview): 16 cluster deployment and configuration parameters. The role derives topology, listeners, security, storage subdirectories, replication safety, and exporter placement consistently; additional persistent variables cannot override these derived settings.
+- [**`KAFKA_REMOVE`**](#removal-parameters): 3 cluster and member teardown parameters (`kafka_safeguard`, `kafka_rm_data`, `kafka_rm_pkg`), which can be persisted in `pigsty.yml` or overridden via `-e` when running `kafka-rm.yml`.
+
+One-time operational actions (rolling restart, credential/certificate rotation) use [transient protected operational variables](#transient-protected-operational-variables) passed only via `-e`.
 
 
 --------
 
 ## Parameter Overview
 
-| Parameter                                             |  Level  | Default         | Description                          |
-|:------------------------------------------------------|:-------:|:----------------|:-------------------------------------|
-| [`kafka_cluster`](#kafka_cluster)                     | Cluster | required        | Kafka cluster identity               |
-| [`kafka_seq`](#kafka_seq)                             | Instance| required        | Cluster-unique KRaft `node.id`       |
-| [`kafka_role`](#kafka_role)                           | Instance| `combined`      | `combined`, `broker`, or `controller`|
-| [`kafka_cluster_id`](#kafka_cluster_id)               | Cluster | unset           | Takeover/recovery assertion; randomly generated for a new cluster |
-| [`kafka_data`](#kafka_data)                           | Instance| `/data/kafka`   | Role-owned data root directory       |
-| [`kafka_heap_opts`](#kafka_heap_opts)                 | Instance| `-Xms1G -Xmx1G` | Kafka JVM heap                       |
-| [`kafka_port`](#kafka_port)                           | Instance| `9092`          | Broker/client port                   |
-| [`kafka_controller_port`](#kafka_controller_port)     | Instance| `9093`          | KRaft controller port                |
-| [`kafka_rack`](#kafka_rack)                           | Instance| unset           | Broker fault-domain label            |
-| [`kafka_parameters`](#kafka_parameters)               |Cluster/Instance| `{}`     | Non-role-owned broker parameters     |
-| [`kafka_jmx_exporter_enabled`](#kafka_jmx_exporter_enabled) | Instance | `true` | Enable the embedded JMX Exporter Java Agent |
-| [`kafka_jmx_exporter_port`](#kafka_jmx_exporter_port) | Instance| `9404`          | JMX Exporter HTTP port               |
-| [`kafka_exporter_port`](#kafka_exporter_port)         | Instance| `9308`          | Protocol Exporter HTTP port          |
-| [`kafka_security`](#kafka_security)                   | Cluster | `plaintext`     | `plaintext` or the production `scram` profile |
-| [`kafka_users`](#kafka_users)                         | Cluster | `[]`            | User credentials, ACLs, and quotas   |
-| [`kafka_topics`](#kafka_topics)                       | Cluster | `[]`            | Declarative topics                   |
+`KAFKA` section (16 parameters):
+
+| Parameter                                                    | Type      | Level | Default         | Description                                     |
+|:-------------------------------------------------------------|:----------|:-----:|:----------------|:------------------------------------------------|
+| [`kafka_cluster`](#kafka_cluster)                            | `string`  | `C`   | required        | Kafka cluster identity                          |
+| [`kafka_seq`](#kafka_seq)                                    | `int`     | `I`   | required        | Cluster-unique KRaft `node.id`                  |
+| [`kafka_role`](#kafka_role)                                  | `enum`    | `I`   | `combined`      | `combined`, `broker`, or `controller`           |
+| [`kafka_cluster_id`](#kafka_cluster_id)                      | `string`  | `C/A` | unset           | Takeover/recovery assertion; randomly generated for a new cluster |
+| [`kafka_data`](#kafka_data)                                  | `path`    | `C`   | `/data/kafka`   | Role-owned data root directory                  |
+| [`kafka_heap_opts`](#kafka_heap_opts)                        | `arg`     | `C/I` | `-Xms1G -Xmx1G` | Kafka JVM heap                                  |
+| [`kafka_port`](#kafka_port)                                  | `port`    | `C`   | `9092`          | Broker/client port                              |
+| [`kafka_controller_port`](#kafka_controller_port)            | `port`    | `C`   | `9093`          | KRaft controller port                           |
+| [`kafka_parameters`](#kafka_parameters)                      | `dict`    | `C`   | `{}`            | Non-role-owned server parameters                |
+| [`kafka_exporter_port`](#kafka_exporter_port)                | `port`    | `C`   | `9308`          | Protocol Exporter HTTP port                     |
+| [`kafka_jmx_exporter_enabled`](#kafka_jmx_exporter_enabled)  | `bool`    | `C`   | `true`          | Enable the embedded JMX Exporter Java Agent     |
+| [`kafka_jmx_exporter_port`](#kafka_jmx_exporter_port)        | `port`    | `C`   | `9404`          | JMX Exporter HTTP port                          |
+| [`kafka_security`](#kafka_security)                          | `enum`    | `C`   | `plaintext`     | `plaintext` or the production `scram` profile   |
+| [`kafka_users`](#kafka_users)                                | `user[]`  | `C`   | `[]`            | User credentials, ACLs, and quotas              |
+| [`kafka_topics`](#kafka_topics)                              | `topic[]` | `C`   | `[]`            | Declarative topics                              |
+| [`kafka_rack`](#kafka_rack)                                  | `string`  | `I`   | unset           | Broker fault-domain label                       |
+{.full-width .wide .expand}
+
+`KAFKA_REMOVE` section (3 parameters):
+
+| Parameter                             | Type   | Level   | Default | Description                                                |
+|:--------------------------------------|:-------|:-------:|:--------|:-----------------------------------------------------------|
+| [`kafka_safeguard`](#kafka_safeguard) | `bool` | `G/C/A` | `false` | Prevent purging a running Kafka cluster                    |
+| [`kafka_rm_data`](#kafka_rm_data)     | `bool` | `G/C/A` | `true`  | Remove data directory and `/etc/kafka` recovery state      |
+| [`kafka_rm_pkg`](#kafka_rm_pkg)       | `bool` | `G/C/A` | `false` | Uninstall `kafka-stack` packages                           |
 {.full-width .wide .expand}
 
 Set `kafka_cluster` and `kafka_seq`. `kafka_role` has a default. Omit it on every member or declare it on every member.
@@ -50,7 +66,7 @@ Required cluster identity. Start with a letter or digit. Use only letters, digit
 kafka_cluster: kf-main
 ```
 
-This identifies all cluster members, generates instance names, and locates the manifest. Every `kafka.yml` lifecycle operation must select all cluster members with precise `-l`.
+This identifies all cluster members, generates instance names, and locates the manifest. Every `kafka_cluster` targeted by a `kafka.yml` run must include all its members: partial member selection is rejected, while selecting one cluster, several complete clusters, or running without `-l` across all clusters is permitted.
 
 
 ### `kafka_seq`
@@ -143,7 +159,7 @@ All four public ports must differ. Brokers bind `0.0.0.0`. Controller listeners,
 
 ## `kafka_parameters`
 
-Default `{}`. This is the only custom broker parameter mapping, rendered only on broker-capable nodes:
+Default `{}`. This is the only custom server parameter mapping. All key-value pairs render on broker-capable nodes (`combined` / `broker`), and if `num.partitions` is set, it also renders on dedicated controller nodes (`controller`) so controller-side topic creation defaults remain consistent:
 
 ```yaml
 kafka_parameters:
@@ -292,31 +308,37 @@ Prechecks validate unique `name` values and require `replication_factor` to be n
 
 --------
 
+## Removal Parameters
+
+These 3 parameters belong to the `KAFKA_REMOVE` section (level `G/C/A`) and control `kafka-rm.yml`. They can be configured persistently in `pigsty.yml` (for example, setting `kafka_safeguard: true` globally or per cluster) or overridden on the command line with `-e`. Before removal, confirm the target and backup or rebuild intent; see [Playbooks](/docs/kafka/playbook) for commands and details.
+
+
+### `kafka_safeguard`
+
+For `kafka-rm.yml` only, level `G/C/A`, default `false`. When `true`, abort before deregistration, retirement, service shutdown, or deletion. This boolean switch does not test whether the cluster is alive.
+
+
+### `kafka_rm_data`
+
+For `kafka-rm.yml` only, level `G/C/A`, default `true`. Delete all of `kafka_data` and `/etc/kafka`, including the manifest, credentials, and recovery state needed to readopt retained storage. `false` keeps both paths. It still deregisters targets, stops services, and removes runtime integration configuration.
+
+
+### `kafka_rm_pkg`
+
+For `kafka-rm.yml` only, level `G/C/A`, default `false`. When `true`, uninstall mapped `kafka-stack` packages: Kafka, Kafka Exporter, and JMX Exporter. Never uninstall the shared Java runtime.
+
+
+--------
+
 ## Transient Protected Operational Variables
 
-Use these variables only with command-line `-e` for individual operations. They are outside the 16 persistent parameters. Do not put them in `pigsty.yml`:
+Use these variables only with command-line `-e` for individual operations. They are not persistent parameters and should not be put in `pigsty.yml`:
 
 | Action | Playbook | Transient Variable | Protection Condition |
 |:-------|:---------------|:------------------------------------------------------------------------------------|:-------------------------------|
 | Gated rolling restart | `kafka.yml` | `kafka_restart=true` (cluster-wide extra-var or per-host var) | Complete cluster; runs behind quorum and min-ISR pre/post gates (e.g. after package upgrade) |
 | Rotate internal credentials | `kafka.yml`    | `kafka_rotate_credentials=true`, `kafka_rotate_confirm=<cluster>`                    | A healthy, fully-formatted `scram` cluster with no unfinished prior rotation |
 | Rotate certificates | `kafka.yml`    | `kafka_rotate_certificates=true`, `kafka_rotate_confirm=<cluster>`                   | A healthy, fully-formatted `scram` cluster |
-| Tear down the cluster | `kafka-rm.yml` | `kafka_rm_data` (default `true`), `kafka_rm_pkg` (default `false`), `kafka_safeguard` (default `false`) | Explicit `-l` required; `kafka_safeguard=true` aborts all deletion |
 {.full-width .wide .expand}
 
-Rotation actions are mutually exclusive and require one exact complete cluster. `kafka-rm.yml` deletes data and node-local `/etc/kafka` recovery state by default. `kafka_rm_data=false` retains both. Before removal, confirm the target and backup or rebuild intent. See [Playbooks](/docs/kafka/playbook) for commands and details.
-
-
-### `kafka_safeguard`
-
-For `kafka-rm.yml` only. Default `false`. When `true`, abort before deregistration, retirement, service shutdown, or deletion. This boolean switch does not test whether the cluster is alive.
-
-
-### `kafka_rm_data`
-
-For `kafka-rm.yml` only. Default `true`. Delete all of `kafka_data` and `/etc/kafka`, including the manifest, credentials, and recovery state needed to readopt retained storage. `false` keeps both paths. It still deregisters targets, stops services, and removes runtime integration configuration.
-
-
-### `kafka_rm_pkg`
-
-For `kafka-rm.yml` only. Default `false`. When `true`, uninstall mapped `kafka-stack` packages: Kafka, Kafka Exporter, and JMX Exporter. Never uninstall the shared Java runtime.
+Rotation actions are mutually exclusive and require one exact complete cluster. See [Playbooks](/docs/kafka/playbook) for commands and details.

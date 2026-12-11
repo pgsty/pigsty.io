@@ -18,11 +18,11 @@ The JUICE module has **2** parameters:
 
 | Parameter | Type | Level | Description |
 |:-----|:----:|:----:|:-----|
-| [`juice_cache`](#juice_cache) | `path` | `C` | JuiceFS shared cache directory |
-| [`juice_instances`](#juice_instances) | `dict` | `I` | JuiceFS instance definition dict (can be empty) |
+| [`juice_cache`](#juice_cache) | `path` | `C/I` | JuiceFS shared cache directory |
+| [`juice_instances`](#juice_instances) | `dict` | `C/I` | JuiceFS instance definition dict (can be empty) |
 {.full-width}
 
-> **Level**: `C` = cluster level, `I` = instance level.
+> **Level**: `C/I` = configurable at cluster or instance level.
 
 --------
 
@@ -42,7 +42,7 @@ juice_instances: {}
 
 ## `juice_cache`
 
-Parameter: `juice_cache`, type: `path`, level: `C`
+Parameter: `juice_cache`, type: `path`, level: `C/I`
 
 Shared local cache directory for all JuiceFS instances, default `/data/juice`.
 JuiceFS separates caches by filesystem UUID under this directory. It must be a clean non-root absolute path (`[A-Za-z0-9._/-]`, without spaces, `.`, or `..` components) and must neither equal nor overlap any active instance's mount `path`.
@@ -55,7 +55,7 @@ juice_cache: /data/juice
 
 ## `juice_instances`
 
-Parameter: `juice_instances`, type: `dict`, level: `I`
+Parameter: `juice_instances`, type: `dict`, level: `C/I`
 
 Dictionary of instance definitions, usually set at the instance level. The default is an empty dictionary, which deploys no instances. Keys are filesystem names (JuiceFS volume names), and values are instance configuration objects.
 `juice.yml` skips hosts where this parameter is undefined, `null`, or empty, and hosts without a matching instance for `-e fsname=<name>`. It does not install packages, create cache directories, or write targets on those hosts.

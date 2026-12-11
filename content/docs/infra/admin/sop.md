@@ -141,7 +141,7 @@ Common maintenance commands:
 ./infra.yml -t nginx_config,nginx_reload          # Reconfigure and reload
 ./infra.yml -t vmetrics_config,vmetrics_launch    # Regenerate VictoriaMetrics config and restart
 ./infra.yml -t vlogs_config,vlogs_launch          # Update VictoriaLogs config
-./infra.yml -t grafana_provision                  # Reload Grafana dashboards and data-source definitions
+./infra.yml -t grafana_provision                  # Sync and reload Grafana dashboards only (for datasources, use grafana_config,grafana_launch and add_ds)
 ```
 
 

@@ -120,7 +120,7 @@ If you don't like it and want to modify or restore it, you can remove this file 
 
 Pigsty will modify your node hostname in two situations:
 
-* [`nodename`](/docs/node/param#nodename_overwrite) value is explicitly defined (default is empty)
+* [`nodename`](/docs/node/param#nodename) value is explicitly defined (default is empty)
 * The [**`PGSQL`**](/docs/pgsql) module is declared on the node and the [**`node_id_from_pg`**](/docs/node/param#node_id_from_pg) parameter is enabled (default is `true`)
 
 If you don't want the hostname to be modified, you can set [**`nodename_overwrite`**](/docs/node/param#nodename_overwrite) to `false` at the global/cluster/instance level (default is `true`).

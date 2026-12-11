@@ -33,18 +33,19 @@ VIBE provides the `vibe.yml` playbook to deploy Code-Server, JupyterLab, Node.js
 ## Task Structure
 
 ```bash
-vibe
+id                    # derive node identity via node_id (play-level role tag)
+vibe                  # deploy VIBE development tools (play-level role tag)
 ├── vibe_dir          # create workspace and context files
 ├── code              # Code-Server
 │   ├── code_install
 │   ├── code_dir
-│   ├── code_config
-│   └── code_launch
+│   ├── code_config   # render config.yaml (0600, no_log: true), unit, and /etc/default/code
+│   └── code_launch   # start/restart code-server (skipped in --check mode)
 ├── jupyter           # JupyterLab
 │   ├── jupyter_install
 │   ├── jupyter_dir
-│   ├── jupyter_config
-│   └── jupyter_launch
+│   ├── jupyter_config # render jupyter_config.py (0600, no_log: true), unit, and /etc/default/jupyter
+│   └── jupyter_launch # start/restart jupyter (skipped in --check mode)
 ├── nodejs            # Node.js runtime and additional npm packages
 │   ├── nodejs_install
 │   ├── nodejs_config
@@ -58,7 +59,8 @@ vibe
 
 Notes:
 
-- `jupyter_install` creates a venv with `uv venv` if `<jupyter_venv>/bin/python` is absent, then installs `jupyterlab` / `ipykernel` with `uv pip`
+- `jupyter_install` installs the `uv` package automatically, creates a venv with `uv venv` if `<jupyter_venv>/bin/python` is absent, and installs `jupyterlab` / `ipykernel` with `uv pip`
+- `code_config` and `jupyter_config` render credential-bearing config files with mode `0600` and `no_log: true`; `code_launch` and `jupyter_launch` are skipped automatically in `--check` mode (no service restarts or port checks)
 - `nodejs_config` detects global npm configuration and sets `prefix=/usr/local` plus optional mirrors; `nodejs_pkg` installs only additional `npm_packages`, which defaults to empty
 - `claude_install` removes the old `claude` package and installs `claude_package` (default `claude-code`) through the system package manager. `claude_config` merges settings into `~/.claude/settings.json` and initializes `~/.claude.json`.
 - `codex_install` installs native package `codex` without managing its configuration

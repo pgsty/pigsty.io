@@ -1,12 +1,12 @@
 ---
 title: Parameters
-description: NODE module provides 11 sections with 74 parameters
+description: NODE module provides 11 sections with 73 CMDB parameters plus 1 role default (74 documented)
 weight: 3230
 icon: fa-solid fa-sliders
 categories: [Reference]
 ---
 
-The [NODE](/docs/node) module configures target nodes to the required state. It also adds them to the Pigsty monitoring system.
+The [NODE](/docs/node) module configures target nodes to the required state. It also adds them to the Pigsty monitoring system. This page documents 74 parameters across 11 sections: **73 NODE CMDB parameters** registered in `files/cmdb.sql` plus 1 role default parameter ([`node_tuned_profile_dir`](#node_tuned_profile_dir)).
 
 ------------------------------
 
@@ -54,8 +54,8 @@ The [NODE](/docs/node) module configures target nodes to the required state. It 
 
 | Parameter                                         |    Type    | Level | Description                                         |
 |:--------------------------------------------------|:----------:|:-----:|:----------------------------------------------------|
-| [`node_repo_modules`](#node_repo_modules)         |   `enum`   |  `C`  | which repo modules to enable on node? local default |
-| [`node_repo_remove`](#node_repo_remove)           |   `bool`   |  `C`  | remove existing repo on node when configuring?      |
+| [`node_repo_modules`](#node_repo_modules)         |  `string`  | `C/A` | which repo modules to enable on node? local default |
+| [`node_repo_remove`](#node_repo_remove)           |   `bool`   | `C/A` | remove existing repo on node when configuring?      |
 | [`node_packages`](#node_packages)                 | `string[]` |  `C`  | packages to be installed on current nodes           |
 | [`node_default_packages`](#node_default_packages) | `string[]` |  `G`  | default packages to be installed on all nodes       |
 | [`node_uv_env`](#node_uv_env)                     |   `path`   |  `C`  | uv venv path, /data/venv by default, empty to skip  |
@@ -96,11 +96,11 @@ The [NODE](/docs/node) module configures target nodes to the required state. It 
 | [`node_admin_enabled`](#node_admin_enabled)                 |   `bool`    |   `C`   | create a admin user on target node?                    |
 | [`node_admin_uid`](#node_admin_uid)                         |    `int`    |   `C`   | uid and gid for node admin user                        |
 | [`node_admin_username`](#node_admin_username)               | `username`  |   `C`   | name of node admin user, `dba` by default              |
-| [`node_admin_sudo`](#node_admin_sudo)                       |   `enum`    |   `C`   | admin sudo privilege: limited, nopass, all, none       |
+| [`node_admin_sudo`](#node_admin_sudo)                       |   `enum`    |   `C`   | admin sudo privilege: nopass, all, limit               |
 | [`node_admin_ssh_exchange`](#node_admin_ssh_exchange)       |   `bool`    |   `C`   | exchange admin ssh key among nodes                     |
 | [`node_admin_pk_current`](#node_admin_pk_current)           |   `bool`    |   `C`   | add current user's ssh pk to admin authorized_keys     |
 | [`node_admin_pk_list`](#node_admin_pk_list)                 | `string[]`  |   `C`   | ssh public keys to be added to admin user              |
-| [`node_aliases`](#node_aliases)                             |   `dict`    |   `C`   | shell aliases in K:V dict format                       |
+| [`node_aliases`](#node_aliases)                             |   `dict`    |  `C/I`  | shell aliases in K:V dict format                       |
 {.wide .expand}
 
 [`NODE_TIME`](#node_time) section configures timezone, NTP time sync, and crontab.
@@ -134,7 +134,7 @@ The [NODE](/docs/node) module configures target nodes to the required state. It 
 | [`haproxy_enabled`](#haproxy_enabled)                     |   `bool`    |    `C`    | enable haproxy on this node?             |
 | [`haproxy_clean`](#haproxy_clean)                         |   `bool`    |  `G/C/A`  | cleanup all existing haproxy config?     |
 | [`haproxy_reload`](#haproxy_reload)                       |   `bool`    |    `A`    | reload haproxy after config?             |
-| [`haproxy_auth_enabled`](#haproxy_auth_enabled)           |   `bool`    |    `G`    | enable authentication for admin page     |
+| [`haproxy_auth_enabled`](#haproxy_auth_enabled)           |   `bool`    |    `G`    | reserved (stats basic auth is always on) |
 | [`haproxy_admin_username`](#haproxy_admin_username)       | `username`  |    `G`    | haproxy admin username, `admin` default  |
 | [`haproxy_admin_password`](#haproxy_admin_password)       | `password`  |    `G`    | haproxy admin password, `pigsty` default |
 | [`haproxy_exporter_port`](#haproxy_exporter_port)         |   `port`    |    `C`    | haproxy exporter port, 9101 by default   |
@@ -160,7 +160,7 @@ The [NODE](/docs/node) module configures target nodes to the required state. It 
 | [`vector_data`](#vector_data)                   |   `path`    |   `C`   | vector data directory, /data/vector default  |
 | [`vector_port`](#vector_port)                   |   `port`    |   `C`   | vector metrics listen port, 9598 default     |
 | [`vector_read_from`](#vector_read_from)         |   `enum`    |   `C`   | read log from beginning or end               |
-| [`vector_log_endpoint`](#vector_log_endpoint)   | `string[]`  |   `C`   | log endpoint, default send to infra group    |
+| [`vector_log_endpoint`](#vector_log_endpoint)   | `string[]`  |   `C`   | log receiver URLs; `['infra']` auto-discovers infra VictoriaLogs, `[]` disables forwarding |
 
 
 ------------------------------
@@ -221,7 +221,7 @@ name: `nodename`, type: `string`, level: `I`
 
 Node instance identity. This parameter is optional. If unset, it defaults to the existing hostname, subject to the PostgreSQL identity rule below.
 
-If [`node_id_from_pg`](#node_id_from_pg) is enabled and `nodename` is unset, [`nodename`](#nodename) tries to use `${pg_cluster}-${pg_seq}` as the instance identity. This behavior is enabled by default. If the cluster has no PGSQL module, it uses the node's HOSTNAME.
+If [`node_id_from_pg`](#node_id_from_pg) is enabled (default) and the node defines the PGSQL module (both `pg_cluster` and `pg_seq` are non-empty), [`nodename`](#nodename) is derived as `${pg_cluster}-${pg_seq}`, **overriding even an explicitly configured `nodename`**. To keep a custom `nodename` on a PGSQL node, set `node_id_from_pg: false`. If the node has no PGSQL module and `nodename` is unset, it falls back to the host's existing HOSTNAME.
 
 
 
@@ -246,7 +246,7 @@ name: `nodename_overwrite`, type: `bool`, level: `C`
 
 Specifies whether to replace the hostname with nodename. The default is `true`. When enabled, Pigsty uses a non-empty [`nodename`](#nodename) as the host's HOSTNAME.
 
-If `nodename` is empty and [`node_id_from_pg`](#node_id_from_pg) is `true`, Pigsty tries to derive the node name from its exclusive PostgreSQL instance. The name is `{{ pg_cluster }}-{{ pg_seq }}`. This behavior is enabled by default. If the node has no PGSQL module, Pigsty leaves the hostname unchanged.
+If [`node_id_from_pg`](#node_id_from_pg) is `true` (default) and the node defines a PGSQL instance (non-empty `pg_cluster` and `pg_seq`), Pigsty sets [`nodename`](#nodename) to `{{ pg_cluster }}-{{ pg_seq }}` (overriding any explicit `nodename`) and writes it as the hostname when `nodename_overwrite` is `true`. If the node has no PGSQL module and `nodename` is empty, Pigsty leaves the hostname unchanged.
 
 If [`nodename`](#nodename) is empty and [`node_id_from_pg`](#node_id_from_pg) is disabled, Pigsty preserves the existing hostname.
 
@@ -303,7 +303,7 @@ node_dns_options:                 # dns resolv options in `/etc/resolv.conf`
 
 ### `node_write_etc_hosts`
 
-name: `node_write_etc_hosts`, type: `bool`, level: `G|C|I`
+name: `node_write_etc_hosts`, type: `bool`, level: `G/C/I`
 
 Specifies whether to modify `/etc/hosts` on the target node. The default is `true`. Container environments often prohibit changes to this file. Set this parameter to `false` to skip the change.
 
@@ -617,7 +617,7 @@ For a non-zero setting, allocate slightly more memory than [`pg_shared_buffer_ra
 
 name: `node_hugepage_ratio`, type: `float`, level: `C`
 
-Ratio of node memory for hugepages. Default is `0`. Valid range: `0` ~ `0.40`.
+Ratio of node memory for hugepages. Default is `0` (disabled). Valid range is `(0, 0.90)` (strictly greater than `0` and less than `0.90`; values outside this range fall back to `0`). For PostgreSQL, `0.25` ~ `0.40` is typically recommended.
 
 This memory ratio will be allocated as hugepages and reserved for PostgreSQL. [`node_hugepage_count`](#node_hugepage_count) is the higher priority and more precise version of this parameter.
 
@@ -633,7 +633,7 @@ For example, with 25% of memory allocated to PostgreSQL shared buffers, set this
 
 ### `node_overcommit_ratio`
 
-name: `node_overcommit_ratio`, type: `int`, level: `C`
+name: `node_overcommit_ratio`, type: `float`, level: `C`
 
 Node memory overcommit ratio. Default is `0`. This is an integer from `0` to `100+`.
 
@@ -649,8 +649,9 @@ Recommended to set `vm.overcommit_ratio` on dedicated pgsql nodes to avoid memor
 
 name: `node_tune`, type: `enum`, level: `C`
 
-Preset tuning profiles for machines, provided through `tuned`. Four preset modes:
+Preset tuning profiles for machines, provided through `tuned`. Five modes are available:
 
+* `none`: Skip `tuned` profile configuration
 * `tiny`: Micro virtual machine
 * `oltp`: Regular OLTP template, optimizes latency (default)
 * `olap`: Regular OLAP template, optimizes throughput
@@ -827,11 +828,11 @@ node_data: /data                  # node main data directory, `/data` by default
 node_admin_enabled: true          # create a admin user on target node?
 node_admin_uid: 88                # uid and gid for node admin user
 node_admin_username: dba          # name of node admin user, `dba` by default
-node_admin_sudo: nopass           # admin user's sudo privilege: limited, nopass, all, none
+node_admin_sudo: nopass           # admin user's sudo privilege: nopass, all, limit
 node_admin_ssh_exchange: false    # exchange admin ssh key among node cluster
 node_admin_pk_current: true       # add current user's ssh pk to admin authorized_keys
 node_admin_pk_list: []            # ssh public keys to be added to admin user
-node_aliases: {}                  # alias name -> IP address dict for `/etc/hosts`
+node_aliases: {}                  # shell aliases to write into `/etc/profile.d/node.alias.sh`
 ```
 
 
@@ -857,7 +858,7 @@ name: `node_admin_enabled`, type: `bool`, level: `C`
 
 Specifies whether to create a dedicated admin user on this node. The default is `true`.
 
-Pigsty creates an admin user on each node with passwordless sudo and SSH. The default identity is `dba (uid=88)`. This user can connect from the admin node to other nodes through passwordless SSH and run passwordless sudo.
+Pigsty creates an admin user on each node, defaulting to `dba` (`uid=88`), with sudo privileges controlled by [`node_admin_sudo`](#node_admin_sudo) (default `nopass`). The control node grants one-way passwordless SSH access to target nodes via [`node_admin_pk_current`](#node_admin_pk_current) (default `true`) and [`node_admin_pk_list`](#node_admin_pk_list); peer-to-peer SSH key exchange across nodes is controlled separately by [`node_admin_ssh_exchange`](#node_admin_ssh_exchange) (default `false`).
 
 
 
@@ -895,14 +896,13 @@ Admin user's sudo privilege level. Default is `nopass` (password-free sudo).
 
 Options:
 
-* `none`: No sudo privileges
-* `limited`: Limited sudo privileges (only allowed to execute specific commands)
 * `nopass`: Password-free sudo privileges (default, allows all commands without password)
 * `all`: Full sudo privileges (requires password)
+* `limit`: Limited sudo privileges (password-free for specific commands only: `systemctl`, `journalctl`, `cat`, `less`, `tail`, `head`)
 
 Pigsty defaults to `nopass` mode. This lets admin users run any sudo command without a password and simplifies automation.
 
-In production environments with high security requirements, you may need to adjust this parameter to `limited` or `all` to restrict admin privileges.
+Any unrecognized value falls back to `nopass` (`NOPASSWD: ALL`), so only use the documented values above.
 
 
 
@@ -956,7 +956,7 @@ For production deployments, review this list and add only trusted keys.
 
 ### `node_aliases`
 
-name: `node_aliases`, type: `dict`, level: `C`
+name: `node_aliases`, type: `dict`, level: `C/I`
 
 Shell aliases to be written to host's `/etc/profile.d/node.alias.sh`. Default is `{}` (empty dict).
 
@@ -1182,7 +1182,7 @@ If your nodes have different interface names, you can override it at the instanc
 
 ### `vip_dns_suffix`
 
-name: `vip_dns_suffix`, type: `string`, level: `C/I`
+name: `vip_dns_suffix`, type: `string`, level: `C`
 
 DNS name for node cluster L2 VIP. Default is empty string, meaning the cluster name itself is used as the DNS name.
 
@@ -1202,7 +1202,7 @@ For production environments with security requirements, set an explicit strong p
 
 ### `vip_exporter_port`
 
-name: `vip_exporter_port`, type: `port`, level: `C/I`
+name: `vip_exporter_port`, type: `port`, level: `C`
 
 Keepalived exporter listen port. Default is `9650`.
 
@@ -1224,7 +1224,7 @@ The [`PGSQL`](/docs/pgsql) module uses HAProxy for [services](/docs/pgsql/servic
 haproxy_enabled: true             # enable haproxy on this node?
 haproxy_clean: false              # cleanup all existing haproxy config?
 haproxy_reload: true              # reload haproxy after config?
-haproxy_auth_enabled: true        # enable authentication for haproxy admin page
+haproxy_auth_enabled: true        # reserved (stats basic auth is always enabled)
 haproxy_admin_username: admin     # haproxy admin username, `admin` by default
 haproxy_admin_password: pigsty    # haproxy admin password, `pigsty` by default
 haproxy_exporter_port: 9101       # haproxy admin/exporter port, 9101 by default
@@ -1269,9 +1269,9 @@ To review changes first, disable this option with command arguments. Check the c
 
 name: `haproxy_auth_enabled`, type: `bool`, level: `G`
 
-Enable authentication for haproxy admin page. Default is `true`, which requires HTTP basic auth for the admin page.
+Reserved parameter. Default is `true`. In the current implementation, HTTP basic authentication for the HAProxy stats page (`/etc/haproxy/haproxy.cfg`) is **always enabled**; setting this parameter to `false` does not disable authentication.
 
-We recommend that you keep authentication enabled. Without it, the traffic control page is exposed.
+To change credentials, configure [`haproxy_admin_username`](#haproxy_admin_username) and [`haproxy_admin_password`](#haproxy_admin_password).
 
 
 
@@ -1427,25 +1427,21 @@ This option enables or disables collectors; adjust as needed. Regardless of its 
 Vector is the log collection component used by Pigsty since v4. It collects logs from various modules and sends them to VictoriaLogs service on infrastructure nodes.
 
 * `INFRA`: Infrastructure component logs, collected only on Infra nodes.
-    * `nginx-access`: `/var/log/nginx/access.log`
-    * `nginx-error` collects `/var/log/nginx/error.log` and the legacy `/var/log/nginx-error.log`. The access-log source excludes `error.log`.
-    * `grafana`: `/var/log/grafana/grafana.log`
+    * `nginx-access`: `/var/log/nginx/*.log` (excludes `error.log`)
+    * `nginx-error`: `/var/log/nginx/error.log`, plus the legacy `/var/log/nginx-error.log`
 
 * `NODES`: Host-related logs, collection enabled on all nodes.
-    * `syslog`: `/var/log/messages` (`/var/log/syslog` on Debian)
-    * `dmesg`: `/var/log/dmesg`
-    * `cron`: `/var/log/cron`
+    * System service logs are collected via `journald` (`job=syslog`), without relying on fixed `/var/log/*` file paths.
 
 * `PGSQL`: PostgreSQL-related logs, collection enabled only when node has [PGSQL](/docs/pgsql) module configured.
-    * `postgres`: `/pg/log/postgres/*`
+    * `postgres`: `/pg/log/postgres/*.csv`
     * `patroni`: `/pg/log/patroni/patroni.log` (`job=patroni`)
-    * `pgbouncer`: `/pg/log/pgbouncer/pgbouncer.log`
     * `pgbackrest`: `/pg/log/pgbackrest/*.log`
 
 * `REDIS`: Redis-related logs, collection enabled only when node has [REDIS](/docs/redis) module configured.
     * `redis`: `/var/log/redis/*.log`
 
-> Log directories are automatically adjusted according to these parameter configurations: [`pg_log_dir`](/docs/pgsql/param#pg_log_dir), [`patroni_log_dir`](/docs/pgsql/param#patroni_log_dir), [`pgbouncer_log_dir`](/docs/pgsql/param#pgbouncer_log_dir), [`pgbackrest_log_dir`](/docs/pgsql/param#pgbackrest_log_dir)
+> Log directories are automatically adjusted according to these parameter configurations: [`pg_log_dir`](/docs/pgsql/param#pg_log_dir), [`patroni_log_dir`](/docs/pgsql/param#patroni_log_dir), [`pgbackrest_log_dir`](/docs/pgsql/param#pgbackrest_log_dir).
 
 
 ```yaml
@@ -1519,6 +1515,8 @@ The options are `beginning` and `end`. The `beginning` option reads all content 
 
 name: `vector_log_endpoint`, type: `string[]`, level: `C`
 
-Log destination endpoint list. Default is `[ infra ]`.
+Log receiver endpoint list. Default is `[ 'infra' ]`. Supports three forms:
 
-Specifies which node group's VictoriaLogs service to send logs to. Default sends to nodes in the `infra` group.
+* **`['infra']`** (default single-element sentinel): Auto-discovers all hosts in the `infra` inventory group with `vlogs_enabled: true` and sends logs to `http://<host>:<vlogs_port>/insert/jsonline`.
+* **Explicit list of HTTP receiver URLs**: For example, `['http://10.10.10.10:9428/insert/jsonline']` (supports `${admin_ip}` substitution). Entries are used as literal HTTP receiver URLs and do **not** resolve arbitrary Ansible inventory group names.
+* **`[]`** (empty list): Disables log forwarding (no HTTP sink is generated; Vector still exposes local metrics).

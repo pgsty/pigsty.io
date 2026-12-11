@@ -12,7 +12,7 @@ You can generate a configuration file with the [configuration wizard](/docs/conc
 You can also write the file yourself.
 This guide builds an [inventory](/docs/concept/iac/inventory/) in stages.
 
-The `deploy.yml` playbook deploys NODE, INFRA, ETCD, MINIO, and PGSQL when the inventory defines them.
+The `deploy.yml` playbook deploys NODE, INFRA, ETCD, VAULT, MINIO, and PGSQL when the inventory defines them.
 Docker, Redis, Kafka, native MySQL, JUICE, and VIBE require their own playbooks.
 The procedures below show the configuration and playbooks for each stage.
 

@@ -61,7 +61,7 @@ You can modify or add new infrastructure alert rules in [`files/victoria/rules/i
     #==============================================================#
     #                       Infra Aliveness                        #
     #==============================================================#
-    # infra components (victoria,grafana) down for 1m triggers a P1 alert
+    # infra components (prometheus,grafana) down for 1m triggers a P1 alert
     - alert: InfraDown
       expr: infra_up < 1
       for: 1m

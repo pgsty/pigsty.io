@@ -186,11 +186,11 @@ ALTER USER "dbuser_app" PASSWORD 'xxx';
 SET log_statement TO DEFAULT;
 ```
 
-To generate SCRAM-SHA-256 hash:
+PostgreSQL SCRAM-SHA-256 authentication requires a salted verifier in the format `SCRAM-SHA-256$<iterations>:<salt>$<StoredKey>:<ServerKey>` (not a raw SHA-256 hex digest). Extract an existing verifier from `pg_authid.rolpassword` in PostgreSQL, or generate one with PostgreSQL or a compatible tool such as `pg_scram`:
 
 ```bash
-# Using PostgreSQL (requires pgcrypto extension)
-psql -c "SELECT encode(digest('password' || 'username', 'sha256'), 'hex')"
+# Export an existing SCRAM-SHA-256 verifier from PostgreSQL (requires superuser)
+psql -Atc "SELECT rolpassword FROM pg_authid WHERE rolname = 'dbuser_app';"
 ```
 
 ### `comment`
@@ -500,7 +500,7 @@ The parameters apply to all sessions for this user.
 ```sql
 ALTER USER "dbuser_analyst" SET "work_mem" = '256MB';
 ALTER USER "dbuser_analyst" SET "statement_timeout" = '5min';
-ALTER USER "dbuser_analyst" SET "search_path" = 'analytics,public';
+ALTER USER "dbuser_analyst" SET "search_path" = analytics,public;
 ALTER USER "dbuser_analyst" SET "log_statement" = 'all';
 ```
 

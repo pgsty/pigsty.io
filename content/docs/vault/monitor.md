@@ -54,7 +54,7 @@ Monitoring registration creates a file-discovery target on INFRA nodes for each 
 
 ```yaml
 # /infra/targets/vault/vault-1.yml
-- labels: { ip: 10.10.10.11 , ins: vault-1 , cls: vault }
+- labels: { ip: 10.10.10.11 , ins: vault-1 , cls: vault , vip: 10.10.10.8 } # vip label attached only when vip_enabled: true
   targets: [ 10.10.10.11:8200 ]
 ```
 
@@ -66,7 +66,7 @@ The job accesses `https://<ip>:8200/v1/sys/metrics?format=prometheus` directly a
 
 After each successful snapshot, `vault-backup` writes two metrics to `/var/lib/node_exporter/textfile/vault.prom`. node_exporter collects them, and rules associate them with VAULT instances by `ip`.
 
-VAULT metrics carry `job="vault"`, `cls`, `ins`, `ip`, and `instance`. See [Metrics](/docs/vault/metric) for details.
+VAULT metrics carry `job="vault"`, `cls`, `ins`, `ip`, and `instance` (plus `vip` when `vip_enabled: true`). See [Metrics](/docs/vault/metric) for details.
 
 
 --------
@@ -133,10 +133,10 @@ The following excerpt reproduces the current rule source:
       the member is sealed and can not serve keys: check `bao status` on {{ $labels.ip }}
       /ui/d/vault-overview?var-cls={{ $labels.cls }}
 
-# the member holding the node vip is down or sealed: clients using the vip are cut off,
+# the member holding the vault vip is down or sealed: clients using the vip are cut off,
 # because the vip is managed by keepalived (NODE) and does not follow openbao health
 - alert: VaultVipDown
-  expr: (vault_up < 1 or vault_core_unsealed{job="vault"} < 1) and on (ip) (keepalived_vrrp_state == 2)
+  expr: (vault_up{vip!=""} < 1 or vault_core_unsealed{job="vault",vip!=""} < 1) and on (ip, vip) (keepalived_vrrp_state == 2)
   for: 1m
   labels: { level: 0, severity: CRIT, category: vault }
   annotations:

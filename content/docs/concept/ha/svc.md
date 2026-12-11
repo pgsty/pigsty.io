@@ -120,7 +120,7 @@ postgres://test@pg-test-1:6432/test # DNS -> connection pool -> database
 postgres://test@pg-test-1:5433/test # DNS -> HAProxy -> connection pool -> database read/write
 postgres://test@pg-test-1:5434/test # DNS -> HAProxy -> connection pool -> database read-only
 postgres://dbuser_dba@pg-test-1:5436/test # DNS -> HAProxy -> database direct connection
-postgres://dbuser_stats@pg-test-1:5438/test # DNS -> HAProxy -> database offline read/write
+postgres://dbuser_stats@pg-test-1:5438/test # DNS -> HAProxy -> database offline read-only
 
 # Directly specify any cluster instance IP access
 postgres://test@10.10.10.11:5432/test # Database instance direct connection (directly specify instance, no automatic traffic distribution)
@@ -128,7 +128,7 @@ postgres://test@10.10.10.11:6432/test # Connection pool -> database
 postgres://test@10.10.10.11:5433/test # HAProxy -> connection pool -> database read/write
 postgres://test@10.10.10.11:5434/test # HAProxy -> connection pool -> database read-only
 postgres://dbuser_dba@10.10.10.11:5436/test # HAProxy -> database direct connection
-postgres://dbuser_stats@10.10.10.11:5438/test # HAProxy -> database offline read-write
+postgres://dbuser_stats@10.10.10.11:5438/test # HAProxy -> database offline read-only
 
 # Smart client: read/write separation via URL
 postgres://test@10.10.10.11:6432,10.10.10.12:6432,10.10.10.13:6432/test?target_session_attrs=primary

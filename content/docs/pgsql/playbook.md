@@ -49,7 +49,7 @@ In addition to `pg_safeguard`, [`pgsql-rm.yml`](#pgsql-rmyml) provides finer-gra
 |--------------------------------------------------|---------|-----------------------------------------------------------------------|
 | [`pg_safeguard`](/docs/pgsql/param#pg_safeguard) | `false` | Safeguard switch; when `true`, playbook aborts                        |
 | `pg_rm_data`                                     | `true`  | Whether to remove PostgreSQL data directory                           |
-| `pg_rm_backup`                                   | `true`  | Whether to remove pgBackRest backup data (only when removing primary) |
+| `pg_rm_backup`                                   | `true`  | Whether to remove pgBackRest backups (`stanza-delete` runs on primary only; local backup dir and `/etc/pgbackrest/{pgbackrest.conf,initial.done}` are removed on all removed instances) |
 | `pg_rm_pkg`                                      | `true`  | Whether to uninstall PostgreSQL packages                              |
 
 These parameters allow precise control over removal behavior:
@@ -83,7 +83,7 @@ Here's a demo of initializing a PostgreSQL cluster in the sandbox environment:
 ./pgsql.yml -l pg-meta            # Initialize cluster pg-meta
 ./pgsql.yml -l 10.10.10.13        # Initialize/add instance 10.10.10.13
 ./pgsql.yml -l pg-test -t pg_service  # Refresh services for cluster pg-test
-./pgsql.yml -l pg-test -t pg_hba,pgbouncer_hba,pgbouncer_reload -e pg_reload=true  # Reload HBA rules
+./pgsql.yml -l pg-test -t pg_hba,pg_reload,pgbouncer_hba,pgbouncer_reload  # Reload HBA rules
 ```
 
 **Wrapper Scripts**
@@ -123,6 +123,7 @@ This playbook contains the following subtasks:
 # pg_bootstrap            : bootstrap postgres cluster
 #   - pg_config           : generate postgres config
 #     - pg_conf           : generate patroni config
+#       - pg_etcd         : create etcd user & role on primary
 #     - pg_key            : generate server secret key (pg-getkey)
 #   - pg_cert             : issue certificates for postgres
 #     - pg_cert_private   : check pg private key existence
@@ -131,27 +132,38 @@ This playbook contains the following subtasks:
 #   - pg_launch           : launch patroni primary & replicas
 #     - pg_watchdog       : grant watchdog permission to postgres
 #     - pg_primary        : launch patroni/postgres primary
+#       - pg_restart      : restart via patroni after bootstrap (also usable alone)
 #     - pg_init           : init pg cluster with roles/templates
+#       - pg_init_exec    : execute pg-init script
 #     - pg_pass           : write .pgpass file to pg home
 #     - pg_replica        : launch patroni/postgres replicas
+#     - pg_file           : copy pg_files (e.g. license/key) into PGDATA
 #     - pg_hba            : generate pg HBA rules
-#     - patroni_reload    : reload patroni config
+#     - pg_param          : write pg_parameters to postgresql.auto.conf
+#     - pg_reload         : reload PostgreSQL configuration (when pg_reload=true)
+#     - patroni_reload    : reload patroni config (when pg_reload=true)
 #     - pg_patroni        : pause or remove patroni if necessary
 #
 # pg_provision            : provision postgres business users & databases
 #   - pg_user             : provision postgres business users
+#     - pg_user_validate  : validate user definitions
+#     - pg_user_drop      : drop absent users
 #     - pg_user_config    : render create user SQL
 #     - pg_user_create    : create user on postgres
 #   - pg_db               : provision postgres business databases
 #     - pg_db_drop        : drop database on postgres (state=absent/recreate)
 #     - pg_db_config      : render create database SQL
 #     - pg_db_create      : create database on postgres
+#     - pg_db_baseline    : apply baseline schema SQL
 #
 # pg_backup               : init postgres PITR backup
 #   - pgbackrest          : setup pgbackrest for backup
+#     - pgbackrest_dir    : create /etc/pgbackrest directory
 #     - pgbackrest_config : generate pgbackrest config
 #     - pgbackrest_init   : init pgbackrest repo
 #     - pgbackrest_backup : make initial backup after bootstrap
+#
+# pg_crontab              : configure postgres dbsu crontab
 #
 # pg_access               : init postgres service access layer
 #   - pgbouncer           : deploy pgbouncer connection pooler
@@ -160,6 +172,7 @@ This playbook contains the following subtasks:
 #       - pgbouncer_hba   : generate pgbouncer HBA config
 #       - pgbouncer_user  : generate pgbouncer userlist
 #     - pgbouncer_launch  : launch pgbouncer service
+#       - pgbouncer_restart : restart pgbouncer service (part of every launch)
 #     - pgbouncer_reload  : reload pgbouncer config
 #   - pg_vip              : bind VIP to primary with vip-manager
 #     - pg_vip_config     : generate vip-manager config
@@ -171,7 +184,9 @@ This playbook contains the following subtasks:
 #     - pg_service_config : generate local haproxy config for pg services
 #     - pg_service_reload : expose postgres services with haproxy
 #
-# pg_monitor              : setup pgsql monitoring and register to infra
+# pg_done                 : print deployment summary
+#
+# monitor                 : setup pgsql monitoring and register to infra
 #   - pg_exporter         : configure and launch pg_exporter
 #   - pgbouncer_exporter  : configure and launch pgbouncer_exporter
 #   - pgbackrest_exporter : configure and launch pgbackrest_exporter
@@ -191,7 +206,7 @@ This playbook contains the following subtasks:
 **Notes**
 
 * Before you run this playbook on one replica, verify that the **cluster primary is initialized**.
-* After adding replicas, [reload services](/docs/pgsql/admin/cluster/#reload-service) on the existing members. The `bin/pgsql-add` wrapper runs `-t pg_service` on those members automatically. The default HBA rules already cover new members in address ranges such as `intra`. If a custom rule uses `addr: cluster`, [reload HBA](/docs/pgsql/admin/cluster/#reload-hba) to include the new addresses.
+* After adding replicas, [reload services](/docs/pgsql/admin/cluster/#reload-service) on the existing members. The `bin/pgsql-add` wrapper runs `-t pg_service` on those members automatically. Run `./pgsql.yml -l <cls> -t pg_ssh` to exchange DBSU SSH keys across all cluster members if needed. The default HBA rules already cover new members in address ranges such as `intra`. If a custom rule uses `addr: cluster`, [reload HBA](/docs/pgsql/admin/cluster/#reload-hba) to include the new addresses.
 
 During cluster expansion, the Ansible playbook may time out while Patroni creates a replica.
 * The `wait for postgres/patroni replica` task typically runs for a long time before it stops.
@@ -225,7 +240,7 @@ This playbook supports the following command line arguments:
 ./pgsql-rm.yml -l pg-test          # Remove cluster pg-test
     -e pg_safeguard=false          # Safeguard switch, disabled by default; override when enabled
     -e pg_rm_data=true             # Whether to remove PostgreSQL data directory, default: remove
-    -e pg_rm_backup=true           # Whether to remove pgBackRest backup (primary only), default: remove
+    -e pg_rm_backup=true           # Whether to remove pgBackRest backups (stanza-delete on primary only; local backup dir & config on all removed instances), default: remove
     -e pg_rm_pkg=true              # Whether to uninstall PostgreSQL packages, default: uninstall
 ```
 
@@ -241,32 +256,38 @@ bin/pgsql-rm pg-test 10.10.10.13   # Remove instance 10.10.10.13 from cluster pg
 This playbook contains the following subtasks:
 
 ```yaml
-# pg_safeguard           : abort if pg_safeguard is enabled
+# pg-id (always)           : validate removal identity
+# pg_safeguard (always)    : abort if pg_safeguard is enabled
 #
-# pg_monitor             : remove registration from monitoring system
-#   - pg_deregister      : remove pg monitoring targets from infra
-#     - rm_metrics       : remove targets from the VictoriaMetrics target directory
-#     - rm_ds            : remove datasource from grafana
-#     - rm_logs          : remove log targets from vector
-#   - pg_exporter        : remove pg_exporter
-#   - pgbouncer_exporter : remove pgbouncer_exporter
-#   - pgbackrest_exporter: remove pgbackrest_exporter
+# pg_monitor               : remove registration from monitoring system
+#   - pg_deregister        : remove pg monitoring targets from infra
+#     - rm_metrics         : remove targets from the VictoriaMetrics target directory
+#     - rm_ds              : remove datasource from grafana
+#   - pg_exporter          : remove pg_exporter
+#   - pgbouncer_exporter   : remove pgbouncer_exporter
+#   - pgbackrest_exporter  : remove pgbackrest_exporter
 #
-# pg_access              : remove pg service access layer
-#   - dns                : remove pg DNS records
-#   - vip                : remove vip-manager
-#   - pg_service         : remove pg service from haproxy
-#   - pgbouncer          : remove pgbouncer connection middleware
+# pg_access                : remove pg service access layer
+#   - dns / rm_dns         : remove pg DNS records
+#   - vip                  : remove vip-manager
+#   - pg_service / haproxy : remove pg service from haproxy
+#   - pgbouncer            : remove pgbouncer connection middleware
 #
-# postgres               : remove postgres instances
-#   - pg_replica         : remove all replicas
-#   - pg_primary         : remove primary
-#   - pg_meta            : remove metadata from etcd
+# pg_crontab               : remove postgres dbsu crontab
 #
-# pg_backup              : remove backup repo (disable with pg_rm_backup=false)
-# pg_data                : remove postgres data (disable with pg_rm_data=false)
-# pg_pkg                 : uninstall pg packages (enabled by default; disable with pg_rm_pkg=false)
-#   - pg_ext             : uninstall postgres extensions alone
+# pg_bootstrap             : remove postgres instances
+#   - postgres / patroni   : stop Patroni and PostgreSQL
+#     - pg_replica         : remove all replicas
+#     - pg_primary         : remove primary
+#     - pg_meta            : remove metadata from etcd
+#
+# pg_backup                : remove backup repo (disable with pg_rm_backup=false)
+#   - pgbackrest           : delete pgBackRest stanza (primary only) and local backup dir/config
+# pg_data                  : remove postgres data (disable with pg_rm_data=false)
+# pg_pkg                   : uninstall pg packages (enabled by default; disable with pg_rm_pkg=false)
+#   - pg_ext               : uninstall postgres extensions alone
+#
+# rm_logs                  : remove log targets from vector (also tagged pg_monitor / pg_deregister)
 ```
 
 **Related Administration Tasks**
@@ -307,7 +328,7 @@ bin/pgsql-user pg-meta dbuser_meta  # Create user dbuser_meta on cluster pg-meta
 The playbook will:
 1. Generate user creation SQL at `/pg/tmp/pg-user-{{ user.name }}.sql`
 2. Execute user creation/update SQL on the cluster primary
-3. If `pgbouncer_enabled: true`, update `/etc/pgbouncer/userlist.txt` and `useropts.txt`
+3. If `pgbouncer_enabled: true` and the user defines `pgbouncer: true`, update `/etc/pgbouncer/userlist.txt` and `useropts.txt`
 4. Reload pgbouncer to apply configuration
 
 **User Definition Example**

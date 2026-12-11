@@ -40,8 +40,6 @@ Pigsty provides five preset alert rules for etcd, defined in [`files/victoria/ru
 - `EtcdNetworkPeerRTSlow`: etcd network latency slow, INFO alert
 - `EtcdWalFsyncSlow`: etcd disk fsync slow, INFO alert
 
-The following excerpt matches the current rule source. Pigsty currently includes only the `etcd-overview` dashboard. Comments for the two latency alerts refer to `/ui/d/etcd-instance`, but these targets do not exist. Use `/ui/d/etcd-overview` to inspect cluster state. This known error in the source comments does not affect the alert expressions.
-
 ```yaml
 #==============================================================#
 #                         Aliveness                            #
@@ -97,7 +95,8 @@ The following excerpt matches the current rule source. Pigsty currently includes
     summary: "INFO EtcdNetworkPeerRTSlow: {{ $labels.cls }} {{ $labels.ins }}"
     description: |
       etcd:ins:network_peer_rt_p95_5m[cls={{ $labels.cls }}, ins={{ $labels.ins }}] = {{ $value }} > 200ms
-      https://demo.pigsty.io/d/etcd-instance?from=now-10m&to=now&var-cls={{ $labels.cls }}
+      /ui/d/etcd-overview?from=now-10m&to=now&var-cls={{ $labels.cls }}
+
 # Etcd wal fsync rt p95 > 50ms
 - alert: EtcdWalFsyncSlow
   expr: etcd:ins:wal_fsync_rt_p95_5m > 0.050
@@ -107,5 +106,5 @@ The following excerpt matches the current rule source. Pigsty currently includes
     summary: "INFO EtcdWalFsyncSlow: {{ $labels.cls }} {{ $labels.ins }}"
     description: |
       etcd:ins:wal_fsync_rt_p95_5m[cls={{ $labels.cls }}, ins={{ $labels.ins }}] = {{ $value }} > 50ms
-      https://demo.pigsty.io/d/etcd-instance?from=now-10m&to=now&var-cls={{ $labels.cls }}
+      /ui/d/etcd-overview?from=now-10m&to=now&var-cls={{ $labels.cls }}
 ```

@@ -91,7 +91,7 @@ Edit `mysql_databases` / `mysql_users` in the inventory, then converge:
 
 ```bash
 ./mysql.yml -l my-test                      # full convergence; all members must be reachable
-./mysql.yml -l my-test -t mysql_provision   # converge databases/users only; mysql_db or mysql_user can also run separately
+./mysql.yml -l my-test -t mysql_provision   # run the full provisioning phase (mysql_db, mysql_user, and mysql_platform_user are aliases of the same full phase)
 ```
 
 HA object changes run only on the current primary and propagate through replication. During a single-node failure, `-t mysql_provision` / `-t mysql_db` / `-t mysql_user` can target surviving members with `-l`, provided the current `PRIMARY` is included. Declarations are additive: they do not drop databases/users or revoke grants. Perform those operations manually and update the inventory afterward.

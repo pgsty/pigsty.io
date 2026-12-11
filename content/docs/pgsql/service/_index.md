@@ -163,7 +163,7 @@ Add its definition to [`pg_services`](/docs/pgsql/param#pg_services):
   check: /sync                    # optional, health check url path, / by default, here using Patroni API: /sync, only sync standby and primary will return 200 healthy status
   maxconn: 5000                   # optional, max allowed front-end connection, default 5000
   balance: roundrobin             # optional, haproxy load balance algorithm (roundrobin by default, other options: leastconn)
-  options: 'inter 3s fastinter 1s downinter 5s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100'
+  options: 'inter 2s fastinter 1s downinter 2s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100'
 ```
 
 For the three-node `pg-test` example cluster, Pigsty generates `/etc/haproxy/conf.d/pg-test-standby.cfg` from this definition:
@@ -183,7 +183,7 @@ listen pg-test-standby
     option http-keep-alive # <--- Keep HTTP connections
     http-check send meth OPTIONS uri /sync   # <---- Using /sync here, Patroni health check API, only sync standby and primary will return 200 healthy status
     http-check expect status 200             # <---- Health check return code 200 means healthy
-    default-server inter 3s fastinter 1s downinter 5s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100
+    default-server inter 2s fastinter 1s downinter 2s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100
     # servers: selector "[]" includes all three pg-test instances as pg-test-standby backends; /sync admits only the primary and synchronous standby.
     server pg-test-1 10.10.10.11:6432 check port 8008 weight 100 backup  # <----- Only primary satisfies condition pg_role == `primary`, selected by backup selector.
     server pg-test-3 10.10.10.13:6432 check port 8008 weight 100         #        Therefore acts as fallback instance: normally doesn't serve requests, only serves read-only requests after all other replicas are down, maximizing avoidance of read-write service being affected by read-only service
@@ -462,7 +462,7 @@ postgres://test@pg-test-1:6432/test # DNS -> connection pool -> database
 postgres://test@pg-test-1:5433/test # DNS -> HAProxy -> connection pool -> database read/write
 postgres://test@pg-test-1:5434/test # DNS -> HAProxy -> connection pool -> database read-only
 postgres://dbuser_dba@pg-test-1:5436/test # DNS -> HAProxy -> database direct connect
-postgres://dbuser_stats@pg-test-1:5438/test # DNS -> HAProxy -> database offline read/write
+postgres://dbuser_stats@pg-test-1:5438/test # DNS -> HAProxy -> database offline read-only
 
 # Directly specify any cluster instance IP access
 postgres://test@10.10.10.11:5432/test # Database instance direct connection (directly specify instance, no automatic traffic distribution)
@@ -470,7 +470,7 @@ postgres://test@10.10.10.11:6432/test # Connection Pool -> Database
 postgres://test@10.10.10.11:5433/test # HAProxy -> connection pool -> database read/write
 postgres://test@10.10.10.11:5434/test # HAProxy -> connection pool -> database read-only
 postgres://dbuser_dba@10.10.10.11:5436/test # HAProxy -> Database Direct Connections
-postgres://dbuser_stats@10.10.10.11:5438/test # HAProxy -> database offline read/write
+postgres://dbuser_stats@10.10.10.11:5438/test # HAProxy -> database offline read-only
 
 # Smart client automatic read/write separation
 postgres://test@10.10.10.11:6432,10.10.10.12:6432,10.10.10.13:6432/test?target_session_attrs=primary

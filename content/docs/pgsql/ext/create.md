@@ -143,7 +143,11 @@ SELECT * FROM pg_create_logical_replication_slot('test_slot', 'wal2json');
 \dx+ vector
 
 -- View objects contained in extension
-SELECT * FROM pg_extension_config_dump('vector');
+SELECT pg_describe_object(classid, objid, objsubid) AS object
+FROM pg_depend
+WHERE refclassid = 'pg_extension'::regclass
+  AND refobjid = (SELECT oid FROM pg_extension WHERE extname = 'vector')
+  AND deptype = 'e';
 
 -- View extension version
 SELECT extversion FROM pg_extension WHERE extname = 'vector';

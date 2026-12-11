@@ -71,7 +71,7 @@ code_gallery: openvsx
 Notes:
 
 - Service listens on `127.0.0.1:<code_port>` (default 8443), accessed via Nginx `/code/`
-- Config file: `code_data/code-server/config.yaml` (default `/data/code/code-server/config.yaml`)
+- Config file: `code_data/code-server/config.yaml` (default `/data/code/code-server/config.yaml`, mode `0600`, rendered with `no_log: true` to protect the password)
 - Env file: `/etc/default/code`, used to configure extension marketplace
 
 Extension marketplace:
@@ -94,9 +94,9 @@ jupyter_venv: /data/venv
 Notes:
 
 - Listen on `0.0.0.0:<jupyter_port>` (default 8888), with base path `/jupyter/`
-- Configuration: `jupyter_data/jupyter_config.py`, default `/data/jupyter/jupyter_config.py`
+- Configuration: `jupyter_data/jupyter_config.py`, default `/data/jupyter/jupyter_config.py` (mode `0600`, rendered with `no_log: true` to protect the token)
 - Login token: `c.IdentityProvider.token`
-- If `<jupyter_venv>/bin/python` is absent, `jupyter_install` creates the environment with `uv venv`; if `<jupyter_venv>/bin/jupyter` is absent, it installs `jupyterlab` and `ipykernel`. It can also reuse `/data/venv` provisioned by `NODE`.
+- `jupyter_install` automatically installs the `uv` package first; if `<jupyter_venv>/bin/python` is absent, it creates the environment with `uv venv`, and if `<jupyter_venv>/bin/jupyter` is absent, it installs `jupyterlab` and `ipykernel`. It can also reuse `/data/venv` provisioned by `NODE`.
 
 Use a high-entropy random token. Restrict TCP/8888 to trusted networks or the reverse proxy. `infra_portal.home` does not enable Basic Auth by default. For a second authentication layer, configure `nginx_users` and set `auth: true` on the portal. If you tighten the Jupyter settings, validate WebSockets, origin handling, and login before rollout.
 

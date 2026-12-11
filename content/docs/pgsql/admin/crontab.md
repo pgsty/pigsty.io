@@ -43,7 +43,7 @@ pg-meta:
   vars:
     pg_cluster: pg-meta
     pg_crontab:
-      - '00 01 * * * /pg/bin/pg-backup'
+      - '00 01 * * * /pg/bin/pg-backup full'
 pg-test:
   hosts:
     10.10.10.11: { pg_seq: 1, pg_role: primary }
@@ -101,7 +101,7 @@ sudo vi /var/spool/cron/postgres           # EL series
 sudo vi /var/spool/cron/crontabs/postgres  # Debian/Ubuntu
 ```
 
-Each playbook execution will **fully overwrite** the cron job configuration.
+When `pg_crontab` is non-empty, each playbook execution **fully overwrites** the crontab file. Setting `pg_crontab: []` skips the `pg_crontab` task and does **not** clear existing cron jobs on the host.
 
 
 ----------------
@@ -117,7 +117,7 @@ crontab -l
 SHELL=/bin/bash
 PATH=/usr/pgsql/bin:/pg/bin:/usr/local/bin:/usr/bin:/usr/sbin:/bin:/sbin
 MAILTO=""
-00 01 * * * /pg/bin/pg-backup
+00 01 * * * /pg/bin/pg-backup full
 ```
 
 For explanations of crontab syntax, see [Crontab Guru](https://crontab.guru/).

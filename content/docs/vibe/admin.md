@@ -64,24 +64,24 @@ Or via Ansible:
 
 ### JupyterLab
 
-Config file: `/data/jupyter/jupyter_config.py`
+Config file: `/data/jupyter/jupyter_config.py` (mode `0600`)
 
 Field: `c.IdentityProvider.token`
 
-The current v4.5 template allows any Origin and disables XSRF checks. Thus, the token is its primary authentication barrier. Use a strong random token. Restrict TCP/8888 and access Jupyter through a trusted TLS reverse proxy.
+The current template allows any Origin and disables XSRF checks. Thus, the token is its primary authentication barrier. Use a strong random token. Restrict TCP/8888 and access Jupyter through a trusted TLS reverse proxy.
 
-Save the new token in the inventory. Then preview and apply the change:
+Save the new token in the inventory first so it does not enter shell history, then preview and apply (add `-e jupyter_enabled=true` if the inventory does not enable it; `jupyter_launch` automatically restarts the service on config changes):
 
 ```bash
-./vibe.yml -l <host> -t jupyter_config --check
-./vibe.yml -l <host> -t jupyter_config
-ssh <host> sudo systemctl restart jupyter
+./vibe.yml -l <host> -e jupyter_enabled=true -t jupyter_config,jupyter_launch --check
+./vibe.yml -l <host> -e jupyter_enabled=true -t jupyter_config,jupyter_launch
 ```
 
-Or update through Ansible and restart automatically. Add `-e jupyter_enabled=true` if the inventory does not enable it:
+Or edit the config file manually and restart:
 
 ```bash
-./vibe.yml -l <host> -e jupyter_enabled=true -e jupyter_password='NewToken' -t jupyter_config,jupyter_launch
+vi /data/jupyter/jupyter_config.py
+systemctl restart jupyter
 ```
 
 --------
@@ -110,7 +110,7 @@ Redeploy:
 
 ## JupyterLab Environment
 
-If `jupyter_venv` (default `/data/venv`) is absent, `jupyter_install` creates it with `uv venv` and installs `jupyterlab` and `ipykernel`. To initialize manually:
+If `jupyter_venv` (default `/data/venv`) is absent, `jupyter_install` installs `uv` automatically, creates the venv with `uv venv`, and installs `jupyterlab` and `ipykernel`. To initialize manually:
 
 ```bash
 uv venv /data/venv

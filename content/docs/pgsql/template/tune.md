@@ -74,15 +74,15 @@ The final GUC is therefore eight higher than the intermediate variable near the 
 | `max_worker_processes`             | max(CPU + 8, 16) + 8             | `max(CPU + 16, 24)`                    |
 | `max_parallel_workers`             | max(ceil(50% CPU), 2)            | 1/2 CPU rounded up, minimum 2          |
 | `max_parallel_maintenance_workers` | max(ceil(33% CPU), 2)            | 1/3 CPU rounded up, minimum 2          |
-| `max_parallel_workers_per_gather`  | min(max(ceil(20% CPU), 2),8)     | 1/5 CPU rounded down, minimum 2, max 8 |
+| `max_parallel_workers_per_gather`  | min(max(floor(20% CPU), 2), 8)   | 1/5 CPU rounded down, minimum 2, max 8 |
 {.wide .expand}
 
 | OLAP                               | Setting Logic          | Range Limits                    |
 |------------------------------------|------------------------|---------------------------------|
 | `max_worker_processes`             | max(CPU + 12, 20) + 8  | `max(CPU + 20, 28)`             |
-| `max_parallel_workers`             | max(ceil(80% CPU, 2))  | 4/5 CPU rounded up, minimum 2   |
+| `max_parallel_workers`             | max(ceil(80% CPU), 2)  | 4/5 CPU rounded up, minimum 2   |
 | `max_parallel_maintenance_workers` | max(ceil(33% CPU), 2)  | 1/3 CPU rounded up, minimum 2   |
-| `max_parallel_workers_per_gather`  | max(floor(50% CPU), 2) | 1/2 CPU rounded up, minimum 2   |
+| `max_parallel_workers_per_gather`  | max(floor(50% CPU), 2) | 1/2 CPU rounded down, minimum 2 |
 {.wide .expand}
 
 | CRIT                               | Setting Logic         | Range Limits                  |
@@ -108,7 +108,7 @@ The OLTP and CRIT templates set the following parameters.
 They double parallel query costs to make the planner less likely to choose parallel queries.
 
 ```yaml
-parallel_setup_cost: 2000           # double from 100 to increase parallel cost
+parallel_setup_cost: 2000           # double from 1000 to increase parallel cost
 parallel_tuple_cost: 0.2            # double from 0.1 to increase parallel cost
 min_parallel_table_scan_size: 32MB  # 4x default 8MB, prefer non-parallel scan
 min_parallel_index_scan_size: 2MB   # 4x default 512kB, prefer non-parallel scan

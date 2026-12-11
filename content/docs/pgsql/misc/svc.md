@@ -164,7 +164,7 @@ Add its definition to [`pg_services`](/docs/pgsql/param#pg_services):
   check: /sync                    # Optional, health check URL path, defaults to /, here uses Patroni API: /sync, only sync standby and primary return 200 healthy status code
   maxconn: 5000                   # Optional, maximum number of allowed frontend connections, defaults to 5000
   balance: roundrobin             # Optional, haproxy load balancing algorithm (defaults to roundrobin, other options: leastconn)
-  options: 'inter 3s fastinter 1s downinter 5s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100'
+  options: 'inter 2s fastinter 1s downinter 2s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100'
 ```
 
 For the three-node `pg-test` example cluster, Pigsty generates `/etc/haproxy/conf.d/pg-test-standby.cfg` from this definition:
@@ -184,7 +184,7 @@ listen pg-test-standby
     option http-keep-alive # <--- Keep HTTP connection
     http-check send meth OPTIONS uri /sync   # <---- Here uses /sync, Patroni health check API, only sync standby and primary return 200 healthy status code
     http-check expect status 200             # <---- Health check return code 200 means normal
-    default-server inter 3s fastinter 1s downinter 5s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100
+    default-server inter 2s fastinter 1s downinter 2s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100
     # servers: selector "[]" includes all three pg-test instances as pg-test-standby backends; /sync admits only the primary and synchronous standby.
     server pg-test-1 10.10.10.11:6432 check port 8008 weight 100 backup  # <----- Only primary satisfies condition pg_role == `primary`, selected by backup selector
     server pg-test-3 10.10.10.13:6432 check port 8008 weight 100         #        Therefore serves as service fallback instance: normally doesn't handle requests, only handles read-only requests when all other replicas fail, thus maximally avoiding read-write service being affected by read-only service
@@ -463,7 +463,7 @@ postgres://test@pg-test-1:6432/test # DNS -> Connection pool -> Database
 postgres://test@pg-test-1:5433/test # DNS -> HAProxy -> Connection pool -> Database read/write
 postgres://test@pg-test-1:5434/test # DNS -> HAProxy -> Connection pool -> Database read-only
 postgres://dbuser_dba@pg-test-1:5436/test # DNS -> HAProxy -> Database direct connection
-postgres://dbuser_stats@pg-test-1:5438/test # DNS -> HAProxy -> Database offline read/write
+postgres://dbuser_stats@pg-test-1:5438/test # DNS -> HAProxy -> Database offline read-only
 
 # Specify any cluster instance IP directly
 postgres://test@10.10.10.11:5432/test # Database instance direct connection (direct instance specification, no automatic traffic distribution)
@@ -471,7 +471,7 @@ postgres://test@10.10.10.11:6432/test # Connection pool -> Database
 postgres://test@10.10.10.11:5433/test # HAProxy -> Connection pool -> Database read/write
 postgres://test@10.10.10.11:5434/test # HAProxy -> Connection pool -> Database read-only
 postgres://dbuser_dba@10.10.10.11:5436/test # HAProxy -> Database direct connection
-postgres://dbuser_stats@10.10.10.11:5438/test # HAProxy -> Database offline read/write
+postgres://dbuser_stats@10.10.10.11:5438/test # HAProxy -> Database offline read-only
 
 # Smart client: automatic read-write separation
 postgres://test@10.10.10.11:6432,10.10.10.12:6432,10.10.10.13:6432/test?target_session_attrs=primary
@@ -518,5 +518,7 @@ pg_default_services:  [{ name: primary ,port: 10013 ,dest: postgres  ,check: /pr
 ```
 
 Use a **unique** port for each delegated service in the proxy cluster.
+
+With `sslmode=verify-full`, clients see the backend PostgreSQL certificate through HAProxy. Each member's certificate covers the dedicated proxy nodes' IPs and their enabled node VIPs. When several clusters share a proxy IP, give each cluster its own application hostname and add that name to its [`pg_sans`](/docs/pgsql/param/#pg_sans).
 
 An example of using a dedicated load balancer cluster is provided in the 20-node production environment simulation [**sandbox**](/docs/deploy/sandbox): [`conf/ha/simu.yml`](https://github.com/pgsty/pigsty/blob/main/conf/ha/simu.yml)

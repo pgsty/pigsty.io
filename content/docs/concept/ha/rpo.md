@@ -21,7 +21,7 @@ Asynchronous replicas normally lag behind the primary by about 10KB–100KB or 1
 
 [**`pg_rpo`**](/docs/pgsql/param#pg_rpo) sets Patroni `maximum_lag_on_failover`. The default is `1048576` (1MiB). This is a **sampled candidate-lag threshold**. It does not set a hard bound on actual data loss.
 
-After primary failure, Pigsty can promote a replica whose lag is within the threshold. If every replica exceeds it, Pigsty refuses [**automatic failover**] to avoid data loss. An operator must choose between waiting for primary recovery, which might never occur, and accepting loss through forced promotion.
+After primary failure, Pigsty can promote a replica whose lag is within the threshold. If every replica exceeds it, Pigsty refuses **automatic failover** to avoid data loss. An operator must choose between waiting for primary recovery, which might never occur, and accepting loss through forced promotion.
 
 Patroni does not sample primary WAL position continuously. Worst-case asynchronous loss can include WAL from the latest `ttl` window. On average, sampling adds roughly `loop_wait/2` of WAL. Account for write rate when setting the threshold. A higher threshold allows more candidates and increases the chance of automatic failover.
 

@@ -115,7 +115,9 @@ For package alias definitions, see:
 
 - [EL8 Extension List](https://github.com/pgsty/pigsty/blob/main/roles/node_id/vars/el8.x86_64.yml)
 - [EL9 Extension List](https://github.com/pgsty/pigsty/blob/main/roles/node_id/vars/el9.x86_64.yml)
+- [EL10 Extension List](https://github.com/pgsty/pigsty/blob/main/roles/node_id/vars/el10.x86_64.yml)
 - [D12 Extension List](https://github.com/pgsty/pigsty/blob/main/roles/node_id/vars/d12.x86_64.yml)
+- [D13 Extension List](https://github.com/pgsty/pigsty/blob/main/roles/node_id/vars/d13.x86_64.yml)
 - [U22 Extension List](https://github.com/pgsty/pigsty/blob/main/roles/node_id/vars/u22.x86_64.yml)
 - [U24 Extension List](https://github.com/pgsty/pigsty/blob/main/roles/node_id/vars/u24.x86_64.yml)
 - [U26 Extension List](https://github.com/pgsty/pigsty/blob/main/roles/node_id/vars/u26.x86_64.yml)

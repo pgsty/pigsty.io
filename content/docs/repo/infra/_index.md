@@ -42,7 +42,7 @@ pig repo update                         # update local repo cache with apt / dnf
 # you can manage infra repo with these commands:
 pig repo add infra -u       # add repo file, and update cache
 pig repo add infra -ru      # remove all existing repo, add repo and make cache
-pig repo set infra          # = pigsty repo add infra -ru
+pig repo set infra          # = pig repo add infra -ru
 
 pig repo add all            # add infra, node, pgsql repo to your system
 pig repo set all            # remove existing repo, add above repos and update cache
@@ -122,7 +122,7 @@ name=Pigsty Infra for $basearch
 baseurl=https://repo.pigsty.io/yum/infra/$basearch
 skip_if_unavailable = 1
 enabled = 1
-priority = 1
+priority = 20
 gpgcheck = 1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-pigsty
 module_hotfixes=1
@@ -144,7 +144,7 @@ name=Pigsty Infra for $basearch
 baseurl=https://repo.pigsty.cc/yum/infra/$basearch
 skip_if_unavailable = 1
 enabled = 1
-priority = 1
+priority = 20
 gpgcheck = 1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-pigsty
 module_hotfixes=1
@@ -162,7 +162,7 @@ name=Pigsty Infra for $basearch
 baseurl=https://repo.pigsty.io/yum/infra/$basearch
 skip_if_unavailable = 1
 enabled = 1
-priority = 1
+priority = 20
 gpgcheck = 0
 module_hotfixes=1
 EOF

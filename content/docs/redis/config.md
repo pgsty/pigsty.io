@@ -167,12 +167,12 @@ redis-ha:
     redis_password: 'ha.password'
     redis_max_memory: 8GB
 
-# Sentinel cluster (manages the above master-slave cluster)
+# Sentinel cluster (dedicated nodes managing the above master-slave cluster)
 redis-sentinel:
   hosts:
-    10.10.10.10: { redis_node: 1 , redis_instances: { 26379: { } } }
-    10.10.10.11: { redis_node: 2 , redis_instances: { 26379: { } } }
-    10.10.10.12: { redis_node: 3 , redis_instances: { 26379: { } } }
+    10.10.10.13: { redis_node: 1 , redis_instances: { 26379: { } } }
+    10.10.10.14: { redis_node: 2 , redis_instances: { 26379: { } } }
+    10.10.10.15: { redis_node: 3 , redis_instances: { 26379: { } } }
   vars:
     redis_cluster: redis-sentinel
     redis_password: 'sentinel.password'

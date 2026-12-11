@@ -133,7 +133,7 @@ For more information, see: [Configuration: INFRA - VICTORIA](/docs/infra/param#v
 
 ### Grafana
 
-Grafana is the core of Pigsty's WebUI. It listens on port `3000` by default. Access it through `https://i.pigsty/ui/` or directly at `IP:3000`. To use a dedicated domain, configure `g.pigsty` in `infra_portal`.
+Grafana is the core of Pigsty's WebUI. It listens on port `3000` by default. Access it through `https://i.pigsty/ui/` or directly at `http://<ip>:3000/ui/`. To use a dedicated domain, configure `g.pigsty` in `infra_portal`.
 
 Pigsty includes preconfigured VictoriaMetrics / Logs / Traces datasources: `vmetrics-*`, `vlogs-*`, and `vtraces-*`. It also includes many dashboards with URL-based navigation to help locate problems quickly.
 
@@ -232,10 +232,10 @@ You can use the following playbook subtasks to manage the local yum repo on Infr
 ```bash
 ./infra.yml -t repo              # Create local repo from internet or offline package
 
-./infra.yml -t repo_dir          # Create local repo directory
 ./infra.yml -t repo_check        # Check if local repo already exists
 ./infra.yml -t repo_prepare      # If exists, use existing local repo
 ./infra.yml -t repo_build        # If not exists, build local repo from upstream
+./infra.yml     -t repo_dir          # Create local repo and ACME directories
 ./infra.yml     -t repo_upstream     # Handle upstream repo files in /etc/yum.repos.d
 ./infra.yml     -t repo_remove       # If repo_remove == true, delete existing repo files
 ./infra.yml     -t repo_add          # Add upstream repo files to /etc/yum.repos.d (or /etc/apt/sources.list.d)
@@ -271,12 +271,12 @@ You can use the following playbook subtasks to manage various infrastructure com
 ./infra.yml -t infra_env       # Configure admin environment: env_patroni, env_pg, env_pgadmin, env_etcd, env_pglog, env_var
 ./infra.yml -t infra_pkg       # Install software packages required by INFRA: infra_packages
 ./infra.yml -t infra_cert      # Issue certificates for infra components
-./infra.yml -t dns             # Configure DNSMasq: dns_config, dns_record, dns_launch
+./infra.yml -t dns             # Configure DNSMasq: dns_dir, dns_config, dns_record, dns_selinux, dns_launch
 ./infra.yml -t nginx           # Configure Nginx: nginx_dir, nginx_clean, nginx_config, nginx_firewall, nginx_cert, nginx_static, nginx_launch, nginx_reload, nginx_acme, nginx_exporter
 ./infra.yml -t victoria        # Configure VictoriaMetrics/Logs/Traces: vmetrics|vlogs|vtraces|vmalert
 ./infra.yml -t alertmanager    # Configure AlertManager: alertmanager_config, alertmanager_launch
 ./infra.yml -t blackbox        # Configure Blackbox Exporter: blackbox_config, blackbox_launch
-./infra.yml -t grafana         # Configure Grafana: grafana_clean, grafana_config, grafana_launch, grafana_provision
+./infra.yml -t grafana         # Configure Grafana: grafana_clean, grafana_dir, grafana_config, grafana_launch, grafana_provision
 ./infra.yml -t infra_register  # Register infra components to VictoriaMetrics / Grafana
 ```
 
@@ -288,7 +288,7 @@ Other commonly used tasks include:
 ./infra.yml -t vmetrics_config,vmetrics_launch    # Regenerate VictoriaMetrics main config and restart service
 ./infra.yml -t vlogs_config,vlogs_launch          # Re-render VictoriaLogs config
 ./infra.yml -t vmetrics_clean                     # Clean VictoriaMetrics storage data directory
-./infra.yml -t grafana_provision                     # Reload Grafana dashboards and data sources
+./infra.yml -t grafana_provision                  # Sync and reload Grafana dashboards only (for datasources, use grafana_config,grafana_launch and add_ds)
 ```
 
 
@@ -300,7 +300,7 @@ Pigsty provides three playbooks related to the INFRA module:
 
 - [`infra.yml`](#infrayml): Initialize pigsty infrastructure on infra nodes
 - [`infra-rm.yml`](#infra-rmyml): Remove infrastructure components from infra nodes
-- [`deploy.yml`](#deployyml): Deploy the NODE, INFRA, ETCD, MINIO, and PGSQL core chain in one pass
+- [`deploy.yml`](#deployyml): Deploy the NODE, INFRA, ETCD, VAULT, MINIO, and PGSQL core chain in one pass
 
 ----------------
 
@@ -355,7 +355,7 @@ Full execution has no deletion safeguard and removes `infra_data`, `nginx_data`,
 
 ### `deploy.yml`
 
-The [`deploy.yml`](https://github.com/pgsty/pigsty/blob/main/deploy.yml) playbook deploys the NODE, INFRA, ETCD, MINIO, and PGSQL core chain on **all nodes** in one pass. Optional modules such as Docker, Redis, Kafka, native MySQL, JUICE, and VIBE require their own playbooks.
+The [`deploy.yml`](https://github.com/pgsty/pigsty/blob/main/deploy.yml) playbook deploys the NODE, INFRA, ETCD, VAULT, MINIO, and PGSQL core chain on **all nodes** in one pass. Optional modules such as Docker, Redis, Kafka, native MySQL, JUICE, and VIBE require their own playbooks.
 
 This playbook is described in more detail in [Playbook: One-Time Installation](/docs/setup/playbook/#deploy-playbook).
 

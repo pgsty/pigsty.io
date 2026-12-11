@@ -46,15 +46,14 @@ Source: [`pigsty/conf/fork/pgsql.yml`](https://github.com/pgsty/pigsty/blob/main
 
 **Version Support**:
 - PostgreSQL 18 (default)
-- PostgreSQL 17, 16, 15
-- PostgreSQL 19 (use `./configure -c pg19`)
+- PostgreSQL 17, 16, 15 (`fork/pgsql` enables `timescaledb` and supports PG 15–18 directly, not PG 19; use `./configure -c pg19` for PostgreSQL 19)
 
 **Use Cases**:
-- Need to use the latest PostgreSQL features
+- Running native PostgreSQL with `postgis`, `timescaledb`, `pgvector`, and `pg_wait_sampling` preconfigured
 - Need the widest extension support
-- Standard production environment deployment
-- Same functionality as `meta` template, explicitly declaring native kernel usage
+- Standard production deployment or kernel comparison against other `fork/` templates
 
-**Differences from meta**:
-- `pgsql` template explicitly declares using native PostgreSQL kernel
-- Suitable for scenarios needing clear distinction between different kernel types
+**Differences from `meta`**:
+- `fork/pgsql` installs and preloads `timescaledb` and `pg_wait_sampling` (`pg_libs: 'timescaledb, pg_stat_statements, auto_explain, pg_wait_sampling'`) and creates `timescaledb` in the `meta` database; `meta` installs only `postgis` and `pgvector`
+- Because it enables `timescaledb`, `fork/pgsql` supports PostgreSQL 15–18 (not PG 19; use [`pg19`](/docs/conf/pg19/) for PG 19)
+- `fork/pgsql` omits the `app` (Docker / pgAdmin) group and extra demo defaults from `meta`, focusing on a baseline native PostgreSQL kernel setup

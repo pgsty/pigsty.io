@@ -33,7 +33,7 @@ Installs, configures, and starts OpenBao in the hardcoded `vault` group. It is i
   - `vault_conf`: render `openbao.hcl`, the systemd unit, `bao` client environment, and log rotation configuration.
 - `vault_launch`: start stopped members. Members already running before execution restart one at a time only if their certificates, seal key, configuration, or unit changed, waiting for each to rejoin. Newly started members skip a second restart to avoid startup races.
 - `vault_init`: initialize once on the member with the lowest `vault_seq`, then wait for all members to unseal and complete Raft election (`leader_address` nonempty).
-- `vault_provision`: enable `secret/`, `transit/`, and `approle`; issue the backup token, reissuing it automatically if an existing token is invalid, for example from an old cluster.
+- `vault_provision`: enable `secret/`, `transit/`, and `approle`; issue the backup token, reissuing it automatically if an existing token is invalid, for example from an old cluster. During execution, the admin token is staged in tmpfs at `/run/.pigsty-bao-token` (`0600`, `no_log: true`) and removed in an `always` block so `BAO_TOKEN` never enters SSH environment logs.
 - `vault_backup`: install `vault-backup`, its daily schedule, and take the first snapshot.
 - `vault_register` (aliases `register`, `add_metrics`): register members with VictoriaMetrics.
 
@@ -46,7 +46,7 @@ Installs, configures, and starts OpenBao in the hardcoded `vault` group. It is i
 Using `-l <ip>` to add or rebuild a member therefore cannot bootstrap a second empty cluster. The new member joins through Raft `retry_join` and unseals with the same key.
 The playbook aborts if an unreachable member prevents determining initialization state. It also aborts if all members are uninitialized but `init.json` exists, indicating a previously initialized cluster whose data was lost. See [Restore a Snapshot](/docs/vault/admin#restore-a-snapshot).
 
-The generated root token and recovery keys are first written to `/root/vault-init.json` (root only) on the bootstrap member, then retrieved to `files/pki/vault/init.json` on the admin node and removed from the member. If the playbook is interrupted between the two steps, rerun it to pick them up.
+The generated root token and recovery keys are first written under `umask 077` to `/root/vault-init.json.tmp` on the bootstrap member, atomically renamed to `/root/vault-init.json` (root only), retrieved to `files/pki/vault/init.json` (`0600`) on the admin node, verified to contain a nonempty `root_token`, and then removed from the member. If an interrupted first run leaves `/root/vault-init.json.tmp` on the member while `files/pki/vault/init.json` is missing, `vault_init` aborts and instructs you to inspect it, verify valid JSON with `root_token`, move it to `/root/vault-init.json` or `files/pki/vault/init.json` (`0600`), and re-run; if interrupted between rename and fetch, rerunning picks it up cleanly. Once provisioned (`files/pki/vault/backup.token` present), `files/pki/vault/init.json` may be moved offline without blocking day-2 `vault.yml` runs (`vault_provision` is skipped with a notice).
 
 
 
@@ -58,14 +58,14 @@ Source: [`vault-rm.yml`](https://github.com/pgsty/pigsty/blob/main/vault-rm.yml)
 
 Removes members or the whole cluster. [`vault-rm.yml`](https://github.com/pgsty/pigsty/blob/main/vault-rm.yml) provides these task subsets:
 
-- `vault_safeguard`: check the removal safeguard, **enabled by default**; abort if enabled.
-- `vault_consumer`: before whole-cluster removal, list `tde/*` and `kes/*` consumers whose data will become unreadable.
+- `vault_safeguard`: check the removal safeguard, **enabled by default**; abort if enabled (`always`).
+- `vault_consumer`: before whole-cluster removal, list `tde/*` and `kes/*` consumers whose data will become unreadable (staging the admin token in tmpfs `/run/.pigsty-bao-token` and cleaning it up afterward).
 - `vault_pause`: pause five seconds to allow cancellation with Ctrl-C.
-- `vault_snapshot`: before whole-cluster removal, take a final snapshot and retrieve it to `files/pki/vault/backup/` on the admin node, after checking that `unseal.key` on the admin node matches the member's copy; **abort on failure** without deleting data.
-- `vault_leave`: for partial removal, run `bao operator raft remove-peer` on a surviving member, one member at a time, after checking that instance name and Raft address match; **abort on failure** without deleting data.
+- `vault_snapshot`: before whole-cluster removal, verify on every member (including in `--check` mode) that `files/pki/vault/unseal.key` on the admin node and `/etc/openbao/unseal.key` on the member are regular 32-byte files with matching SHA-256 checksums, then take a final snapshot and retrieve it to `files/pki/vault/backup/` (`0600`) on the admin node; **abort on failure** without deleting data.
+- `vault_leave`: for partial removal, stage the admin token in tmpfs `/run/.pigsty-bao-token` on a surviving member and run a two-phase leave: first a read-only preflight validates every target's instance name and Raft address against `list-peers` (aborting with nothing removed on any mismatch), then present targets run `bao operator raft remove-peer` one at a time (`throttle: 1`) with retries to survive leader elections; **abort on failure** without deleting data.
 - `vault_deregister` (aliases `deregister`, `rm_metrics`): remove members from VictoriaMetrics targets.
-- `vault_svc`: remove the backup cron job and metrics, then stop and disable `openbao` (running the `vault_data` tag alone also stops the service first).
-- `vault_data`: delete data, configuration, local TLS certificates, seal key and backup token copies, and local snapshots; disable with `vault_rm_data=false`.
+- `vault_svc`: remove the backup cron job and metrics, then stop and disable `openbao`.
+- `vault_data`: delete data, configuration, local TLS certificates, seal key and backup token copies, and local snapshots; disable with `vault_rm_data=false`. `vault_consumer`, `vault_pause`, `vault_snapshot`, `vault_leave`, and `vault_svc` all carry `vault_data` as well, so running `-t vault_data` still warns about consumers, pauses, takes the final snapshot (or leaves Raft on partial removal), and stops OpenBao before deleting files (`--skip-tags vault_snapshot` / `--skip-tags vault_leave` still skip those checks for broken clusters; do not pass `--skip-tags vault_svc` when removing data, or Ansible skips stopping the service too).
 - `vault_pkg`: uninstall `openbao`; explicitly enable with `vault_rm_pkg=true`.
 
 The playbook uses [`vault_remove`](https://github.com/pgsty/pigsty/blob/main/roles/vault_remove) and supports:
@@ -121,15 +121,16 @@ The admin node's `files/pki/vault/` (seal key, initialization material, initial 
 ```bash
 bin/vault-add                  # Create/update the whole cluster; equivalent to ./vault.yml -l vault
 bin/vault-add 10.10.10.14      # Add members (multiple IPs accepted)
-bin/vault-rm                   # Destroy the whole cluster
-bin/vault-rm 10.10.10.13       # Remove specified members (multiple IPs accepted)
+bin/vault-rm                   # Destroy the whole cluster (prompts for cluster name 'vault' before countdown)
+bin/vault-rm 10.10.10.13       # Shrink only: remove specified members (passes -e vault_rm_member_only=true; aborts if all members selected)
 ```
 
-Both scripts accept only full IPv4 addresses, provide a countdown, and suggest follow-up actions.
-For example, after adding or removing members, they prompt you to refresh the remaining members' configuration:
+Both scripts accept only full IPv4 addresses, provide a countdown, and suggest follow-up actions. Bare `bin/vault-rm` (no arguments) requires typing the exact cluster name `vault` to confirm before starting the countdown. With IP arguments, `bin/vault-rm <ip...>` passes `-e vault_rm_member_only=true`, so selecting all members (including the sole member of a single-node cluster) aborts instead of bypassing the whole-cluster prompt.
+After adding or removing members, the scripts remind you to refresh the remaining members' configuration, and to refresh keepalived peers if VIP is enabled:
 
 ```bash
 ./vault.yml -l 'vault,!10.10.10.14' -t vault_config,vault_launch
+./node.yml  -l vault -t vip_refresh   # If vip_enabled, refresh VIP unicast peers
 ```
 
 

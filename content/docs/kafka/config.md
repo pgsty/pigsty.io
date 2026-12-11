@@ -9,7 +9,7 @@ aliases: [/docs/pilot/kafka/config]
 ---
 
 
-KAFKA uses 16 persistent public parameters. The role derives topology, listeners, storage subdirectories, replication safety, authorization, and exporter placement consistently. Start with [Quickstart](/docs/kafka/start). See [Parameters](/docs/kafka/param) for the field reference.
+KAFKA exposes 19 public parameters (16 deployment parameters + 3 removal parameters). The role derives topology, listeners, storage subdirectories, replication safety, authorization, and exporter placement consistently. Start with [Quickstart](/docs/kafka/start). See [Parameters](/docs/kafka/param) for the field reference.
 
 > [!WARNING] Plan First, Then Format
 > `kafka_seq` becomes KRaft `node.id`. A new cluster's bootstrap manifest freezes the random Cluster ID, initial controller identities, security profile, and initial replication policy.
@@ -258,7 +258,7 @@ Configure producer `acks`, idempotence, retries, batching, and compression on cl
 
 ## `kafka_parameters`
 
-[`kafka_parameters`](/docs/kafka/param#kafka_parameters) is the only custom broker configuration interface. It defaults to `{}` and renders only on broker-capable nodes. Use keys that the role does not own, such as `num.partitions`, threads, buffers, retention, and segments.
+[`kafka_parameters`](/docs/kafka/param#kafka_parameters) is the only custom server configuration interface. It defaults to `{}` and renders all keys on broker-capable nodes; if `num.partitions` is included, it also renders on dedicated controller nodes. Use keys that the role does not own, such as `num.partitions`, threads, buffers, retention, and segments.
 
 The following patterns are owned by the role and must not be overridden:
 

@@ -387,7 +387,7 @@ The following is the most common partition scenario and the main subject of this
 |    Failure Type    |   Primary State   |    Lease Handling    |     RTO      |   Split-brain Risk   |
 |:----------:|:--------:|:----------:|:------------:|:--------:|
 |  **Expire Failure**  |   Node crash   | Passive wait TTL expiration | 16s ~ 150s |    None     |
-|  **Crash Failure**  | PG crash, Patroni alive | Release after restart timeout | 1s ~ 111s  |    None     |
+|  **Crash Failure**  | PG crash, Patroni alive | Release after restart timeout | 1s ~ 145s  |    None     |
 |  **Network Partition**  | Alive but isolated from DCS | Passive wait TTL expiration | 16s ~ 150s | **Yes, needs protection** |
 |  **Manual Switchover**  |  Normal or failed  |  Direct release/acquire  |  1s ~ 11s  |    None     |
 {.full-width .wide .expand}

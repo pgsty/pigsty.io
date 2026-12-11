@@ -20,8 +20,8 @@ In Pigsty, Cloudberry uses `gpsql` mode and shares the same identity model, moni
 - Kernel package: `cloudberry`
 - Mode identifier: `pg_mode: gpsql`
 - Role flag: `gp_role: master | segment`
-- Current repo version: `Cloudberry 2.1.0`
-- Current main package version: DEB `2.1.0-2PIGSTY`, RPM `2.1.0-3PIGSTY`
+- Apache Cloudberry 2.2.0-incubating, based on PostgreSQL 14.10, build `13d3c58eaa0`.
+- Package revisions are `2.2.0-1PGSTY.el10` on EL10 and `2.2.0-1PGSTY~trixie` on Debian 13. [Server versions](/docs/pgsql/kernel/#cloudberry) · [Cloudberry 2.2 manual](https://doc.pg.center/cloudberry/v2.2/)
 - Default binary directory: `/usr/cloudberry`
 
 Pigsty currently provides package delivery, node management, monitoring integration, access control, and configuration management for Cloudberry.
@@ -94,7 +94,7 @@ all:
         gp_role: segment
         pg_preflight_skip: true
         pg_packages: [ cloudberry, pgsql-common ]
-        pg_exporter_config: pg_exporter_basic.yml
+        pg_exporter_config: pg_exporter.yml
         pg_exporter_params: 'options=-c%20gp_role%3Dutility&sslmode=disable'
 ```
 

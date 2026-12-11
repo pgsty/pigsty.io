@@ -22,8 +22,8 @@ The MYSQL deployment role exposes **13 parameters**; the removal role adds **3 p
 | [`mysql_cluster_password`](#mysql_cluster_password) | Cluster | `DBUser.Cluster` | AdminAPI/Router/backup identity password |
 | [`mysql_databases`](#mysql_databases) | Cluster | `[]` | Additive database declarations |
 | [`mysql_users`](#mysql_users) | Cluster | `[]` | Additive user and grant declarations |
-| [`mysql_parameters`](#mysql_parameters) | Cluster/Instance | `{}` | `[mysqld]` option overrides |
-| [`mysql_data`](#mysql_data) | Cluster/Instance | `/data/mysql` | MySQL data directory, including `binlog/` and `tmp/` |
+| [`mysql_parameters`](#mysql_parameters) | Cluster | `{}` | `[mysqld]` option overrides |
+| [`mysql_data`](#mysql_data) | Cluster | `/data/mysql` | MySQL data directory, including `binlog/` and `tmp/` |
 | [`mysql_backup_enabled`](#mysql_backup_enabled) | Cluster | `true` | Daily full-backup timer |
 | [`mysql_backup_dir`](#mysql_backup_dir) | Cluster | `/data/backups/mysql` | Local physical backup root |
 | [`mysql_backup_retention`](#mysql_backup_retention) | Cluster | `3` | Number of local full backups to retain |

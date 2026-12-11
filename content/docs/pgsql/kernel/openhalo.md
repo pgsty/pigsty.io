@@ -9,6 +9,8 @@ categories: [Concept]
 
 OpenHalo 19 runs PostgreSQL 19.0 with a matching `aux_mysql` 2.0 extension for the MySQL wire protocol and SQL dialect. Pigsty provides the `openhalo-19` alias on EL 9/10, Debian 12/13, and Ubuntu 22.04/24.04/26.04 for x86_64 and aarch64.
 
+The `openhalodb-14` package reports `openHalo 14.18` in SQL. The current template requires PG19. [Server versions](/docs/pgsql/kernel/#openhalo) · [OpenHalo 19 manual](https://doc.pg.center/openhalo/v19.0/)
+
 ## Quick Start
 
 From the v4.7.0 source directory, generate and review the [`fork/halo` inventory](/docs/conf/mysql/), then deploy:

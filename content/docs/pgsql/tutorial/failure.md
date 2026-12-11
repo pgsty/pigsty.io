@@ -34,9 +34,9 @@ Identify the full partition.
 Then check these directories and their sizes to identify which files consume the space:
 
 - **Data directory** (`/pg/data/base`): Stores data files for tables and indexes; pay attention to heavy writes and temporary files
-- **WAL directory** (e.g., `pg/data/pg_wal`): Stores PG WAL; WAL accumulation/replication slot retention is a common cause of disk exhaustion.
-- **Database log directory** (e.g., `pg/log`): If PG logs are not rotated in time and large amounts of errors are written, they may also consume significant space.
-- **Local backup directory** (e.g., `data/backups`): When using pgBackRest or similar tools to save backups locally, this may also fill up the disk.
+- **WAL directory** (e.g., `/pg/data/pg_wal`): Stores PG WAL; WAL accumulation/replication slot retention is a common cause of disk exhaustion.
+- **Database log directory** (e.g., `/pg/log`): If PG logs are not rotated in time and large amounts of errors are written, they may also consume significant space.
+- **Local backup directory** (e.g., `/data/backups`): When using pgBackRest or similar tools to save backups locally, this may also fill up the disk.
 
 If the issue occurs on the Pigsty admin node or monitoring node, also consider:
 

@@ -11,10 +11,10 @@ weight: 2920
     <div class="ext-card__title">cardano-community/pg_cardano</div>
     <div class="ext-card__desc">https://github.com/cardano-community/pg_cardano</div>
   </a>
-  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pg_cardano-1.2.3.tar.gz">
+  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pg_cardano-1.3.0.tar.gz">
     <div class="ext-card__kicker">Source</div>
-    <div class="ext-card__title">pg_cardano-1.2.3.tar.gz</div>
-    <div class="ext-card__desc">pg_cardano-1.2.3.tar.gz</div>
+    <div class="ext-card__title">pg_cardano-1.3.0.tar.gz</div>
+    <div class="ext-card__desc">pg_cardano-1.3.0.tar.gz</div>
   </a>
 </div>
 
@@ -25,7 +25,7 @@ weight: 2920
 
 | **Package** | **Version** | **Category** | **License** | **Language** |
 |:---------------------------------------------------:|:-------:|:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| [**`pg_cardano`**](/ext/e/pg_cardano) | `1.2.3` | <a class="ext-badge ext-badge--cate feat" href="/ext/cate/feat">FEAT</a> | <a class="ext-badge ext-badge--license mit" href="/ext/license#mit">MIT</a> | <a class="ext-badge ext-badge--lang rust" href="/ext/language#rust">Rust</a> |
+| [**`pg_cardano`**](/ext/e/pg_cardano) | `1.3.0` | <a class="ext-badge ext-badge--cate feat" href="/ext/cate/feat">FEAT</a> | <a class="ext-badge ext-badge--license mit" href="/ext/license#mit">MIT</a> | <a class="ext-badge ext-badge--lang rust" href="/ext/language#rust">Rust</a> |
 {.ext-table .wide .expand}
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
@@ -42,108 +42,108 @@ weight: 2920
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#feat) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.2.3` | {{< pgvers "19,18,17,16,15" >}} | `pg_cardano` | - |
-| [**RPM**](/ext/rpm#feat) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.2.3` | {{< pgvers "19,18,17,16,15" >}} | `pg_cardano_$v` | - |
-| [**DEB**](/ext/deb#feat) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.2.3` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-pg-cardano` | - |
+| [**EXT**](/ext/list#feat) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.3.0` | {{< pgvers "19,18,17,16,15" >}} | `pg_cardano` | - |
+| [**RPM**](/ext/rpm#feat) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.3.0` | {{< pgvers "19,18,17,16,15" >}} | `pg_cardano_$v` | - |
+| [**DEB**](/ext/deb#feat) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.3.0` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-pg-cardano` | - |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
 | **OS / PG** | **PG19** | **PG18** | **PG17** | **PG16** | **PG15** |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 |
-| el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 |
-| el9.x86_64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 |
-| el9.aarch64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 |
-| el10.x86_64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 |
-| el10.aarch64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 |
-| d12.x86_64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 |
-| d12.aarch64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 |
-| d13.x86_64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 |
-| d13.aarch64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 |
-| u22.x86_64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 |
-| u22.aarch64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 |
-| u24.x86_64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 |
-| u24.aarch64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 |
-| u26.x86_64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 |
-| u26.aarch64 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 | AVAIL PIGSTY 1.2.3 1 |
-@ el9.x86_64 19 pg_cardano_19 pg_cardano_19-1.2.3-1PGSTY.el9.x86_64.rpm pigsty 1.2.3 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_cardano_19-1.2.3-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 19 pg_cardano_19 pg_cardano_19-1.2.3-1PGSTY.el9.aarch64.rpm pigsty 1.2.3 1014.9KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_cardano_19-1.2.3-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 19 pg_cardano_19 pg_cardano_19-1.2.3-1PGSTY.el10.x86_64.rpm pigsty 1.2.3 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_cardano_19-1.2.3-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 19 pg_cardano_19 pg_cardano_19-1.2.3-1PGSTY.el10.aarch64.rpm pigsty 1.2.3 1016.8KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_cardano_19-1.2.3-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.2.3-1PGSTY~bookworm_amd64.deb pigsty 1.2.3 891.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.2.3-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.2.3-1PGSTY~bookworm_arm64.deb pigsty 1.2.3 756.2KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.2.3-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.2.3-1PGSTY~trixie_amd64.deb pigsty 1.2.3 892.0KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.2.3-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.2.3-1PGSTY~trixie_arm64.deb pigsty 1.2.3 759.0KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.2.3-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.2.3-1PGSTY~jammy_amd64.deb pigsty 1.2.3 989.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.2.3-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.2.3-1PGSTY~jammy_arm64.deb pigsty 1.2.3 894.1KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.2.3-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.2.3-1PGSTY~noble_amd64.deb pigsty 1.2.3 982.4KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.2.3-1PGSTY~noble_amd64.deb
-@ u24.aarch64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.2.3-1PGSTY~noble_arm64.deb pigsty 1.2.3 885.0KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.2.3-1PGSTY~noble_arm64.deb
-@ u26.x86_64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.2.3-1PGSTY~resolute_amd64.deb pigsty 1.2.3 973.4KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.2.3-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.2.3-1PGSTY~resolute_arm64.deb pigsty 1.2.3 882.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.2.3-1PGSTY~resolute_arm64.deb
-@ el8.x86_64 18 pg_cardano_18 pg_cardano_18-1.2.3-1PGSTY.el8.x86_64.rpm pigsty 1.2.3 1.0MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_cardano_18-1.2.3-1PGSTY.el8.x86_64.rpm
-@ el8.aarch64 18 pg_cardano_18 pg_cardano_18-1.2.3-1PGSTY.el8.aarch64.rpm pigsty 1.2.3 944.9KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_cardano_18-1.2.3-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 18 pg_cardano_18 pg_cardano_18-1.2.3-1PGSTY.el9.x86_64.rpm pigsty 1.2.3 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_cardano_18-1.2.3-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 18 pg_cardano_18 pg_cardano_18-1.2.3-1PGSTY.el9.aarch64.rpm pigsty 1.2.3 1010.9KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_cardano_18-1.2.3-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 18 pg_cardano_18 pg_cardano_18-1.2.3-1PGSTY.el10.x86_64.rpm pigsty 1.2.3 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_cardano_18-1.2.3-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 18 pg_cardano_18 pg_cardano_18-1.2.3-1PGSTY.el10.aarch64.rpm pigsty 1.2.3 1013.1KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_cardano_18-1.2.3-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.2.3-1PGSTY~bookworm_amd64.deb pigsty 1.2.3 889.2KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.2.3-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.2.3-1PGSTY~bookworm_arm64.deb pigsty 1.2.3 754.4KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.2.3-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.2.3-1PGSTY~trixie_amd64.deb pigsty 1.2.3 889.7KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.2.3-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.2.3-1PGSTY~trixie_arm64.deb pigsty 1.2.3 756.3KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.2.3-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.2.3-1PGSTY~jammy_amd64.deb pigsty 1.2.3 987.2KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.2.3-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.2.3-1PGSTY~jammy_arm64.deb pigsty 1.2.3 891.1KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.2.3-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.2.3-1PGSTY~noble_amd64.deb pigsty 1.2.3 974.9KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.2.3-1PGSTY~noble_amd64.deb
-@ u24.aarch64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.2.3-1PGSTY~noble_arm64.deb pigsty 1.2.3 882.3KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.2.3-1PGSTY~noble_arm64.deb
-@ u26.x86_64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.2.3-1PGSTY~resolute_amd64.deb pigsty 1.2.3 969.9KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.2.3-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.2.3-1PGSTY~resolute_arm64.deb pigsty 1.2.3 879.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.2.3-1PGSTY~resolute_arm64.deb
-@ el8.x86_64 17 pg_cardano_17 pg_cardano_17-1.2.3-1PGSTY.el8.x86_64.rpm pigsty 1.2.3 1.0MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_cardano_17-1.2.3-1PGSTY.el8.x86_64.rpm
-@ el8.aarch64 17 pg_cardano_17 pg_cardano_17-1.2.3-1PGSTY.el8.aarch64.rpm pigsty 1.2.3 941.7KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_cardano_17-1.2.3-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 17 pg_cardano_17 pg_cardano_17-1.2.3-1PGSTY.el9.x86_64.rpm pigsty 1.2.3 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_cardano_17-1.2.3-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 17 pg_cardano_17 pg_cardano_17-1.2.3-1PGSTY.el9.aarch64.rpm pigsty 1.2.3 1007.4KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_cardano_17-1.2.3-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 17 pg_cardano_17 pg_cardano_17-1.2.3-1PGSTY.el10.x86_64.rpm pigsty 1.2.3 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_cardano_17-1.2.3-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 17 pg_cardano_17 pg_cardano_17-1.2.3-1PGSTY.el10.aarch64.rpm pigsty 1.2.3 1008.8KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_cardano_17-1.2.3-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.2.3-1PGSTY~bookworm_amd64.deb pigsty 1.2.3 886.8KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.2.3-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.2.3-1PGSTY~bookworm_arm64.deb pigsty 1.2.3 752.8KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.2.3-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.2.3-1PGSTY~trixie_amd64.deb pigsty 1.2.3 887.3KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.2.3-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.2.3-1PGSTY~trixie_arm64.deb pigsty 1.2.3 754.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.2.3-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.2.3-1PGSTY~jammy_amd64.deb pigsty 1.2.3 982.9KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.2.3-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.2.3-1PGSTY~jammy_arm64.deb pigsty 1.2.3 888.7KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.2.3-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.2.3-1PGSTY~noble_amd64.deb pigsty 1.2.3 972.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.2.3-1PGSTY~noble_amd64.deb
-@ u24.aarch64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.2.3-1PGSTY~noble_arm64.deb pigsty 1.2.3 879.3KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.2.3-1PGSTY~noble_arm64.deb
-@ u26.x86_64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.2.3-1PGSTY~resolute_amd64.deb pigsty 1.2.3 967.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.2.3-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.2.3-1PGSTY~resolute_arm64.deb pigsty 1.2.3 876.4KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.2.3-1PGSTY~resolute_arm64.deb
-@ el8.x86_64 16 pg_cardano_16 pg_cardano_16-1.2.3-1PGSTY.el8.x86_64.rpm pigsty 1.2.3 1.0MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_cardano_16-1.2.3-1PGSTY.el8.x86_64.rpm
-@ el8.aarch64 16 pg_cardano_16 pg_cardano_16-1.2.3-1PGSTY.el8.aarch64.rpm pigsty 1.2.3 941.0KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_cardano_16-1.2.3-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 16 pg_cardano_16 pg_cardano_16-1.2.3-1PGSTY.el9.x86_64.rpm pigsty 1.2.3 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_cardano_16-1.2.3-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 16 pg_cardano_16 pg_cardano_16-1.2.3-1PGSTY.el9.aarch64.rpm pigsty 1.2.3 1005.3KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_cardano_16-1.2.3-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 16 pg_cardano_16 pg_cardano_16-1.2.3-1PGSTY.el10.x86_64.rpm pigsty 1.2.3 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_cardano_16-1.2.3-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 16 pg_cardano_16 pg_cardano_16-1.2.3-1PGSTY.el10.aarch64.rpm pigsty 1.2.3 1007.9KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_cardano_16-1.2.3-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.2.3-1PGSTY~bookworm_amd64.deb pigsty 1.2.3 884.7KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.2.3-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.2.3-1PGSTY~bookworm_arm64.deb pigsty 1.2.3 752.3KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.2.3-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.2.3-1PGSTY~trixie_amd64.deb pigsty 1.2.3 885.3KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.2.3-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.2.3-1PGSTY~trixie_arm64.deb pigsty 1.2.3 754.1KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.2.3-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.2.3-1PGSTY~jammy_amd64.deb pigsty 1.2.3 981.7KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.2.3-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.2.3-1PGSTY~jammy_arm64.deb pigsty 1.2.3 888.2KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.2.3-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.2.3-1PGSTY~noble_amd64.deb pigsty 1.2.3 971.0KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.2.3-1PGSTY~noble_amd64.deb
-@ u24.aarch64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.2.3-1PGSTY~noble_arm64.deb pigsty 1.2.3 878.1KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.2.3-1PGSTY~noble_arm64.deb
-@ u26.x86_64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.2.3-1PGSTY~resolute_amd64.deb pigsty 1.2.3 966.0KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.2.3-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.2.3-1PGSTY~resolute_arm64.deb pigsty 1.2.3 874.9KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.2.3-1PGSTY~resolute_arm64.deb
-@ el8.x86_64 15 pg_cardano_15 pg_cardano_15-1.2.3-1PGSTY.el8.x86_64.rpm pigsty 1.2.3 1.0MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_cardano_15-1.2.3-1PGSTY.el8.x86_64.rpm
-@ el8.aarch64 15 pg_cardano_15 pg_cardano_15-1.2.3-1PGSTY.el8.aarch64.rpm pigsty 1.2.3 934.2KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_cardano_15-1.2.3-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 15 pg_cardano_15 pg_cardano_15-1.2.3-1PGSTY.el9.x86_64.rpm pigsty 1.2.3 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_cardano_15-1.2.3-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 15 pg_cardano_15 pg_cardano_15-1.2.3-1PGSTY.el9.aarch64.rpm pigsty 1.2.3 999.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_cardano_15-1.2.3-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 15 pg_cardano_15 pg_cardano_15-1.2.3-1PGSTY.el10.x86_64.rpm pigsty 1.2.3 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_cardano_15-1.2.3-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 15 pg_cardano_15 pg_cardano_15-1.2.3-1PGSTY.el10.aarch64.rpm pigsty 1.2.3 1001.3KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_cardano_15-1.2.3-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.2.3-1PGSTY~bookworm_amd64.deb pigsty 1.2.3 883.2KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.2.3-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.2.3-1PGSTY~bookworm_arm64.deb pigsty 1.2.3 749.3KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.2.3-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.2.3-1PGSTY~trixie_amd64.deb pigsty 1.2.3 883.2KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.2.3-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.2.3-1PGSTY~trixie_arm64.deb pigsty 1.2.3 751.3KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.2.3-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.2.3-1PGSTY~jammy_amd64.deb pigsty 1.2.3 978.6KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.2.3-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.2.3-1PGSTY~jammy_arm64.deb pigsty 1.2.3 884.5KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.2.3-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.2.3-1PGSTY~noble_amd64.deb pigsty 1.2.3 972.4KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.2.3-1PGSTY~noble_amd64.deb
-@ u24.aarch64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.2.3-1PGSTY~noble_arm64.deb pigsty 1.2.3 875.5KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.2.3-1PGSTY~noble_arm64.deb
-@ u26.x86_64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.2.3-1PGSTY~resolute_amd64.deb pigsty 1.2.3 962.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.2.3-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.2.3-1PGSTY~resolute_arm64.deb pigsty 1.2.3 872.8KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.2.3-1PGSTY~resolute_arm64.deb
+| el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 |
+| el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 |
+| el9.x86_64 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 |
+| el9.aarch64 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 |
+| el10.x86_64 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 |
+| el10.aarch64 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 |
+| d12.x86_64 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 |
+| d12.aarch64 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 |
+| d13.x86_64 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 |
+| d13.aarch64 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 |
+| u22.x86_64 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 |
+| u22.aarch64 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 |
+| u24.x86_64 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 |
+| u24.aarch64 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 |
+| u26.x86_64 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 |
+| u26.aarch64 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 | AVAIL PIGSTY 1.3.0 1 |
+@ el9.x86_64 19 pg_cardano_19 pg_cardano_19-1.3.0-1PGSTY.el9.x86_64.rpm pigsty 1.3.0 1.2MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_cardano_19-1.3.0-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 19 pg_cardano_19 pg_cardano_19-1.3.0-1PGSTY.el9.aarch64.rpm pigsty 1.3.0 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_cardano_19-1.3.0-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 19 pg_cardano_19 pg_cardano_19-1.3.0-1PGSTY.el10.x86_64.rpm pigsty 1.3.0 1.2MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_cardano_19-1.3.0-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 19 pg_cardano_19 pg_cardano_19-1.3.0-1PGSTY.el10.aarch64.rpm pigsty 1.3.0 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_cardano_19-1.3.0-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.3.0-1PGSTY~bookworm_amd64.deb pigsty 1.3.0 1021.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.3.0-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.3.0-1PGSTY~bookworm_arm64.deb pigsty 1.3.0 866.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.3.0-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.3.0-1PGSTY~trixie_amd64.deb pigsty 1.3.0 1022.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.3.0-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.3.0-1PGSTY~trixie_arm64.deb pigsty 1.3.0 867.8KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.3.0-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.3.0-1PGSTY~jammy_amd64.deb pigsty 1.3.0 1.1MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.3.0-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.3.0-1PGSTY~jammy_arm64.deb pigsty 1.3.0 1022.7KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.3.0-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.3.0-1PGSTY~noble_amd64.deb pigsty 1.3.0 1.1MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.3.0-1PGSTY~noble_amd64.deb
+@ u24.aarch64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.3.0-1PGSTY~noble_arm64.deb pigsty 1.3.0 1011.9KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.3.0-1PGSTY~noble_arm64.deb
+@ u26.x86_64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.3.0-1PGSTY~resolute_amd64.deb pigsty 1.3.0 1.1MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.3.0-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 19 postgresql-19-pg-cardano postgresql-19-pg-cardano_1.3.0-1PGSTY~resolute_arm64.deb pigsty 1.3.0 1008.9KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-19-pg-cardano_1.3.0-1PGSTY~resolute_arm64.deb
+@ el8.x86_64 18 pg_cardano_18 pg_cardano_18-1.3.0-1PGSTY.el8.x86_64.rpm pigsty 1.3.0 1.2MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_cardano_18-1.3.0-1PGSTY.el8.x86_64.rpm
+@ el8.aarch64 18 pg_cardano_18 pg_cardano_18-1.3.0-1PGSTY.el8.aarch64.rpm pigsty 1.3.0 1.0MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_cardano_18-1.3.0-1PGSTY.el8.aarch64.rpm
+@ el9.x86_64 18 pg_cardano_18 pg_cardano_18-1.3.0-1PGSTY.el9.x86_64.rpm pigsty 1.3.0 1.2MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_cardano_18-1.3.0-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 18 pg_cardano_18 pg_cardano_18-1.3.0-1PGSTY.el9.aarch64.rpm pigsty 1.3.0 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_cardano_18-1.3.0-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 18 pg_cardano_18 pg_cardano_18-1.3.0-1PGSTY.el10.x86_64.rpm pigsty 1.3.0 1.2MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_cardano_18-1.3.0-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 18 pg_cardano_18 pg_cardano_18-1.3.0-1PGSTY.el10.aarch64.rpm pigsty 1.3.0 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_cardano_18-1.3.0-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.3.0-1PGSTY~bookworm_amd64.deb pigsty 1.3.0 1019.4KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.3.0-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.3.0-1PGSTY~bookworm_arm64.deb pigsty 1.3.0 864.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.3.0-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.3.0-1PGSTY~trixie_amd64.deb pigsty 1.3.0 1021.0KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.3.0-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.3.0-1PGSTY~trixie_arm64.deb pigsty 1.3.0 865.4KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.3.0-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.3.0-1PGSTY~jammy_amd64.deb pigsty 1.3.0 1.1MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.3.0-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.3.0-1PGSTY~jammy_arm64.deb pigsty 1.3.0 1020.9KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.3.0-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.3.0-1PGSTY~noble_amd64.deb pigsty 1.3.0 1.1MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.3.0-1PGSTY~noble_amd64.deb
+@ u24.aarch64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.3.0-1PGSTY~noble_arm64.deb pigsty 1.3.0 1009.6KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.3.0-1PGSTY~noble_arm64.deb
+@ u26.x86_64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.3.0-1PGSTY~resolute_amd64.deb pigsty 1.3.0 1.1MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.3.0-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 18 postgresql-18-pg-cardano postgresql-18-pg-cardano_1.3.0-1PGSTY~resolute_arm64.deb pigsty 1.3.0 1006.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-18-pg-cardano_1.3.0-1PGSTY~resolute_arm64.deb
+@ el8.x86_64 17 pg_cardano_17 pg_cardano_17-1.3.0-1PGSTY.el8.x86_64.rpm pigsty 1.3.0 1.2MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_cardano_17-1.3.0-1PGSTY.el8.x86_64.rpm
+@ el8.aarch64 17 pg_cardano_17 pg_cardano_17-1.3.0-1PGSTY.el8.aarch64.rpm pigsty 1.3.0 1.0MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_cardano_17-1.3.0-1PGSTY.el8.aarch64.rpm
+@ el9.x86_64 17 pg_cardano_17 pg_cardano_17-1.3.0-1PGSTY.el9.x86_64.rpm pigsty 1.3.0 1.2MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_cardano_17-1.3.0-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 17 pg_cardano_17 pg_cardano_17-1.3.0-1PGSTY.el9.aarch64.rpm pigsty 1.3.0 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_cardano_17-1.3.0-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 17 pg_cardano_17 pg_cardano_17-1.3.0-1PGSTY.el10.x86_64.rpm pigsty 1.3.0 1.2MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_cardano_17-1.3.0-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 17 pg_cardano_17 pg_cardano_17-1.3.0-1PGSTY.el10.aarch64.rpm pigsty 1.3.0 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_cardano_17-1.3.0-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.3.0-1PGSTY~bookworm_amd64.deb pigsty 1.3.0 1017.4KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.3.0-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.3.0-1PGSTY~bookworm_arm64.deb pigsty 1.3.0 862.7KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.3.0-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.3.0-1PGSTY~trixie_amd64.deb pigsty 1.3.0 1017.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.3.0-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.3.0-1PGSTY~trixie_arm64.deb pigsty 1.3.0 863.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.3.0-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.3.0-1PGSTY~jammy_amd64.deb pigsty 1.3.0 1.1MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.3.0-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.3.0-1PGSTY~jammy_arm64.deb pigsty 1.3.0 1019.1KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.3.0-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.3.0-1PGSTY~noble_amd64.deb pigsty 1.3.0 1.1MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.3.0-1PGSTY~noble_amd64.deb
+@ u24.aarch64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.3.0-1PGSTY~noble_arm64.deb pigsty 1.3.0 1006.5KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.3.0-1PGSTY~noble_arm64.deb
+@ u26.x86_64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.3.0-1PGSTY~resolute_amd64.deb pigsty 1.3.0 1.1MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.3.0-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 17 postgresql-17-pg-cardano postgresql-17-pg-cardano_1.3.0-1PGSTY~resolute_arm64.deb pigsty 1.3.0 1005.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-17-pg-cardano_1.3.0-1PGSTY~resolute_arm64.deb
+@ el8.x86_64 16 pg_cardano_16 pg_cardano_16-1.3.0-1PGSTY.el8.x86_64.rpm pigsty 1.3.0 1.2MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_cardano_16-1.3.0-1PGSTY.el8.x86_64.rpm
+@ el8.aarch64 16 pg_cardano_16 pg_cardano_16-1.3.0-1PGSTY.el8.aarch64.rpm pigsty 1.3.0 1.0MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_cardano_16-1.3.0-1PGSTY.el8.aarch64.rpm
+@ el9.x86_64 16 pg_cardano_16 pg_cardano_16-1.3.0-1PGSTY.el9.x86_64.rpm pigsty 1.3.0 1.2MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_cardano_16-1.3.0-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 16 pg_cardano_16 pg_cardano_16-1.3.0-1PGSTY.el9.aarch64.rpm pigsty 1.3.0 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_cardano_16-1.3.0-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 16 pg_cardano_16 pg_cardano_16-1.3.0-1PGSTY.el10.x86_64.rpm pigsty 1.3.0 1.2MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_cardano_16-1.3.0-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 16 pg_cardano_16 pg_cardano_16-1.3.0-1PGSTY.el10.aarch64.rpm pigsty 1.3.0 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_cardano_16-1.3.0-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.3.0-1PGSTY~bookworm_amd64.deb pigsty 1.3.0 1016.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.3.0-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.3.0-1PGSTY~bookworm_arm64.deb pigsty 1.3.0 861.7KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.3.0-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.3.0-1PGSTY~trixie_amd64.deb pigsty 1.3.0 1016.2KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.3.0-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.3.0-1PGSTY~trixie_arm64.deb pigsty 1.3.0 862.7KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.3.0-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.3.0-1PGSTY~jammy_amd64.deb pigsty 1.3.0 1.1MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.3.0-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.3.0-1PGSTY~jammy_arm64.deb pigsty 1.3.0 1017.7KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.3.0-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.3.0-1PGSTY~noble_amd64.deb pigsty 1.3.0 1.1MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.3.0-1PGSTY~noble_amd64.deb
+@ u24.aarch64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.3.0-1PGSTY~noble_arm64.deb pigsty 1.3.0 1006.0KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.3.0-1PGSTY~noble_arm64.deb
+@ u26.x86_64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.3.0-1PGSTY~resolute_amd64.deb pigsty 1.3.0 1.1MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.3.0-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 16 postgresql-16-pg-cardano postgresql-16-pg-cardano_1.3.0-1PGSTY~resolute_arm64.deb pigsty 1.3.0 1002.9KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-16-pg-cardano_1.3.0-1PGSTY~resolute_arm64.deb
+@ el8.x86_64 15 pg_cardano_15 pg_cardano_15-1.3.0-1PGSTY.el8.x86_64.rpm pigsty 1.3.0 1.2MiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_cardano_15-1.3.0-1PGSTY.el8.x86_64.rpm
+@ el8.aarch64 15 pg_cardano_15 pg_cardano_15-1.3.0-1PGSTY.el8.aarch64.rpm pigsty 1.3.0 1.0MiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_cardano_15-1.3.0-1PGSTY.el8.aarch64.rpm
+@ el9.x86_64 15 pg_cardano_15 pg_cardano_15-1.3.0-1PGSTY.el9.x86_64.rpm pigsty 1.3.0 1.2MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_cardano_15-1.3.0-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 15 pg_cardano_15 pg_cardano_15-1.3.0-1PGSTY.el9.aarch64.rpm pigsty 1.3.0 1.1MiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_cardano_15-1.3.0-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 15 pg_cardano_15 pg_cardano_15-1.3.0-1PGSTY.el10.x86_64.rpm pigsty 1.3.0 1.2MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_cardano_15-1.3.0-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 15 pg_cardano_15 pg_cardano_15-1.3.0-1PGSTY.el10.aarch64.rpm pigsty 1.3.0 1.1MiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_cardano_15-1.3.0-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.3.0-1PGSTY~bookworm_amd64.deb pigsty 1.3.0 1013.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.3.0-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.3.0-1PGSTY~bookworm_arm64.deb pigsty 1.3.0 859.3KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.3.0-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.3.0-1PGSTY~trixie_amd64.deb pigsty 1.3.0 1013.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.3.0-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.3.0-1PGSTY~trixie_arm64.deb pigsty 1.3.0 860.3KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.3.0-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.3.0-1PGSTY~jammy_amd64.deb pigsty 1.3.0 1.1MiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.3.0-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.3.0-1PGSTY~jammy_arm64.deb pigsty 1.3.0 1014.5KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.3.0-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.3.0-1PGSTY~noble_amd64.deb pigsty 1.3.0 1.1MiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.3.0-1PGSTY~noble_amd64.deb
+@ u24.aarch64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.3.0-1PGSTY~noble_arm64.deb pigsty 1.3.0 1002.6KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.3.0-1PGSTY~noble_arm64.deb
+@ u26.x86_64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.3.0-1PGSTY~resolute_amd64.deb pigsty 1.3.0 1.1MiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.3.0-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 15 postgresql-15-pg-cardano postgresql-15-pg-cardano_1.3.0-1PGSTY~resolute_arm64.deb pigsty 1.3.0 999.6KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-cardano/postgresql-15-pg-cardano_1.3.0-1PGSTY~resolute_arm64.deb
 {{< /pgext_matrix >}}
 
 ## Build
@@ -204,17 +204,14 @@ CREATE EXTENSION "pg_cardano";
 
 Sources:
 
-- [1.2.3 Release](https://github.com/cardano-community/pg_cardano/releases/tag/v1.2.3)
-- [Control](https://github.com/cardano-community/pg_cardano/blob/v1.2.3/pg_cardano.control)
-- [Upgrade SQL](https://github.com/cardano-community/pg_cardano/blob/v1.2.3/sql/pg_cardano--1.2.2--1.2.3.sql)
+- [1.3.0 release](https://github.com/cardano-community/pg_cardano/releases/tag/v1.3.0)
+- [1.3.0 decoder reference](https://github.com/cardano-community/pg_cardano/blob/v1.3.0/README.md)
+- [1.3.0 control](https://github.com/cardano-community/pg_cardano/blob/v1.3.0/pg_cardano.control)
+- [1.2.3 to 1.3.0 upgrade SQL](https://github.com/cardano-community/pg_cardano/blob/v1.3.0/sql/pg_cardano--1.2.3--1.3.0.sql)
+- [1.2.3 release](https://github.com/cardano-community/pg_cardano/releases/tag/v1.2.3)
 - [1.2.2 release](https://github.com/cardano-community/pg_cardano/releases/tag/V1.2.2)
-- [README.md](https://github.com/cardano-community/pg_cardano/blob/8cec35778d439baaf6cc285d782db9b70dbf030d/README.md)
-- [Cargo.toml](https://github.com/cardano-community/pg_cardano/blob/8cec35778d439baaf6cc285d782db9b70dbf030d/Cargo.toml)
-- [pg_cardano.control](https://github.com/cardano-community/pg_cardano/blob/8cec35778d439baaf6cc285d782db9b70dbf030d/pg_cardano.control)
-- [LICENSE](https://github.com/cardano-community/pg_cardano/blob/8cec35778d439baaf6cc285d782db9b70dbf030d/LICENSE)
-- [pg_cardano--1.2.1--1.2.2.sql](https://github.com/cardano-community/pg_cardano/blob/8cec35778d439baaf6cc285d782db9b70dbf030d/sql/pg_cardano--1.2.1--1.2.2.sql)
 
-`pg_cardano` 1.2.3 provides Cardano-oriented binary and cryptographic functions from the cardano-community repository. This release documents PostgreSQL 15–19 and pgrx 0.20.1.
+`pg_cardano` 1.3.0 provides Cardano-oriented binary and cryptographic functions from the cardano-community repository. This release documents PostgreSQL 15–19 and pgrx 0.20.1.
 
 ### Core Workflow
 
@@ -250,3 +247,13 @@ ALTER EXTENSION pg_cardano UPDATE TO '1.2.2';
 ### 1.2.3 Registration Validation
 
 CIP-88 pool registration and signed payload maps now require integer keys. Unknown integer keys remain accepted. Install matching files and apply `ALTER EXTENSION pg_cardano UPDATE TO '1.2.3'` from 1.2.2.
+
+### Transaction Decoder in 1.3.0
+
+`cardano.tx_decode(bytea [, boolean])` decodes transaction CBOR from every supported era, from Byron through Dijkstra; `cardano.tx_output(bytea,integer [, boolean])` decodes one output. The `_text` variants return JSON text, `cardano.tx_hash(bytea)` computes its transaction ID, and `cardano.tx_decode_error(bytea)` returns a decoding diagnosis. Inputs match the bytes stored in `tx_cbor.bytes` by cardano-db-sync; no era argument is needed. Existing functions are unchanged.
+
+In an existing 1.2.3 database, install the 1.3.0 files and apply the supplied upgrade SQL to register the decoder functions. An out-of-range output index returns NULL. To check transaction bytes without raising a decoding error, use `cardano.tx_decode_error`, which returns NULL on valid input.
+
+```sql
+ALTER EXTENSION pg_cardano UPDATE TO '1.3.0';
+```

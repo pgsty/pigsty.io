@@ -27,7 +27,7 @@ Pigsty uses a modular design with infrastructure commonly assembled from these s
 * [`REDIS`](/docs/redis): Redis / Valkey servers supporting standalone primary-replica, sentinel, and cluster modes with full monitoring.
 * [`MINIO`](/docs/minio): Silo-backed S3-compatible object storage that can serve as an optional backup destination for PG databases.
 
-Additional extension and pilot modules include [DOCKER](/docs/docker), [JUICE](/docs/juice), [VIBE](/docs/vibe), [KAFKA](/docs/kafka), and [MYSQL](/docs/mysql). See [Modules](/docs/ref/module/) for deployment status and maturity.
+Additional extension and pilot modules include [VAULT](/docs/vault), [DOCKER](/docs/docker), [JUICE](/docs/juice), [VIBE](/docs/vibe), [KAFKA](/docs/kafka), and [MYSQL](/docs/mysql). See [Modules](/docs/ref/module/) for deployment status and maturity.
 
 Combine modules through declarative configuration. For host monitoring, install [`INFRA`](/docs/infra) on infrastructure nodes and [`NODE`](/docs/node) on managed nodes. Install [`ETCD`](/docs/etcd) and [`PGSQL`](/docs/pgsql) across multiple nodes to form an HA PostgreSQL cluster automatically. You can reuse Pigsty infrastructure for custom modules; see [`REDIS`](/docs/redis) and [`MINIO`](/docs/minio) as examples. Compatibility modes, such as [PostgreSQL Mongo mode](/docs/conf/mongo/), combine standard PGSQL and Docker APP workflows.
 
@@ -42,7 +42,7 @@ Every module requires `NODE`. Install it first on managed nodes. By default, `NO
 
 ## Standalone Installation
 
-By default, Pigsty installs on one physical or virtual **node**. [`deploy.yml`](https://github.com/pgsty/pigsty/blob/main/deploy.yml) installs [`INFRA`](/docs/infra), [`ETCD`](/docs/etcd), [`PGSQL`](/docs/pgsql), and optional [`MINIO`](/docs/minio) on the **current** node. Monitoring includes VictoriaMetrics, VictoriaLogs, VictoriaTraces, Grafana, Alertmanager, and Blackbox Exporter. A standalone PostgreSQL instance serves as the CMDB: cluster `pg-meta`, database `meta`.
+By default, Pigsty installs on one physical or virtual **node**. [`deploy.yml`](https://github.com/pgsty/pigsty/blob/main/deploy.yml) installs [`INFRA`](/docs/infra), [`ETCD`](/docs/etcd), [`PGSQL`](/docs/pgsql), and optional [`VAULT`](/docs/vault) and [`MINIO`](/docs/minio) on the **current** node. Monitoring includes VictoriaMetrics, VictoriaLogs, VictoriaTraces, Grafana, Alertmanager, and Blackbox Exporter. A standalone PostgreSQL instance serves as the CMDB: cluster `pg-meta`, database `meta`.
 
 This node has monitoring, visualization, and PostgreSQL with automatic PITR configuration. One node cannot provide HA. Use it for development, tests, demonstrations, and data visualization or analysis. It can also serve as an administration node for additional nodes.
 
@@ -56,7 +56,7 @@ This node has monitoring, visualization, and PostgreSQL with automatic PITR conf
 
 Use the [standalone meta node](#standalone-installation) as an **administration node** and **monitoring center** for additional nodes and database servers.
 
-You can use Pigsty monitoring independently. It configures VictoriaMetrics/Grafana with dashboards for [host nodes](https://demo.pigsty.io/d/node-overview) and [PostgreSQL databases](https://demo.pigsty.io/d/pgsql-overview). A small configuration enables production monitoring and alerts for existing hosts and databases, including those managed outside Pigsty.
+You can use Pigsty monitoring independently. It configures VictoriaMetrics/Grafana with dashboards for [host nodes](https://demo.pigsty.io/ui/d/node-overview) and [PostgreSQL databases](https://demo.pigsty.io/ui/d/pgsql-overview). A small configuration enables production monitoring and alerts for existing hosts and databases, including those managed outside Pigsty.
 
 [![pigsty-dashboard.jpg](/img/pigsty/dashboard.jpg)](/docs/pgsql/monitor/)
 

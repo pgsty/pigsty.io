@@ -24,7 +24,7 @@ Use the [`REDIS`](/docs/redis/param/#parameter-overview) parameter group to depl
 | [`redis_exporter_enabled`](#redis_exporter_enabled) |   `bool`   |   `C`   | Enable Redis Exporter?                                  |
 | [`redis_exporter_port`](#redis_exporter_port)       |   `port`   |   `C`   | Redis Exporter listen port                              |
 | [`redis_exporter_options`](#redis_exporter_options) |  `string`  |  `C/I`  | Redis Exporter CLI arguments                            |
-| [`redis_type`](#redis_type)                         |   `enum`   |  `G/C`  | Server engine: `redis` (default) or `valkey`            |
+| [`redis_type`](#redis_type)                         |   `enum`   |   `C`   | Server engine: `redis` (default) or `valkey`            |
 | [`redis_mode`](#redis_mode)                         |   `enum`   |   `C`   | Redis mode: standalone, cluster, sentinel               |
 | [`redis_conf`](#redis_conf)                         |  `string`  |   `C`   | Redis config template, except sentinel                  |
 | [`redis_bind_address`](#redis_bind_address)         |    `ip`    |   `C`   | Redis bind address, defaults to `0.0.0.0`; empty uses host IP |
@@ -187,7 +187,7 @@ The systemd service uses `ExecStart=/bin/redis_exporter $REDIS_EXPORTER_OPTS` to
 
 ### `redis_type`
 
-Parameter: `redis_type`, Type: `enum`, Level: `G/C`
+Parameter: `redis_type`, Type: `enum`, Level: `C`
 
 Select the server implementation used by the REDIS module. Allowed values are `redis` and `valkey`. The default is `redis`.
 
@@ -289,7 +289,7 @@ See [Redis Eviction Policy](https://redis.io/docs/reference/eviction/) for detai
 
 ### `redis_password`
 
-Parameter: `redis_password`, Type: `password`, Level: `C/N`
+Parameter: `redis_password`, Type: `password`, Level: `C`
 
 Redis password. Empty string disables password, which is the default behavior.
 

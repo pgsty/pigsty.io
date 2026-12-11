@@ -52,7 +52,7 @@ Before you start, confirm that:
 - Synchronize administration and Kafka node clocks.
 - Check `9092`, `9093`, `9308`, and `9404` for conflicts.
 - Use `/data/kafka` exclusively for Kafka data.
-- Select exactly all members of one cluster with `-l` on every `kafka.yml` run.
+- Ensure every Kafka cluster targeted by a `kafka.yml` run includes all its members (one cluster, several complete clusters, or a bare run over all clusters are allowed; partial member selection is rejected).
 - Before changes, run `--check`, review results, and obtain change approval.
 
 Retain the `all.children` inventory structure. Merge these groups into `pigsty.yml`. Do not overwrite existing `all.vars`, `infra`, `etcd`, `pgsql`, or other configuration.
@@ -351,7 +351,7 @@ ssl.truststore.location=/etc/kafka-client/pigsty-ca.crt
 ssl.endpoint.identification.algorithm=https
 ```
 
-Kafka Java clients support `SASL_SSL`, SCRAM, and PEM truststores. Applications should inject passwords from secret management at runtime. Do not commit password files to repositories. See Kafka 4.3 [SASL/SCRAM](https://kafka.apache.org/43/security/authentication-using-sasl/) and [producer settings](https://kafka.apache.org/43/generated/producer_config.html) for all fields.
+Kafka Java clients support `SASL_SSL`, SCRAM, and PEM truststores. Applications should inject passwords from secret management at runtime. Do not commit password files to repositories. See Kafka 4.4 [SASL/SCRAM](https://kafka.apache.org/44/security/authentication-using-sasl/) and [producer settings](https://kafka.apache.org/44/generated/producer_config.html) for all fields.
 
 
 ### 3. Why Applications Should Connect Directly to Multiple Brokers
@@ -368,7 +368,7 @@ A VIP or load balancer cannot replace metadata broker addresses or transparently
 
 ### 4. Authenticate and Read/Write with the Application Identity
 
-On an application host with the Kafka 4.3 CLI installed, run:
+On an application host with the Kafka 4.4 CLI installed, run:
 
 ```bash
 kafka-console-producer.sh \
@@ -477,7 +477,7 @@ kafka_parameters:
   listeners: ...                  # wrong: owned by the role
 ```
 
-For all 16 public parameters, their defaults, and the reserved keys, see the [Parameter Reference](/docs/kafka/param).
+For all 19 public parameters (16 deployment + 3 removal), their defaults, and the reserved keys, see the [Parameter Reference](/docs/kafka/param).
 
 
 --------
@@ -527,7 +527,7 @@ Use these pages for the next task:
 | What You Want to Do Next | Document |
 |:---|:---|
 | Plan a combined or separated controller/broker topology, network, rack, storage, and security | [Cluster Configuration](/docs/kafka/config) |
-| Look up the 16 public parameters, their defaults, schema, and reserved keys | [Parameter Reference](/docs/kafka/param) |
+| Look up the 19 public parameters, their defaults, schema, and reserved keys | [Parameter Reference](/docs/kafka/param) |
 | Look up quorum, topic, user, message, consumer-group, and scaling operations | [Day-to-Day Administration](/docs/kafka/admin) |
 | Understand the `kafka.yml` lifecycle, strict rolling restart, rotation, and cluster teardown | [Playbook](/docs/kafka/playbook) |
 | Use the dashboards, alerts, PromQL, and VictoriaLogs | [Monitoring and Alerting](/docs/kafka/monitor) |

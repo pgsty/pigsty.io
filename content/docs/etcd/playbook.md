@@ -27,9 +27,11 @@ The following subtasks are available in [`etcd.yml`](https://github.com/pgsty/pi
 - `etcd_assert`   : Validate etcd identity parameters (`etcd_seq` must be defined as a non-negative integer)
 - `etcd_install`  : Install etcd packages
 - `etcd_dir`      : Create etcd data and configuration directories
-- `etcd_config`   : Generate etcd configuration
-  - `etcd_conf`   : Generate etcd main config file `/etc/etcd/etcd.conf`
-  - `etcd_cert`   : Generate etcd TLS certificates (CA, server cert, private key)
+- `etcd_config`     : Generate etcd configuration
+  - `etcd_conf`     : Generate etcd config files (`/etc/etcd/etcd.conf`, `/etc/etcd/etcd.pass`, `/etc/systemd/system/etcd.service`, `/etc/profile.d/etcdctl.sh`)
+  - `etcd_cert`     : Generate and distribute etcd TLS certificates
+    - `etcd_cert_issue` : Issue etcd server certificate and private key on localhost
+    - `etcd_cert_copy`  : Copy CA and etcd server certificates to target nodes
 - `etcd_member`   : Add new member to existing cluster (only runs when `etcd_init=existing`)
 - `etcd_launch`   : Launch etcd service
 - `etcd_auth`     : Enable RBAC authentication (create root user and enable auth)
@@ -49,8 +51,8 @@ A dedicated playbook for removing etcd clusters or individual members. The follo
 - `etcd_pause`      : Pause for 3 seconds, allowing user to abort with Ctrl-C
 - `etcd_deregister` : Remove etcd registration from VictoriaMetrics monitoring targets
 - `etcd_leave`      : Try graceful leaving etcd cluster before purge
-- `etcd_svc`        : Stop and disable etcd service with systemd
-- `etcd_data`       : Remove etcd data (disable with `etcd_rm_data=false`)
+- `etcd_svc`        : Stop and disable etcd service with systemd (alias `etcd_stop`)
+- `etcd_data`       : Stop etcd service first, then remove etcd data and config files (disable deletion with `etcd_rm_data=false`)
 - `etcd_pkg`        : Uninstall etcd packages (enable with `etcd_rm_pkg=true`)
 
 The removal playbook uses the [`etcd_remove`](https://github.com/pgsty/pigsty/blob/main/roles/etcd_remove) role with the following configurable parameters:
@@ -99,6 +101,7 @@ The removal playbook uses the [`etcd_remove`](https://github.com/pgsty/pigsty/bl
 **Convenience Scripts:**
 
 ```bash
+bin/etcd-add                                    # Create entire etcd cluster (equivalent to ./etcd.yml -l etcd)
 bin/etcd-add <ip>                               # Add new member to existing cluster (recommended)
 bin/etcd-rm <ip>                                # Remove specific member from cluster (recommended)
 bin/etcd-rm                                     # Remove entire etcd cluster

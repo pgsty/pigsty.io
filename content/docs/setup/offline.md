@@ -125,6 +125,8 @@ When building a v4.7.0 offline repository, check the target OS, architecture, an
 
 **Verify custom archives.** In v4.7.0, `cache_info` calculates a SHA-256 digest for each `*.tgz` in the admin node’s output directory and writes two identical regular files, `SHA256SUMS` and `checksums`. Run `sha256sum -c SHA256SUMS` in that directory, or `shasum -a 256 -c SHA256SUMS` on macOS. If you transfer a single archive and rename it to `/var/tmp/pkg.tgz`, run `sha256sum /var/tmp/pkg.tgz` on the target and compare the digest with the entry for its original filename.
 
+After rebuilding the source archive or replacing a platform archive, collect the final files in the same output directory. Run `./cache.yml -i <inventory> -t cache_info --skip-tags always` with the build inventory. This skips fact gathering on the build hosts and recalculates the digests on the admin node. Verify the set with `sha256sum -c SHA256SUMS`.
+
 `cache_create` cleans up old packages in the target repository. When packaging the main DEB repository alone, it keeps `pinentry-curses` for `gpg-agent` and removes alternative frontends and their exclusive dependencies when no other package or inventory request needs them. Multi-repository builds keep all frontends. Running `-t cache_tgz` alone packages the repository as it stands and replaces the archive after `gzip -t` succeeds.
 
 [Paid services](/docs/about/service/) build and verify offline packages for a specified Linux baseline, with a reference price of **¥300**. Contact us to confirm scope and pricing.

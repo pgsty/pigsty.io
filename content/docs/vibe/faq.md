@@ -24,7 +24,7 @@ apt-cache policy   # Debian/Ubuntu, read-only inspection
 ### JupyterLab Is Missing or Installation Fails
 
 1. `jupyter_enabled` defaults to `false`; only `conf/vibe.yml` explicitly enables it. For `-t jupyter`, enable it in inventory or pass `-e jupyter_enabled=true`.
-2. Confirm that [`NODE`](/docs/node) installed `uv`. `jupyter_install` uses `uv venv` to create `jupyter_venv` and install `jupyterlab` / `ipykernel`.
+2. `jupyter_install` automatically installs the `uv` package via the configured repository before calling `uv venv` to create `jupyter_venv` and installing `jupyterlab` / `ipykernel`. If installation fails, verify repository access (`pigsty-infra`) and network/PyPI reachability.
 
 ```bash
 which uv
@@ -69,12 +69,11 @@ First, save the new password in the inventory. This keeps it out of shell histor
 
 ### Change JupyterLab token
 
-First, save a high-entropy random token in the inventory. The current template allows any Origin and disables XSRF checks. Never use an example token or expose TCP/8888 directly:
-
-`jupyter_launch` automatically restarts `jupyter` when configuration changes. Add `-e jupyter_enabled=true` if the inventory does not enable it:
+First, save a high-entropy random token in the inventory so it does not enter shell history (never pass `-e jupyter_password=...` on the CLI, use an example token, or expose TCP/8888 directly; the current template allows any Origin and disables XSRF checks). `jupyter_launch` automatically restarts `jupyter` when configuration changes; add `-e jupyter_enabled=true` if the inventory does not enable it:
 
 ```bash
-./vibe.yml -l <host> -e jupyter_enabled=true -e jupyter_password='NewToken' -t jupyter_config,jupyter_launch
+./vibe.yml -l <host> -e jupyter_enabled=true -t jupyter_config,jupyter_launch --check
+./vibe.yml -l <host> -e jupyter_enabled=true -t jupyter_config,jupyter_launch
 ```
 
 --------

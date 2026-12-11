@@ -67,7 +67,7 @@ By default, every Kafka JVM includes JMX Exporter and registers as `job=kafka`. 
 |:-----------------------------------|:--------------------------------------------------------------------|
 | [Quickstart](/docs/kafka/start)    | From a single node to a three-node secure cluster: client access, parameter changes, and go-live checks |
 | [Cluster Config](/docs/kafka/config)   | Topology, dynamic KRaft, network, storage, security, and resource declarations |
-| [Parameters](/docs/kafka/param)    | 16 persistent public parameters plus transient operational variables |
+| [Parameters](/docs/kafka/param)    | 19 public parameters (16 deployment + 3 removal) plus transient operational variables |
 | [Administration](/docs/kafka/admin)    | Status checks, topics, messages, consumer groups, and topology changes |
 | [Playbook](/docs/kafka/playbook) | `kafka.yml` lifecycle, task tags, rotation, and teardown safeguards |
 | [Monitoring](/docs/kafka/monitor)  | Metrics pipeline, dashboards, log queries, and alert rules |

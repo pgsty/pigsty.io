@@ -29,27 +29,27 @@ Pigsty provides three monitoring dashboards for the [`REDIS`](/docs/redis) modul
 
 ### Redis Overview
 
-[Redis Overview](https://demo.pigsty.io/d/redis-overview): Overview of all Redis clusters/instances
+[Redis Overview](https://demo.pigsty.io/ui/d/redis-overview): Overview of all Redis clusters/instances
 
-[![redis-overview.jpg](/img/dashboard/redis-overview.jpg)](https://demo.pigsty.io/d/redis-overview)
+[![redis-overview.jpg](/img/dashboard/redis-overview.jpg)](https://demo.pigsty.io/ui/d/redis-overview)
 
 ----------------
 
 ### Redis Cluster
 
-[Redis Cluster](https://demo.pigsty.io/d/redis-cluster): Details of a single Redis cluster
+[Redis Cluster](https://demo.pigsty.io/ui/d/redis-cluster): Details of a single Redis cluster
 
 > [!DETAILS]- Redis Cluster Dashboard
-> [![redis-cluster.jpg](/img/dashboard/redis-cluster.jpg)](https://demo.pigsty.io/d/redis-cluster)
+> [![redis-cluster.jpg](/img/dashboard/redis-cluster.jpg)](https://demo.pigsty.io/ui/d/redis-cluster)
 
 ----------------
 
 ### Redis Instance
 
-[Redis Instance](https://demo.pigsty.io/d/redis-instance): Details of a single Redis instance
+[Redis Instance](https://demo.pigsty.io/ui/d/redis-instance): Details of a single Redis instance
 
 > [!DETAILS]- Redis Instance Dashboard
-> [![redis-instance](/img/dashboard/redis-instance.jpg)](https://demo.pigsty.io/d/redis-instance)
+> [![redis-instance](/img/dashboard/redis-instance.jpg)](https://demo.pigsty.io/ui/d/redis-instance)
 
 
 

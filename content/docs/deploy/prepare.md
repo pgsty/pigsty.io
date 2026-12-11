@@ -48,11 +48,10 @@ To change a data directory, set the applicable parameter:
 | [**`nginx_data`**](/docs/infra/param#nginx_data)       | Nginx data directory     | `/data/nginx`      |
 | [**`minio_data`**](/docs/minio/param#minio_data)       | Silo data directory      | `/data/minio`      |
 | [**`redis_fs_main`**](/docs/redis/param#redis_fs_main) | Redis data directory     | `/data/redis`      |
+| [**`vault_data`**](/docs/vault/param#vault_data)       | Vault data directory     | `/data/vault`      |
 | [**`kafka_data`**](/docs/kafka/param#kafka_data)       | Kafka data directory     | `/data/kafka`      |
+| [**`mysql_data`**](/docs/mysql/param#mysql_data)       | MySQL data directory     | `/data/mysql`      |
 {.full-width}
-
-The native MySQL 8.4 pilot module always uses `/var/lib/mysql`.
-It does not currently expose a data-directory parameter.
 
 ## Filesystem
 

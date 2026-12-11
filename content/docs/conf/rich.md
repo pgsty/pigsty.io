@@ -1,7 +1,7 @@
 ---
 title: rich
 weight: 220
-description: Feature-rich single-node configuration with local software repository, all extensions, Silo backup, and complete examples
+description: Feature-rich single-node configuration with local software repository, standard PG extension package groups, Silo backup, and complete examples
 icon: fa-solid fa-gem
 categories: [Reference]
 ---
@@ -17,14 +17,14 @@ Use this template to build a local software repository, use Silo backup storage,
 
 - Config Name: `rich`
 - Node Count: Single node
-- Description: Feature-rich single-node configuration, adding local software repository, Silo backup, complete extensions, Docker application examples on top of `meta`
+- Description: Feature-rich single-node configuration, adding local software repository, Silo backup, standard PG extension package groups, Docker application examples on top of `meta`
 - OS Distro: `el8`, `el9`, `el10`, `d12`, `d13`, `u22`, `u24`, `u26`
 - OS Arch: `x86_64`, `aarch64`
 - Related: [`meta`](/docs/conf/meta/), [`slim`](/docs/conf/slim/), [`fat`](/docs/conf/fat/)
 
 This template's main enhancements over `meta`:
 
-- Builds local software repository (`repo_enabled: true`), downloads all PG extensions
+- Builds local software repository (`repo_enabled: true`), downloads standard PG extension package groups
 - Enables single-node Silo as PostgreSQL backup storage
 - Preinstalls TimescaleDB, pgvector, pg_wait_sampling and other extensions
 - Includes detailed user/database/service definition comment examples

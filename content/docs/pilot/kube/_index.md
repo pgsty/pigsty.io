@@ -41,13 +41,13 @@ If you use classic kubeadm to deploy Kubernetes, install these packages first:
 Kubernetes supports multiple container runtimes. To use Containerd as the container runtime, make sure it is installed on the node.
 
 ```bash
-./node.yml -t node_install -e '{"node_repo_modules":"node,infra","node_packages":["containerd.io"]}'
+./node.yml -t node_install -e '{"node_repo_modules":"node,docker","node_packages":["containerd.io"]}'
 ```
 
 To use Docker as the container runtime, install Docker and provide the `cri-dockerd` bridge component yourself. The default package mapping currently only includes the `containerd.io` runtime:
 
 ```bash
-./node.yml -t node_install -e '{"node_repo_modules":"node,infra","node_packages":["docker-ce","docker-compose-plugin"]}'
+./node.yml -t node_install -e '{"node_repo_modules":"node,docker","node_packages":["docker-ce","docker-compose-plugin"]}'
 ```
 
 

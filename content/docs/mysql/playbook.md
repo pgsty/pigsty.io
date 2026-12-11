@@ -8,7 +8,7 @@ categories: [Reference]
 aliases: [/docs/pilot/mysql/playbook]
 ---
 
-[`mysql.yml`](https://github.com/pgsty/pigsty/blob/main/mysql.yml) deploys and adjusts clusters to declared state. Separate [`mysql-rm.yml`](https://github.com/pgsty/pigsty/blob/main/mysql-rm.yml) retires members or clusters with safeguards. Before every removal, recheck the target, backups, and exact confirmation value.
+[`mysql.yml`](https://github.com/pgsty/pigsty/blob/main/mysql.yml) deploys and adjusts clusters to declared state. Separate [`mysql-rm.yml`](https://github.com/pgsty/pigsty/blob/main/mysql-rm.yml) retires members or clusters with safeguards. Before every removal, recheck the target scope, verify backups, and explicitly pass `-e mysql_safeguard=false`.
 
 
 --------
@@ -39,26 +39,26 @@ Usage rules:
 id (node-id)          # derive node identity and hardware facts
 mysql
 ├── mysql_check       # identity, platform, credentials, parameters, datadir ownership (always)
-├── mysql_install     # install the fixed MySQL 8.4 packages and /etc/profile.d/mysql.sh
+├── mysql_install     # install the fixed MySQL 8.4 packages and directories (mysql_pkg / mysql_dir)
 ├── mysql_bootstrap
-│   ├── mysql_cert    # issue and install TLS leaf certificates, including optional NODE VIP SANs
+│   ├── mysql_cert    # issue and install TLS leaf certificates (mysql_cert_issue / mysql_cert_copy; optional NODE VIP SANs)
 │   ├── mysql_config  # render mysql_config_file and initialize empty data directories with mysql_init
-│   ├── mysql_launch  # start / rolling-restart mysqld; converge root and AdminAPI identities
-│   └── mysql_cluster # create, recover, or converge InnoDB Cluster: mysql_cluster_manage / mysql_cluster_verify
+│   ├── mysql_launch  # start / rolling-restart mysqld; converge root and AdminAPI identities (mysql_safety / mysql_root / mysql_adminapi)
+│   └── mysql_cluster # create, recover, or converge InnoDB Cluster (mysql_cluster_manage / mysql_cluster_verify)
 ├── mysql_access
-│   └── mysql_router  # bootstrap and verify Router on HA members
-├── mysql_provision   # converge mysql_platform_user, application databases (mysql_db), and users (mysql_user)
-├── mysql_backup      # install scripts, render units, enable timer, and create initial backup: mysql_backup_install/config/timer/init
-├── mysql_monitor     # configure mysql_exporter and register targets: mysql_register / register / add_metrics; alias monitor
+│   └── mysql_router  # bootstrap and verify Router on HA members (mysql_router_bootstrap / mysql_router_launch / mysql_router_verify)
+├── mysql_provision   # reconcile platform accounts, databases, and users (mysql_db / mysql_user / mysql_platform_user are aliases of the full phase)
+├── mysql_backup      # install scripts, render units, enable timer, and create initial backup (mysql_backup_install/config/timer/init)
+├── mysql_monitor     # configure mysql_exporter and register targets (mysql_register / register / add_metrics; alias monitor)
 └── mysql_done        # print instance and endpoint summary
 ```
 
 Common tagged runs, all supporting `-l` on surviving subsets of a degraded cluster:
 
 ```bash
-./mysql.yml -l my-test -t mysql_provision    # databases/users only; partial -l must include the current PRIMARY
-./mysql.yml -l my-test -t mysql_db           # application databases only
-./mysql.yml -l my-test -t mysql_user         # application users and grants only
+./mysql.yml -l my-test -t mysql_provision    # run the full provisioning phase (platform accounts, databases, users; partial -l must include the current PRIMARY)
+./mysql.yml -l my-test -t mysql_db           # alias of mysql_provision (runs the full provisioning phase, not a DB-only subset)
+./mysql.yml -l my-test -t mysql_user         # alias of mysql_provision (runs the full provisioning phase, not a user-only subset)
 ./mysql.yml -l my-test -t mysql_backup       # backup scripts, timer, and initial backup only
 ./mysql.yml -l my-test -t mysql_monitor      # exporter and target registration only
 ```
@@ -131,7 +131,7 @@ Removal requires explicit `-l` targets (one HA member, a full cluster, or a stan
 | `mysql_safeguard` | Validate -l scope, mysql_safeguard=false, parameters, and data ownership marker |
 | `mysql_leave` | Single-member removal: delegate cluster-leave.js to a survivor, switch primary if needed, then remove with force: false |
 | `mysql_deregister` | Remove /infra/targets/mysql/<ins>.yml on Infra nodes; aliases: deregister, rm_metrics |
-| `mysql` | Stop and disable mysql-backup.timer/service, mysqlrouter, mysqld_exporter, and mysqld |
+| `mysql` | Stop and disable `mysql-backup.timer/service`, `mysqlrouter`, `mysqld_exporter`, and `mysqld` (also tagged `mysql_data`) |
 | `mysql_data` | With mysql_rm_data=true, remove data and managed configuration/certificates/state; -t mysql_data still checks ownership, leaves the cluster, and stops services first |
 | `mysql_pkg` | With mysql_rm_pkg=true, uninstall MySQL / Router / XtraBackup / Exporter packages |
 {.full-width .wide .expand}

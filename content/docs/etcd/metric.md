@@ -7,7 +7,7 @@ module: [ETCD]
 categories: [Reference]
 ---
 
-This page separates **raw metrics from scrape endpoints** from **recorded metrics computed by vmalert**. As of 2026-10-13, [`files/victoria/rules/etcd.yml`](https://github.com/pgsty/pigsty/blob/main/files/victoria/rules/etcd.yml) defines **9 recording rules**. The table lists each name and expression. Recorded metrics come from rule evaluation and are not found at an exporter's `/metrics` endpoint.
+This page separates **raw metrics from scrape endpoints** from **recorded metrics computed by vmalert**. [`files/victoria/rules/etcd.yml`](https://github.com/pgsty/pigsty/blob/main/files/victoria/rules/etcd.yml) defines **9 recording rules**. The table lists each name and expression. Recorded metrics come from rule evaluation and are not found at an exporter's `/metrics` endpoint.
 
 Raw metrics vary with software versions, collectors, privileges, instance roles, and runtime state. Historical scrape samples are retained for identifying metrics, not as a complete interface for the current version.
 

@@ -150,10 +150,11 @@ bin/vault-add 10.10.10.14
 The script runs `./vault.yml -l 10.10.10.14`: it issues certificates, distributes the seal key, joins the existing cluster through Raft `retry_join`, unseals automatically, and registers monitoring.
 The new member does not have the lowest `vault_seq`, so it never initializes the cluster.
 
-Then refresh existing members' configuration and certificates:
+Then refresh existing members' configuration and certificates (and keepalived unicast peers if VIP is enabled):
 
 ```bash
 ./vault.yml -l 'vault,!10.10.10.14' -t vault_config,vault_launch
+./node.yml  -l vault -t vip_refresh                # If vip_enabled
 ```
 
 If configuration or certificates change, `vault_launch` restarts existing members one at a time to apply the updates.
@@ -192,15 +193,16 @@ If it does not, delete the corresponding `files/pki/vault/vault-<seq>.crt` on th
 bin/vault-rm 10.10.10.13          # Remove 10.10.10.13 from the cluster
 ```
 
-The script runs `./vault-rm.yml -l 10.10.10.13 -e vault_safeguard=false`: it executes `bao operator raft remove-peer vault-3` on a survivor, deregisters monitoring, stops services, and deletes local data and configuration. Given several members, it removes them one at a time. Before removing a member it checks that the instance name and the address registered in Raft point to the same peer: with a wrong `vault_seq` in the inventory it aborts instead of removing another member.
+The script runs `./vault-rm.yml -l 10.10.10.13 -e vault_safeguard=false -e vault_rm_member_only=true` (aborting if the selected IPs cover the entire cluster, including the sole member of a single-node cluster). On a surviving member it stages the admin token in tmpfs (`/run/.pigsty-bao-token`) and runs a two-phase leave—first a read-only preflight validates every target's instance name and Raft address against `list-peers` (aborting with nothing removed on a wrong `vault_seq`), then present targets run `bao operator raft remove-peer vault-3` one at a time with retries to survive leader elections—before deregistering monitoring, stopping services, and deleting local data and configuration.
 
 **Keep the member in the inventory's `vault` group during execution**. The playbook needs the inventory to locate a surviving member for peer removal. If removal fails, for example due to an invalid administrator token, it aborts after a few retries without deleting data.
 
-After success, remove the member from the inventory and refresh the survivors' configuration:
+After success, remove the member from the inventory and refresh the survivors' configuration (and keepalived unicast peers if VIP is enabled; see [Leave the VIP group for good](#vip-endpoint)):
 
 ```bash
 vi pigsty.yml                     # Remove 10.10.10.13 from vault
 ./vault.yml -l vault -t vault_config,vault_launch
+./node.yml  -l vault -t vip_refresh                # If vip_enabled
 ```
 
 > [!WARNING] Check fault tolerance
@@ -241,7 +243,7 @@ bin/vault-add 10.10.10.13          # Rejoin with the same vault_seq
 
 If that member holds the VIP, [hand the VIP over](#vip-endpoint) first, or the endpoint is down during the rebuild.
 
-This applies only to multi-member clusters. Running `bin/vault-rm` against the sole member destroys the entire cluster; use [Restore a Snapshot](#restore-a-snapshot) instead.
+This applies only to multi-member clusters. Running `bin/vault-rm <ip>` against the sole member aborts because the wrapper passes `-e vault_rm_member_only=true` to guard against accidental whole-cluster destruction; use [Restore a Snapshot](#restore-a-snapshot) instead (or bare `bin/vault-rm` / `./vault-rm.yml -l vault -e vault_safeguard=false` if you genuinely intend to destroy the single-node cluster).
 
 The rebuilt member synchronizes all data from the active member. Even if it has the lowest `vault_seq`, the playbook does not initialize again because the other members are already initialized.
 
@@ -451,11 +453,11 @@ Use [`vault-rm.yml`](/docs/vault/playbook#vault-rmyml) or `bin/vault-rm` to dest
 > Confirm that no consumers still use VAULT and that the admin node's `files/pki/vault/` is intact. Local snapshots are deleted with member data; the playbook retrieves a final snapshot first.
 
 ```bash
-bin/vault-rm                                        # Destroy the whole cluster after a countdown
-./vault-rm.yml -l vault -e vault_safeguard=false    # Equivalent command
+bin/vault-rm                                        # Prompt for cluster name 'vault', then destroy the whole cluster after a countdown
+./vault-rm.yml -l vault -e vault_safeguard=false    # Equivalent command (without interactive cluster-name prompt)
 ```
 
-Whole-cluster removal lists `tde/*` and `kes/*` consumers, pauses five seconds, takes a **final snapshot** on a member, and retrieves it to the admin node's `files/pki/vault/backup/` before deregistering monitoring, stopping services, and deleting data. Before the snapshot it compares `unseal.key` on the admin node with the member's copy: the final snapshot cannot be opened without that key, so a mismatch aborts as well. It does not run `raft remove-peer` or delete the admin node's `files/pki/vault/` or members' audit logs.
+Whole-cluster removal lists `tde/*` and `kes/*` consumers, pauses five seconds, takes a **final snapshot** on a member, and retrieves it to the admin node's `files/pki/vault/backup/` (`0600`) before deregistering monitoring, stopping services, and deleting data. Before the snapshot it verifies on every member (including in `--check` mode) that `files/pki/vault/unseal.key` on the admin node and `/etc/openbao/unseal.key` on the member are regular 32-byte files with matching SHA-256 checksums: the final snapshot cannot be opened without that key, so any mismatch aborts as well. It does not run `raft remove-peer` or delete the admin node's `files/pki/vault/` or members' audit logs.
 
 If the final snapshot fails, removal aborts before deleting anything. A broken or never-initialized cluster cannot produce a snapshot, so explicitly skip this step if necessary:
 

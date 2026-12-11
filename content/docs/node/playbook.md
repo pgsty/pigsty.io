@@ -25,8 +25,10 @@ The [`node.yml`](https://github.com/pgsty/pigsty/blob/main/node.yml) playbook fo
 node-id       : generate node identity
 node_name     : set the hostname and disable sudo FQDN lookups via /etc/sudoers.d/no-fqdn
 node_hosts    : setup /etc/hosts records
-node_resolv   : setup DNS resolver /etc/resolv.conf
-node_firewall : setup firewall & selinux
+node_resolv   : setup DNS resolver /etc/resolv.conf and /etc/nsswitch.conf
+node_sec      : setup security policy (SELinux and firewall)
+  - node_selinux  : set SELinux mode
+  - node_firewall : configure system firewall (firewalld / ufw)
 node_ca       : add & trust CA certificate
 node_repo     : add upstream software repository
 node_pkg      : install rpm/deb packages
@@ -37,6 +39,7 @@ node_tune     : setup tuned profile
 node_sysctl   : setup additional sysctl parameters
 node_profile  : write /etc/profile.d/node.sh
 node_alias    : write /etc/profile.d/node.alias.sh
+node_pip      : write /etc/pip.conf mirror (china region)
 node_ulimit   : setup resource limits
 node_data     : setup data directory
 node_admin    : setup admin user and ssh key
@@ -113,11 +116,13 @@ bin/node-add 10.10.10.10               # Initialize node '10.10.10.10'
 ./node.yml -t node-id                  # Generate node identity
 ./node.yml -t node_name                # Set hostname and disable sudo FQDN lookups
 ./node.yml -t node_hosts               # Setup node /etc/hosts records
-./node.yml -t node_resolv              # Setup node DNS resolver /etc/resolv.conf
-./node.yml -t node_firewall            # Setup firewall & selinux
+./node.yml -t node_resolv              # Setup node DNS resolver /etc/resolv.conf and /etc/nsswitch.conf
+./node.yml -t node_sec                 # Setup security policy (SELinux and firewall)
+./node.yml -t node_selinux             # Configure SELinux mode
+./node.yml -t node_firewall            # Configure system firewall (firewalld / ufw)
 ./node.yml -t node_ca                  # Setup node CA certificate
 ./node.yml -t node_repo                # Setup node upstream software repository
-./node.yml -t node_pkg                 # Install yum packages on node
+./node.yml -t node_pkg                 # Install OS packages on node (rpm/deb)
 ./node.yml -t node_uv                  # Setup uv Python virtual environment
 ./node.yml -t node_feature             # Setup numa, grub, static network
 ./node.yml -t node_kernel              # Enable kernel modules
@@ -125,6 +130,7 @@ bin/node-add 10.10.10.10               # Initialize node '10.10.10.10'
 ./node.yml -t node_sysctl              # Setup additional sysctl parameters
 ./node.yml -t node_profile             # Setup node environment: /etc/profile.d/node.sh
 ./node.yml -t node_alias               # Setup command aliases: /etc/profile.d/node.alias.sh
+./node.yml -t node_pip                 # Write /etc/pip.conf mirror (china region)
 ./node.yml -t node_ulimit              # Setup node resource limits
 ./node.yml -t node_data                # Setup node primary data directory
 ./node.yml -t node_admin               # Setup admin user and ssh key

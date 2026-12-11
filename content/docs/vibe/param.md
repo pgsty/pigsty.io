@@ -26,12 +26,12 @@ The VIBE module has **18** parameters in these groups:
 | [`code_enabled`](#code_enabled) | `bool` | `C` | `true` | Enable Code-Server |
 | [`code_port`](#code_port) | `port` | `C` | `8443` | Code-Server port |
 | [`code_data`](#code_data) | `path` | `C` | `/data/code` | Code-Server data dir |
-| [`code_password`](#code_password) | `string` | `C` | `Vibe.Coding` | Code-Server password |
+| [`code_password`](#code_password) | `password` | `C` | `Vibe.Coding` | Code-Server password |
 | [`code_gallery`](#code_gallery) | `enum` | `C` | `openvsx` | Extension marketplace |
 | [`jupyter_enabled`](#jupyter_enabled) | `bool` | `C` | `false` | Enable JupyterLab |
 | [`jupyter_port`](#jupyter_port) | `port` | `C` | `8888` | JupyterLab port |
 | [`jupyter_data`](#jupyter_data) | `path` | `C` | `/data/jupyter` | JupyterLab data dir |
-| [`jupyter_password`](#jupyter_password) | `string` | `C` | `Vibe.Coding` | JupyterLab token |
+| [`jupyter_password`](#jupyter_password) | `password` | `C` | `Vibe.Coding` | JupyterLab token |
 | [`jupyter_venv`](#jupyter_venv) | `path` | `C` | `/data/venv` | Python venv path |
 | [`nodejs_enabled`](#nodejs_enabled) | `bool` | `C` | `true` | Enable Node.js |
 | [`nodejs_registry`](#nodejs_registry) | `url` | `C` | `''` | npm registry mirror |
@@ -100,7 +100,7 @@ Data dir, config file at `code_data/code-server/config.yaml` (default `/data/cod
 
 ### `code_password`
 
-Login password. The default is `Vibe.Coding`. You must change it in production.
+Login password (type `password`). The default is `Vibe.Coding`. You must change it in production. Rendered to `config.yaml` with mode `0600` and `no_log: true`.
 
 ### `code_gallery`
 
@@ -126,11 +126,11 @@ Data dir, config file at `jupyter_data/jupyter_config.py` (default `/data/jupyte
 
 ### `jupyter_password`
 
-Access token, default `Vibe.Coding`, written to `c.IdentityProvider.token`.
+Access token (type `password`), default `Vibe.Coding`, written to `c.IdentityProvider.token` (mode `0600`, rendered with `no_log: true`).
 
 ### `jupyter_venv`
 
-Python venv for JupyterLab, default `/data/venv`. If `<jupyter_venv>/bin/python` is absent, `jupyter_install` creates it with `uv venv`; if `<jupyter_venv>/bin/jupyter` is absent, it installs `jupyterlab` and `ipykernel`.
+Python venv for JupyterLab, default `/data/venv`. `jupyter_install` installs `uv` automatically, creates the venv with `uv venv` if `<jupyter_venv>/bin/python` is absent, and installs `jupyterlab` and `ipykernel` if `<jupyter_venv>/bin/jupyter` is absent.
 
 --------
 
@@ -163,7 +163,7 @@ Installs `claude-code` from `pigsty-infra`. When using this default, `claude_ins
 
 ### `claude_env`
 
-Additional environment variables merged nondestructively into `env` in `~/.claude/settings.json`. They override managed defaults while preserving other existing custom keys.
+Additional environment variables merged nondestructively into `env` in `~/.claude/settings.json`. They override managed defaults while preserving other existing custom keys. Set any key to `null` in `claude_env` to omit it from the rendered `env` block.
 
 The defaults set `DISABLE_TELEMETRY=1` and `DISABLE_ERROR_REPORTING=1` to disable vendor telemetry and error reporting. The following OpenTelemetry defaults send data to VictoriaMetrics and VictoriaLogs when the inventory contains at least one `infra` host. Explicit `claude_env` settings take precedence.
 

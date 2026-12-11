@@ -41,8 +41,8 @@ JUICE module has only two parameters:
 
 | Parameter                                              |  Type  | Level | Description                          |
 |:-------------------------------------------------------|:------:|:-----:|:-------------------------------------|
-| [`juice_cache`](/docs/juice/param#juice_cache)         | `path` |  `C`  | JuiceFS shared cache directory       |
-| [`juice_instances`](/docs/juice/param#juice_instances) | `dict` |  `I`  | JuiceFS instance dict (can be empty) |
+| [`juice_cache`](/docs/juice/param#juice_cache)         | `path` | `C/I` | JuiceFS shared cache directory       |
+| [`juice_instances`](/docs/juice/param#juice_instances) | `dict` | `C/I` | JuiceFS instance dict (can be empty) |
 {.full-width}
 
 - `juice_cache`: shared local cache directory for all instances, default `/data/juice`

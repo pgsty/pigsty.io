@@ -202,7 +202,9 @@ For specific PostgreSQL forks, templates inject compatibility options by `pg_mod
 
 - **`ivory` (IvorySQL)**: add `archive-header-check=n` and `pg-version-force=<pg_version>` to both configurations.
 - **`agens` (AgensGraph)**: add `pg-version-force=<pg_version>` to both, and `checksum-page=n` to `pgbackrest.conf` to skip page checksums on the nonstandard `AG_VERSION` file.
-- **`polar` (PolarDB)**: needs no extra `pgbackrest.conf` override; Patroni templates initialize clusters with `initdb --wal-segsize=16`, `polar_enable_switch_wal_in_backup = on`, and `polar_skip_padding_zero_wal_pages = off` so WAL segment sizing and backup WAL switching match native PostgreSQL.
+- **`polar` (PolarDB)** uses `archive-timeout=600` for backups and `check`, allowing the WAL segment containing the backup-end record time to archive. New clusters use 16 MiB WAL segments and switch WAL during backups.
+
+Differential and incremental backups inherit `checksum-page` from their predecessor. After changing this setting, run `pg-backup full` on the primary to start a new backup chain.
 
 --------
 

@@ -32,7 +32,7 @@ vi pigsty.yml # Uncomment DB/User definitions: dbuser_grafana  grafana
 bin/pgsql-user  pg-meta  dbuser_grafana
 bin/pgsql-db    pg-meta  grafana
 
-psql postgres://dbuser_grafana:DBUser.Grafana@meta:5436/grafana -c \
+psql postgres://dbuser_grafana:DBUser.Grafana@pg-meta:5436/grafana -c \
   'CREATE TABLE t(); DROP TABLE t;' # Verify connection string works
 
 vi /etc/grafana/grafana.ini # Modify [database] type url
@@ -89,7 +89,7 @@ postgres://dbuser_grafana:DBUser.Grafana@10.10.10.11:5432/grafana # Direct prima
 postgres://dbuser_grafana:DBUser.Grafana@10.10.10.11:5436/grafana # Direct default service
 postgres://dbuser_grafana:DBUser.Grafana@10.10.10.11:5433/grafana # Primary read-write service
 
-postgres://dbuser_grafana:DBUser.Grafana@10.10.10.12:5432/grafana # Direct primary connection
+postgres://dbuser_grafana:DBUser.Grafana@10.10.10.12:5432/grafana # Direct replica connection
 postgres://dbuser_grafana:DBUser.Grafana@10.10.10.12:5436/grafana # Direct default service
 postgres://dbuser_grafana:DBUser.Grafana@10.10.10.12:5433/grafana # Primary read-write service
 ```
@@ -179,9 +179,9 @@ This actually calls the Ansible Playbook [`pgsql-db.yml`](/docs/pgsql/playbook#p
 You can access the database using different [services](/docs/concept/ha/svc) or [access](/docs/concept/sec/ac) methods, for example:
 
 ```bash
-postgres://dbuser_grafana:DBUser.Grafana@meta:5432/grafana # Direct connection
-postgres://dbuser_grafana:DBUser.Grafana@meta:5436/grafana # Default service
-postgres://dbuser_grafana:DBUser.Grafana@meta:5433/grafana # Primary service
+postgres://dbuser_grafana:DBUser.Grafana@pg-meta:5432/grafana # Direct connection
+postgres://dbuser_grafana:DBUser.Grafana@pg-meta:5436/grafana # Default service
+postgres://dbuser_grafana:DBUser.Grafana@pg-meta:5433/grafana # Primary service
 ```
 
 Here, we'll use the [Default service](/docs/pgsql/service#default-service) that directly accesses the primary through load balancer.
@@ -189,7 +189,7 @@ Here, we'll use the [Default service](/docs/pgsql/service#default-service) that 
 First verify the connection string is reachable and has DDL execution permissions:
 
 ```bash
-psql postgres://dbuser_grafana:DBUser.Grafana@meta:5436/grafana -c \
+psql postgres://dbuser_grafana:DBUser.Grafana@pg-meta:5436/grafana -c \
   'CREATE TABLE t(); DROP TABLE t;'
 ```
 
@@ -213,7 +213,7 @@ Change the default config to:
 ```ini
 [database]
 type = postgres
-url =  postgres://dbuser_grafana:DBUser.Grafana@meta/grafana
+url = postgres://dbuser_grafana:DBUser.Grafana@pg-meta:5436/grafana
 ```
 
 Then restart Grafana:
@@ -245,21 +245,35 @@ Execution result:
 ```bash
 vagrant@meta:~/pigsty/files/grafana
 $ ./grafana.py init
-Grafana API: admin:pigsty @ http://10.10.10.10:3000
-init dashboard : home.json
-init folder pgcat
-init dashboard: pgcat / pgcat-table.json
-init dashboard: pgcat / pgcat-bloat.json
-init dashboard: pgcat / pgcat-query.json
+Grafana API: admin:****** @ http://10.10.10.10:3000/ui
+init dashboard : pigsty.json
+init folder infra
+init dashboard: infra / infra-overview.json
+init dashboard: infra / nginx-instance.json
+init dashboard: infra / grafana-instance.json
+init dashboard: infra / vmetrics-instance.json
+init dashboard: infra / vlogs-instance.json
+...
+init folder node
+init dashboard: node / node-overview.json
+init dashboard: node / node-cluster.json
+init dashboard: node / node-instance.json
+...
 init folder pgsql
-init dashboard: pgsql / pgsql-replication.json
+init dashboard: pgsql / pgsql-overview.json
+init dashboard: pgsql / pgsql-cluster.json
+init dashboard: pgsql / pgsql-instance.json
+init dashboard: pgsql / pgsql-database.json
+init dashboard: pgsql / pgcat-instance.json
+init dashboard: pgsql / pgcat-database.json
+init dashboard: pgsql / pgcat-table.json
 ...
 ```
 
 The script imports dashboards through the Grafana API. You can set the connection variables and optionally override the documentation version with `PIGSTY_VERSION`. On an INFRA node the default comes from `/infra/dashboards/.pigsty-version`.
 
 ```bash
-export GRAFANA_ENDPOINT=http://10.10.10.10:3000
+export GRAFANA_ENDPOINT=http://10.10.10.10:3000/ui
 export GRAFANA_USERNAME=admin
 export GRAFANA_PASSWORD=pigsty
 # export PIGSTY_VERSION=v4.7.0
@@ -271,11 +285,11 @@ Use `grafana.py clean` to delete target dashboards. Use `grafana.py load` to loa
 
 Pigsty registers PostgreSQL datasources in Grafana when [`pgsql.yml`](/docs/pgsql/playbook#pgsqlyml) creates a cluster or [`pgsql-db.yml`](/docs/pgsql/playbook#pgsql-dbyml) creates a business database. You can directly access target database instances through Grafana using the default monitoring user. Most `pgcat` application features depend on this.
 
-To register Postgres databases, use the `register_grafana` task in [`pgsql.yml`](/docs/pgsql/playbook#pgsqlyml):
+To register Postgres databases, use the `add_ds` task (or the broader `pg_register`) in [`pgsql.yml`](/docs/pgsql/playbook#pgsqlyml):
 
 ```bash
-./pgsql.yml -t register_grafana             # Re-register all Postgres datasources in current environment
-./pgsql.yml -t register_grafana -l pg-test  # Re-register all databases in pg-test cluster
+./pgsql.yml -t add_ds             # Re-register all Postgres datasources in current environment
+./pgsql.yml -t add_ds -l pg-test  # Re-register all databases in pg-test cluster
 ```
 
 
@@ -289,11 +303,12 @@ To register Postgres databases, use the `register_grafana` task in [`pgsql.yml`]
 Change the Pigsty configuration to switch the Grafana backend database in one step. Edit the [`grafana_pgurl`](/docs/infra/param#grafana_pgurl) parameter in `pigsty.yml`:
 
 ```yaml
-grafana_pgurl: postgres://dbuser_grafana:DBUser.Grafana@meta:5436/grafana
+grafana_pgurl: postgres://dbuser_grafana:DBUser.Grafana@pg-meta:5436/grafana
 ```
 
-Then re-run the `grafana` task from [`infra.yml`](/docs/infra/playbook#infrayml) to complete the Grafana upgrade:
+Then re-run the `grafana` and `add_ds` tasks from [`infra.yml`](/docs/infra/playbook#infrayml) and re-register PostgreSQL datasources to complete the switch:
 
 ```bash
-./infra.yml -t grafana
+./infra.yml -t grafana,add_ds     # Reconfigure Grafana, import dashboards, and register Victoria datasources
+./pgsql.yml -t add_ds             # Re-register all PostgreSQL database datasources
 ```

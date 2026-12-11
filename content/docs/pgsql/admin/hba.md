@@ -148,7 +148,7 @@ psql -h <host> -p 6432 -U <user> -d <database> -c "SELECT 1"
 psql -c "SELECT pg_reload_conf()"
 
 # If syntax errors, check logs
-tail -f /pg/log/postgresql-*.log
+tail -f /pg/log/postgres/postgresql-*.csv
 ```
 
 
@@ -329,7 +329,7 @@ cat /etc/pgbouncer/pgb_hba.conf    # View Pgbouncer HBA rules
 3. **Set rule priority**: Use `order: 0` for blocklist rules to match them first.
 4. **Refresh promptly**: Refresh HBA after you add or remove instances, or after failover.
 5. **Grant minimum access**: Allow only necessary access. Avoid `addr: world` with `auth: trust`.
-6. **Monitor authentication failures**: Check `pg_stat_activity` for authentication failures.
+6. **Monitor authentication failures**: Track failed login attempts in PostgreSQL logs (`/pg/log/postgres/`) or VictoriaLogs (`pg_stat_activity` does not keep a history of failed logins).
 7. **Back up configuration**: Back up `pigsty.yml` before important changes.
 
 

@@ -61,7 +61,7 @@ all:
 
 `app.yml` copies the template to `/opt/pgadmin` and writes overrides to `/opt/pgadmin/.env`. This file contains the login password and should remain mode `0600`.
 
-`PGADMIN_DEFAULT_EMAIL` and `PGADMIN_DEFAULT_PASSWORD` are used only for initialization; they do not reset an existing account's password. The template mounts the server list at `/pgadmin4/servers.json` and the password file at `/pgadmin4/pgpass`. Changing environment variables does not change these mounts automatically.
+`PGADMIN_DEFAULT_EMAIL` and `PGADMIN_DEFAULT_PASSWORD` are used only for initialization; they do not reset an existing account's password. The template mounts the fixed host files `/infra/pgadmin/servers.json` and `/infra/pgadmin/pgpass` read-only at the container paths defined by `PGADMIN_SERVER_JSON_FILE` (default `/pgadmin4/servers.json`) and `PGPASS_FILE` (default `/pgadmin4/pgpass`). Both variables are absolute container paths whose values control the container mount targets, while the host `/infra/pgadmin/` source paths remain fixed unless you customize `docker-compose.yml`.
 
 The current template uses the unpinned `dpage/pgadmin4` image. For production, pin a tested version or digest in `docker-compose.yml` and validate image upgrades as separate changes.
 
@@ -93,7 +93,7 @@ The container's built-in password file initialization runs only when the configu
 
 Initial setup imports the server list automatically. The template defaults to `PGADMIN_REPLACE_SERVERS_ON_STARTUP=False` to retain servers added through the Web UI. `make list`, `make conf`, and `make reload` also use the current `PGADMIN_DEFAULT_EMAIL`. They add `--replace` to replace all of that user's server definitions only when `PGADMIN_REPLACE_SERVERS_ON_STARTUP` is exactly the capitalized string `'True'`. The upstream image does not recognize lowercase `true`; in `apps.pgadmin.conf`, use the quoted string `'True'`, not the YAML boolean `true`.
 
-`pgpass` contains only the `pg_admin_username` / `pg_admin_password` used when generating the file, with wildcards for host, port, and database. Add appropriate entries when clusters use different administrator credentials. Restrict access to the files, backups, and application host. If pgAdmin should not hold DBA credentials, generate connection definitions for a dedicated least-privilege role instead.
+`env_pgadmin` writes one `host:port:*:user:password` entry per PostgreSQL server using each server's configured admin credentials (falling back to global `pg_admin_username` / `pg_admin_password`), wildcarding only the database field (`*`) and applying libpq escaping for colons and backslashes. Restrict access to the files, backups, and application host. If pgAdmin should not hold DBA credentials, generate connection definitions for a dedicated least-privilege role instead.
 
 --------
 

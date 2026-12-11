@@ -140,7 +140,7 @@ You can supply `-e` more than once:
 ./node.yml -e ansible_user=admin -k -K -t node_admin
 
 # Initialize a specific Redis instance: 10.10.10.11:6379
-./redis.yml -l 10.10.10.10 -e redis_port=6379 -t redis
+./redis.yml -l 10.10.10.11 -e redis_port=6379 -t redis
 
 # Remove PostgreSQL but keep packages and data
 ./pgsql-rm.yml -l pg-test -e pg_rm_pkg=false -e pg_rm_data=false --check
@@ -221,6 +221,6 @@ You can add your own playbooks or change their tasks for your deployment require
 |   [**VIBE**](/docs/vibe/playbook/)   | [**`vibe.yml`**](https://github.com/pgsty/pigsty/blob/main/vibe.yml)                       | Install the Vibe coding environment                 |
 |  [**KAFKA**](/docs/kafka/playbook/)  | [**`kafka.yml`**](https://github.com/pgsty/pigsty/blob/main/kafka.yml)                     | Create or converge a Kafka dynamic KRaft cluster    |
 |  [**KAFKA**](/docs/kafka/playbook/)  | [**`kafka-rm.yml`**](https://github.com/pgsty/pigsty/blob/main/kafka-rm.yml)               | Remove a Kafka cluster or member                    |
-| **MYSQL (Pilot)** | [**`mysql.yml`**](https://github.com/pgsty/pigsty/blob/main/mysql.yml)                | Deploy native MySQL 8.4 standalone or three-node clusters |
-| **MYSQL (Pilot)** | [**`mysql-rm.yml`**](https://github.com/pgsty/pigsty/blob/main/mysql-rm.yml)          | Stop and retire native MySQL while retaining local state |
+| [**MYSQL (Pilot)**](/docs/mysql/playbook/) | [**`mysql.yml`**](https://github.com/pgsty/pigsty/blob/main/mysql.yml)                | Deploy native MySQL 8.4 standalone or three-node clusters |
+| [**MYSQL (Pilot)**](/docs/mysql/playbook/) | [**`mysql-rm.yml`**](https://github.com/pgsty/pigsty/blob/main/mysql-rm.yml)          | Stop and remove native MySQL (removes `/data/mysql` and configs by default; retains backups) |
 {.full-width .wide .expand}

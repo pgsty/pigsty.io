@@ -67,10 +67,10 @@ Each user/role definition is an object that may include the following fields. Us
   expire_at: '2030-12-31'         # Optional, when this role expires, use YYYY-MM-DD format string to specify a date (lower priority than expire_in)
   comment: pigsty admin user      # Optional, description and comment string for this user/role
   roles: [dbrole_admin]           # Optional, default roles are: dbrole_{admin,readonly,readwrite,offline}
-  parameters: {}                  # Optional, use `ALTER ROLE SET` to configure role-level database parameters for this role
+  parameters:                     # Optional, use `ALTER ROLE SET` to configure role-level database parameters for this role
+    search_path: public           # Example: set default search_path for this role
   pool_mode: transaction          # Optional, pgbouncer pool mode defaulting to transaction, user level
   pool_connlimit: 100             # Optional, user-level max pool connections; omitted inherits global default 100
-  search_path: public             # Optional, key-value configuration parameters per postgresql documentation (e.g., use pigsty as default search_path)
 ```
 
 - The only required field is `name`. Use a valid username that is unique within the PostgreSQL cluster.
@@ -105,7 +105,7 @@ To define your own ACL system, consider these parameters and templates:
 During the cluster initialization PROVISION phase, Pigsty creates users and roles one at a time.
 It uses the [definitions](#defining-users) in [`pg_default_roles`](/docs/pgsql/param#pg_default_roles) and [`pg_users`](/docs/pgsql/param#pg_users).
 To [create users](/docs/pgsql/admin/user/#create-user) on an existing cluster, use `bin/pgsql-user`.
-Add the definition to `all.children.<cls>.pg_users`, then run:
+Add the definition to `all.children.<cls>.vars.pg_users`, then run:
 
 ```bash
 bin/pgsql-user <cls> <username>    # pgsql-user.yml -l <cls> -e username=<username>
@@ -136,9 +136,7 @@ Then run this command to apply them:
 bin/pgsql-user <cls> <username>    # pgsql-user.yml -l <cls> -e username=<username>
 ```
 
-User modification changes attributes with `ALTER USER`; it does not delete users.
-It also keeps existing privileges and groups.
-It uses `GRANT` to add new roles.
+With the default `state: create`, Pigsty updates attributes via `ALTER USER` and grants listed roles via `GRANT` without automatically dropping users or revoking unlisted roles. To drop a business user, set `state: absent` (Pigsty runs `/pg/bin/pg-drop-role` to reassign owned objects before dropping the role). To revoke a specific role membership, declare `{ name: <role>, state: revoke }` (or `state: absent`) in `roles`.
 
 
 

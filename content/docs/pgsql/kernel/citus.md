@@ -8,7 +8,7 @@ categories: [Concept]
 ---
 
 
-Pigsty natively supports Citus. This is a distributed horizontal scaling extension based on the native PostgreSQL kernel.
+Pigsty natively supports Citus. This is a distributed horizontal scaling extension based on the native PostgreSQL kernel. [Citus manuals](https://doc.pg.center/citus/)
 
 ![Citus](/img/pigsty/citus.jpg)
 
@@ -73,7 +73,7 @@ all:
       - { user: 'all' ,db: all  ,addr: intra        ,auth: ssl ,title: 'all user ssl access from intranet'  }
 ```
 
-You can also specify identity parameters for all Citus cluster members within a single group, as shown in [`conf/ha/citus.yml`](https://github.com/pgsty/pigsty/blob/main/conf/ha/citus.yml):
+You can also specify identity parameters for all Citus cluster members within a single group, as in the 10-node example below (the current [`conf/ha/citus.yml`](https://github.com/pgsty/pigsty/blob/main/conf/ha/citus.yml) template uses the same single-group layout with 6 primary-replica pairs `pg-citus1..6` across 12 nodes and `pg_primary_db: citus`):
 
 ```yaml
 #==========================================================#
@@ -99,7 +99,7 @@ pg-citus: # citus group
     pg_vip_enabled: true
     pg_vip_interface: auto
     pg_extensions: [ 'citus postgis timescaledb pgvector' ]
-    pg_libs: 'citus, timescaledb, pg_stat_statements, auto_explain' # citus will be added by patroni automatically
+    pg_libs: 'citus, timescaledb, pg_stat_statements, auto_explain' # explicitly preload citus and keep it first
     pg_users: [ { name: test ,password: test ,pgbouncer: true ,roles: [ dbrole_admin ] } ]
     pg_databases: [ { name: test ,owner: test ,extensions: [ { name: citus }, { name: postgis } ] } ]
     pg_hba_rules:

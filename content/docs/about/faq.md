@@ -43,7 +43,7 @@ Pigsty packages expert experience from large, complex PostgreSQL deployments int
 
 ## Why is Pigsty better than RDS?
 
-Pigsty provides features and infrastructure beyond RDS, including {{< param pgext_count >}} extensions and 12+ kernels. It includes a professional monitoring system and architecture developed in complex production environments.
+Pigsty provides features and infrastructure beyond RDS, including {{< param pgext_count >}} extensions and {{< param pg_kernel_count >}} kernel variants and solutions. It includes a professional monitoring system and architecture developed in complex production environments.
 
 Its design incorporates experience from Tantan, Apple, and Alibaba. This supports deeper customization than a uniform RDS offering.
 

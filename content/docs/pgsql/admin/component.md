@@ -50,7 +50,7 @@ To maintain production PostgreSQL clusters, learn how these components work and 
 | Enable       | `systemctl enable <service>`    |
 | Disable      | `systemctl disable <service>`   |
 
-Common service names: `patroni`, `pgbouncer`, `haproxy`, `pg_exporter`, `pgbouncer_exporter`, `vip-manager`
+Common service names: `patroni`, `pgbouncer`, `haproxy`, `pg_exporter`, `pgbouncer_exporter`, `pgbackrest_exporter`, `vip-manager`
 
 
 ----------------
@@ -164,6 +164,7 @@ journalctl -u pgbouncer -f
 - Main config: `/etc/pgbouncer/pgbouncer.ini`
 - HBA rules: `/etc/pgbouncer/pgb_hba.conf`
 - User list: `/etc/pgbouncer/userlist.txt`
+- User options: `/etc/pgbouncer/useropts.txt`
 - Database list: `/etc/pgbouncer/database.txt`
 
 **Admin Console**
@@ -263,7 +264,7 @@ systemctl start pg_exporter
 systemctl stop pg_exporter
 ```
 
-After you stop the exporter, Prometheus cannot collect PostgreSQL metrics from this instance.
+After you stop the exporter, VictoriaMetrics cannot collect PostgreSQL metrics from this instance.
 
 **Restart pg_exporter**
 
@@ -312,6 +313,36 @@ journalctl -u pgbouncer_exporter -f
 
 ```bash
 curl -s localhost:9631/metrics | head -20
+```
+
+
+----------------
+
+## pgbackrest_exporter
+
+**pgbackrest_exporter** exports pgBackRest backup status metrics on port `9854` by default.
+
+**Start/Stop/Restart**
+
+```bash
+systemctl start pgbackrest_exporter
+systemctl stop pgbackrest_exporter
+systemctl restart pgbackrest_exporter
+```
+
+**View Status & Logs**
+
+```bash
+systemctl status pgbackrest_exporter
+journalctl -u pgbackrest_exporter -f
+```
+
+**Config file**: `/etc/default/pgbackrest_exporter`
+
+**Verify Metrics**
+
+```bash
+curl -s localhost:9854/metrics | head -20
 ```
 
 
@@ -366,12 +397,13 @@ pg list <cls>          # Confirm primary location
 Recommended PGSQL module component startup order:
 
 ```text
-1. patroni          # Start Patroni first (auto-starts PostgreSQL)
-2. pgbouncer        # Then start connection pool
-3. haproxy          # Start load balancer
-4. pg_exporter      # Start metrics exporters
+1. patroni              # Start Patroni first (auto-starts PostgreSQL)
+2. pgbouncer            # Then start connection pool
+3. haproxy              # Start load balancer
+4. pg_exporter          # Start metrics exporters
 5. pgbouncer_exporter
-6. vip-manager      # Finally start VIP manager (if enabled)
+6. pgbackrest_exporter
+7. vip-manager          # Finally start VIP manager (if enabled)
 ```
 
 Stop the components in reverse order.
@@ -380,13 +412,13 @@ Pigsty playbooks handle these dependencies automatically.
 **Batch Start All Services**
 
 ```bash
-systemctl start patroni pgbouncer haproxy pg_exporter pgbouncer_exporter
+systemctl start patroni pgbouncer haproxy pg_exporter pgbouncer_exporter pgbackrest_exporter
 ```
 
 **Batch Stop All Services**
 
 ```bash
-systemctl stop pgbouncer_exporter pg_exporter haproxy pgbouncer patroni
+systemctl stop pgbackrest_exporter pgbouncer_exporter pg_exporter haproxy pgbouncer patroni
 ```
 
 

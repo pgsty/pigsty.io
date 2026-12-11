@@ -10,7 +10,7 @@ categories: [Concept]
 [OrioleDB](https://orioledb.com/) is a PostgreSQL storage engine extension.
 It supports data storage in S3. Its MVCC uses UNDO logs to hold older row versions, reducing bloat in primary storage, and 64-bit transaction IDs avoid traditional XID wraparound. See the [upstream design](https://github.com/orioledb/orioledb) for implementation details.
 
-Pigsty supports OrioleDB for PostgreSQL 16, 17, and 18. The current PG18 package baseline is OrioleDB `1.10.3`, based on PostgreSQL `18.6`.
+Pigsty supports OrioleDB for PostgreSQL 16, 17, and 18. The current PG18 package baseline is OrioleDB `1.10.3`, based on PostgreSQL `18.6`. [Server versions for PG16–18](/docs/pgsql/kernel/#orioledb) · [OrioleDB 1.10 manual](https://doc.pg.center/orioledb/v1.10/)
 
 You can run OrioleDB as an RDS with Pigsty.
 Current packages support PostgreSQL 16, 17, and 18 on supported Linux platforms.
@@ -31,7 +31,7 @@ curl -fsSL https://repo.pigsty.io/get | bash -s {{< param version >}}; cd ~/pigs
 ./deploy.yml             # Install Pigsty with OrioleDB
 ```
 
-For production deployment, change the password parameters in `pigsty.yml` before you run the `install` playbook.
+For production deployment, change the password parameters in `pigsty.yml` before you run the `deploy.yml` playbook.
 
 
 
@@ -51,7 +51,7 @@ pg-meta:
     pg_databases:
       - {name: meta ,baseline: cmdb.sql ,comment: pigsty meta database ,schemas: [pigsty], extensions: [orioledb]}
     pg_hba_rules:
-      - {user: dbuser_view , db: all ,addr: infra ,auth: pwd ,title: 'allow grafana dashboard access cmdb from infra nodes'}
+      - { user: all ,db: all ,addr: intra ,auth: pwd ,title: 'everyone intranet access with password' ,order: 800 }
     pg_crontab: [ '00 01 * * * /pg/bin/pg-backup full' ] # Full backup at 1 AM daily
 
     # OrioleDB specific settings
@@ -119,7 +119,7 @@ ALTER TABLE pgbench_tellers_o RENAME TO pgbench_tellers;
 
 ## Available Extensions
 
-The table lists selected non-Contrib extensions for reference. [Query the target instance](/docs/pgsql/kernel/#versions) to confirm actual availability and versions.
+The table lists selected non-Contrib extensions for reference. [Query the target instance](/docs/pgsql/kernel/#extensions) to confirm actual availability and versions.
 
 | Extension | Version | Description |
 |:----------|:--------|:------------|

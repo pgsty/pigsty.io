@@ -146,7 +146,7 @@ web.cc:
 ./infra.yml -t nginx           # Full Nginx reconfiguration
 ./infra.yml -t nginx_config    # Regenerate config files
 ./infra.yml -t nginx_launch    # Start Nginx or reload the running service
-./infra.yml -t nginx_cert      # Regenerate SSL certificates
+./infra.yml -t nginx_cert      # Issue and copy self-signed SSL certs (skips issuance if files/pki/nginx/pigsty.{key,crt} exist on control node; remove them first to force reissuance)
 # A single-node deployment can use make cert. With multiple INFRA nodes, select the HTTP-01 responder.
 ./infra.yml -i pigsty.yml -l 10.10.10.10 \
   -t nginx_config,nginx_reload,nginx_acme -e acme_sign=true
@@ -215,6 +215,7 @@ Pigsty's default `home` server provides these built-in routes:
 | Path                  | Description                       |
 |-----------------------|-----------------------------------|
 | `/`                   | Homepage navigation               |
+| `/zh`                 | Chinese homepage                  |
 | `/ui/`                | Grafana monitoring dashboards     |
 | `/vmetrics/`          | VictoriaMetrics VMUI              |
 | `/vlogs/`             | VictoriaLogs log query            |
@@ -222,11 +223,13 @@ Pigsty's default `home` server provides these built-in routes:
 | `/vmalert/`           | VMAlert alerting rules            |
 | `/alertmgr/`          | AlertManager alert management     |
 | `/blackbox/`          | Blackbox Exporter                 |
+| `/code/`              | Code-Server (default port 8443)   |
+| `/jupyter/`           | JupyterLab (default port 8888)    |
 | `/pev`                | PostgreSQL Explain visualization  |
 | `/haproxy/<cluster>/` | HAProxy admin interface (if any)  |
 {.wide .expand}
 
-These routes provide one entry point for all monitoring components. You do not need to configure multiple domains.
+These routes provide one entry point for all monitoring and developer components without configuring multiple domains. Starting in v4.7.0, the default homepage (`/` and `/zh`) also includes a built-in light/dark theme switcher and versioned documentation and release-note links (`https://doc.pigsty.io/v4.7/...`).
 
 
 ----------------

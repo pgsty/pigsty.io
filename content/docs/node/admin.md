@@ -128,19 +128,23 @@ If you want to add or reconfigure monitoring on existing nodes, use the followin
 
 # Task
 ./node.yml -t node-id        # generate node identity
-./node.yml -t node_name      # setup hostname
+./node.yml -t node_name      # set hostname and disable sudo FQDN lookups via /etc/sudoers.d/no-fqdn
 ./node.yml -t node_hosts     # configure node /etc/hosts records
-./node.yml -t node_resolv    # configure node DNS resolver /etc/resolv.conf
-./node.yml -t node_firewall  # configure firewall & selinux
+./node.yml -t node_resolv    # configure node DNS resolver /etc/resolv.conf and /etc/nsswitch.conf
+./node.yml -t node_sec       # configure security policy (SELinux and firewall)
+./node.yml -t node_selinux   # configure SELinux mode
+./node.yml -t node_firewall  # configure system firewall (firewalld / ufw)
 ./node.yml -t node_ca        # configure node CA certificate
 ./node.yml -t node_repo      # configure node upstream software repository
-./node.yml -t node_pkg       # install yum packages on node
+./node.yml -t node_pkg       # install OS packages on node (rpm/deb)
+./node.yml -t node_uv        # setup uv Python virtual environment
 ./node.yml -t node_feature   # configure numa, grub, static network, etc.
 ./node.yml -t node_kernel    # configure OS kernel modules
 ./node.yml -t node_tune      # configure tuned profile
 ./node.yml -t node_sysctl    # set additional sysctl parameters
 ./node.yml -t node_profile   # configure node environment variables: /etc/profile.d/node.sh
 ./node.yml -t node_alias     # configure command aliases: /etc/profile.d/node.alias.sh
+./node.yml -t node_pip       # write /etc/pip.conf mirror (china region)
 ./node.yml -t node_ulimit    # configure node resource limits
 ./node.yml -t node_data      # configure node primary data directory
 ./node.yml -t node_admin     # configure admin user and ssh keys

@@ -117,11 +117,12 @@ Main `kafka-rm.yml` tags:
 
 | Tag | Phase / Purpose |
 |:------------------------------------------------|:-----------------------------------------|
-| `kafka-id` | Always-run identity, path safety, and deletion protection assertions |
+| `kafka-id` | Always-run identity and path safety assertions (`always`) |
+| `kafka_safeguard` | Always-run deletion safeguard gate (`always`) |
 | `kafka_retire` | For proper-subset retirement, remove KRaft Voters before stopping and unregister Brokers afterward through survivors |
 | `kafka_deregister` / `deregister` / `rm_metrics` | Remove VictoriaMetrics file-discovery targets |
 | `kafka` | Stop and disable `kafka_exporter` and `kafka` services |
-| `kafka_config` | Delete exporter configuration, systemd units/environment files, and health scripts |
+| `kafka_config` | Stop and disable services, and delete exporter configuration, systemd units/environment files, and health scripts |
 | `kafka_data` | For proper subsets, run `kafka_retire` (voter + broker) and stop services before deleting data roots and `/etc/kafka` according to `kafka_rm_data` (refuses a partial wipe if `kafka_retire` is skipped) |
 | `kafka_pkg` | Uninstall `kafka-stack` according to `kafka_rm_pkg` |
 {.full-width}

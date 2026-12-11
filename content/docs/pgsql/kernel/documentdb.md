@@ -15,9 +15,9 @@ Applications can connect directly with MongoDB drivers.
 FerretDB translates their requests into PostgreSQL operations.
 
 This stack is not a standalone PostgreSQL fork.
-The data layer uses native PostgreSQL 16–18, which the standard `PGSQL` module manages.
+The `PGSQL` module manages the native PostgreSQL data layer. The `fork/mongo` template supports PG16–19, defaults to PG18, and supports up to PG18 on EL8.
 PostgreSQL provides persistence, transactions, high availability, backup, monitoring, and access control.
-FerretDB runs as a Pigsty Docker APP and handles only protocol translation.
+FerretDB runs as a Pigsty Docker APP and handles only protocol translation. [DocumentDB 1.2 manual](https://doc.pg.center/documentdb/v1.2/)
 
 Pigsty is a FerretDB community partner.
 It provides binary packages for FerretDB and the DocumentDB extensions.

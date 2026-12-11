@@ -114,7 +114,7 @@ VAULT deliberately provides a small, fixed platform. Review these current limita
 
 ## Platform Support
 
-The Pigsty Infra repository provides `openbao` (currently `2.7.3`, official native builds). It is included in the default `infra-package` alias and covers all supported platforms:
+The Pigsty Infra repository provides `openbao` (currently `2.7.3`, official native builds). It is included in the `infra-extra` package alias (rather than the default `infra-package`; add `openbao` or `infra-extra` to [`repo_extra_packages`](/docs/infra/param#repo_extra_packages) when building a local offline repository) and covers all supported platforms:
 
 | Architecture | Supported Systems |
 |:---|:---|
@@ -165,10 +165,10 @@ After provisioning [`NODE`](/docs/node), run [`vault.yml`](/docs/vault/playbook#
 
 To deploy VAULT on its own, use the four-node [`demo/vault`](/docs/conf/vault/) template: one INFRA node plus a three-member cluster with an L2 VIP. Run `./configure -c demo/vault`, then `./deploy.yml`.
 
-After deployment, check cluster status as root on a member:
+After deployment, run `bao status` directly on a member to check cluster status (`/etc/profile.d/bao.sh` prefers the world-readable `/etc/pki/ca.crt`, so it works out of the box for both `dba` and `root`):
 
 ```bash
-sudo -i bao status                 # Healthy: Initialized=true, Sealed=false
+bao status                         # Healthy: Initialized=true, Sealed=false
 ```
 
 The root token is stored on the admin node in `files/pki/vault/init.json`. See [Usage](/docs/vault/usage) to get started; open **Vault Overview** in Grafana to inspect the cluster.

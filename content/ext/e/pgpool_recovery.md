@@ -20,7 +20,7 @@ weight: 5910
 
 | **Package** | **Version** | **Category** | **License** | **Language** |
 |:---------------------------------------------------:|:-------:|:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| [**`pgpool`**](/ext/e/pgpool_adm) | `4.7.3` | <a class="ext-badge ext-badge--cate admin" href="/ext/cate/admin">ADMIN</a> | <a class="ext-badge ext-badge--license postgresql" href="/ext/license#postgresql">PostgreSQL</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
+| [**`pgpool`**](/ext/e/pgpool_adm) | `4.7.4` | <a class="ext-badge ext-badge--cate admin" href="/ext/cate/admin">ADMIN</a> | <a class="ext-badge ext-badge--license hpnd" href="/ext/license#hpnd">HPND</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
 {.ext-table .wide .expand}
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
@@ -35,14 +35,14 @@ weight: 5910
 {.ext-table .ext-table--rel}
 
 
-> Pgpool-II/PGDG package 4.7.3; pgpool_recovery SQL/control version 1.4. Verified RPM/DEB payload includes pgpool-recovery.so; standard native extension, no preload required.
+> SQL/control version 1.4.
 
 
 ## Version
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#admin) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `4.7.3` | {{< pgvers "19,18,17,16,15" >}} | `pgpool` | - |
+| [**EXT**](/ext/list#admin) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `4.7.4` | {{< pgvers "19,18,17,16,15" >}} | `pgpool` | - |
 | [**RPM**](/ext/rpm#admin) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `4.7.3` | {{< pgvers "19,18,17,16,15" >}} | `pgpool-II-pg$v-extensions` | - |
 | [**DEB**](/ext/deb#admin) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `4.7.3` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-pgpool2` | - |
 {.ext-table .wide .expand}
@@ -793,50 +793,31 @@ apt install -y postgresql-15-pgpool2   # PG 15
 CREATE EXTENSION "pgpool_recovery";
 ```
 
-
-
-
 ## Usage
 
-> [pgpool_recovery: recovery functions for pgpool-II](https://pgpool.net/)
+Sources:
 
-The `pgpool_recovery` extension provides recovery-related functions used by Pgpool-II for online recovery of backend PostgreSQL nodes.
+- [SQL control file](https://github.com/pgpool/pgpool2/blob/V4_7_4/src/sql/pgpool-recovery/pgpool_recovery.control)
+- [SQL functions in 1.4](https://github.com/pgpool/pgpool2/blob/V4_7_4/src/sql/pgpool-recovery/pgpool_recovery--1.4.sql)
+- [Installation and recovery database](https://github.com/pgpool/pgpool2/blob/V4_7_4/doc/src/sgml/installation.sgml)
+- [Online recovery in Pgpool-II 4.7.4](https://github.com/pgpool/pgpool2/blob/V4_7_4/doc/src/sgml/online-recovery.sgml)
+- [Recovery helper implementation](https://github.com/pgpool/pgpool2/blob/V4_7_4/src/sql/pgpool-recovery/pgpool-recovery.c)
 
-### Functions
+`pgpool_recovery` supplies the backend functions Pgpool-II calls during online recovery. Pgpool-II 4.7.4 ships SQL extension version 1.4.
+
+### Install in the recovery database
+
+Install the extension files on the backend hosts. As a superuser, connect to Pgpool-II's `recovery_database` (default `postgres`) on the primary and run the following. Make the functions available on each backend that can become primary.
 
 ```sql
--- Trigger online recovery of a backend node
--- Executes the recovery script on the primary node
-SELECT pgpool_recovery(
-    'recovery_1st_stage_script',   -- script name in $PGDATA
-    'target_hostname',             -- hostname of node to recover
-    'target_pgdata',               -- data directory on target
-    'target_port'                  -- port number on target
-);
-
--- Second stage recovery (optional, for streaming replication)
-SELECT pgpool_remote_start(
-    'target_hostname',             -- hostname of recovered node
-    'target_pgdata'                -- data directory on target
-);
-
--- Check if the target node is ready
-SELECT pgpool_pgctl('status', 'target_pgdata');
+CREATE EXTENSION pgpool_recovery;
+SELECT extversion FROM pg_extension WHERE extname = 'pgpool_recovery';
 ```
 
-### How It Works
+### Recover a backend
 
-1. Pgpool-II calls `pgpool_recovery()` on the primary node, which executes a user-defined shell script to perform base backup and setup
-2. The recovery script copies data to the target node and configures replication
-3. `pgpool_remote_start()` starts the recovered PostgreSQL instance
-4. Pgpool-II attaches the recovered node back into the pool
+With the target node detached and its PostgreSQL server stopped, an administrator starts recovery through `pcp_recovery_node`. Pgpool-II connects as `recovery_user`, a PostgreSQL superuser, and invokes `pgpool_recovery` to run the configured first-stage script from the primary's data directory. Its arguments include the target host and data directory. In the four-argument SQL overload, the fourth argument is the **primary** port.
 
-### Recovery Scripts
+Streaming replication skips `recovery_2nd_stage_command`. Native replication and snapshot isolation use that second stage. Pgpool-II subsequently calls `pgpool_remote_start` to start the recovered server, checks the connection, and attaches the node. Restrict write access to the scripts, which run as the PostgreSQL operating-system user.
 
-The recovery script (e.g., `recovery_1st_stage`) must be placed in the primary node's `$PGDATA` directory. It typically performs:
-
-- `pg_basebackup` to copy data to the target
-- Configuration of `primary_conninfo` for streaming replication
-- Creation of `standby.signal` on the target
-
-The extension must be installed on all PostgreSQL backend nodes managed by Pgpool-II.
+`pgpool_pgctl` controls the local server through `pgpool.pg_ctl`. Its second argument is a stop mode. Use Pgpool-II node status or a connection check to verify availability.

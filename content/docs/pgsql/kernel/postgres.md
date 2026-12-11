@@ -7,9 +7,9 @@ module: [PGSQL]
 categories: [Concept]
 ---
 
-[PostgreSQL](https://www.postgresql.org/) is a widely used open-source database.
+[PostgreSQL](https://www.postgresql.org/) is a widely used open-source database. [PostgreSQL manual](https://pg.center/docs/)
 
-PostgreSQL 18 is the default, with `18.7` as the v4.7.0 baseline. Native packages cover PG15–18 on EL8 and PG15–19 on the other supported platforms. The [extension matrix](https://pgext.cloud/matrix) lists the operating systems and majors available for each of the {{< param pgext_count >}} packaged extensions.
+PostgreSQL 18 is the default, with `18.7` as the v4.7.0 baseline. Native packages cover PG15–18 on EL8 and PG15–19 on the other supported platforms. The [extension matrix](https://pgext.cloud/matrix) lists the operating systems and majors available for each of the {{< param pgext_count >}} packaged extensions. [EL10 and Debian 13 server versions](/docs/pgsql/kernel/#postgres-18)
 
 ------
 
@@ -49,7 +49,7 @@ pg-meta:
     pg_databases:
       - { name: meta, baseline: cmdb.sql ,comment: pigsty meta database ,schemas: [pigsty] ,extensions: [ vector ]}
     pg_hba_rules:
-      - { user: dbuser_view , db: all ,addr: infra ,auth: pwd ,title: 'allow grafana dashboard access cmdb from infra nodes' }
+      - { user: all ,db: all ,addr: intra ,auth: pwd ,title: 'everyone intranet access with password' ,order: 800 }
     pg_crontab: [ '00 01 * * * /pg/bin/pg-backup full' ] # Full backup at 1 AM daily
     pg_packages: [ pgsql-main, pgsql-common ]   # pg kernel and common utilities
     #pg_extensions: [ pg18-time ,pg18-gis ,pg18-rag ,pg18-fts ,pg18-olap ,pg18-feat ,pg18-lang ,pg18-type ,pg18-util ,pg18-func ,pg18-admin ,pg18-stat ,pg18-sec ,pg18-fdw ,pg18-sim ,pg18-etl]
@@ -64,7 +64,7 @@ To select a different PostgreSQL major version, use `-v`:
 
 ```bash
 ./configure -c pgsql            # Default is postgresql 18, no need to specify explicitly
-./configure -c pgsql -v 19      # PostgreSQL 19 on EL9/10, Debian 12/13, or Ubuntu 22/24/26
+./configure -c pg19             # PostgreSQL 19 template on EL9/10, Debian 12/13, or Ubuntu 22/24/26 (or ./configure -c meta -v 19)
 ./configure -c pgsql -v 18      # Explicitly use postgresql 18
 ./configure -c pgsql -v 17      # Use postgresql 17
 ./configure -c pgsql -v 16      # Use postgresql 16

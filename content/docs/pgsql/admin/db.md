@@ -60,7 +60,7 @@ To change these parameters, recreate the database with `state: recreate`.
 
 During PostgreSQL [**cluster creation**](/docs/pgsql/admin/cluster#create-cluster), the `pg_db` task automatically creates databases defined in [**`pg_databases`**](/docs/pgsql/param#pg_databases).
 
-To create a database on an existing cluster, add its [**definition**](/docs/pgsql/config/db) to `all.children.<cls>.pg_databases`.
+To create a database on an existing cluster, add its [**definition**](/docs/pgsql/config/db) to `all.children.<cls>.vars.pg_databases`.
 Then run:
 
 ```bash {tab="Script" group="script-playbook-example" value="script"}

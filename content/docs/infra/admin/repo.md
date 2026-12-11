@@ -19,11 +19,11 @@ The current package candidate is **SOW 0.3.0**. SOW generates metadata for both 
 Add packages to [`repo_packages`](/docs/infra/param#repo_packages) or [`repo_extra_packages`](/docs/infra/param#repo_extra_packages), then run:
 
 ```bash
-./infra.yml -t repo_build   # Download and build only when the repository is absent
+./infra.yml -t repo         # Check /www/pigsty/repo_complete; build if absent, reuse if present
 ./node.yml -t node_repo     # Refresh repository definitions and caches on each node
 ```
 
-If `/www/pigsty/repo_complete` already exists, the default `repo_build` skips the build. To force a rebuild, override it explicitly:
+Running `-t repo` executes `repo_check` first to test `/www/pigsty/repo_complete` and skips building when it exists. Invoking `-t repo_build` directly bypasses `repo_check` and always builds whenever `repo_enabled: true`; passing `-e repo_build=true` forces a build even with `repo_check` or when `repo_enabled: false`:
 
 ```bash
 ./infra.yml -t repo_build -e repo_build=true
@@ -113,7 +113,7 @@ The default [`repo_packages`](/docs/infra/param#repo_packages) uses these alias 
  node-package2, node-package3, pgsql-utility, extra-modules]
 ```
 
-`node-bootstrap` includes Ansible, Python dependencies, SOW, and SSH tools. `infra-package` includes Nginx, etcd, HAProxy, Victoria exporters, Redis/Valkey, Silo, `mcli`, SOW, Pig, and lego. Exact names vary by operating-system mapping. Use `roles/node_id/vars/<os>.<arch>.yml` as the authoritative source.
+`node-bootstrap` includes Ansible, Python dependencies, SOW, and SSH tools. `infra-package` includes Nginx, `dnsmasq`, etcd, HAProxy, `vip-manager`, Prometheus exporters (`node-exporter`, `keepalived-exporter`, `pg-exporter`, `pgbackrest-exporter`, `redis-exporter`), Redis/Valkey, Silo, `mcli`, SOW, Pig, and lego; the Victoria stack, Grafana, Vector, and Alertmanager are in `infra-addons`. Exact names vary by operating-system mapping. Use `roles/node_id/vars/<os>.<arch>.yml` as the authoritative source.
 
 
 ----------------
@@ -129,5 +129,5 @@ The default [`repo_packages`](/docs/infra/param#repo_packages) uses these alias 
 ./infra.yml -t repo_build -e repo_build=true  # Force the complete build stage
 ./infra.yml -t repo_nginx                     # Configure/start repository Nginx
 ./node.yml -t node_repo                       # Refresh managed-node repository caches
-./cache.yml                                   # Rebuild metadata with SOW, then create an offline bundle
+./cache.yml -l infra                          # Rebuild metadata with SOW, then create an offline bundle from infra nodes
 ```

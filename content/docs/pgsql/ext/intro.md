@@ -78,21 +78,19 @@ For example: `pg_extensions: [ pgsql-gis, pgsql-rag ]`.
 
 --------
 
-## Predefined Extension Stacks
+## Predefined Package Groups
 
-Pigsty provides predefined extension stacks for different uses:
+Earlier `*-stack` aliases such as `gis-stack`, `rag-stack`, and `supa-stack` are no longer included in the platform `package_map`. Current predefined package group aliases include:
 
-| Stack        | Included Extensions                                            |
-|:-------------|:---------------------------------------------------------------|
-| `gis-stack`  | postgis, pgrouting, pointcloud, h3, q3c, ogr_fdw               |
-| `rag-stack`  | pgvector, vchord, pgvectorscale, pg_similarity, pg_tiktoken    |
-| `fts-stack`  | pgroonga, pg_bigm, zhparser, hunspell                          |
-| `olap-stack` | pg_duckdb, pg_mooncake, timescaledb, pg_partman, plproxy       |
-| `feat-stack` | age, hll, rum, pg_graphql, pg_jsonschema, jsquery              |
-| `stat-stack` | pg_show_plans, pg_stat_kcache, pg_qualstats, pg_wait_sampling  |
-| `supa-stack` | pg_graphql, pg_jsonschema, wrappers, pgvector, pgsodium, vault |
+| Alias                           | Description                                                                        |
+|:--------------------------------|:-----------------------------------------------------------------------------------|
+| `pgsql-main`                    | PostgreSQL kernel, procedural languages, plus `pg_repack`, `wal2json`, `pgvector`  |
+| `pgsql-basic`                   | `pg_repack`, `wal2json`, `pgvector`                                                |
+| `pgsql-<cat>`                   | All extensions in any of the 16 categories above, e.g. `pgsql-gis`, `pgsql-rag`    |
+| `pg18-<cat>` / `pg19-<cat>`     | Version-pinned category groups for PG 18 or PG 19, e.g. `pg18-gis`, `pg19-gis`, `pg18-rag`, `pg19-rag` |
+{.full-width}
 
-To install an entire stack, add its name to `pg_extensions`.
+Add these names directly to `pg_extensions` to install the corresponding package group.
 
 
 --------

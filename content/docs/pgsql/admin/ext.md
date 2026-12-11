@@ -64,7 +64,7 @@ For complete extension reference, see [**Extensions**](/docs/pgsql/ext/). For av
 
 During PostgreSQL [**cluster creation**](/docs/pgsql/admin/cluster#create-cluster), the `pg_extension` task automatically installs extensions from [**`pg_extensions`**](/docs/pgsql/param#pg_extensions).
 
-To install extensions on an existing cluster, add them to `all.children.<cls>.pg_extensions`.
+To install extensions on an existing cluster, add them to `all.children.<cls>.vars.pg_extensions`.
 Then run:
 
 ```bash {tab="Script" group="script-playbook-example" value="script"}
@@ -259,7 +259,7 @@ Extension updates involve two layers: **package update** and **extension object 
 **Update packages**
 
 ```bash {tab="pig" group="pig-yum-apt" value="pig"}
-pig update pgvector                           # Update extension with pig
+pig ext update pgvector                       # Update extension with pig
 ```
 
 ```bash {tab="yum" value="yum"}
@@ -315,7 +315,7 @@ pg restart pg-meta   # Restart to apply config
 **Uninstall packages (optional)**
 
 ```bash {tab="pig" group="pig-yum-apt" value="pig"}
-pig remove pgvector                           # Uninstall with pig
+pig ext rm pgvector                           # Uninstall with pig
 ```
 
 ```bash {tab="yum" value="yum"}
@@ -416,7 +416,7 @@ curl -fsSL https://repo.pigsty.cc/yum/repo | sudo tee /etc/yum.repos.d/pigsty.re
 curl -fsSL https://repo.pigsty.io/key | sudo gpg --dearmor -o /etc/apt/keyrings/pigsty.gpg
 sudo tee /etc/apt/sources.list.d/pigsty.list > /dev/null <<EOF
 deb [signed-by=/etc/apt/keyrings/pigsty.gpg] https://repo.pigsty.io/apt/infra generic main
-deb [signed-by=/etc/apt/keyrings/pigsty.gpg] https://repo.pigsty.io/apt/pgsql $(lsb_release -cs) main
+deb [signed-by=/etc/apt/keyrings/pigsty.gpg] https://repo.pigsty.io/apt/pgsql/$(lsb_release -cs) $(lsb_release -cs) main
 EOF
 sudo apt update
 

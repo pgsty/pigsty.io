@@ -30,7 +30,7 @@ If [`INFRA`](/docs/infra) is deployed, `juice_register` writes scrape targets to
 
 This file is rewritten from the full node configuration and contains only `state: create` instances. It is deleted if none remain. `juice_clean` updates or removes it during instance cleanup; [`node-rm.yml`](/docs/node/playbook#node-rmyml) also deletes it when decommissioning the node.
 
-The source includes the [**Node JuiceFS**](https://demo.pigsty.io/d/node-juice) dashboard (UID: `node-juice`),
+The source includes the [**Node JuiceFS**](https://demo.pigsty.io/ui/d/node-juice) dashboard (UID: `node-juice`),
 which shows capacity, cache, object storage, metadata transactions, and client resource metrics for JuiceFS mounts on a single node.
 
 --------

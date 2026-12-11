@@ -178,7 +178,7 @@ VAULT creates the following files and directories on each member:
 | `/etc/logrotate.d/openbao` | Audit log rotation | `0644`, `root:root` |
 | `/usr/local/bin/vault-backup` | Snapshot script | `0755`, `root:root` |
 | `/etc/cron.d/vault-backup` | Daily snapshot schedule | `0644`, `root:root` |
-| `/var/lib/node_exporter/textfile/vault.prom` | Latest successful snapshot timestamp and size | Collected by node_exporter |
+| `/var/lib/node_exporter/textfile/vault.prom` | Latest successful snapshot timestamp and size | `0644`, `root:root`, collected by node_exporter |
 {.full-width .wide .expand}
 
 On INFRA nodes, `/infra/targets/vault/<vault_cluster>-<vault_seq>.yml` defines the member's monitoring scrape target.
