@@ -8,9 +8,9 @@ categories: [Reference]
 
 [**JumpServer**](https://www.jumpserver.com/) is an open-source PAM and bastion-host system. It manages centralized access to SSH, RDP, database, and web assets. Pigsty's `app/jumpserver` template runs Community Edition application containers with Docker Compose. Pigsty-managed PostgreSQL provides persistent database storage.
 
-The template uses JumpServer `v5.1.1-ce`. It retains Community Edition `core`, `celery`, `koko`, `kael`, `chen`, and `web` services, plus local Redis. It removes the upstream installer's built-in PostgreSQL service. Pigsty manages PostgreSQL, backups, monitoring, Nginx ingress, and the database lifecycle.
+The template uses JumpServer `v5.2.1-ce`. It retains Community Edition `core`, `celery`, `koko`, `kael`, `chen`, and `web` services, plus local Redis. It removes the upstream installer's built-in PostgreSQL service. Pigsty manages PostgreSQL, backups, monitoring, Nginx ingress, and the database lifecycle.
 
-The image set follows the [official v5.1.1 installer](https://github.com/jumpserver/installer/tree/83facb768be7b60e7d38d498ed24214538899c67), checked on 2026-11-06. That day, both the official Aliyun namespace and Docker Hub served all five `v5.1.1-ce` application tags as `linux/amd64`. The two registries publish separate builds with different digests. The template keeps the Aliyun namespace as the `IMAGE_PULL_PREFIX` default; set it to `docker.io/jumpserver` to pull from Docker Hub. Keep component versions aligned when upgrading.
+The images follow the [official v5.2.1 installer](https://github.com/jumpserver/installer/tree/9bb59562f3b7e7476781d7a980c7ba1790f162a6). The default registry is Aliyun. For Docker Hub, set `IMAGE_PULL_PREFIX` to `docker.io/jumpserver`. Keep all five application images on the same registry and version throughout a rollout.
 
 ------
 
@@ -97,7 +97,7 @@ Common parameters:
 | Parameter | Default | Description |
 |-----------|---------|-------------|
 | `IMAGE_PULL_PREFIX` | `registry.cn-beijing.aliyuncs.com/jumpservice` | Full official image namespace |
-| `JUMPSERVER_VERSION` | `v5.1.1-ce` | One coordinated Community Edition version for all components |
+| `JUMPSERVER_VERSION`, `CURRENT_VERSION` | `v5.2.1-ce` | Update the image and runtime versions together |
 | `REDIS_VERSION` | `7.4.12-bookworm` | Local Redis image version |
 | `JUMPSERVER_DATA` | `/data/jumpserver` | Persistent application directory |
 | `DOMAINS` | `10.10.10.10:8080,10.10.10.10,jump.pigsty` | Trusted domains and IPs allowed for login |
@@ -115,7 +115,7 @@ Common parameters:
 | `KOKO_WEB_PROXY_PORT` | `5001` | KoKo website proxy port |
 | `KOKO_PRIVILEGED` | `true` | Preserve the upstream KoKo default; SSH was also tested with this disabled |
 | `WEB_PROXY_ALLOWED_HOSTS` | `localhost,127.0.0.1` | Allowed Website asset target hosts; retain loopback hosts for KoKo's control API |
-| `ANSIBLE_DOCKER_ENABLED` | `false` | Execute Ansible inside Celery with the current data-directory layout |
+| `ANSIBLE_DOCKER_ENABLED` | `false` | No standalone SSH job executor is deployed |
 | `CORE_WORKER` | `2` | Number of Core Gunicorn workers |
 | `CELERY_WORKER_COUNT` | `2` | Worker concurrency for each Celery queue |
 {.wide .expand}
@@ -232,7 +232,7 @@ Do not set `DB_HOST` to `127.0.0.1`; inside a container, that address refers to 
 
 ## PostgreSQL
 
-Upstream disables Job Center by default. To use it, enable Job Center under System Settings → Feature Settings and leave Ansible Docker Isolation disabled. This template uses `ANSIBLE_DOCKER_ENABLED=false` with its existing data layout. A saved database setting overrides `.env`, so check it after upgrading. Docker isolation also needs an executor image, host Docker control, and matching host paths; changing one variable is insufficient.
+**Leave Job Center disabled.** Version 5.2 moved isolated Ansible jobs to a separate SSH executor with its own networking and trust configuration. This template omits that service and gives Celery neither a Docker socket mount nor privileged access.
 
 JumpServer 5.x uses PostgreSQL and requires PostgreSQL 16 or later. The template uses Pigsty to create the database, user, HBA rules, backup schedule, and optional PgBouncer endpoint.
 
@@ -376,6 +376,14 @@ make migrate   # Same ordered stop/init/start sequence as restart, during mainte
 make exec      # Enter the core container
 ```
 
+### Upgrade from 5.1.1 to 5.2.1
+
+Migrate isolated jobs to a separate executor first if you use them. Review the [5.2.0](https://github.com/jumpserver/jumpserver/releases/tag/v5.2.0) and [5.2.1](https://github.com/jumpserver/jumpserver/releases/tag/v5.2.1) changes before upgrading.
+
+1. During maintenance, back up PostgreSQL, `/opt/jumpserver`, `/data/jumpserver`, and the inventory together. Keep the original keys and passwords. Stop the old services.
+2. Update the Compose file and environment together. Set both `JUMPSERVER_VERSION` and `CURRENT_VERSION` to `v5.2.1-ce`. The new Chen uses `chen-go healthcheck` and has a 55-second shutdown grace period.
+3. Run `make up` in `/opt/jumpserver` and check `make status` and `make health`. Verify login, database sessions, and terminal access before restoring traffic. Rollback requires the matching database and application files.
+
 ### Upgrade from 5.0.0 to 5.1.1
 
 Between the v5.0.0 and v5.1.1 installers, upstream changed no PostgreSQL-related setting. The changes that affect this template are the coordinated `v5.1.1-ce` images, Redis `7.4.12-bookworm`, removal of the Kael delegation key, and the Core WebSocket origin check. This path has not yet been run end to end in Pigsty validation.
@@ -446,13 +454,15 @@ Restoring PostgreSQL without the original `SECRET_KEY` prevents JumpServer from 
 
 ## Community Edition Scope
 
-This template uses JumpServer 5.1.1 Community Edition Core, Celery, KoKo, Chen, Kael, and Web, with a one-shot init service and local Redis. In 5.x, remote-desktop handling is integrated into KoKo, so there is no separate Lion container. JumpServer is licensed under GPLv3; the Pigsty template is Apache-2.0.
+This template uses JumpServer 5.2.1 Community Edition Core, Celery, KoKo, Chen, Kael, and Web, with a one-shot init service and local Redis. In 5.x, remote-desktop handling is integrated into KoKo, so there is no separate Lion container. JumpServer is licensed under GPLv3; the Pigsty template is Apache-2.0.
+
+The 2026-12-12 fresh-install check ran amd64 images under emulation on ARM64 with PostgreSQL 18.7. Version `v5.2.1-ce` completed migrations and all seven long-running services became healthy. This check excluded native ARM64 images, SSH or RDP sessions, and in-place upgrades.
 
 A fresh amd64 deployment of `v5.1.1-ce` on PG18.7 passed the 2026-11-30 startup check. Database migrations completed, all seven long-running services were healthy, and the API responded through Nginx. The full functional and upgrade checks in the table below were performed on `v5.0.0-ce`.
 
 The external PostgreSQL 18 backend and PostgreSQL asset connections are separate paths. The tested scope is listed below. RDP/VNC, native clients, ARM64, enterprise components, and external-model inference were not validated. Kael authentication, conversation storage, and permission isolation can be checked without a model provider; inference needs separate configuration and validation. Upstream persists ordinary conversations that contain messages; empty drafts do not survive a restart. On 5.0.0, Core / Kael delegation was verified by loading 952 operation definitions; 5.1 replaces delegation with the user's Core session.
 
-| Validation path | Fresh 5.x | 4.10.19 → 5.0.0 |
+| Validation path | Fresh 5.0.0 | 4.10.19 → 5.0.0 |
 |-----------------|-----------|-------------------|
 | External PostgreSQL 18.6, normal application role | Passed | Passed |
 | API/form login, denied unauthorized access | Passed | Passed; original users and permissions retained |

@@ -92,6 +92,8 @@ When you run `./configure -c app/dify`, Pigsty generates the configuration from 
 
 {{< include file="/docs/conf/yaml/app/dify.yml" code=true lang="yaml" >}}
 
+The plugin debugging port binds to `127.0.0.1:5003` by default. For remote debugging, set `PLUGIN_DEBUGGING_BIND_IP` to a trusted interface address in `apps.dify.conf`. Keep `EXPOSE_PLUGIN_DEBUGGING_PORT` numeric and set the hostname advertised to clients with `EXPOSE_PLUGIN_DEBUGGING_HOST`.
+
 ------
 
 ## Checklist
@@ -167,6 +169,8 @@ Run the `app.yml` playbook to redeploy Dify service for the `NGINX_SERVER_NAME` 
 ------
 
 ## Upgrading
+
+The template stays on `1.20.0`. In a `1.21.0` test on PostgreSQL 18.7, migrations and API startup succeeded, but the human-input timeout task failed every minute because `form_id` (`varchar`) and `id` (`uuid`) have incompatible types. Verify that scheduled task in staging before upgrading. Restore a matching backup before rolling back a migrated instance.
 
 Before upgrading, verify the PostgreSQL backup and back up the files and named volumes listed below. With `MIGRATION_ENABLED=true`, the API container runs database migrations at startup. After updating configuration, pulling the new images, and recreating the API container, confirm that it runs the new version before invoking migrations explicitly:
 

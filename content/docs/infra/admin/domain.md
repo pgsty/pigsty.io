@@ -228,6 +228,7 @@ Pigsty reserves the following domains for various application services:
 | `git.pigsty`  | Gitea Git service       |
 | `wiki.pigsty` | Wiki.js docs            |
 | `noco.pigsty` | NocoDB                  |
+| `sso.pigsty`  | [Keycloak](/docs/app/keycloak/) |
 | `supa.pigsty` | Supabase                |
 | `dify.pigsty` | Dify AI                 |
 | `odoo.pigsty` | Odoo ERP                |

@@ -131,7 +131,7 @@ You can also edit `pigsty.yml` directly without the wizard.
 ./configure -v 16            # Use PG 16 instead of default PG 18
 ./configure -c rich          # Create local repo, download all extensions, install major ones
 ./configure -c slim          # Minimal install template, use with ./slim.yml playbook
-./configure -c app/supa      # Use app/supa self-hosted Supabase template
+./configure -c app/supa -g   # Use app/supa self-hosted Supabase template
 ./configure -c ivory         # Use IvorySQL kernel instead of native PG
 ./configure -i 10.11.12.13   # Explicitly specify primary IP address
 ./configure -r china         # Use China mirrors instead of default repos

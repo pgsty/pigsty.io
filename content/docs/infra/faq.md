@@ -130,26 +130,27 @@ If you placed `no-resolv` and `server=` lines under `/etc/dnsmasq.d/` by hand be
 You can access services directly through IP:Port. However, we recommend domain names and the Nginx proxy for WebUI access. This centralizes access, reduces exposed ports, and simplifies access control and auditing.
 
 If you want to expose new WebUI services through the Nginx portal, you can add service definitions to the [`infra_portal`](/docs/infra/param#infra_portal) parameter.
-For example, here's the Infra portal configuration used by Pigsty's official demo, exposing several additional services:
+This example runs Nginx on the same host as Supabase and Keycloak. Nginx terminates TLS directly. Replace the example domains and certificates with your own.
 
 ```yaml
 infra_portal:
-  home         : { domain: home.pigsty.cc }
+  home         : { domain: home.pigsty.io }
   grafana      : { domain: demo.pigsty.io ,endpoint: "${admin_ip}:3000" ,websocket: true }
-  vmetrics     : { domain: p.pigsty.cc ,endpoint: "${admin_ip}:8428" }
-  alertmanager : { domain: a.pigsty.cc ,endpoint: "${admin_ip}:9059" }
+  vmetrics     : { domain: p.pigsty.io ,endpoint: "${admin_ip}:8428" }
+  alertmanager : { domain: a.pigsty.io ,endpoint: "${admin_ip}:9059" }
   blackbox     : { endpoint: "${admin_ip}:9115" }
   vmalert      : { endpoint: "${admin_ip}:8880" }
   # Additional web portals
-  minio        : { domain: m.pigsty.cc ,endpoint: "${admin_ip}:9001" ,scheme: https ,websocket: true }
-  postgrest    : { domain: api.pigsty.cc  ,endpoint: "127.0.0.1:8884"   }
-  pgadmin      : { domain: adm.pigsty.cc  ,endpoint: "127.0.0.1:8885"   }
-  pgweb        : { domain: cli.pigsty.cc  ,endpoint: "127.0.0.1:8886"   }
-  bytebase     : { domain: ddl.pigsty.cc  ,endpoint: "127.0.0.1:8887"   }
-  gitea        : { domain: git.pigsty.cc  ,endpoint: "127.0.0.1:8889"   }
-  wiki         : { domain: wiki.pigsty.cc ,endpoint: "127.0.0.1:9002"   }
-  noco         : { domain: noco.pigsty.cc ,endpoint: "127.0.0.1:9003"   }
-  supa         : { domain: supa.pigsty.cc ,endpoint: "127.0.0.1:8000", websocket: true }
+  minio        : { domain: m.pigsty.io ,endpoint: "${admin_ip}:9001" ,scheme: https ,websocket: true }
+  postgrest    : { domain: api.pigsty.io  ,endpoint: "127.0.0.1:8884"   }
+  pgadmin      : { domain: adm.pigsty.io  ,endpoint: "127.0.0.1:8885"   }
+  pgweb        : { domain: cli.pigsty.io  ,endpoint: "127.0.0.1:8886"   }
+  bytebase     : { domain: ddl.pigsty.io  ,endpoint: "127.0.0.1:8887"   }
+  gitea        : { domain: git.pigsty.io  ,endpoint: "127.0.0.1:8889"   }
+  wiki         : { domain: wiki.pigsty.io ,endpoint: "127.0.0.1:9002"   }
+  noco         : { domain: noco.pigsty.io ,endpoint: "127.0.0.1:9003"   }
+  supa         : { domain: supa.pigsty.io ,endpoint: "127.0.0.1:8000" ,websocket: true ,enforce_https: true ,overwrite_forwarded_headers: true ,proxy_read_timeout: 300 }
+  keycloak     : { domain: sso.pigsty.io  ,endpoint: "127.0.0.1:8891" ,enforce_https: true ,overwrite_forwarded_headers: true }
 ```
 
 After updating the Nginx upstream service definitions, regenerate and reload the Nginx configuration:

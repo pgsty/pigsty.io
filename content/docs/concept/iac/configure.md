@@ -46,6 +46,8 @@ The **`configure`** script makes these adjustments from your environment and inp
 
 The `-v` range depends on the template. `fat`, `rich`, `vibe`, `docker`, `supabase`, `app/supa`, `fork/pgsql`, `fork/pgedge`, `demo/demo`, and `demo/saas` accept PG15–18. `ha/citus` and `build/oss` accept PG15–19, `fork/mongo` and `app/jumpserver` accept PG16–19, `fork/oriole` accepts PG16–18, and `fork/mssql` accepts PG17–18. `fork/polar` requires PG17 and `fork/agens` requires PG18. `fork/ivory` and `fork/pgtde` accept PG18–19, while `fork/halo` and `pg19` require PG19. `demo/kernel` sets a major per cluster and rejects `-v`. On EL8, native PostgreSQL supports PG15–18 and `fork/ivory` also supports PG19.
 
+[`app/keycloak`](/docs/conf/keycloak/) defaults to PG18. The template check accepts PG14–18, but normal Linux detection rejects retired PG14 packages. Use PG15–18 on supported Linux hosts.
+
 -----------------
 
 ## Usage Examples
@@ -61,7 +63,8 @@ The `-v` range depends on the template. `fat`, `rich`, `vibe`, `docker`, `supaba
 ./configure -c slim               # Use minimal template (PGSQL + ETCD only)
 ./configure -c full               # Use 4-node HA sandbox template, same as ha/full
 ./configure -c ha/trio            # Use 3-node HA template
-./configure -c supabase           # Use Supabase self-hosted template
+./configure -c supabase -g        # Fresh Supabase installation
+./configure -c app/keycloak -g    # Fresh Keycloak installation
 ./configure -c app/immich         # Use Immich photo-management template
 
 # Specify PostgreSQL version
@@ -282,6 +285,11 @@ $ ./configure -g
 [INFO] random passwords generated, check and save them
 ```
 
+For the following templates, `-g` generates additional application credentials on a fresh installation and omits passwords from terminal output. Back up the mode-`0600` inventory securely. Keep the original inventory and keys on upgrades and do not rerun `configure -g`.
+
+- [Supabase](/docs/conf/supabase/) (`supabase`, `app/supa`) generates an HS256 signing secret and two API tokens valid for five years, along with credentials and keys for Studio, Realtime, logs, S3, Vault, and pgBackRest.
+- [Keycloak](/docs/conf/keycloak/) (`app/keycloak`) generates separate passwords for `keycloak_db_password` and the temporary administrator (`KC_BOOTSTRAP_ADMIN_PASSWORD`).
+
 
 -----------------
 
@@ -351,6 +359,7 @@ Run `bin/validate pigsty.yml` to check the inventory. Each PostgreSQL host must 
 |  `app/registry`  | Docker Registry configuration                   |
 |  `app/immich`    | Immich photo and video management               |
 | `app/jumpserver` | JumpServer bastion host                          |
+| `app/keycloak` | Keycloak identity and access management |
 | `app/discourse` | Discourse community forum |
 {.wide .expand}
 

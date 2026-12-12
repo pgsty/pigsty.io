@@ -46,7 +46,8 @@ Use `./configure -c <conf>`, where `<conf>` is a path relative to `conf/` withou
 ./configure -c mongo            # FerretDB / MongoDB protocol stack; equivalent to fork/mongo
 ./configure -c mysql            # native MySQL 8.4 deployment; equivalent to demo/mysql
 ./configure -c ha/citus         # Distributed Citus HA cluster (PG18 by default)
-./configure -c supabase         # Supabase self-hosted configuration (15~18)
+./configure -c supabase -g      # Fresh Supabase installation (PG15–18)
+./configure -c app/keycloak -g  # Fresh Keycloak installation (PG18 by default)
 
 # Use multi-node HA templates
 ./configure -c ha/dual          # Use 2-node HA template
@@ -133,6 +134,7 @@ Use these templates to run applications with Docker:
 | [**`app/registry.yml`**](/docs/conf/registry/) | Docker Registry |
 | [**`app/immich.yml`**](/docs/conf/immich/) | Immich photo management |
 | [**`app/jumpserver.yml`**](/docs/conf/jumpserver/) | JumpServer bastion host |
+| [**`app/keycloak.yml`**](/docs/conf/keycloak/) | Keycloak identity service |
 | [**`app/discourse.yml`**](/docs/conf/discourse/) | Discourse community forum |
 {.wide .expand}
 

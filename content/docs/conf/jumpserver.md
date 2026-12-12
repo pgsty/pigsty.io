@@ -6,9 +6,7 @@ icon: fa-solid fa-shield-halved
 categories: [Reference]
 ---
 
-The `app/jumpserver` template deploys JumpServer Community Edition.
-It uses Pigsty-managed PostgreSQL 18 as its external database.
-A fresh amd64 deployment of `v5.1.1-ce` on PG18.7 passed the 2026-11-30 startup check. Database migrations completed, all seven long-running services were healthy, and the API responded through Nginx.
+The `app/jumpserver` template deploys JumpServer `v5.2.1-ce` with Pigsty-managed PostgreSQL 18 as the external database. Keep `JUMPSERVER_VERSION` and `CURRENT_VERSION` aligned.
 
 
 --------
@@ -21,7 +19,7 @@ A fresh amd64 deployment of `v5.1.1-ce` on PG18.7 passed the 2026-11-30 startup 
 - SSH Port: `2222`
 - KoKo Website Proxy Port: `5001`
 - Image Namespace: `registry.cn-beijing.aliyuncs.com/jumpservice`
-- Tested Platform: Linux amd64; startup check on external PostgreSQL 18.7 (`v5.1.1-ce`), full M3 test on external PostgreSQL 18.6 (`v5.0.0-ce`)
+- Startup check on PostgreSQL 18.7 with amd64 images emulated on ARM64. Version `v5.2.1-ce` completed migrations and all seven long-running services became healthy. Native ARM64 images and in-place upgrades remain unverified.
 - Related: [`meta`](/docs/conf/meta/)
 
 Usage:
@@ -53,4 +51,4 @@ Source: [`pigsty/conf/app/jumpserver.yml`](https://github.com/pgsty/pigsty/blob/
 Before deployment, replace `SECRET_KEY`, `BOOTSTRAP_TOKEN`, Redis and database passwords, the domain in `DOMAINS`, and the matching browser origins in `WS_ALLOWED_ORIGINS`.
 After production data exists, keep `SECRET_KEY` unchanged.
 
-The one-shot init service migrates the database and validates the host key before Core starts. Celery and connection components wait for Core health. `jms_init` should be `Exited (0)`. See the [JumpServer application guide](/docs/app/jumpserver/) for installation, the 5.0.0 and 4.10.19 upgrades, backup, recovery, and acceptance checks.
+The one-shot init service migrates the database and validates the host key before Core starts. Celery and connection components wait for Core health. `jms_init` should be `Exited (0)`. Leave Job Center disabled because the template omits the standalone SSH executor. See the [JumpServer guide](/docs/app/jumpserver/) for installation, upgrades, and verification.

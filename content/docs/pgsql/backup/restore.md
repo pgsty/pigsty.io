@@ -241,7 +241,11 @@ pg_pitr:
   port: 5432                       # Restore port, defaults to pg_port
 ```
 
-With `backup: true`, the `<data>-backup` path must be unused. Back up external WAL, tablespaces, and mounted storage separately. Replicas access a node-local POSIX repository on the primary over pgBackRest SSH and access object storage directly.
+With `backup: true`, the playbook checks `<data>-backup` on the inventory primary **before pausing Patroni or stopping services**. If the path exists, `down` stops there. Separate `-t pitr` and `-t backup` runs repeat this check. The move takes place during restore and covers only a self-contained primary data directory. Back up external WAL, tablespaces, and mounts separately.
+
+To keep both the previous copy and the current directory, check available space and rename the previous copy first. If you can overwrite the current directory, set `backup: false` to retry in place with `--delta`. The existing `<data>-backup` stays intact.
+
+Replicas access a node-local POSIX repository on the primary over pgBackRest SSH and access object storage directly.
 
 [Parameter mapping](/docs/pgsql/backup/mechanism/#parameter-mapping)
 

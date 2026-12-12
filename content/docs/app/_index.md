@@ -22,14 +22,19 @@ First [install Pigsty](/docs/deploy/install/) on the admin node, then configure 
 ```bash
 cd ~/pigsty
 ./bootstrap
-./configure -c <template>     # e.g. app/dify, app/immich, app/jumpserver, app/maybe, supabase
+./configure -c <template> -g  # fresh install, e.g. app/dify, app/keycloak, supabase
 vi pigsty.yml                 # edit passwords, domains, IPs, and secrets
 ./deploy.yml                  # deploy infrastructure and databases
 ./docker.yml                  # install Docker
 ./app.yml                     # launch applications
 ```
 
-`app.yml` copies the `app/<name>` template to `/opt/<name>` (or `apps.<name>.dest`), prepares directories from `apps.<name>.file`, writes a `.env` file with mode `0600` from `apps.<name>.conf`, then runs the application's default `make` target. Use `apps.<name>.args` to select other Make targets. Application startup inherits `proxy_env` proxy variables; `--check` mode skips the actual `make` execution.
+`app.yml` copies `app/<name>` to `/opt/<name>` (or `apps.<name>.dest`), prepares directories from `apps.<name>.file`, then runs `make`. Use `apps.<name>.args` to select other Make targets. Startup inherits `proxy_env`. Check mode (`--check`) skips startup.
+
+### Updating application settings
+
+- **Install or upgrade files.** When a bundled template includes `.env` and `apps.<name>.conf` is nonempty, `app_install` merges the template defaults and inventory overrides into a single mode-`0600` write. Even `-t app_install` alone replaces local edits. A custom `src` or a template without `.env` still uses recursive copy, with `app_config` applying overrides separately.
+- **Change settings only.** On an installed application, `-t app_config` updates only the keys in the inventory and preserves other lines. For the default Supabase stack, `./app.yml -l supabase -t app_config,app_launch` also recreates affected containers.
 
 Values in `apps.<name>.conf` are written deterministically to `.env` as **literals**: `null` becomes an empty value, booleans become lowercase `true` / `false`, and `$` is escaped as `$$`. Strings containing `$`, whitespace, quotes, `#`, `\`, or non-ASCII characters are enclosed in JSON double quotes. Passwords, hashes, and `${OTHER_VARIABLE}` in this configuration therefore **do not** undergo a second round of Docker Compose expansion. Evaluate dynamic connection strings through Ansible/Jinja first, with special characters in passwords still URL-encoded. Compose interpolation remains available only in unescaped lines edited directly in `.env`.
 
@@ -44,6 +49,7 @@ The following app config templates are actively maintained (`conf/app/*.yml`, `c
 - `app/electric`
 - `app/maybe`
 - `app/immich`
+- [`app/keycloak`](/docs/app/keycloak/)
 - `app/jumpserver`
 - `app/registry`
 - `app/insforge`

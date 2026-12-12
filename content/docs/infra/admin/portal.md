@@ -69,6 +69,8 @@ Pigsty generates Nginx configuration files only for services with a defined `dom
 | `index`     | Enable directory listing (for static) |
 | `log`       | Custom log file name                  |
 | `websocket` | Enable WebSocket support              |
+| `overwrite_forwarded_headers` | Rebuild forwarding headers from the local request (default `false`) |
+| `proxy_read_timeout` | Seconds between upstream reads (default `120`) |
 | `auth`      | Enable Basic Auth                     |
 | `realm`     | Basic Auth prompt message             |
 {.full-width}
@@ -76,6 +78,12 @@ Pigsty generates Nginx configuration files only for services with a defined `dom
 ----------------
 
 When `conf` is set, that template takes precedence. Otherwise, the role selects a generic template based on `home`, `path`, and `endpoint`.
+
+By default, `endpoint.conf` preserves `$http_host` and appends the client address to `X-Forwarded-For`.
+The [Keycloak](/docs/app/keycloak/) and [Supabase](/docs/app/supabase/) templates enable `overwrite_forwarded_headers` because Pigsty Nginx terminates client TLS directly. Nginx sets `X-Forwarded-Host`, `X-Forwarded-Proto`, `X-Forwarded-Port`, and `X-Forwarded-For` to `$host`, `$scheme`, `$server_port`, and `$remote_addr` respectively and clears `X-Forwarded-Prefix`.
+If a load balancer terminates TLS first, review the proxy chain to avoid sending the wrong scheme, port, or client address to the application.
+
+`proxy_read_timeout` limits the idle interval between reads. The Supabase portal uses `300` seconds to match Envoy's idle timeout.
 
 ## Configuration Examples
 
@@ -249,7 +257,7 @@ These routes provide one entry point for all monitoring and developer components
 
 ## Full Example
 
-Here's the Nginx configuration used by Pigsty's public demo site [demo.pigsty.io](https://demo.pigsty.io):
+This example runs Nginx on the same host as Supabase and Keycloak. Nginx terminates TLS directly. Replace the example domains and certificates with your own.
 
 ```yaml
 infra_portal:
@@ -264,7 +272,8 @@ infra_portal:
   gitea        : { domain: git.pigsty.io  ,endpoint: "127.0.0.1:8889" }
   wiki         : { domain: wiki.pigsty.io ,endpoint: "127.0.0.1:9002" }
   noco         : { domain: noco.pigsty.io ,endpoint: "127.0.0.1:9003" }
-  supa         : { domain: supa.pigsty.io ,endpoint: "10.10.10.10:8000" ,websocket: true }
+  supa         : { domain: supa.pigsty.io ,endpoint: "127.0.0.1:8000" ,websocket: true ,enforce_https: true ,overwrite_forwarded_headers: true ,proxy_read_timeout: 300 }
+  keycloak     : { domain: sso.pigsty.io  ,endpoint: "127.0.0.1:8891" ,enforce_https: true ,overwrite_forwarded_headers: true }
   dify         : { domain: dify.pigsty.io ,endpoint: "10.10.10.10:8001" ,websocket: true }
   odoo         : { domain: odoo.pigsty.io ,endpoint: "127.0.0.1:8069"   ,websocket: true }
   mm           : { domain: mm.pigsty.io   ,endpoint: "10.10.10.10:8065" ,websocket: true }

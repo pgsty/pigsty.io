@@ -327,6 +327,19 @@ The monitoring username and password must match [`pg_monitor_username`](/docs/pg
 
 ---------------------
 
+**Exclude monitoring queries**
+
+`pg_query` groups calls by database and query ID and collects the 128 most frequently called entries per instance. With database auto-discovery, the same collector query can take a slot in each database.
+On new clusters, [`pg_default_roles`](/docs/pgsql/param/#pg_default_roles) disables statement tracking for `dbuser_monitor`. This login can still read application statistics. Grafana queries that use the same login are also excluded.
+
+For an existing cluster, run the following command once as a superuser on the primary. Substitute your dedicated monitoring login. Skip this step if applications share the login or your provider restricts the setting.
+
+```sql
+ALTER ROLE dbuser_monitor SET pg_stat_statements.track = 'none';
+```
+
+Reconnect the exporters on each instance and any other clients using that login. Run `SHOW pg_stat_statements.track` in a new monitoring session to verify that it returns `none`. Older entries may remain in the top 128 for a while. There is no need to reset global statistics.
+
 ### Monitor Authentication
 
 Add these rules to `pg_hba.conf`.
@@ -358,8 +371,7 @@ GRANT USAGE ON SCHEMA monitor TO dbuser_monitor;   -- Allow monitoring user to u
 
 ### Monitor Extension
 
-The monitoring extension is optional.
-However, enabling `pg_stat_statements` is strongly recommended because it supplies important query performance data.
+To collect query performance statistics, enable `pg_stat_statements` in the exporter’s main database (usually `postgres`).
 
 Add this extension to `shared_preload_libraries` to enable it.
 Changing this parameter requires a database restart.
@@ -368,14 +380,12 @@ Changing this parameter requires a database restart.
 CREATE EXTENSION IF NOT EXISTS "pg_stat_statements" WITH SCHEMA "monitor";
 ```
 
-Install this extension in the default administration database, `postgres`.
-Some RDS services do not allow a monitoring schema in `postgres`.
-In this case, install `pg_stat_statements` in the default `public` schema.
-Configure the monitoring user search_path as shown above so it can find the `pg_stat_statements` view.
+If the extension is already installed in another schema, grant the monitoring login `USAGE` on that schema and include it in the login’s `search_path` so the collector can call `pg_stat_statements(false)`. If your provider does not allow a dedicated `monitor` schema, use `public`.
 
 ```sql
-CREATE EXTENSION IF NOT EXISTS "pg_stat_statements";
-ALTER USER dbuser_monitor SET search_path = monitor,public; -- Recommended to ensure pg_stat_statements extension works properly
+CREATE EXTENSION IF NOT EXISTS "pg_stat_statements" WITH SCHEMA public;
+GRANT USAGE ON SCHEMA public TO dbuser_monitor;
+ALTER ROLE dbuser_monitor SET search_path = monitor, public;
 ```
 
 

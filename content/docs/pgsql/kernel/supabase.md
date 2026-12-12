@@ -34,22 +34,15 @@ For the complete procedure, see: [**Supabase Self-Hosting Guide**](/docs/app/sup
 ## Quick Start
 
 Pigsty's default [`supabase.yml`](https://github.com/pgsty/pigsty/blob/main/conf/supabase.yml) configuration template defines a single-node Supabase.
-The current application combination tracks `self-hosted/v0.8.4` (commit `189adda`), with Envoy and external Pigsty-managed PostgreSQL 18 as the defaults. The template still supports PostgreSQL 15–18. See the [self-hosting guide](/docs/app/supabase) for complete versions and the upgrade procedure for existing deployments.
+The current application combination tracks `self-hosted/v0.8.6` (commit `d65dacd`), with Envoy and external Pigsty-managed PostgreSQL 18 as the defaults. The template still supports PostgreSQL 15–18. See the [self-hosting guide](/docs/app/supabase) for complete versions and the upgrade procedure for existing deployments.
 
-First, use Pigsty's [standard installation process](/docs/setup/install) to install the Silo and PostgreSQL instances required for Supabase:
+On a fresh host, follow the [standard installation process](/docs/setup/install/) to prepare Pigsty, generate the inventory, and review the [application settings](#configuration-details).
 
 ```bash
 cd ~/pigsty
-./configure -c supabase  # Important: modify passwords and other key info in config!
-./deploy.yml         # Install Pigsty, PostgreSQL, and Silo
-```
-
-Before you deploy Supabase, adjust the [Supabase parameters](#configuration-details) in `pigsty.yml` for your environment.
-In particular, change the passwords.
-
-Then run [`docker.yml`](/docs/docker/playbook) and [`app.yml`](/docs/docker/playbook) to deploy the Supabase containers:
-
-```bash
+./configure -c supabase -g  # Fresh installations only
+vi pigsty.yml               # Configure domains, public URLs, and certificates
+./deploy.yml                # Install Pigsty, PostgreSQL, and Silo
 ./docker.yml -l supabase  # Install Docker on the supabase group
 ./app.yml -l supabase     # Start stateless containers on the supabase group
 ```
@@ -57,11 +50,7 @@ Then run [`docker.yml`](/docs/docker/playbook) and [`app.yml`](/docs/docker/play
 In China, configure Docker mirrors or proxy servers to bypass GFW restrictions when you pull DockerHub images.
 [Professional subscriptions](/docs/about/service) include [offline installation](/docs/setup/offline) of Pigsty and Supabase without internet access.
 
-By default, Pigsty exposes web services through Nginx on the administration node/INFRA node.
-Add local DNS resolution that points `supa.pigsty` to this node.
-Then open `https://supa.pigsty` in a browser to access the Supabase Studio management interface.
-
-> Default username and password: supabase / pigsty
+Nginx proxies HTTPS requests to `127.0.0.1:8000` on the same host. Open Studio at your configured domain (default `https://supa.pigsty`). Sign in as `supabase` with `DASHBOARD_PASSWORD` from the inventory.
 
 {{< asciinema file="demo/supabase.cast" markers="0:Check,11:Install,43:Config,307:Docker,321:Domain,340:App,350:Verify" theme="solarized-light" speed="1.3" autoplay="true" loop="true" >}}
 
@@ -70,6 +59,6 @@ Then open `https://supa.pigsty` in a browser to access the Supabase Studio manag
 
 ## Configuration Details
 
-`./configure -c supabase` generates `~/pigsty/pigsty.yml`. Before running `./deploy.yml`, review and update at least the passwords, keys, and domains in this file.
+`./configure -c supabase -g` writes application credentials, the Vault root key, and backup encryption passwords to `~/pigsty/pigsty.yml`. Back up this inventory securely off the host and preserve its keys across upgrades. Public signup is disabled by default.
 
 For complete configuration guidance, see the [Supabase Self-Hosting Guide](/docs/app/supabase).

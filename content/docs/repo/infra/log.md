@@ -6,6 +6,26 @@ icon: fa-solid fa-clipboard-list
 categories: [Reference]
 ---
 
+## 2026-12-12 {.update date="2026-12-12"}
+
+The local APT and YUM repositories now carry all 12 upgrades for amd64 and arm64. The 24 DEBs and 24 RPMs await CDN publication.
+
+| Name | Old | New | Comment |
+| :--- | :---: | :---: | :--- |
+| [claude-code](https://github.com/anthropics/claude-code/releases/tag/v2.1.346) | 2.1.345 | 2.1.346 |  |
+| [cli-proxy-api](https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.23) | 8.1.20 | 8.1.23 |  |
+| [codex](https://github.com/openai/codex/releases/tag/rust-v0.177.3) | 0.177.1 | 0.177.3 |  |
+| [grafana-victorialogs-ds](https://github.com/VictoriaMetrics/victorialogs-datasource/releases/tag/v0.36.1) | 0.36.0 | 0.36.1 | Connection tests and the query editor no longer expose the VictoriaLogs URL in error messages |
+| [hugo](https://github.com/gohugoio/hugo/releases/tag/v0.172.1) | 0.172.0 | 0.172.1 |  |
+| [lego](https://github.com/go-acme/lego/releases/tag/v5.10.2) | 5.10.0 | 5.10.2 |  |
+| [opencode](https://github.com/anomalyco/opencode/releases/tag/v2.5.1) | 1.19.6 | 2.5.1 | `opencode serve` uses the v2 API. For health checks, replace `/global/health` with an authenticated `GET /api/info` request and check the `version` field |
+| [orca-ide](https://github.com/stablyai/orca/releases/tag/v1.4.307) | 1.4.305 | 1.4.307 |  |
+| [pg-exporter](https://github.com/pgsty/pg_exporter/releases/tag/v1.8.0) | 1.7.2 | 1.8.0 | Merge the new collector YAML on upgrade. On standbys, `pg_lag` reports `NaN` when streaming cannot be confirmed. `pg_seq_last_value` is now a gauge |
+| [pgstream](https://github.com/xataio/pgstream/releases/tag/v1.7.0) | 1.6.0 | 1.7.0 |  |
+| [pi-coding-agent](https://github.com/earendil-works/pi/releases/tag/v1.10.0) | 1.9.1 | 1.10.0 | `codemode.reachesTools` now returns an empty list. Use `pi.registerPendingNamespace()` for deferred tool registration |
+| [sow](https://github.com/pgsty/sow/releases/tag/v0.10.0) | 0.9.1 | 0.10.0 | Workspaces stay on schema v13. `sow create --pigsty --trim` deletes optional packages in place |
+{.wide .expand}
+
 ## 2026-12-11 {.update date="2026-12-11"}
 
 On the evening of December 11, both the China and global APT and YUM indexes listed all 41 packages below on x86_64 and ARM64, including 18 additions. The table gives upstream versions. DEB and RPM release revisions can differ. [China APT](https://repo.pigsty.cc/apt/infra/dists/generic/main/binary-amd64/Packages.gz) · [China YUM](https://repo.pigsty.cc/yum/infra/x86_64/repodata/repomd.xml) · [Global APT](https://repo.pigsty.io/apt/infra/dists/generic/main/binary-amd64/Packages.gz) · [Global YUM](https://repo.pigsty.io/yum/infra/x86_64/repodata/repomd.xml)

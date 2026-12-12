@@ -50,7 +50,7 @@ Use the same plan for every member of the destination cluster. A full run execut
 
 An explicit target defaults to `action: pause`. Inspect the recovered data through the primary’s local socket in `/pg/tmp`. The `shutdown` action stops PostgreSQL at the target. The `promote` action promotes it there. The playbook checks the current attempt’s log and recovery state. Verify the business boundary before running `up`.
 
-The default `replica: preserve` keeps replicas’ old data until `up`. With a compatible destination chain, replicas restore in parallel from one incremental backup on the recovered primary and verify streaming. Disabled archiving, a missing compatible chain, or an explicit `basebackup` policy uses a streaming base backup. Setting `backup: true` moves a self-contained primary data directory to an unused `<data>-backup` path.
+The default `replica: preserve` keeps replicas’ old data until `up`. With a compatible destination chain, replicas restore in parallel from one incremental backup on the recovered primary and verify streaming. Disabled archiving, a missing compatible chain, or an explicit `basebackup` policy uses a streaming base backup. With `backup: true`, the playbook checks that `<data>-backup` is unused before pausing Patroni. It moves the self-contained primary data directory during restore.
 
 
 ----------------

@@ -1875,7 +1875,7 @@ pg_default_roles:                 # default roles and users in postgres cluster
   - { name: postgres     ,superuser: true  ,comment: system superuser }
   - { name: replicator ,replication: true  ,roles: [pg_monitor, dbrole_readonly] ,comment: system replicator }
   - { name: dbuser_dba   ,superuser: true  ,roles: [dbrole_admin]  ,pgbouncer: true ,pool_mode: session, pool_connlimit: 16 ,comment: pgsql admin user }
-  - { name: dbuser_monitor ,roles: [pg_monitor, dbrole_readonly] ,pgbouncer: true ,parameters: {log_min_duration_statement: 1000 } ,pool_mode: session ,pool_connlimit: 8 ,comment: pgsql monitor user }
+  - { name: dbuser_monitor ,roles: [pg_monitor, dbrole_readonly] ,pgbouncer: true ,parameters: {log_min_duration_statement: 1000, pg_stat_statements.track: 'none' } ,pool_mode: session ,pool_connlimit: 8 ,comment: pgsql monitor user }
 pg_default_privileges:            # default privileges when admin user creates objects
   - GRANT USAGE      ON SCHEMAS   TO dbrole_readonly
   - GRANT SELECT     ON TABLES    TO dbrole_readonly
@@ -1986,10 +1986,10 @@ pg_default_roles:                 # default roles and users in postgres cluster
   - { name: postgres     ,superuser: true                                          ,comment: system superuser }
   - { name: replicator ,replication: true  ,roles: [pg_monitor, dbrole_readonly]   ,comment: system replicator }
   - { name: dbuser_dba   ,superuser: true  ,roles: [dbrole_admin]  ,pgbouncer: true ,pool_mode: session, pool_connlimit: 16 , comment: pgsql admin user }
-  - { name: dbuser_monitor   ,roles: [pg_monitor, dbrole_readonly] ,pgbouncer: true ,parameters: {log_min_duration_statement: 1000 } ,pool_mode: session ,pool_connlimit: 8 ,comment: pgsql monitor user }
+  - { name: dbuser_monitor   ,roles: [pg_monitor, dbrole_readonly] ,pgbouncer: true ,parameters: {log_min_duration_statement: 1000, pg_stat_statements.track: 'none' } ,pool_mode: session ,pool_connlimit: 8 ,comment: pgsql monitor user }
 ```
 
-
+On new clusters, `pg_stat_statements.track: 'none'` keeps queries from the dedicated `dbuser_monitor` login out of the top queries. If you override `pg_default_roles`, retain this setting in the monitoring user's `parameters`. For existing clusters, see [Monitor User](/docs/pgsql/monitor/#monitor-user).
 
 
 ### `pg_default_privileges`
@@ -2246,10 +2246,8 @@ Parameter Name: `pgbackrest_init_backup`, Type: `bool`, Level: `C`
 
 Perform a full backup immediately after pgBackRest initialization completes? Default is `true`.
 
-The task runs only on the primary and only when [`pg_upstream`](#pg_upstream) is undefined.
-It uses `ignore_errors`, so enabling it does not guarantee that a base backup exists.
-It writes `/etc/pgbackrest/initial.done` only after a successful backup.
-Afterward, verify the repository with `pig pb info` or `pb info`.
+The task runs only on the primary when [`pg_upstream`](#pg_upstream) is undefined. It skips the initial backup if stanza creation failed in this run.
+Only a successful backup writes `/etc/pgbackrest/initial.done`. Deployment continues after either failure. Outside check mode, `pg_done` prints `[WARN]` and a [retry command](/docs/pgsql/backup/admin/#enable-backup). Verify the backup with `pig pb info`.
 
 
 
@@ -2320,7 +2318,7 @@ pg_pitr:
   replica: preserve                # preserve, delta, or basebackup
   repo_shared: false               # Set true for the same POSIX repository mounted at the same path on all members
   archive: true                    # Preserve archiving settings, use false for an exploratory restore
-  backup: false                    # Move self-contained primary PGDATA to an unused <data>-backup path
+  backup: false                    # If true, check <data>-backup before pausing Patroni and move primary PGDATA there before restore
   db_include: []                   # Databases to include in a selective restore
   db_exclude: []                   # Databases to exclude
   link_map: {}                     # PGDATA symlink mappings such as pg_wal

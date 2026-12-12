@@ -25,13 +25,21 @@ The current [`files/grafana/infra`](https://github.com/pgsty/pigsty/tree/main/fi
 | [VictoriaMetrics Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/vmetrics-instance.json) | VictoriaMetrics scraping/query status |
 | [VMAlert Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/vmalert-instance.json) | Alert rule execution status |
 | [Alertmanager Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/alertmanager-instance.json) | Alert aggregation and notifications |
-| [VictoriaLogs Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/vlogs-instance.json) | Log ingestion, querying, and indexing |
+| [VictoriaLogs Instance (definition)](https://github.com/pgsty/pigsty/blob/main/files/grafana/infra/vlogs-instance.json) | Log ingestion, querying, and indexing |
 | [Logs Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/logs-instance.json) | View log information on a single node |
-| [VictoriaTraces Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/vtraces-instance.json) | Trace storage and querying |
-| [Inventory CMDB (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/inventory-cmdb.json) | CMDB visualization |
+| [VictoriaTraces Instance (definition)](https://github.com/pgsty/pigsty/blob/main/files/grafana/infra/vtraces-instance.json) | Trace storage and querying |
+| [Inventory CMDB (definition)](https://github.com/pgsty/pigsty/blob/main/files/grafana/infra/inventory-cmdb.json) | Browse PostgreSQL clusters, instances, services, and databases plus Redis clusters, instances, and nodes from CMDB views |
 | [ETCD Overview](https://demo.pigsty.cc/ui/d/etcd-overview) | etcd cluster monitoring |
 | [Vault Overview](https://demo.pigsty.cc/ui/d/vault-overview) | Vault (OpenBao) secrets cluster monitoring |
 {.wide .expand}
+
+On Pigsty Home, a dark red tile under `Instances` indicates a failed check. PostgreSQL and Node checks are independent even on the same host. Select a tile to open its instance dashboard.
+
+On Pigsty Home and INFRA Overview, the `Firing` and `Pending` counts reflect the end of the selected time range. The list groups alerts still firing at that point by name and severity. Use the history chart to find alerts that have already resolved.
+
+- **Nginx Instance** measures uptime from the start of the Nginx exporter. The `stub_status` endpoint does not report the Nginx start time.
+- **Grafana Instance** groups `queryData` request rates, mean duration, and mean request size by data source plugin. One request can batch multiple queries.
+- **VictoriaLogs and VictoriaTraces** include metadata requests under `/select/` in their request rates. Concurrent queries count only running queries. A single trace request may carry several spans, so check both insert requests and ingested spans per second.
 
 ----------------
 

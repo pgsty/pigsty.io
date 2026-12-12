@@ -184,7 +184,7 @@ This playbook contains the following subtasks:
 #     - pg_service_config : generate local haproxy config for pg services
 #     - pg_service_reload : expose postgres services with haproxy
 #
-# pg_done                 : print deployment summary
+# pg_done                 : print connection details or a retry command on stanza or initial backup failure
 #
 # monitor                 : setup pgsql monitoring and register to infra
 #   - pg_exporter         : configure and launch pg_exporter
@@ -489,15 +489,20 @@ Remote `pg_exporter_<cls>-<seq>.service` instances on Infra nodes run as `promet
 
 **Remote Database Setup**
 
-Remote PostgreSQL instances need a monitoring user:
+Create the monitoring user in the exporter’s main database (usually `postgres`). Replace the example password with the one in your inventory. This example assumes `pg_stat_statements` is preloaded. If the extension is already installed in another schema, use that schema in `GRANT USAGE` and `search_path`.
 
 ```sql
 CREATE USER dbuser_monitor;
 COMMENT ON ROLE dbuser_monitor IS 'system monitor user';
 ALTER USER dbuser_monitor PASSWORD 'DBUser.Monitor';
 GRANT pg_monitor TO dbuser_monitor;
+CREATE SCHEMA IF NOT EXISTS monitor;
 CREATE EXTENSION IF NOT EXISTS "pg_stat_statements" WITH SCHEMA "monitor";
+GRANT USAGE ON SCHEMA monitor TO dbuser_monitor;
+ALTER ROLE dbuser_monitor SET search_path = monitor, public;
 ```
+
+For a dedicated monitoring login, set `pg_stat_statements.track` to `none` if your provider permits it. See [Monitor User](/docs/pgsql/monitor/#monitor-user).
 
 **Limitations**
 

@@ -405,10 +405,10 @@ This playbook is described in more detail in [Playbook: One-Time Installation](/
 > [![logs-instance.jpg](/img/dashboard/logs-instance.jpg)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/logs-instance.json)
 
 
-[CMDB Overview (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/inventory-cmdb.json): CMDB visualization
+[Inventory CMDB (definition)](https://github.com/pgsty/pigsty/blob/main/files/grafana/infra/inventory-cmdb.json): CMDB visualization
 
-> [!DETAILS]- CMDB Overview Dashboard
-> [![cmdb-overview.jpg](/img/dashboard/cmdb-overview.jpg)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/inventory-cmdb.json)
+> [!DETAILS]- Inventory CMDB Dashboard
+> [![cmdb-overview.jpg](/img/dashboard/cmdb-overview.jpg)](https://github.com/pgsty/pigsty/blob/main/files/grafana/infra/inventory-cmdb.json)
 
 
 [ETCD Overview](https://demo.pigsty.cc/ui/d/etcd-overview): etcd metrics and logs

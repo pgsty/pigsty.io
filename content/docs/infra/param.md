@@ -402,7 +402,7 @@ Each record has a key and a value dictionary. The key, `name`, identifies the co
 - `endpoint`: Upstream server address for a reverse proxy. Usually, use it as an alternative to `path`.
   - `${admin_ip}` can be used as a placeholder in the configuration and will be dynamically replaced with [`admin_ip`](#admin_ip) during deployment
   - Default reverse proxy servers use [endpoint.conf](https://github.com/pgsty/pigsty/blob/main/roles/infra/templates/nginx/endpoint.conf) as the configuration template
-  - Reverse proxy servers can also configure `websocket` and `scheme` parameters
+  - The following proxy options apply to the default `endpoint.conf` template.
 - `path`: Local directory for a file server. Usually, use it as an alternative to `endpoint`.
   - Local web servers use [path.conf](https://github.com/pgsty/pigsty/blob/main/roles/infra/templates/nginx/path.conf) as the configuration template
   - Local web servers can also configure the `index` parameter to enable file index pages
@@ -410,6 +410,8 @@ Each record has a key and a value dictionary. The key, `name`, identifies the co
 - `cert`: Certificate file path; if configured, will override the default certificate path
 - `key`: Certificate key file path; if configured, will override the default certificate key path
 - `websocket`: Whether to enable WebSocket support
+- `overwrite_forwarded_headers` defaults to `false`. When Nginx terminates client TLS directly, set it to `true` to rebuild forwarding headers from the request and clear `X-Forwarded-Prefix`. See [portal configuration](/docs/infra/admin/portal/).
+- `proxy_read_timeout` sets the maximum interval between successive reads from the upstream in seconds (default `120`).
   - Only reverse proxies can use this parameter. If enabled, it permits upstream WebSocket connections.
 - `scheme`: Protocol used by the upstream server; if configured, will override the default protocol
   - Default is http; if configured as https, it will force HTTPS connections to the upstream server

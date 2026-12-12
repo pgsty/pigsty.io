@@ -47,11 +47,18 @@ If backup was disabled at creation, or repository settings have changed, run the
 ./pgsql.yml -t pg_backup -l pg-meta   # Configure pgBackRest and create the stanza
 ```
 
-After cluster initialization, Pigsty attempts an initial full backup.
-It writes `/etc/pgbackrest/initial.done` only after the backup command succeeds.
-If the attempt fails, the playbook ignores the failure and leaves no marker.
-This file only prevents the initialization task from repeating.
-Always verify repository state with `pig pb info` or `pgbackrest info`.
+By default, Pigsty attempts an initial full backup on the primary. If stanza creation fails, that host skips the initial backup.
+Deployment continues after either failure. During a normal run, `pg_done` prints `[WARN]` on the affected host and identifies the failed step.
+Fix the underlying error, then retry just these tasks.
+
+```bash
+./pgsql.yml -i pigsty.yml -l pg-meta -t pgbackrest_init,pgbackrest_backup,pg_done
+```
+
+Pigsty writes `/etc/pgbackrest/initial.done` only after the initial backup succeeds to prevent repeat backups.
+`[DONE]` summarizes the current run. Running `pg_done` alone or using `--check` cannot verify the backup.
+Run `pig pb info` on the primary to confirm that the repository contains a usable backup.
+
 Define scheduled backups with [**`pg_crontab`**](/docs/pgsql/param#pg_crontab); see [**Backup Policy**](/docs/pgsql/backup/policy/).
 
 

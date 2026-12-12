@@ -12,7 +12,7 @@ no_list: true
 | Kernel | Features | Versions · [SQL results](#versions) |
 |:---|:---|:---|
 | [**PostgreSQL**](#about-postgres) | Native kernel and extensions | [19.0](#postgres-19), [18.7](#postgres-18), [17.12](#postgres-17), [16.16](#postgres-16), [15.20](#postgres-15) |
-| [**Supabase**](#about-supabase) | Backend as a service | Self-hosted v0.8.4 · [PG18 by default](#postgres-18) |
+| [**Supabase**](#about-supabase) | Backend as a service | Self-hosted v0.8.6 · [PG18 by default](#postgres-18) |
 | [**Citus**](#about-citus) | Sharding and multi-tenancy | Extension 15.0.0, 14.4.1, 13.6.0 · [PostgreSQL](#postgres-19) |
 | [**Mimus**](#about-mimus) | Multiple protocols and transparent encryption | [19.0.1](#mimus) |
 | [**Babelfish**](#about-babelfish) | SQL Server compatibility | [7.0.0-alpha1](#babelfish-19), [6.2.0](#babelfish), [5.7.0](#babelfish-17) |
@@ -112,7 +112,7 @@ Pigsty defaults to PostgreSQL 18.7. EL10 and Debian 13 offer PG15–19. The cata
 
 ### Supabase {#about-supabase}
 
-Supabase adds authentication, a data API, realtime subscriptions, and object storage to PostgreSQL. The self-hosted template uses `self-hosted/v0.8.4` with PG18 by default and also supports PG15–17. PostgreSQL can be backed up and failed over independently of the application services. SQL `version()` reports the host PostgreSQL version. [Pigsty configuration](/docs/pgsql/kernel/supabase/) · [Self-hosting guide](/docs/app/supabase/)
+Supabase adds authentication, a data API, realtime subscriptions, and object storage to PostgreSQL. The self-hosted template uses `self-hosted/v0.8.6` with PG18 by default and also supports PG15–17. PostgreSQL can be backed up and failed over independently of the application services. SQL `version()` reports the host PostgreSQL version. [Pigsty configuration](/docs/pgsql/kernel/supabase/) · [Self-hosting guide](/docs/app/supabase/)
 
 ### Citus {#about-citus}
 

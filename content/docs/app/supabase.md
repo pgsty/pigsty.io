@@ -14,7 +14,7 @@ This tutorial requires basic Linux knowledge. Otherwise, consider using Supabase
 
 The commands below use the matching [**application files**](https://github.com/pgsty/pigsty/tree/main/app/supabase) and [**configuration template**](https://github.com/pgsty/pigsty/blob/main/conf/supabase.yml), with Envoy (`api-gw`) and external PG18 by default.
 
-The template follows Supabase `self-hosted/v0.8.4` and includes Envoy integration and migration scripts. Use the configuration template, application directory, and SQL files from the same Pigsty release for deployment or upgrades. Copying only new YAML or SQL is insufficient for a cross-version upgrade.
+The template tracks Supabase [`self-hosted/v0.8.6`](https://github.com/supabase/supabase/tree/d65dacdb74d173f73839c98c09d74ddcc88a6502/docker). The commands below are for fresh installations only. For an existing deployment, read the [upgrade procedure](#upgrading-existing-deployments) first and keep your current credentials and encryption keys.
 
 --------
 
@@ -24,14 +24,14 @@ The template follows Supabase `self-hosted/v0.8.4` and includes Envoy integratio
 
 ```bash
 cd ~/pigsty
-./configure -c supabase    # Use supabase config (change credentials in pigsty.yml)
-vi pigsty.yml              # Edit domain, passwords, keys...
+./configure -c supabase -g # Generate credentials for a fresh installation
+vi pigsty.yml              # Configure domains, public URLs, and certificates
 ./deploy.yml               # Standard single-node Pigsty deployment
 ./docker.yml -l supabase   # Install Docker on the supabase group
 ./app.yml -l supabase      # Start stateless containers on the supabase group (may be slow)
 ```
 
-After installation, access Supa Studio on port `8000` with username `supabase` and password `pigsty`.
+Open Studio through the configured HTTPS portal (default `https://supa.pigsty`). Sign in as `supabase` with `DASHBOARD_PASSWORD` from the inventory. By default the gateway only listens on `127.0.0.1:8000` and public signup is disabled.
 
 ![Supabase](/img/pigsty/supabase.webp)
 
@@ -47,7 +47,7 @@ After installation, access Supa Studio on port `8000` with username `supabase` a
 - [ ] Static internal IPv4 address
 - [ ] [**Supported Linux distro**](/docs/ref/linux) installed
 - [ ] [**Standard Pigsty installation**](/docs/setup/install)
-- [ ] Modified config file: domain, passwords, IP address
+- [ ] Configure DNS, trusted certificates, and public URLs. Back up the generated inventory securely off the host.
 - [ ] [**Docker module installed**](/docs/docker), ensure proxy/mirror available
 - [ ] Use Pigsty's [`app.yml`](/docs/docker/playbook) to start Supabase
 
@@ -119,22 +119,20 @@ The current template supports PostgreSQL 15-18, with 18 as the default. You can 
 Start with single-node deployment. Multi-node high availability is covered later.
 
 [Prepare](/docs/deploy/prepare) a fresh [Linux server](/docs/deploy/prepare), use the Pigsty [`supabase`](/docs/conf/supabase/) configuration template for [standard installation](/docs/setup/install),
-then run [`docker.yml`](/docs/docker/playbook#dockeryml) and `app.yml` to start stateless Supabase containers (`api-gw` uses HTTP port `8000` by default; use the Nginx portal for HTTPS).
+then run [`docker.yml`](/docs/docker/playbook#dockeryml) and `app.yml` to start the Supabase containers. Nginx on the same host terminates TLS and redirects HTTP to HTTPS.
 
 ```bash
 cd ~/pigsty
-./configure -c supabase    # Use supabase config (change credentials in pigsty.yml)
-vi pigsty.yml              # Edit domain, passwords, keys...
+./configure -c supabase -g # Generate credentials for a fresh installation
+vi pigsty.yml              # Configure domains, public URLs, and certificates
 ./deploy.yml               # Install Pigsty
 ./docker.yml -l supabase   # Install Docker on the supabase group
 ./app.yml -l supabase      # Start stateless containers on the supabase group
 ```
 
-Before deploying Supabase, modify the auto-generated `pigsty.yml` configuration file (domain and passwords) according to your needs.
-For local development/testing, you can skip this and customize later.
+Before running `./deploy.yml`, review the [domain and certificate settings](#advanced-domain-configuration) in `pigsty.yml`. Set `SUPABASE_PUBLIC_URL` to the HTTPS gateway URL, `SITE_URL` to the frontend URL, and `API_EXTERNAL_URL` to the Auth URL including `/auth/v1`. The Silo endpoint also needs working DNS and a matching certificate.
 
-If configured correctly, after about ten minutes, you can access the Supabase Studio GUI at `http://<your_ip_address>:8000` on your local network.
-Default username and password are `supabase` and `pigsty`.
+`-g` generates application credentials and encryption keys. Omitting it leaves public demo credentials in place. After deployment, sign in to Studio at `SUPABASE_PUBLIC_URL`. Restrict access to Studio and management routes.
 
 ![Supabase](/img/pigsty/supabase.webp)
 
@@ -142,8 +140,8 @@ Default username and password are `supabase` and `pigsty`.
 
 - In mainland China, Pigsty uses 1Panel and 1ms DockerHub mirrors by default, which may be slow.
 - You can configure your own [proxy](/docs/docker/usage#proxy) and [registry mirror](/docs/docker/usage/#registry-mirrors), then manually pull images with `cd /opt/supabase; make pull`. Before exporting offline images, run `make pull` and then `make save`. The image set depends on the Compose version in use. We also offer expert consulting services including complete offline installation packages.
-- If you need object storage functionality, you must access Supabase via domain and HTTPS, otherwise errors will occur.
-- For serious production deployments, **always** change all default passwords!
+- The offline bundle includes both Envoy and Kong. Pull both sets of images even when deploying only one gateway.
+- The inventory sets `DISABLE_SIGNUP: true` and disables email auto-confirmation, phone signup, and phone auto-confirmation. The standalone demo `.env` still auto-confirms email and phone accounts.
 
 
 
@@ -164,18 +162,18 @@ Logflare / Analytics uses `_analytics` in the separate `_supabase` database inst
 The Query Performance page in Supabase Studio accesses `pg_stat_statements` with a `public, extensions` search path.
 Pigsty keeps the `pg_stat_statements` extension objects in the `monitor` schema for compatibility with `pg_exporter` and existing monitoring dashboards. The template creates a compatibility view and functions in the `extensions` schema for Studio.
 
-The current gateway service is named `api-gw`. The integration of [`self-hosted/v0.8.4`](https://github.com/supabase/supabase/tree/189adda99d1b56da55fc5a6ee3f849354aaea92a/docker) uses Envoy `1.39.6` by default, and retains Kong `3.9.3` as an option.
+The gateway service `api-gw` runs Envoy `1.39.6` by default. Kong `3.9.5` is available as a transition option. The Studio image tag is `2026.11.30-sha-2135b29`.
 
 <details>
 <summary>Gateway selection</summary>
 
-With the matching application files, use this combination to enable the optional Kong gateway:
+To switch to Kong, run the following command in the deployed `/opt/supabase` directory. Keep the same override files for subsequent starts and upgrades.
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.kong.yml up -d
+docker compose -f docker-compose.yml -f docker-compose.kong.yml up -d --wait
 ```
 
-Both gateways use `API_GW_HTTP_PORT` for their HTTP port, defaulting to `8000`. Only the Kong configuration also exposes `KONG_HTTPS_PORT` (default `8443`).
+Both gateways publish HTTP through `API_GW_HTTP_PORT`, set to `127.0.0.1:8000` in the inventory. Only Kong also publishes `KONG_HTTPS_PORT`, which defaults to `127.0.0.1:8443`.
 
 </details>
 
@@ -194,7 +192,18 @@ Next, we'll discuss advanced topics for improving Supabase security, availabilit
 
 ## Upgrading Existing Deployments
 
-Keep matching application configuration for maintenance within a release. Before upgrading an existing deployment, prepare the complete `app/supabase/`, `conf/supabase.yml`, and related SQL from the same release, then schedule downtime and migration:
+Use `app.yml`, `app/supabase/`, `conf/supabase.yml`, and SQL files from the same release. Review the earlier migration steps below if you are upgrading from an older version.
+
+### From 0.8.4 to 0.8.6
+
+**Realtime and Logflare apply one-way migrations at startup.** Schedule downtime and stop writes. Verify that you can restore `postgres`, `_supabase`, Silo or S3 objects, functions, snippets, the inventory, `.env`, certificates, and local overrides. Rehearse on a copy first. Rollback requires the previous images and their matching data and configuration.
+
+1. Merge the new settings into your existing inventory and retain all credentials and encryption keys. Do not rerun `configure -g`, `deploy.yml`, or the fresh-install baseline `files/supabase.sql` during an upgrade.
+2. If the gateway and Nginx share a host, set `API_GW_HTTP_PORT` to `"127.0.0.1:8000"` and `KONG_HTTPS_PORT` to `"127.0.0.1:8443"`. Old numeric overrides publish on all interfaces. Update the [Nginx portal](#advanced-domain-configuration) separately. Review the upstream address, HTTPS redirect, and signup policy.
+3. Back up custom functions and local changes. Deploy the Compose files, Realtime entrypoint, gateway templates, complete Edge Functions worker, and Vector configuration together. Run `./app.yml -l supabase` for the default Envoy and HS256 stack. For custom overrides, run `./app.yml -l supabase -t app_install,app_config` first. Then start the stack in `/opt/supabase` with your original `-f` combination and wait for readiness.
+4. Verify login, PostgREST, Realtime subscriptions, file uploads and downloads, Edge Functions, and Studio logs. The portal and Envoy use 300-second idle timeouts. Check the gateway’s content security policy (CSP) on Storage, REST, and function responses. Signed upload URLs now expire after 7200 seconds by default. Set `UPLOAD_SIGNED_URL_EXPIRATION_TIME: 60` to keep the old window.
+
+The [template upgrade notes](https://github.com/pgsty/pigsty/tree/main/app/supabase#existing-deployments) cover isolated migration and restore tests for Realtime `v2.148.3 → v2.177.1` and Logflare `1.50.15 → 1.56.0` on PostgreSQL 18.7. Rehearse your full stack separately.
 
 <details>
 <summary>0.8.4 upgrade notes: security updates, one-way Storage migration, and Edge Functions</summary>
@@ -208,10 +217,10 @@ No SQL changes are required on existing databases: upstream `docker/volumes/db/`
 Review these behavior changes:
 
 - The gateway no longer answers preflights or adds CORS headers on `/functions/v1/`. Edge Functions called from a browser must [handle CORS](https://supabase.com/docs/guides/functions/cors) themselves. Both gateways translate `sb_` publishable/secret keys on this route.
-- `FUNCTIONS_MEMORY_LIMIT` (default `2g`) limits the functions container. All workers share it, with up to 256 MiB per worker. Raise it in `apps.supabase.conf` before recreating the container if needed. The request idle timeout is 150 seconds; the Pigsty Nginx portal still applies its own 120-second read timeout.
+- `FUNCTIONS_MEMORY_LIMIT` (default `2g`) limits the functions container. Workers share that memory, with up to 256 MiB per worker. In 0.8.4 the request idle timeout was 150 seconds and the Pigsty portal read timeout was 120 seconds.
 - The bare `/.well-known/oauth-authorization-server` route is removed. Use `/.well-known/oauth-authorization-server/auth/v1`, or the `/auth/v1/.well-known/oauth-authorization-server` and `/auth/v1/.well-known/openid-configuration` routes, which no longer require an API key.
-- Realtime runs as UID 65534. Custom files mounted into it must be readable by that user; the template mounts none. Postgres Changes subscriptions now match schema and table names exactly.
-- Logflare remains on `1.50.15`: `1.52` and later break Studio log queries on the Postgres backend.
+- Realtime runs as UID 65534. Mounted files must be readable by that user. Postgres Changes subscriptions match schema and table names exactly.
+- Version 0.8.4 used Logflare `1.50.15`. Follow the steps above for the analytics database migration in 0.8.6.
 
 The service names are unchanged. Update the files, then recreate the stack with the same Compose override combination. See the [template upgrade notes](https://github.com/pgsty/pigsty/tree/main/app/supabase#existing-deployments) for the complete list.
 
@@ -261,24 +270,13 @@ For older deployments, also check that `supabase_storage_admin` has `CREATE` on 
 
 **Pigsty Components**
 
-For production, changing Pigsty component passwords is strongly recommended. These defaults are public:
+For a new installation, run `./configure -c supabase -g`. The generated mode-`0600` `pigsty.yml` contains database passwords, Silo and S3 credentials, the [`pg_secret_key`](/docs/pgsql/param/#pg_secret_key), and pgBackRest encryption passwords. Back it up off the host. Keep the original Vault root key and backup passwords for as long as the encrypted data exists.
 
-- [`grafana_admin_password`](/docs/infra/param/#grafana_admin_password): `pigsty`, Grafana admin password
-- [`pg_admin_password`](/docs/pgsql/param/#pg_admin_password): `DBUser.DBA`, PostgreSQL superuser password
-- [`pg_monitor_password`](/docs/pgsql/param/#pg_monitor_password): `DBUser.Monitor`, PostgreSQL monitoring user password
-- [`pg_replication_password`](/docs/pgsql/param/#pg_replication_password): `DBUser.Replicator`, PostgreSQL replication user password
-- [`patroni_password`](/docs/pgsql/param/#patroni_password): `Patroni.API`, Patroni HA component password
-- [`haproxy_admin_password`](/docs/node/param/#haproxy_admin_password): `pigsty`, Load balancer admin password
-- [`minio_secret_key`](/docs/minio/param/#minio_secret_key): `S3User.MinIO`, Silo root user secret
-- [`etcd_root_password`](/docs/etcd/param/#etcd_root_password): `Etcd.Root`, ETCD root user password
-- Additionally, strongly recommend changing the [PostgreSQL business user](/docs/conf/supabase/) password for Supabase, default is `DBUser.Supa`
-- When storing secrets in Supabase Vault, set a random 64-hex-character [`pg_secret_key`](/docs/pgsql/param/#pg_secret_key) (`openssl rand -hex 32`) on `pg-meta` instead of the default `sha256(pg_cluster)`
-
-These are Pigsty component passwords. Strongly recommended to set before installation.
+Several roles share `POSTGRES_PASSWORD`, including the `supabase_admin` superuser. Use a dedicated cluster and narrow HBA rules to the actual container subnets. Vector has access to the Docker socket, which grants control over the host even when mounted read-only. Run only trusted function code.
 
 **Supabase Keys**
 
-Besides Pigsty component passwords, you need to [change Supabase keys](https://supabase.com/docs/guides/self-hosting/docker#securing-your-services), including:
+`-g` generates the signing secret and two five-year JWTs for the default HS256 mode, along with Studio, Realtime, and Logflare credentials. Plan rotation before expiry. Keep `SERVICE_ROLE_KEY` out of browser clients.
 
 - [`JWT_SECRET`](/docs/conf/supabase/): JWT signing key, at least 32 characters
 - [`ANON_KEY`](/docs/conf/supabase/): Anonymous user JWT credential
@@ -290,24 +288,22 @@ Besides Pigsty component passwords, you need to [change Supabase keys](https://s
 - [`SECRET_KEY_BASE`](/docs/conf/supabase/): Random secret used by Realtime
 - [`REALTIME_DB_ENC_KEY`](/docs/conf/supabase/): Realtime database encryption key
 - [`DASHBOARD_USERNAME`](/docs/conf/supabase/): Supabase Studio web UI default username, default `supabase`
-- [`DASHBOARD_PASSWORD`](/docs/conf/supabase/): Supabase Studio web UI default password, default `pigsty`
+- [`DASHBOARD_PASSWORD`](/docs/conf/supabase/) is the Studio password generated by `-g`.
 - [`LOGFLARE_PUBLIC_ACCESS_TOKEN`](/docs/conf/supabase/): Logflare public access token, at least 32 random characters
 - [`LOGFLARE_PRIVATE_ACCESS_TOKEN`](/docs/conf/supabase/): Logflare private access token, at least 32 random characters
 - [`LOGFLARE_DB`](/docs/conf/supabase/) / [`LOGFLARE_SCHEMA`](/docs/conf/supabase/): Internal database and schema used by Logflare / Analytics, defaulting to `_supabase` / `_analytics`
 
-Please follow the [Supabase tutorial: Securing your services](https://supabase.com/docs/guides/self-hosting/docker#generate-api-keys):
+For manual configuration, check the dependencies in the [Supabase configuration guide](https://supabase.com/docs/guides/self-hosting/docker#generate-api-keys).
 
-- Generate a `JWT_SECRET` with at least 40 characters, then use the tutorial tools to issue `ANON_KEY` and `SERVICE_ROLE_KEY` JWTs.
-- Use the tutorial tools to generate an `ANON_KEY` JWT based on `JWT_SECRET` and expiration time — this is the anonymous user credential.
-- Use the tutorial tools to generate a `SERVICE_ROLE_KEY` — this is the higher-privilege service role credential.
+- Sign `ANON_KEY` and `SERVICE_ROLE_KEY` with the same random `JWT_SECRET`. Update all three together.
 - If you use newer opaque API keys or asymmetric JWTs, also generate and fill `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `JWT_KEYS`, `JWT_JWKS`, and the corresponding asymmetric `ANON_KEY` / `SERVICE_ROLE_KEY`.
 - Specify a random string of at least 32 characters for `PG_META_CRYPTO_KEY` to encrypt Studio UI and meta service interactions.
 - `SECRET_KEY_BASE` must be at least 64 characters; `REALTIME_DB_ENC_KEY` must be exactly 16 characters.
 - Generate separate random credentials for `S3_PROTOCOL_ACCESS_KEY_ID` and `S3_PROTOCOL_ACCESS_KEY_SECRET`; do not reuse an object-storage administrator password.
 - If using different PostgreSQL business user passwords, modify [`POSTGRES_PASSWORD`](/docs/conf/supabase/) accordingly.
 - If your object storage uses different passwords, modify [`S3_ACCESS_KEY`](/docs/conf/supabase/) and [`S3_SECRET_KEY`](/docs/conf/supabase/) accordingly.
-- If Edge Functions are exposed to untrusted clients, set [`FUNCTIONS_VERIFY_JWT`](/docs/conf/supabase/) to `true` as needed.
-- [`API_EXTERNAL_URL`](/docs/conf/supabase/) should now be the external Auth service URL, retaining the `/auth/v1` suffix, for example `https://supa.pigsty.io/auth/v1`; keep `SITE_URL` and `SUPABASE_PUBLIC_URL` at the site root URL.
+- `FUNCTIONS_VERIFY_JWT` defaults to `false`. Enable verification or enforce authorization in each function before exposing Edge Functions. Test browser preflight requests and webhooks.
+- Keep the `/auth/v1` suffix in `API_EXTERNAL_URL`, for example `https://supa.pigsty.io/auth/v1`. Set `SITE_URL` to the frontend URL and `SUPABASE_PUBLIC_URL` to the gateway root.
 - The current template defaults [`PGRST_DB_SCHEMAS`](/docs/conf/supabase/) to `public,graphql_public`; the `storage` schema is used by the Storage API and is no longer exposed through PostgREST by default.
 
 To enable asymmetric authentication, configure `JWT_KEYS`, `JWT_JWKS`, and all four opaque/asymmetric API-key variables together, then enable the corresponding Compose override. Without the override, the default remains HS256:
@@ -316,7 +312,7 @@ To enable asymmetric authentication, configure `JWT_KEYS`, `JWT_JWKS`, and all f
 docker compose -f docker-compose.yml -f docker-compose.asymmetric.yml up -d
 ```
 
-If you also select Kong, insert `-f docker-compose.kong.yml` before `-f docker-compose.asymmetric.yml`. Use the same override combination for subsequent starts and updates. Edge Functions receive `JWT_JWKS` through `SUPABASE_JWKS` and fall back to HS256 when it is empty. Update the worker together with the shared `volumes/functions/deno.jsonc` import map to support `@supabase/functions-js`, `@supabase/server`, and the per-request `SUPABASE_FUNCTION_SLUG`. The upstream source is the [Functions directory at the pinned Supabase commit `189adda`](https://github.com/supabase/supabase/tree/189adda99d1b56da55fc5a6ee3f849354aaea92a/docker/volumes/functions), including the new `main/memory-pressure.ts`.
+If you also use Kong, insert `-f docker-compose.kong.yml` before `-f docker-compose.asymmetric.yml`. Edge Functions receive `JWT_JWKS` through `SUPABASE_JWKS` and fall back to HS256 when it is empty. Update the [complete Functions directory](https://github.com/supabase/supabase/tree/d65dacdb74d173f73839c98c09d74ddcc88a6502/docker/volumes/functions), including the worker, logging and event modules, and shared `deno.jsonc` import map. Preserve your custom functions.
 
 After changing Supabase credentials, update configuration and recreate the containers. The commands below and later startup examples without Compose overrides apply only to the default **Envoy + HS256** stack:
 
@@ -332,17 +328,11 @@ For Kong or asymmetric JWTs, first update configuration with `./app.yml -l supab
 
 ## Advanced: Domain Configuration
 
-If using Supabase locally or on LAN, you can directly connect to the API gateway's HTTP port 8000 via IP:Port.
+The gateway binds only to loopback by default. Point your domain to the Nginx host. Replace `supa.pigsty` in `infra_portal`, `node_etc_hosts`, and the application URLs. Configure a certificate that clients trust.
 
-An internally resolved static domain is possible. For production, a real domain and HTTPS are recommended. Use a server with a public IP and a domain that you own. Point the domain to the public IP through your cloud, DNS, or CDN provider. Local `/etc/hosts` resolution is an optional fallback.
+The example below assumes that Nginx shares the gateway host and terminates client TLS directly. If another proxy terminates TLS first, review the [forwarding header settings](/docs/infra/admin/portal/).
 
-The simple approach is to batch-replace the placeholder domain (`supa.pigsty`) with your actual domain, e.g., `supa.pigsty.io`:
-
-```bash
-sed -ie 's/supa.pigsty/supa.pigsty.io/g' ~/pigsty/pigsty.yml
-```
-
-If not configured beforehand, reload Nginx and Supabase configuration:
+For a single host using public certificates, run the following commands after updating the inventory.
 
 ```bash
 make cert       # Request a public HTTPS certificate with lego (single-node deployment)
@@ -359,7 +349,10 @@ all:
       home: { domain: i.pigsty.io }   # Replace with your domain!
       supa:
         domain: supa.pigsty.io        # Replace with your public domain for automatic enrollment.
-        endpoint: "10.10.10.10:8000"
+        endpoint: "127.0.0.1:8000"
+        enforce_https: true
+        overwrite_forwarded_headers: true
+        proxy_read_timeout: 300
         websocket: true
 
   children:
@@ -368,6 +361,8 @@ all:
         apps:
           supabase:                                         # Supabase app definition
             conf:                                           # Override /opt/supabase/.env
+              API_GW_HTTP_PORT: "127.0.0.1:8000"
+              KONG_HTTPS_PORT: "127.0.0.1:8443"
               SITE_URL: https://supa.pigsty.io              # <------- Change to your external domain name
               API_EXTERNAL_URL: https://supa.pigsty.io/auth/v1 # <--- Auth external URL; keep /auth/v1
               SUPABASE_PUBLIC_URL: https://supa.pigsty.io   # <------- Don't forget to set this in infra_portal!
@@ -390,14 +385,11 @@ First, modify the S3 configuration in `all.children.supabase.vars.apps.supabase.
 
 ```yaml
 # if using s3/minio as file storage
-S3_BUCKET: pigsty-supa                     # Legacy compatibility; keep aligned with GLOBAL_S3_BUCKET
 GLOBAL_S3_BUCKET: pigsty-supa              # Bucket actually used by Supabase Storage
 S3_ENDPOINT: https://oss-cn-beijing.aliyuncs.com
 S3_ACCESS_KEY: <your_access_key>
 S3_SECRET_KEY: <your_secret_key>
 S3_FORCE_PATH_STYLE: false                 # Alibaba Cloud OSS uses host-style URIs
-S3_PROTOCOL: https
-S3_REGION: oss-cn-beijing                  # Legacy compatibility; keep aligned with REGION
 REGION: oss-cn-beijing                     # Region actually used by Supabase Storage
 STORAGE_TENANT_ID: pigsty                  # Supabase Storage tenant id
 S3_PROTOCOL_ACCESS_KEY_ID: <independent_access_key>
@@ -451,7 +443,7 @@ The new repository does not automatically receive old backups. A recovery-window
 
 ## Advanced: Using SMTP
 
-You can use SMTP for sending emails. Modify the supabase app configuration with SMTP information:
+Public signup is disabled by default. To allow email registration, configure SMTP and an allowlist of redirect URLs before setting `DISABLE_SIGNUP` to `false`. Keep `ENABLE_EMAIL_AUTOCONFIRM: false` and test delivery of confirmation messages. Phone signup requires a separate SMS provider.
 
 ```yaml
 all:
@@ -486,7 +478,7 @@ For RTO below 30 seconds with acknowledged transactions preserved, use [multiple
 - [ETCD](/docs/etcd/): DCS needs three or more nodes to tolerate one node failure.
 - [PGSQL](/docs/pgsql/): PostgreSQL synchronous commit (no data loss) mode recommends at least three nodes.
 - [INFRA](/docs/infra/): Monitoring infrastructure failure has less impact; production recommends dual replicas.
-- Supabase stateless containers can also be multi-node replicas for high availability.
+- Deploy multiple Supabase instances and test their availability separately. Realtime generates a fresh Erlang cookie on each start. Clustering requires a shared `RELEASE_COOKIE`, node discovery, and network configuration.
 
 In this case, you also need to modify PostgreSQL and Silo endpoints to use DNS / L2 VIP / HAProxy [high availability endpoints](/docs/pgsql/service#access-service).
 For these parts, follow the documentation for each Pigsty module.

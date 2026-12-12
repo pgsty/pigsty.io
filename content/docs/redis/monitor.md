@@ -18,6 +18,8 @@ The REDIS module provides 3 monitoring dashboards:
 - Redis Cluster: Details of a single Redis cluster
 - Redis Instance: Details of a single Redis instance
 
+On Redis Overview and Redis Cluster, the `Firing` and `Pending` counts reflect the end of the selected time range. The list groups alerts still firing at that point by name and severity. Use the history chart to find alerts that have already resolved.
+
 
 ----------------
 

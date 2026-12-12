@@ -465,6 +465,8 @@ The default configuration creates three users corresponding to three default buc
 - `s3user_meta`: For accessing the `meta` bucket.
 - `s3user_data`: For accessing the `data` bucket.
 
+`minio_user` creates each user before attaching a nonempty `policy`. If creation fails, the task skips the policy for that user. Either command can fail the task, but `minio_provision` lets the play continue. Verify the account and its policy before using the bucket.
+
 > [!CAUTION] Default passwords create a security risk. Change these credentials in your deployment.
 > Tip: `./configure -g` will automatically replace these passwords in the configuration template if they appear as defaults.
 

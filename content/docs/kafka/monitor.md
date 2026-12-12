@@ -75,7 +75,7 @@ Each exporter queries the whole cluster through a broker. Both can return identi
 
 Pigsty ships four complementary dashboards:
 
-### [Kafka Overview](https://demo.pigsty.cc/ui/d/kafka-overview)
+### [Kafka Overview](https://demo.pigsty.io/ui/d/kafka-overview)
 
 `cls=All` shows all Kafka clusters. Selecting one `cls` changes the same panels to that cluster's overview.
 
@@ -84,7 +84,7 @@ Main content:
 - Inventory of clusters, brokers, topics, partitions, and consumer groups
 - Broker availability, exporter health, and cluster workload
 - Leaderless, under-replicated, ISR deficit, and non-preferred replica
-- Topic offset progress, consumer commit progress, and total lag
+- Log-end and committed offset growth (`Append / Commit Rate`) and total lag
 - Consumer group members, lag ranking, and topic/group drill-down
 - Kafka/exporter log volume, firing alerts, and log detail
 
@@ -106,21 +106,21 @@ Main content:
 Common variables: `cls`, `ins`, `ip`.
 
 
-### [Kafka Topic](https://demo.pigsty.cc/ui/d/kafka-topic)
+### [Kafka Topic](https://demo.pigsty.io/ui/d/kafka-topic)
 
 Use `cls` and `topic` to select a logical topic and inspect its topic/partition protocol state.
 
 Main content:
 
 - Topic and partition inventory, leader, replicas, ISR, and preferred leader
-- Current offset, retention span, and message append rate
+- Current offset, retention span, and estimated log-end offset growth per partition (`Partition Append Rate`)
 - Leaderless, ISR deficit, and non-preferred replica
 - Associated consumer groups, commit progress, and lag
 
 Common variables: `cls`, `topic`, `topk`.
 
 
-### [Kafka Consumer](https://demo.pigsty.cc/ui/d/kafka-consumer)
+### [Kafka Consumer](https://demo.pigsty.io/ui/d/kafka-consumer)
 
 Use `cls` and `group` to inspect consumer-group members, committed offsets, progress, and backlog.
 
@@ -130,6 +130,8 @@ Main content:
 - Committed offsets by group/topic/partition
 - Commit rate, total lag, maximum partition lag, and backlog trend
 - Drill-down from group to topic/partition
+
+On Kafka Overview and Kafka Consumer, `Append / Commit Rate` estimates offset growth per second over five minutes. Negative slopes following truncation or a rewind count as zero. `Consumer Partition Offsets` shows committed offsets and lag by group, topic, and partition. Partitions with the same number in different topics appear on separate rows.
 
 Common variables: `cls`, `group`, `topic`, `topk`.
 

@@ -19,6 +19,8 @@ The NODE dashboard directory currently contains 10 dashboards. The JuiceFS and C
 
 Shows all host nodes in the current environment.
 
+`Normalized Load (1m)` divides each node’s one-minute load average by its CPU core count so you can compare hosts of different sizes. HAProxy shows sessions and `UP` routes per service across proxies.
+
 [![node-overview.jpg](/img/dashboard/node-overview.jpg)](https://demo.pigsty.cc/ui/d/node-overview)
 
 
@@ -40,6 +42,8 @@ Shows detailed monitoring data for one host node.
 
 Shows alerts for all hosts in the environment.
 
+The `Firing` and `Pending` counts reflect the end of the selected time range. The list groups alerts still firing at that point by name and severity. Use the history chart to find alerts that have already resolved.
+
 [![node-alert.jpg](/img/dashboard/node-alert.jpg)](https://demo.pigsty.cc/ui/d/node-alert)
 
 
@@ -52,7 +56,9 @@ Monitors detailed status of L2 virtual IPs.
 
 ### Node Haproxy
 
-Shows the status of HAProxy load balancers.
+`Service Status` counts frontends and backends in the `UP` state, plotting backends below zero. `Server Status by Service` shows each backend separately for each service. A value of `1` means the route is up and `0` means it is down.
+
+`Route Matrix` aggregates routes across the cluster’s proxies. Green means at least one proxy reports the route as `UP`. Gray means proxies reported the route but none reported it as `UP`. An empty cell means there was no sample for that route. Check route health even when the current session count is zero.
 
 [![node-haproxy.jpg](/img/dashboard/node-haproxy.jpg)](https://demo.pigsty.cc/ui/d/node-haproxy)
 
@@ -67,6 +73,8 @@ Focuses on per-disk I/O latency, throughput, queue depth, and other storage metr
 ### Node Vector
 
 Shows Vector collection and forwarding status, plus log-pipeline health.
+
+Input rates count events and bytes received by `source` components. Output rates count events and bytes sent by `sink` components. Both use one-minute averages and exclude intermediate transforms to avoid double counting.
 
 [![node-vector.webp](/img/dashboard/node-vector.webp)](https://demo.pigsty.cc/ui/d/node-vector)
 
