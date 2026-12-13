@@ -81,9 +81,9 @@ job:syslog unit:openbao                  # OpenBao service logs
 job:syslog app:="vault-backup"           # Snapshot backup logs
 ```
 
-Audit logs remain in `/var/log/openbao/audit.log` on members, rotated daily and kept for 7 days by default ([`vault_audit_retention`](/docs/vault/param#vault_audit_retention)). They are **not** collected into VictoriaLogs. They include request paths and client information; configure centralized collection to meet your requirements.
+Each member writes to `/var/log/openbao/audit.log`. By default, logrotate rotates the log daily and keeps seven files ([`vault_audit_retention`](/docs/vault/param#vault_audit_retention)). They are **not** collected into VictoriaLogs. They include request paths and client information; configure centralized collection to meet your requirements.
 
-If an audit device cannot write, for example because the disk is full, OpenBao rejects all requests. `VaultAuditFailure` covers this condition.
+`VaultAuditFailure` counts failures to log both requests and responses. With a full audit disk on OpenBao 2.7.3, failure to log a request blocks the write. Failure to log a response can occur after the write commits. **Both can return HTTP 500.** Restore disk space, check write permissions for `openbao` and verify the result. For [KV v2](/docs/vault/usage#kv-secrets), use check-and-set (CAS) with the expected version to prevent duplicate writes.
 
 
 --------
@@ -94,13 +94,13 @@ VAULT provides seven alerts in [`files/victoria/rules/vault.yml`](https://github
 
 | Alert | Severity | Condition | Description |
 |:---|:---:|:---|:---|
-| `VaultDown` | CRIT | `vault_up < 1` for 1 minute | Member metrics cannot be scraped: process stopped or network unreachable. If it holds the VIP the endpoint is down too, so [hand the VIP over](/docs/vault/admin#vip-endpoint) |
+| `VaultDown` | CRIT | `vault_up < 1` for 1 minute | Member scrape failed. Check the process, network and TLS |
 | `VaultSealed` | WARN | `vault_core_unsealed < 1` for 1 minute | Sealed member cannot serve keys; a sealed single-member cluster also triggers CRIT `VaultNoLeader` |
-| `VaultVipDown` | CRIT | The member holding the VIP cannot be scraped or is sealed, for 1 minute | Clients using the VIP are cut off: the VIP does not follow OpenBao health, so [hand the VIP over](/docs/vault/admin#vip-endpoint) |
+| `VaultVipDown` | CRIT | The holder identified by keepalived metrics is sealed or cannot be scraped for 1 minute | Verify the client endpoint and remaining members before a [manual handoff](/docs/vault/admin#vip-endpoint) |
 | `VaultNoLeader` | CRIT | `vault:cls:active != 1` for 30 seconds | No active member, or more than one |
-| `VaultAuditFailure` | CRIT | Audit write failures over 5 minutes exceed zero, for 1 minute | OpenBao rejects requests when audit writes fail; check disk |
+| `VaultAuditFailure` | CRIT | Audit failures in the last 5 minutes exceed zero for 1 minute | Check audit storage. Verify writes before retrying |
 | `VaultNoFailureTolerance` | WARN | Fault tolerance below one in a cluster of at least three members, for 2 minutes | One more member failure would lose quorum |
-| `VaultBackupStale` | WARN | No successful member snapshot in 26 hours, or ever, for 5 minutes | Check `journalctl -t vault-backup` and node_exporter |
+| `VaultBackupStale` | WARN | Last success over 26 hours ago or timestamp missing for 5 minutes | Check [scheduling, tokens and metrics](/docs/vault/faq#why-does-vaultbackupstale-fire) |
 {.full-width .wide .expand}
 
 INFRA's generic `AgentDown` alert excludes the `vault` job to avoid duplicating `VaultDown`.
@@ -157,7 +157,7 @@ The following excerpt reproduces the current rule source:
       vault:cls:active[cls={{ $labels.cls }}] = {{ $value }} != 1
       /ui/d/vault-overview?from=now-5m&to=now&var-cls={{ $labels.cls }}
 
-# audit device rejects writes: openbao rejects requests, check disk
+# request or response audit failed
 - alert: VaultAuditFailure
   expr: vault:ins:audit_failure_5m > 0
   for: 1m
@@ -166,7 +166,7 @@ The following excerpt reproduces the current rule source:
     summary: "CRIT VaultAuditFailure: {{ $labels.cls }} {{ $labels.ins }}"
     description: |
       vault:ins:audit_failure_5m[ins={{ $labels.ins }}] = {{ $value | printf "%.0f" }} > 0
-      requests are rejected while the audit log can not be written, check disk on {{ $labels.ip }}
+      Check audit log storage on {{ $labels.ip }}. A write may have committed despite an error. Verify its result before retrying.
       /ui/d/vault-overview?var-cls={{ $labels.cls }}
 
 # production cluster (3+ members) can not survive another member failure

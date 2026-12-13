@@ -48,7 +48,7 @@ Provision the nodes through NODE, including the VIP, then run [`vault.yml`](/doc
 ./vault.yml -l vault               # Create the cluster; bin/vault-add is also available
 ```
 
-The playbook creates the seal key, initialization material, backup token, and initial snapshot in `files/pki/vault/` on the admin node. **Immediately back up the entire `files/pki/` directory to a secure location**.
+Back up the inventory and `files/pki/` on the admin node as soon as deployment finishes. Store snapshots separately from the seal key. Verify [scheduled backups](#backups) and rehearse recovery in isolation.
 
 
 
@@ -114,17 +114,11 @@ Grafana's **Vault Overview** shows members, roles, seal status, Raft replication
 
 ## Administrator Credentials
 
-The root token and recovery keys generated during initialization are stored in `files/pki/vault/init.json` on the admin node:
-
-```bash
-jq -r .root_token ~/pigsty/files/pki/vault/init.json   # Read the root token on the admin node
-```
-
-On a member, enter the root token interactively into an environment variable to keep it out of command arguments and shell history:
+The admin node stores the root token and recovery shares in `files/pki/vault/init.json`. Retrieve the token through a secure channel. Enter it interactively on a member, keep it out of logs and command arguments, and run `unset BAO_TOKEN` when done.
 
 ```bash
 sudo -i
-read -rs BAO_TOKEN && export BAO_TOKEN      # Paste the root token and press Enter; input is hidden
+read -rs -p 'BAO_TOKEN> ' BAO_TOKEN && export BAO_TOKEN      # Paste the root token and press Enter; input is hidden
 bao operator raft list-peers
 ```
 
@@ -148,7 +142,7 @@ bin/vault-add 10.10.10.14
 ```
 
 The script runs `./vault.yml -l 10.10.10.14`: it issues certificates, distributes the seal key, joins the existing cluster through Raft `retry_join`, unseals automatically, and registers monitoring.
-The new member does not have the lowest `vault_seq`, so it never initializes the cluster.
+In this example the new member has a higher sequence number than the bootstrap member and skips initialization.
 
 Then refresh existing members' configuration and certificates (and keepalived unicast peers if VIP is enabled):
 
@@ -189,13 +183,13 @@ If it does not, delete the corresponding `files/pki/vault/vault-<seq>.crt` on th
 
 ### Recommended: Helper Script
 
+Make the original cluster's valid `files/pki/vault/init.json` available on the admin node. **Keep every target in the `vault` inventory group** until removal finishes. The wrapper sets `vault_rm_member_only=true` and aborts if you select the entire cluster. If the VIP is enabled, follow [VIP Endpoint](#vip-endpoint) to retire the target from keepalived first.
+
 ```bash
 bin/vault-rm 10.10.10.13          # Remove 10.10.10.13 from the cluster
 ```
 
-The script runs `./vault-rm.yml -l 10.10.10.13 -e vault_safeguard=false -e vault_rm_member_only=true` (aborting if the selected IPs cover the entire cluster, including the sole member of a single-node cluster). On a surviving member it stages the admin token in tmpfs (`/run/.pigsty-bao-token`) and runs a two-phase leave—first a read-only preflight validates every target's instance name and Raft address against `list-peers` (aborting with nothing removed on a wrong `vault_seq`), then present targets run `bao operator raft remove-peer vault-3` one at a time with retries to survive leader elections—before deregistering monitoring, stopping services, and deleting local data and configuration.
-
-**Keep the member in the inventory's `vault` group during execution**. The playbook needs the inventory to locate a surviving member for peer removal. If removal fails, for example due to an invalid administrator token, it aborts after a few retries without deleting data.
+One surviving member checks all target node IDs and Raft addresses before changing membership. A mismatch aborts the batch. The playbook then runs `bao operator raft remove-peer` sequentially. If retries fail, it stops before the next peer and before local cleanup. Earlier removals stand. Check `bao operator raft list-peers` before retrying.
 
 After success, remove the member from the inventory and refresh the survivors' configuration (and keepalived unicast peers if VIP is enabled; see [Leave the VIP group for good](#vip-endpoint)):
 
@@ -214,8 +208,7 @@ vi pigsty.yml                     # Remove 10.10.10.13 from vault
 > After retiring a member for good, also take its node [out of the VIP group](#vip-endpoint). That is a NODE operation.
 
 > [!TIP] Step down before removing the active member
-> Removing the active member directly leaves the cluster without one until Raft times out and elects a successor, about 10 seconds in our tests.
-> Run `bao operator step-down` on it first (administrator token required) so it hands over cleanly. The interruption then drops below one second.
+> Run `bao operator step-down` on the active member with an administrator token. Confirm a new active member before removing the old one. Changing the Raft leader and moving the VIP are separate operations.
 
 
 ### Manual Steps
@@ -234,23 +227,20 @@ To preserve local data and snapshots on the removed member:
 
 ## Rebuild a Member
 
-For damaged data or hardware replacement at the same address, remove the member, then add it again. **Keep it in the inventory throughout**:
+Use this procedure when a healthy majority remains and the target host is reachable. Verify that the other members can read existing data and the admin node has a valid `files/pki/vault/init.json`. If the target holds the VIP, [hand it over](#vip-endpoint) first. For a single node, see [Restore a Snapshot](#restore-a-snapshot). `bin/vault-rm <ip>` refuses to remove the only member.
+
+**Keep the inventory unchanged throughout the rebuild.** The first command removes the peer from Raft, stops its service and deletes its local Raft data and snapshots. Only after removal succeeds does the member rejoin at the same address with the original `vault_seq`.
 
 ```bash
-bin/vault-rm  10.10.10.13          # Remove from Raft, stop service, clean local data
-bin/vault-add 10.10.10.13          # Rejoin with the same vault_seq
+bin/vault-rm 10.10.10.13 && bin/vault-add 10.10.10.13
 ```
 
-If that member holds the VIP, [hand the VIP over](#vip-endpoint) first, or the endpoint is down during the rebuild.
+The rebuilt member synchronizes data from the active member. Even if it has the lowest `vault_seq`, the playbook skips initialization when it detects other initialized members. Confirm that `bao operator raft autopilot state` reports a healthy member before restoring its VIP service.
 
-This applies only to multi-member clusters. Running `bin/vault-rm <ip>` against the sole member aborts because the wrapper passes `-e vault_rm_member_only=true` to guard against accidental whole-cluster destruction; use [Restore a Snapshot](#restore-a-snapshot) instead (or bare `bin/vault-rm` / `./vault-rm.yml -l vault -e vault_safeguard=false` if you genuinely intend to destroy the single-node cluster).
-
-The rebuilt member synchronizes all data from the active member. Even if it has the lowest `vault_seq`, the playbook does not initialize again because the other members are already initialized.
-
-If the host is completely unavailable and cannot run `vault-rm.yml`, remove it manually from a survivor using an administrator token, then add its replacement:
+If the old host is unreachable, ensure it cannot come back online. On a healthy survivor, use an administrator token to run `bao operator raft list-peers`. Check the node ID and address. Run the command below only if the lost member is `vault-3`. Then run `bin/vault-add 10.10.10.13` on the admin node to join an empty replacement at the same address.
 
 ```bash
-bao operator raft remove-peer vault-3      # Run as root on a survivor with BAO_TOKEN set
+bao operator raft remove-peer vault-3
 ```
 
 
@@ -267,7 +257,9 @@ The playbook generates VAULT configuration. Edit the inventory and rerun it inst
 ./vault.yml -l vault -t vault_conf,vault_launch     # Refresh config; restart changed members sequentially
 ```
 
-`vault_launch` first starts selected stopped services, then restarts previously running members whose certificates, seal key, configuration, or systemd unit changed. Newly started members already loaded the latest configuration and skip a second restart to avoid cold-start and initialization races. With a leader present, it waits for each member to rejoin before proceeding; without one, startup continues to allow quorum recovery. Check cluster health before updating. If an earlier run stopped after writing configuration, manually restart members that have not loaded it, one at a time. The VIP endpoint is unavailable for the few seconds the member holding the VIP restarts.
+`vault_launch` starts stopped members in parallel. It restarts previously running members one at a time when their certificates, seal key, server configuration or systemd unit changed in this run. Before restarting an initialized member, it checks **every member in the inventory** for exactly one active and healthy standbys. It stops if the check keeps failing. After each restart it waits for that member to discover a leader.
+
+If a run stopped after writing configuration, restore cluster health and run `./vault.yml -l vault -t vault_restart`. This explicitly rolls previously running members even when the files have not changed. Restarting the VIP holder may briefly interrupt the endpoint.
 
 **Renew certificates**: server certificates default to 20 years. To reissue them, for example after changing the VIP or domain, delete the corresponding certificates on the admin node and run:
 
@@ -288,22 +280,21 @@ rm -f files/pki/vault/vault-*.crt                   # Remove old certificates; r
 
 With a VIP enabled, `vault.pigsty` points to the VIP and the member holding it answers directly. NODE's keepalived manages the VIP and VAULT takes no part in it: the VIP moves on node or keepalived failure, but it does **not follow OpenBao process health**.
 
-When the OpenBao process crashes, systemd restarts it and it unseals automatically, so that case usually needs no action. Two cases need manual steps.
+After a process crash, systemd tries to restart OpenBao and the member unseals automatically. If the service on the VIP holder remains down or sealed, clients may lose access through the VIP even after Raft elects a new leader. `VaultVipDown` only raises an alert.
 
-**Hand the VIP over**: when OpenBao stays unavailable on the member holding the VIP (`VaultVipDown`), or before removing or rebuilding that member, stop its keepalived. The VIP moves to another member within seconds:
+**Temporary handoff.** Identify the VIP holder with `ip -4 addr`. Connect directly to the other members and verify they are unsealed, have a leader and can read known data. Stopping keepalived affects every VIP it manages on that node. The example assumes a dedicated node at `10.10.10.13`. Run these checks from the admin node.
 
 ```bash
-ip -4 addr | grep -w 10.10.10.8                                         # Run on a member: does it hold the VIP?
-ansible 10.10.10.13 -b -m systemd -a 'name=keepalived state=stopped'    # Hand the VIP over
-ansible 10.10.10.13 -b -m systemd -a 'name=keepalived state=started'    # Rejoin the VIP group once the member is healthy
+ansible 10.10.10.13 -b -m systemd -a 'name=keepalived state=stopped'
+curl -fsS --cacert files/pki/ca/ca.crt 'https://vault.pigsty:8200/v1/sys/health?standbyok=true'
 ```
 
-**Leave the VIP group for good**: `vault-rm` removes only VAULT and does not touch the node. After a member is retired, its node is still in the VIP group and has to leave through NODE. Stop and disable its keepalived **before** deleting it from the inventory, then edit the inventory and refresh the VRRP peers on the remaining members:
+Verify application reads through the VIP. Once the affected member is healthy, run `ansible 10.10.10.13 -b -m systemd -a 'name=keepalived state=started'`.
+
+**Permanent retirement.** `vault-rm` leaves the NODE VIP in place. On a dedicated node, stop and disable keepalived first. Follow [Remove Members](#remove-members) to remove the peer from Raft before editing the inventory and refreshing the remaining peers.
 
 ```bash
 ansible 10.10.10.13 -b -m systemd -a 'name=keepalived state=stopped enabled=no'
-vi pigsty.yml                          # Remove 10.10.10.13 from the vault group
-./node.yml -l vault -t vip_refresh     # Refresh keepalived on the remaining members
 ```
 
 If the node is being decommissioned altogether, run `bin/node-rm 10.10.10.13` before deleting it from the inventory instead; it stops keepalived as well.
@@ -316,104 +307,128 @@ If the node is being decommissioned altogether, run `bin/node-rm 10.10.10.13` be
 
 ## Backups
 
-**Daily snapshots**: each member runs `vault-backup` at 03:00, staggered by `vault_seq`, retrieving a Raft snapshot from the **active** member into `/data/vault/backup/` and retaining the latest seven.
-Thus every member of a three-node cluster holds complete snapshot copies.
+Each member pulls a full Raft snapshot from the **active** member. Snapshots default to `/data/vault/backup/` (the `backup/` directory under `vault_data`) with mode `0600`.
+`/etc/cron.d/vault-backup` runs daily during the 03:00 hour in local time, at minute `(vault_seq × 10) % 60`. A local `flock` serializes jobs on each member. The default retention is seven snapshots.
 
-The backup token can only read `sys/storage/raft/snapshot`. The script uses `flock` on `${BACKUP_DIR}/.backup.lock` to serialize concurrent local jobs, such as scheduled and manual backups. Successful jobs write completion time and size into node_exporter's textfile directory. No successful snapshot for 26 hours triggers [`VaultBackupStale`](/docs/vault/monitor#alert-rules).
-
-```bash
-vault-backup                       # Run as root; the last output line is the snapshot path
-vault-backup 14                    # Take a snapshot and retain the latest 14
-journalctl -t vault-backup         # Inspect scheduled backup logs
-```
-
-**Initial and final snapshots**: immediately after initialization, the playbook takes a snapshot and retrieves it to `files/pki/vault/backup/` on the admin node. It also retrieves a final snapshot before [destroying the cluster](#destroy-a-cluster). Operators may copy other snapshots there; these files are not cleaned automatically.
-
-If initial deployment stops before retrieval, a rerun detects the missing admin-node snapshot, takes one, and retrieves it.
-
-**Off-site copies**: scheduled snapshots stay on members; operators are responsible for off-site replication. Snapshots are encrypted by OpenBao's barrier key and cannot be opened without `unseal.key`, so they may be copied to other storage. Store `files/pki/vault/` **separately from snapshots**.
-For example, retrieve a member's latest snapshot from the admin node:
+Run a manual backup on any member. The last line gives the snapshot path. A positive integer changes retention for that run only. The next scheduled run keeps seven again.
 
 ```bash
-(umask 077; ssh 10.10.10.11 "sudo bash -c 'cat \$(ls -t /data/vault/backup/*.snap | head -1)'" \
-  > files/pki/vault/backup/vault-$(date +%Y%m%d).snap)
+sudo /usr/local/bin/vault-backup
+sudo /usr/local/bin/vault-backup 14
+sudo journalctl -t vault-backup
 ```
+
+NODE installs cron (cronie on EL) and logrotate by default. On a minimal image without NODE, install both and check `systemctl is-active cron` (`crond` on EL). The playbook can write the schedule and complete the first backup even when no scheduler is running.
+
+**The admin node automatically retrieves two snapshots, one after initialization and one before deleting all cluster data.** Both go into `files/pki/vault/backup/`. If initial retrieval was interrupted, rerun `./vault.yml -l vault`. When the admin node has `init.json` and no `vault-*.snap` in that directory, the lowest-sequence member takes a fresh snapshot for retrieval. Scheduled snapshots stay on the members. Arrange off-site copies of recent snapshots, the matching `unseal.key`, the original `init.json`, the inventory and CA material. Keep snapshots separate from the seal key and rehearse recovery regularly.
 
 > [!CAUTION] Avoid circular dependencies
-> If object storage uses KES encryption and its keys reside in VAULT, do not keep VAULT's only snapshots there: recovery would depend on the service being recovered.
+> If object storage relies on KES keys held in VAULT, keep an independently accessible copy of the snapshots and recovery material.
 
+### Repair Backups
 
+`backup.token` grants read access only to `sys/storage/raft/snapshot`. Successful backups update the time and size in `/var/lib/node_exporter/textfile/vault.prom`. The `vault_backup` tag takes a real snapshot when that file is missing or empty, or when the installed token or script is newer. A failed verification is retried on the next run. This tag alone cannot issue a token and does not take a snapshot on every run.
 
+To repair an invalid token, put the original cluster's valid `files/pki/vault/init.json` back on the admin node and run the following command. Include the lowest-sequence member.
+
+```bash
+./vault.yml -l vault -t vault_provision,vault_backup
+```
+
+The playbook issues and distributes a new token if the old one is missing, empty, explicitly rejected or has the wrong policies. Lookup errors such as timeouts stop the play. Run `sudo /usr/local/bin/vault-backup` on each member afterward. Verify the new file and [backup metrics](/docs/vault/monitor#metric-collection).
 
 
 ------
 
 ## Restore a Snapshot
 
-Recovery requires **a snapshot**, **its matching `files/pki/vault/unseal.key`**, and **the original `files/pki/vault/init.json`**. The original root token and recovery keys become valid again after restoration.
+**Determine the scope of the failure first.** If a healthy Raft majority remains and one member has lost its data, [rebuild that member](#rebuild-a-member). If quorum is lost, check the nodes, network and data mounts. A missing mount can make every member appear uninitialized.
 
-> [!WARNING] Manual procedure
-> Snapshot recovery is destructive: keys, tokens, and leases created after the snapshot are lost. Rehearse in an isolated environment and take a fresh snapshot of the current state before proceeding.
+> [!WARNING] Restoration overwrites cluster state
+> Pause application writes and verify the target cluster and snapshot time. Restoring discards subsequent changes to keys, tokens and leases. Data encrypted with newer keys may become unreadable. Rehearse in isolation. Preserve the matching `unseal.key` and original administrative credentials. **Never use `-force` to bypass key verification.**
 
 ### Roll Back a Working Cluster
 
-To roll a healthy cluster back to a snapshot, for example after accidental key deletion, run as root on the **active** member:
+1. Identify the **active** member with `bao status`. Copy the chosen snapshot to `/root/restore.snap` on that member, restrict access to root and verify the source and checksum. Keep it outside the retention directory so the next backup cannot prune it.
+2. Run `sudo /usr/local/bin/vault-backup` on that member. Confirm success and save the pre-rollback snapshot off-site. In a root login shell on the same member, enter the current cluster's administrator token when prompted.
 
-```bash
-read -rs BAO_TOKEN && export BAO_TOKEN                          # Enter the root token
-vault-backup                                                    # Snapshot the current state first
-bao operator raft snapshot restore /data/vault/backup/vault-<timestamp>.snap
-```
+   ```bash
+   (
+     set -e
+     read -rs -p 'BAO_TOKEN> ' BAO_TOKEN
+     test -n "$BAO_TOKEN"
+     export BAO_TOKEN
+     bao operator raft snapshot restore /root/restore.snap
+   )
+   ```
 
-Raft replicates the restored state to the other members. Check `bao status` and application keys afterward.
+3. Wait for Raft to synchronize. Use credentials valid at the snapshot time to [verify recovery](#verify-recovery). On an error, check cluster state, snapshot integrity and the seal key before deciding how to proceed.
 
 ### Rebuild After Total Data Loss
 
-If all members lose their data, `vault.yml` refuses to initialize: all members report uninitialized, but `init.json` on the admin node identifies a previously initialized cluster.
-Bootstrap a temporary empty cluster, then overwrite it with the snapshot:
+Use this procedure only after confirming that the original data is unrecoverable, the old members cannot come back online and the target storage is empty. It covers a single node or a three-member cluster rebuilt with the original inventory. Isolate application traffic until verification is complete. Run admin-node commands from the Pigsty project root. **If any step fails, stop and investigate before continuing.**
 
-1. Prepare the snapshot and verify that `files/pki/vault/unseal.key` on the admin node is the key used when it was created.
-2. Archive the original initialization material; otherwise the playbook refuses initialization:
+1. **Prepare the original material.** Verify the original snapshot, inventory and CA. Put the matching 32-byte `unseal.key` and original `init.json` back in `files/pki/vault/`. If `/root/vault-init.json` or its `.tmp` file remains on the bootstrap member, follow the [initialization checks](/docs/vault/playbook#vaultyml) to inspect and preserve it before proceeding.
 
-   ```bash
-   mkdir -p files/pki/vault/orig
-   mv files/pki/vault/init.json files/pki/vault/orig/
-   ```
-
-3. Bootstrap the temporary cluster, generating a new `init.json`. Its old `backup.token` is invalid, so the playbook reissues it and backs up the old file as `backup.token.*~`:
+2. **Archive the old material on the admin node.** Any of `init.json`, `backup.token` or `backup/vault-*.snap` blocks an empty bootstrap. Move all three outside the active directory, leaving `unseal.key` in place. Record the archive path printed below and use the same Bash session for subsequent admin-node commands.
 
    ```bash
-   ./vault.yml -l vault
+   pki=files/pki/vault
+   archive=$(mktemp -d files/pki/vault-orig.XXXXXXXX) && (
+     set -e
+     test -s "$pki/init.json"
+     test "$(wc -c < "$pki/unseal.key")" -eq 32
+     for item in init.json backup.token backup; do
+       if [ -e "$pki/$item" ]; then mv "$pki/$item" "$archive/"; fi
+     done
+     printf '%s\n' "$archive"
+   )
    ```
 
-4. Copy the snapshot prepared in step 1 to the temporary cluster's active member (`HA Mode: active` in `bao status`), for example `/tmp/restore.snap`. Note that bootstrapping the temporary cluster also retrieved its own initial snapshot to `files/pki/vault/backup/`: the newest file there is **not** the one to restore. Restore it with the **temporary cluster's** root token. With the same `unseal.key`, a snapshot from another cluster restores directly. **Do not add `-force`**: it skips the consistency check between the snapshot and the unseal key. If the restore is refused, the snapshot does not match the current `unseal.key`, so put the right key back:
+3. **Bootstrap a temporary empty cluster.** Confirm the archive succeeded and run `./vault.yml -l vault` on the admin node. The new `init.json` and initial snapshot belong to the temporary cluster. Use the original snapshot selected in step 1 for the restore.
+
+4. **Restore into the temporary cluster.** Place the original snapshot at `/root/restore.snap` with mode `0600` on the temporary cluster's active member. In a root login shell run the following command and enter the **temporary cluster's** root token. Once the restore succeeds, the temporary credentials stop working and the credentials valid at the snapshot time take effect.
 
    ```bash
-   sudo -i
-   read -rs BAO_TOKEN && export BAO_TOKEN    # Enter the root token from the new init.json
-   bao operator raft snapshot restore /tmp/restore.snap
+   (
+     set -e
+     read -rs -p 'BAO_TOKEN> ' BAO_TOKEN
+     test -n "$BAO_TOKEN"
+     export BAO_TOKEN
+     bao operator raft snapshot restore /root/restore.snap
+   )
    ```
 
-5. **Restart every member, one at a time**. A cross-cluster restore does not refresh the Raft TLS key held in memory by running members. Without this restart the cluster looks healthy for now, but any member that restarts later, or any new member that joins, is cut off from Raft (its log keeps reporting `tls: unrecognized name`), and restarting only that member does not fix it. This is what OpenBao 2.7.3 does, with or without `-force`:
+5. **Restart every member in sequence.** After confirming the restore succeeded, run this on the admin node. OpenBao 2.7.3 needs to reload Raft TLS identities after a cross-cluster restore. Members may temporarily fail to recognize each other. Check cluster health after all have restarted. The normal `vault_restart` health checks may stop the rollout during this transition.
 
    ```bash
-   ansible vault -b -f 1 -m systemd -a 'name=openbao state=restarted'   # -f 1: one member at a time
+   ansible vault -b -f 1 -m systemd -a 'name=openbao state=restarted'
    ```
 
-   Expect one short leader election during the restarts. If a member stays sealed afterwards, or keeps reporting `decryption failed: cipher: message authentication failed`, verify that its `unseal.key` matches the admin node, then restart that member once more.
-
-6. After restoration, the original root token works again and temporary cluster credentials are invalid. Restore the original `init.json`, then run token provisioning and backup tasks. The playbook detects the invalid backup token and reissues/distributes it:
+6. **Restore the original administrative credentials.** Check that `$archive` points to the directory from step 2 on the admin node. Keep the temporary files separate and reinstall the original `init.json` and backup token if available. If you opened a new shell, set `pki` and `archive` again first.
 
    ```bash
-   mv -f files/pki/vault/orig/init.json files/pki/vault/
-   ./vault.yml -l vault -t vault_provision,vault_backup
+   (
+     set -e
+     test -s "${archive:?}/init.json"
+     test "${pki:?}" = files/pki/vault
+     tmp=$(mktemp -d files/pki/vault-temp.XXXXXXXX)
+     mv "$pki/init.json" "$pki/backup.token" "$pki/backup" "$tmp/"
+     install -m 0600 "$archive/init.json" "$pki/init.json"
+     if [ -s "$archive/backup.token" ]; then
+       install -m 0600 "$archive/backup.token" "$pki/backup.token"
+     fi
+     install -d -m 0700 "$pki/backup"
+   )
    ```
 
-7. Use the original root token to check `bao operator raft list-peers` and application keys, and confirm that `bao operator raft autopilot state` reports `Healthy true` and `Failure Tolerance 1` (a member cut off from Raft shows up here). Run `vault-backup` manually on every member to verify backups work again.
+### Verify Recovery
 
-Snapshots also preserve audit device configuration. After unsealing, OpenBao writes to `/var/log/openbao/audit.log`. An unwritable path causes post-unseal initialization to fail; check directory permissions. **Do not disable auditing to bypass this problem**.
+- Use `bao status -format=json` to compare `cluster_id` with the original cluster and check each member’s seal state and role. Use the original administrator credentials for `bao operator raft list-peers` and `bao operator raft autopilot state`. Expect three voters, one active member, `Healthy true` and `Failure Tolerance 1` on a three-member cluster. A single node has one vote and zero failure tolerance.
+- Read a known KV value and use Transit to decrypt pre-snapshot ciphertext through each member and through the client endpoint. Compare the results with the recovery point.
+- Run `./vault.yml -l vault -t vault_provision,vault_backup` on the admin node. Follow [Repair Backups](#repair-backups) to confirm that each member can produce a fresh snapshot. Check monitoring before resuming traffic.
 
-If VAULT holds other components' keys, restore in dependency order: VAULT → KES → Silo → pgBackRest → PostgreSQL.
+If initialization fails after unsealing, make sure `openbao` can write to the original audit directory `/var/log/openbao/`. Snapshots include the audit device configuration. Keep auditing enabled while correcting permissions. Bring dependent services back in order, for example VAULT → KES → Silo → pgBackRest → PostgreSQL.
 
 
 
@@ -425,7 +440,7 @@ If VAULT holds other components' keys, restore in dependency order: VAULT → KE
 
 The Pigsty Infra repository provides `openbao`. Upgrades are manual; refresh the local repository and take a snapshot first:
 
-1. Run `vault-backup` on a member and copy the snapshot to a secure location.
+1. Run `sudo /usr/local/bin/vault-backup` on a member and copy the snapshot to a secure location.
 2. Upgrade **standby** members one at a time: update the package, run `systemctl restart openbao`, wait for `bao status` to show unsealed and Autopilot to report the member healthy, then proceed.
 3. Upgrade the **active** member last. Its restart triggers a new active election.
 
@@ -449,30 +464,22 @@ Before a major upgrade, read the [OpenBao release notes](https://openbao.org/doc
 Use [`vault-rm.yml`](/docs/vault/playbook#vault-rmyml) or `bin/vault-rm` to destroy the whole cluster.
 
 > [!CAUTION] Destructive operation
-> Destroying VAULT destroys **all its keys**. Databases, objects, and all their backups encrypted with those keys become permanently unreadable.
+> Without a recoverable snapshot and the matching seal key, destroying VAULT makes dependent encrypted data and backups permanently unreadable.
 > Confirm that no consumers still use VAULT and that the admin node's `files/pki/vault/` is intact. Local snapshots are deleted with member data; the playbook retrieves a final snapshot first.
 
 ```bash
-bin/vault-rm                                        # Prompt for cluster name 'vault', then destroy the whole cluster after a countdown
-./vault-rm.yml -l vault -e vault_safeguard=false    # Equivalent command (without interactive cluster-name prompt)
+bin/vault-rm    # Type the literal vault to confirm whole-cluster removal
+# ./vault-rm.yml -l vault -e vault_safeguard=false    # Equivalent command (without interactive cluster-name prompt)
 ```
 
-Whole-cluster removal lists `tde/*` and `kes/*` consumers, pauses five seconds, takes a **final snapshot** on a member, and retrieves it to the admin node's `files/pki/vault/backup/` (`0600`) before deregistering monitoring, stopping services, and deleting data. Before the snapshot it verifies on every member (including in `--check` mode) that `files/pki/vault/unseal.key` on the admin node and `/etc/openbao/unseal.key` on the member are regular 32-byte files with matching SHA-256 checksums: the final snapshot cannot be opened without that key, so any mismatch aborts as well. It does not run `raft remove-peer` or delete the admin node's `files/pki/vault/` or members' audit logs.
+By default, whole-cluster removal attempts to list `tde/*` and `kes/*` consumers and pauses for five seconds. A failed lookup only raises a warning. Check dependencies yourself. The playbook verifies that the admin node and all members have matching 32-byte regular seal key files using SHA-256. Check mode also checks the keys but takes no snapshot.
 
-If the final snapshot fails, removal aborts before deleting anything. A broken or never-initialized cluster cannot produce a snapshot, so explicitly skip this step if necessary:
+Before deleting data the playbook retrieves a final snapshot to `files/pki/vault/backup/` on the admin node (mode `0600`). It stops the service and removes `raft/` and `backup/` under `vault_data` along with managed service files. It preserves the parent directory, unrelated files, audit logs and admin node key material. Whole-cluster removal skips `raft remove-peer`.
+
+A failed final snapshot stops deletion. Only consider skipping both the key check and the final snapshot for a broken or never-initialized cluster if you accept losing that recovery option.
 
 ```bash
 ./vault-rm.yml -l vault -e vault_safeguard=false --skip-tags vault_snapshot   # Remove without a final snapshot
 ```
 
-**Create a new empty cluster**: after removal, archive the old initialization material before creating a fresh **empty** cluster instead of restoring a snapshot; otherwise `vault.yml` refuses initialization:
-
-```bash
-mkdir -p files/pki/vault/archive-$(date +%Y%m%d)
-mv files/pki/vault/init.json files/pki/vault/archive-$(date +%Y%m%d)/
-./vault.yml -l vault
-```
-
-The old `backup.token` is invalid in the new cluster. The playbook reissues it and backs up the old file as `backup.token.*~`.
-
-You may retain and reuse `unseal.key`. Old snapshots still require that key, so do not delete it.
+**Create a new empty cluster.** If you intend to start empty, follow step 2 of [Rebuild After Total Data Loss](#rebuild-after-total-data-loss) to archive the existing `init.json`, `backup.token` and `backup/` outside `files/pki/vault/`. Then run `./vault.yml -l vault`. If `init.json` is already offline, leave it there and omit its presence check in that example. Keeping `unseal.key` alone allows initialization. Preserve the original key for old snapshots.

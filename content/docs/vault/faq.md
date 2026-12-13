@@ -93,7 +93,7 @@ Back up the admin node's entire `files/pki/` directory and copy VAULT snapshots 
 - `files/pki/ca/`: Pigsty CA, which signs VAULT server certificates.
 - A recent Raft snapshot from members' `/data/vault/backup/` or the admin node's `files/pki/vault/backup/`.
 
-Snapshots are encrypted and can be copied to other storage, but keep them separate from `unseal.key`. See [Backups](/docs/vault/admin#backups) and [Restore a Snapshot](/docs/vault/admin#restore-a-snapshot).
+Daily snapshots stay on members. Only initial and final snapshots are collected automatically on the admin node. Store recent snapshots separately from the matching `unseal.key`. See [Backups](/docs/vault/admin#backups) and [Restore a Snapshot](/docs/vault/admin#restore-a-snapshot).
 
 
 
@@ -117,10 +117,11 @@ Check that `/etc/pki/ca.crt` is readable, run `source /etc/profile.d/bao.sh`, th
 
 ## Why Does vault.yml Refuse to Initialize?
 
-`vault.yml` initializes only when all required conditions hold. Common reasons for refusal:
+Check connectivity, Raft storage and mounts first. If no member reports an initialized cluster and any member is unreachable, the playbook stops because it cannot establish cluster state.
 
-- **An unreachable member**: the playbook cannot determine whether the cluster is initialized and aborts to prevent creating a second cluster. Restore network/service access to every member and rerun.
-- **All members are uninitialized, but `files/pki/vault/init.json` exists**: the cluster was initialized before and has lost its data. To recover, see [Rebuild After Total Data Loss](/docs/vault/admin#rebuild-after-total-data-loss). To create a new empty cluster, archive `init.json` first; see [Destroy a Cluster](/docs/vault/admin#destroy-a-cluster).
+Even when every member reports uninitialized, any of `init.json`, `backup.token` or `backup/vault-*.snap` under `files/pki/vault/` on the admin node blocks a new bootstrap. Moving only `init.json` is insufficient. The bootstrap member may also have `/root/vault-init.json` or its `.tmp` file left by an interrupted run. [Check the copies](/docs/vault/playbook#vaultyml) before proceeding.
+
+For confirmed data loss, follow [Rebuild After Total Data Loss](/docs/vault/admin#rebuild-after-total-data-loss). To deliberately [create an empty cluster](/docs/vault/admin#destroy-a-cluster), archive all three items and keep the original `unseal.key`.
 
 
 
@@ -152,13 +153,11 @@ OpenBao provides TLS only, with metrics and business APIs sharing port `8200`. A
 
 ## Why Does VaultBackupStale Fire?
 
-Each member runs `vault-backup` daily. The alert fires if a member has no successful snapshot for 26 hours, or has never succeeded. Common causes:
+The alert fires when the last successful snapshot is over 26 hours old or the success timestamp is missing, and the condition persists for five minutes.
 
-- Scheduled job failure: inspect `journalctl -t vault-backup` for an invalid token, missing active member, or full disk.
-- node_exporter's textfile collector is disabled: newer NODE versions configure its directory. Refresh older nodes with `./node.yml -l vault -t node_exporter`.
-- An invalid backup token, for example after snapshot restoration: run `./vault.yml -l vault -t vault_provision,vault_backup`. The playbook checks the token and reissues/distributes it if necessary.
-
-After fixing the issue, run `vault-backup` manually. The alert clears at the next evaluation.
+1. Check `systemctl is-active cron` (`crond` on EL) and `sudo journalctl -t vault-backup`. Minimal images can have a schedule file with no running daemon.
+2. Run `sudo /usr/local/bin/vault-backup` on the member. Check leader reachability and free space. If the token is invalid, put the original `init.json` back and follow [Repair Backups](/docs/vault/admin#repair-backups).
+3. If the snapshot exists, check the success timestamp in `/var/lib/node_exporter/textfile/vault.prom` and node_exporter's textfile collector. If necessary run `./node.yml -l vault -t node_exporter`. Recheck the alert after the next scrape and rule evaluation.
 
 
 
@@ -179,11 +178,11 @@ Occasional leader changes do not affect data consistency. A standby forwards req
 
 ## Where Are Audit Logs?
 
-Each member enables a file audit device at `/var/log/openbao/audit.log`, rotated daily and kept for 7 days by default; change it with [`vault_audit_retention`](/docs/vault/param#vault_audit_retention). OpenBao applies HMAC to sensitive fields.
+Each member writes audit events to `/var/log/openbao/audit.log`. By default, logrotate rotates this file daily and keeps seven old files. You can change the count with [`vault_audit_retention`](/docs/vault/param#vault_audit_retention). OpenBao applies HMAC to sensitive fields.
 
 Standbys forward requests to the active member, which records them. A member that has never been active may have no `audit.log`; this does not indicate broken audit configuration.
 
-Audit logs are not collected into VictoriaLogs or deleted on VAULT removal. If audit writes fail, OpenBao rejects requests and `VaultAuditFailure` fires; check disk space first.
+Audit logs stay local and survive VAULT removal. For `VaultAuditFailure`, check disk space and permissions. **If logging the response fails, an HTTP 500 can follow a committed write.** Restore audit logging and check the result before retrying. See [audit failures](/docs/vault/monitor#logs).
 
 
 

@@ -145,13 +145,13 @@ All VAULT trust roots are stored on the admin node in `files/pki/vault/`, alongs
 | `unseal.key` | 32-byte static seal key | Generated on first deployment and never overwritten; used by every member for auto-unseal |
 | `init.json` | Root token and five recovery shares, threshold three | Output of `bao operator init`; the root of administrative access |
 | `backup.token` | Token with read-only snapshot access | Used by `vault-backup`; valid for ten years |
-| `backup/*.snap` | Initial snapshot after initialization and final snapshot before whole-cluster removal | Mode `0600` |
+| `backup/vault-*.snap` | First snapshot after deployment and final snapshot before whole-cluster data removal. Daily snapshots stay on members | Mode `0600` |
 | `vault-<seq>.crt` / `.key` | Member server certificates and private keys | Signed by Pigsty CA; validity set by [`cert_validity`](/docs/infra/param#cert_validity) |
 {.full-width}
 
 > [!WARNING] Back up files/pki
 > A Raft snapshot and its matching `unseal.key` can recover the encrypted store. The root token and recovery keys in `init.json` are needed to regain administrative access afterward.
-> Losing `unseal.key` makes all snapshots unreadable. Keep `files/pki/` and snapshots safely off-site.
+> Store snapshots separately from the matching seal key off-site. Any of `init.json`, `backup.token` or `backup/vault-*.snap` on the admin node blocks an empty bootstrap. Check mounts first. If all data is lost, follow [Restore a Snapshot](/docs/vault/admin#restore-a-snapshot).
 
 Each member holds a copy of `unseal.key`. Before distributing it, Pigsty compares checksums. If an existing member key differs from the admin node's key, the playbook stops immediately to avoid wrapping data with the wrong key. For the same reason the unseal key can not be rotated by replacing `unseal.key`: rotation is not supported by the module yet.
 
@@ -172,7 +172,7 @@ VAULT creates the following files and directories on each member:
 | `/etc/openbao/backup.token` | Local copy of the backup token | `0600`, `root:root` |
 | `/data/vault/raft/` | Raft data directory (configurable) | `0700`, `openbao:openbao` |
 | `/data/vault/backup/` | Seven local snapshots and the `.backup.lock` concurrency lock | `0700`, `root:root` |
-| `/var/log/openbao/` | `audit.log`, rotated daily and kept for [`vault_audit_retention`](/docs/vault/param#vault_audit_retention) days (7 by default) | `0750`, `openbao:openbao` |
+| `/var/log/openbao/` | Daily rotation of `audit.log`. [`vault_audit_retention`](/docs/vault/param#vault_audit_retention) keeps seven rotated files by default | `0750`, `openbao:openbao` |
 | `/etc/systemd/system/openbao.service` | systemd service definition | `0644`, `root:root` |
 | `/etc/profile.d/bao.sh` | `bao` client environment variables | `0644`, `root:root` |
 | `/etc/logrotate.d/openbao` | Audit log rotation | `0644`, `root:root` |

@@ -34,7 +34,7 @@ All clients should use the service domain over HTTPS and validate the server cer
 | TLS version | TLS 1.3 minimum |
 {.full-width}
 
-In a three-member cluster, `vault.pigsty` points to the VIP and the member holding it answers. It may be the active member or a standby: a standby forwards requests to the active member. For a few seconds during a leader change, a standby may answer with a `307` redirect or a `5xx` error, so clients should retry.
+In a three-member cluster `vault.pigsty` points to the VIP. A standby holding it forwards requests to the active member. Leader elections may cause a `307` redirect or `5xx` error. Retry reads after a delay. Verify the outcome of a write before retrying it.
 
 ```bash
 export BAO_ADDR=https://vault.pigsty:8200
@@ -78,6 +78,8 @@ bao kv delete secret/app/db                                       # Soft-delete 
 
 KV v2 policies and HTTP APIs use `secret/data/<path>` for secret reads/writes and `secret/metadata/<path>` for metadata.
 
+Read the current version with `bao kv metadata get secret/app/db`. If it is `1`, include `"options": {"cas": 1}` in the HTTP write body. If a [response audit failure](/docs/vault/monitor#logs) returns HTTP 500 after version 2 has committed, retrying with the same condition will fail. Read back the result before proceeding to avoid overwriting another client’s update.
+
 
 --------
 
@@ -120,10 +122,10 @@ bao read -field=role_id auth/approle/role/app/role-id
 bao write -f -field=secret_id auth/approle/role/app/secret-id
 ```
 
-`role_id` acts as a username and `secret_id` as a password. Applications exchange them for a short-lived token, then use that token to access secrets:
+`role_id` acts as a username and `secret_id` as a password. Applications exchange them for a short-lived token, then use that token to access secrets. The examples below assume the application receives `ROLE_ID` and `SECRET_ID` as environment variables through a secure channel.
 
 ```bash
-bao write auth/approle/login role_id=<role_id> secret_id=<secret_id>
+bao write auth/approle/login role_id="${ROLE_ID:?}" secret_id="${SECRET_ID:?}"
 ```
 
 Deliver `secret_id` through a secure channel. Restrict credentials further with `secret_id_ttl`, `secret_id_num_uses`, and `token_bound_cidrs` as needed.
@@ -142,8 +144,8 @@ CA=/etc/pki/ca.crt
 URL=https://vault.pigsty:8200
 
 # Log in with AppRole to obtain a client token
-TOKEN=$(curl -s --cacert $CA -X POST $URL/v1/auth/approle/login \
-  -d '{"role_id":"<role_id>","secret_id":"<secret_id>"}' | jq -r .auth.client_token)
+TOKEN=$(jq -n '{role_id: env.ROLE_ID, secret_id: env.SECRET_ID}' | \
+  curl -fsS --cacert "$CA" --data-binary @- "$URL/v1/auth/approle/login" | jq -er .auth.client_token)
 
 # Read a KV v2 secret; note data/ in the path
 curl -s --cacert $CA -H "X-Vault-Token: $TOKEN" $URL/v1/secret/data/app/db | jq .data.data
@@ -171,4 +173,4 @@ These paths and names are used by Pigsty or reserved for future features; do not
 | `vault-backup` policy | Backup token; read-only access to `sys/storage/raft/snapshot` |
 {.full-width}
 
-Before whole-cluster removal, [`vault-rm.yml`](/docs/vault/playbook#vault-rmyml) lists existing `tde/*` and `kes/*` mounts to identify consumers that will permanently lose keys.
+Before whole-cluster removal, [`vault-rm.yml`](/docs/vault/playbook#vault-rmyml) attempts to list `tde/*` and `kes/*` mounts. A failed lookup only raises a warning. Verify all consumers independently.

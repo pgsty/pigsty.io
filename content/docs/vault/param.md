@@ -28,7 +28,7 @@ The [`VAULT`](#vault) group configures instance identity, cluster name, data dir
 | [`vault_data`](#vault_data) | `path` | `C` | Data directory, default `/data/vault` |
 | [`vault_port`](#vault_port) | `port` | `G` | API port, default `8200` |
 | [`vault_domain`](#vault_domain) | `string` | `G` | Service domain, default `vault.pigsty` |
-| [`vault_audit_retention`](#vault_audit_retention) | `int` | `C` | Audit log retention in days, default `7` |
+| [`vault_audit_retention`](#vault_audit_retention) | `int` | `C` | Number of rotated audit log files to keep, default `7` |
 {.full-width .wide .expand}
 
 The [`VAULT_REMOVE`](#vault_remove) group controls removal safeguards, data cleanup, and package removal.
@@ -57,7 +57,7 @@ vault_cluster: vault              # Cluster name, default vault
 vault_data: /data/vault           # Data directory for Raft storage and local snapshots
 vault_port: 8200                  # API port; Raft cluster port is this value +1
 vault_domain: vault.pigsty        # Service domain for certificate SANs and all clients
-vault_audit_retention: 7          # Audit log retention in days, 7 by default
+vault_audit_retention: 7          # Rotated audit log files to keep, 7 by default
 ```
 
 
@@ -89,7 +89,7 @@ The playbook verifies that every `vault_seq` is a nonnegative integer unique in 
 
 Name: `vault_cluster`, type: `string`, level: `C`
 
-VAULT cluster name, default `vault`.
+The cluster name defaults to `vault`. Start with an ASCII letter or digit. Remaining characters can also include underscores, periods and hyphens. All members must use the same cluster name and port. Check the inventory with `bin/validate pigsty.yml`.
 
 Used as the instance name prefix, OpenBao `cluster_name`, and monitoring label `cls`, and in generating the seal key ID.
 
@@ -106,7 +106,7 @@ VAULT data directory, default `/data/vault`.
 
 Contains `raft/` for Raft storage and `backup/` for local snapshots.
 
-Use a **dedicated** absolute path at least two levels deep, such as `/data/vault`, with no `..` components. Removal deletes the entire directory; never point it at a shared parent such as `/var/lib`.
+Use a dedicated absolute path at least two levels deep, without `.` or `..` components. Do not reuse `node_data`, `pg_fs_main` or `pg_data`. Deployment and data removal reject symlinks at this directory, `raft/` or `backup/`. An existing nonempty directory must contain an `openbao`-owned `raft/` directory.
 
 
 
@@ -115,7 +115,7 @@ Use a **dedicated** absolute path at least two levels deep, such as `/data/vault
 
 Name: `vault_port`, type: `port`, level: `G`
 
-VAULT API port, default `8200`.
+The API port defaults to `8200`. Valid values range from `1` to `65534`.
 
 The Raft cluster port is fixed at `vault_port + 1`, default `8201`. This follows OpenBao's convention and has no separate parameter.
 
@@ -141,7 +141,7 @@ Pigsty does not resolve this name automatically. Use [`node_etc_hosts`](/docs/no
 
 Name: `vault_audit_retention`, type: `int`, level: `C`
 
-Audit log retention in days, default `7`. It must be a positive integer.
+Number of rotated audit log files to retain. The default is `7`. Use a positive integer.
 
 logrotate rotates and compresses `/var/log/openbao/audit.log` daily, and this parameter sets how many rotated files are kept. Raise it when compliance requires longer retention, for example to `90` or `180`:
 
@@ -152,7 +152,7 @@ vault:
 
 Then run `./vault.yml -l vault -t vault_conf` to refresh the logrotate configuration. No restart is needed.
 
-Mind the disk: when the audit device cannot be written, OpenBao **rejects every request**. With a high request volume, check the capacity of the disk holding `/var/log` before raising this value.
+Check available space on the filesystem containing `/var/log`. If the audit disk fills up, a committed write may return HTTP 500. See [audit failures](/docs/vault/monitor#logs).
 
 
 
@@ -197,14 +197,14 @@ Name: `vault_rm_data`, type: `bool`, level: `G/C/A`
 
 Delete VAULT data and configuration during removal? Default `true`.
 
-Deletes `/etc/openbao` on members, including local copies of TLS certificates, the seal key, and backup token; the [`vault_data`](#vault_data) directory, **including local snapshots**; the systemd unit, client environment, log rotation configuration, and `vault-backup` script.
+This removes `/etc/openbao`, the systemd unit, client environment, logrotate configuration and backup script on the member. Under [`vault_data`](#vault_data) it removes only `raft/` and `backup/`, including local snapshots. The parent directory and unrelated files remain.
 
 When removing the whole cluster with this enabled, the playbook first takes a final snapshot and retrieves it to `files/pki/vault/backup/` on the admin node. Failure aborts removal.
 
-Regardless of this setting, `files/pki/vault/` on the admin node and `/var/log/openbao/` audit logs on members are never deleted.
+With `false` the playbook preserves data and configuration and skips the final snapshot. It still stops the service, removes the backup schedule and metrics, and deregisters monitoring. Partial removal still removes Raft peers. The admin node’s `files/pki/vault/` and member audit logs in `/var/log/openbao/` are always preserved.
 
 ```bash
-./vault-rm.yml -l 10.10.10.13 -e vault_safeguard=false -e vault_rm_data=false  # Stop service while retaining data
+./vault-rm.yml -l 10.10.10.13 -e vault_safeguard=false -e vault_rm_data=false    # Remove peer and stop service, retain data
 ```
 
 

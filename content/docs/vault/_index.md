@@ -24,7 +24,7 @@ The VAULT module currently provides:
 
 - **Topology determines mode**: one member for labs, three for production, with no separate mode parameter. OpenBao's built-in Raft storage requires neither ETCD nor an external database.
 - **Auto-unseal**: a 32-byte static seal key is generated on the admin node and distributed to members. Nodes unseal automatically after a restart, without manual key-share entry.
-- **Safe initialization**: only the member with the lowest `vault_seq` runs `bao operator init`, once, after probing every member. Scaling or rebuilding a member cannot accidentally bootstrap a second empty cluster.
+- **Safe initialization.** The member with the lowest sequence number initializes once, only when all members are reachable and uninitialized and no previous material remains. See [bootstrap conditions](/docs/vault/playbook#vaultyml).
 - **TLS throughout**: Pigsty CA signs server certificates, with TLS 1.3 as the minimum. Clients use `https://vault.pigsty:8200`.
 - **HA endpoint**: reuses NODE's L2 VIP. OpenBao listens on all addresses, so the member holding the VIP answers directly, and a standby forwards requests to the active member.
 - **Ready to use**: `secret/` (KV v2), `transit/` (encryption as a service), and `approle` authentication are enabled by default.
@@ -103,10 +103,11 @@ VAULT deliberately provides a small, fixed platform. Review these current limita
 
 - **No automatic consumer integration yet**: mounts, policies, and credentials for PGSQL `pg_tde` and MINIO KES require manual configuration. The prefixes `tde/<pg_cluster>` and `kes/<minio_cluster>` are reserved for them.
 - **Static seal security boundary**: the auto-unseal key resides on member nodes and cannot protect against a compromised VAULT or admin node. It protects leaked data disks, backups, and snapshots; see the [FAQ](/docs/vault/faq#is-auto-unseal-secure).
-- **Long-lived credentials**: the root token remains on the admin node. Backup tokens last ten years, comparable to Pigsty certificates; no agent or renewal component is introduced.
+- **Long-lived credentials.** The backup token lasts ten years. After provisioning, `init.json` can be stored offline. Return a valid copy before repairing tokens or removing individual members.
 - **No declarative application objects**: there is no `vault_apps` parameter. Create application policies and AppRoles manually with `bao`.
-- **Routine snapshots remain local**: each member retains seven. The initial snapshot and the final snapshot before whole-cluster removal are retrieved automatically to the admin node. Other off-site replication is an operator responsibility, and recovery is manual.
+- **Routine snapshots stay local.** Each member keeps seven by default. The admin node automatically collects only the initial snapshot and the final one before whole-cluster data removal. Verify cron, arrange off-site backups and rehearse [manual recovery](/docs/vault/admin#restore-a-snapshot).
 - **The VIP does not follow OpenBao health**: NODE's keepalived manages the VIP and moves it only on node or keepalived failure. If OpenBao stays unavailable on the member holding the VIP, [hand the VIP over manually](/docs/vault/admin#vip-endpoint).
+- **Verify failed writes.** If the audit disk fills up, a committed write can return HTTP 500. See [audit logs](/docs/vault/monitor#logs).
 - **No external Vault management**: existing HashiCorp Vault deployments and managed KMS services are not adopted.
 
 
