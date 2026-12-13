@@ -287,6 +287,33 @@ journalctl -u pg_exporter -f
 curl -s localhost:9630/metrics | head -20
 ```
 
+### Upgrade PG Exporter {#upgrade-pg-exporter}
+
+If the cluster restricts system functions, run this check before upgrading. Use the monitoring role in the exporter's main connection database (`postgres` by default).
+
+```sql
+SELECT has_function_privilege('pg_catalog.pg_stat_get_wal_receiver()', 'EXECUTE');
+```
+
+If the result is `false`, the new standby query fails and reports `pg_up=0`. In a custom template, replace the entire `CASE … END AS lag` expression in `pg_replica_only` with `NULL::float AS lag`. This returns `NaN` for `pg_lag` and preserves the other base metrics. See [**standby lag and permissions**](https://exp.pgsty.com/collectors/#replica-lag).
+
+1. Upgrade the `pg-exporter` package on the target nodes. For offline installs, first check that the repository carries the desired version. Keep the Pigsty-managed files and review any `.rpmnew` or `.dpkg-dist` files. Merge the updated SQL into any custom `pg_exporter_config` before deployment.
+2. Run the updated Pigsty playbooks on the admin node to render the configuration and restart the services. Both `pg_exporter` and `pgbouncer_exporter` run the same executable. This example targets `pg-test`. Run the second command only if you have configured remote targets in `pg_exporters`.
+
+   ```bash
+   ./pgsql.yml -i pigsty.yml -l pg-test -t pg_exporter,pgbouncer_exporter
+   ./pgsql-monitor.yml -i pigsty.yml -l infra -t pg_exporters
+   ```
+
+3. Check the running version and metrics on each target node. For pool monitoring, also check `/version` and `pgbouncer_up` on port 9631. Use the inventory ports for remote targets.
+
+   ```bash
+   curl -fsS localhost:9630/version
+   curl -fsS localhost:9630/metrics | grep -E '^(pg_up |pg_lag |# TYPE pg_seq_last_value )'
+   ```
+
+4. Update the Grafana dashboards and VMAlert rules on the infra nodes. Check [**standby lag and streaming alerts**](/docs/pgsql/monitor/#streaming) and confirm that **PGSQL Table** uses `delta()` to show net sequence changes.
+
 
 ----------------
 

@@ -84,6 +84,26 @@ bin/pgmon-rm <cls|ins>    # Remove monitoring targets from all infra nodes
 
 ----------------
 
+## Check standby streaming {#streaming}
+
+The lag card on **PGSQL Instance** depends on the instance's role. A primary shows the maximum replay lag among its connected downstreams, or `0` if there are none. A standby shows only its own estimated replay lag, even when it forwards WAL to other standbys.
+
+With the Pigsty templates for PG Exporter v1.8.0, a streaming standby reports `0` when it has replayed all the WAL it has received. If the exporter cannot confirm streaming, `pg_lag` returns `NaN`. Once the receiver status refreshes, the card shows a gray `∅`. The database can still answer queries and report `pg_up=1`.
+
+Compare the sender and receiver on **PGSQL Replication**. Each alert covers a different condition.
+
+| Alert | Trigger |
+|:---|:---|
+| `PostgresReplicationBreak` | The sender's streaming downstream count changed within the last five minutes. Both disconnects and reconnects can trigger this alert. |
+| `PostgresReceiverDown` | A reachable managed standby with a configured upstream has had no streaming WAL receiver for one minute. The alert stays active even if the receiver row disappears. |
+| `PostgresReplicationLag` | The sender has observed replay lag above 1 MiB or 1 second for one minute. |
+
+Pigsty's Patroni templates supply replication passwords through `/pg/conf/pgpass`, so Pigsty keeps the `primary_conninfo` label on `pg_meta_info`. A promoted standby can retain its old connection settings. Use `pg_in_recovery` to determine its role. The receiver alert checks only standbys with `job="pgsql"` and a nonempty upstream other than `N/A`. It skips archive recovery without an upstream and remote `pgrds` targets.
+
+See [**collector metrics**](/docs/pgsql/metric/#exporter-collectors) and [**upgrade steps**](/docs/pgsql/admin/component/#upgrade-pg-exporter).
+
+----------------
+
 ## Monitoring Modes
 
 Pigsty provides three monitoring modes to suit different monitoring needs.
@@ -145,6 +165,8 @@ For an existing cluster, manually [create monitoring users, schemas, and extensi
 ----------------
 
 ## Monitor RDS
+
+The remote template also collects `primary_conninfo` on PostgreSQL 13 and later. Verify that the target uses a separate password file to keep replication passwords out of metric labels. A standby also reports `pg_lag` as `NaN` if the monitoring role cannot see the WAL receiver status.
 
 If you **have only a PGURL connection string**, follow this section.
 Pigsty deploys PG Exporters on [**INFRA nodes**](/docs/concept/arch/node#infra-node) to collect remote database metrics:

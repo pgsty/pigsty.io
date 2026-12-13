@@ -16,6 +16,18 @@ To trace the database dashboard's transaction commit rate back to the raw counte
 
 Raw PostgreSQL and PgBouncer metrics are defined in [`pg_exporter.yml`](https://github.com/pgsty/pigsty/blob/main/roles/pg_monitor/templates/pg_exporter.yml) and [`pgbouncer_exporter.yml`](https://github.com/pgsty/pigsty/blob/main/roles/pg_monitor/templates/pgbouncer_exporter.yml), respectively. Patroni, pgBackRest Exporter, and exporter runtime metrics come from their own implementations. SQL collectors are selected by `min_version` / `max_version`, role tags, and probe queries; they do not all run on the same instance.
 
+## Collector metrics {#exporter-collectors}
+
+These definitions apply to the Pigsty templates updated for [**PG Exporter v1.8.0**](https://exp.pgsty.com/release/v1.8.0/). After upgrading the package, [**redeploy the configuration**](/docs/pgsql/admin/component/#upgrade-pg-exporter).
+
+| Metric | Interpretation |
+|:---|:---|
+| `pg_lag` | Local estimate of replay lag in seconds on a standby. Returns `NaN` when streaming cannot be confirmed. A primary always reports 0. |
+| `pg_recv_state` | `0` means streaming. The series can disappear when the receiver exits. See [**streaming alerts**](/docs/pgsql/monitor/#streaming). |
+| `pg_seq_last_value` | Gauge of the sequence value stored on this instance. A caught-up standby can show a different value from the primary. `delta(pg_seq_last_value[1m])` estimates the net change over one minute. Caching, step size, resets and cycling prevent it from counting `nextval()` calls reliably. |
+| `pg_wait_count` | Backends grouped by database and wait event type, excluding the current collector connection. Groups with no other backends emit no sample. |
+| `pg_xact_xnum` | Number of in-progress transaction IDs listed in the current snapshot. Transactions that have yet to acquire an ID are excluded. |
+
 ## Current Recording Rules
 
 `ins`, `cls`, and `env` refer to instance, cluster, and environment levels; actual aggregation labels depend on each expression. See [**Metric Definitions and Counts**](/docs/infra/metric/#metric-definitions-and-counts) for differences in types and counts between recorded and raw metrics.
