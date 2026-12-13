@@ -68,6 +68,6 @@ psql postgres://dbuser_meta:DBUser.Meta@10.10.10.10:5432/meta
 - Leveraging PostgreSQL ecosystem while maintaining MySQL compatibility
 
 **Notes**:
-- OpenHalo 19 runs PostgreSQL 19. The template installs `openhalo-19` and preloads `aux_mysql`.
+- OpenHalo 19 runs PostgreSQL 19. The template installs `openhalodb-19` through the `openhalo` alias and preloads `aux_mysql`.
 - Some MySQL syntax may have compatibility differences
 - The EL8 package map has no OpenHalo 19 kernel or installation prefix.

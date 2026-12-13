@@ -33,18 +33,19 @@ The command starts with the selected template. It detects the current node IP ad
 The **`configure`** script makes these adjustments from your environment and input. By default, it generates `pigsty.yml` in the Pigsty directory.
 
 - Detect the current node IP address. If the node has multiple addresses, ask you to select a **primary IP address** as its identity.
-- Replace **`10.10.10.10`** in the template with this address. Set [**`admin_ip`**](/docs/infra/param#admin_ip) to the same value.
+- Replace **`10.10.10.10`** in the template with this address. Set [**`admin_ip`**](/docs/infra/param#admin_ip) to the same value. If another host in the template already uses this address, the script stops. Use `-s` to keep the original addresses for a fixed topology.
 - Detect the region. Set [**`region`**](/docs/infra/param#region) to **`default`** for global software repositories or **`china`** for Chinese mirrors.
 - For instances with fewer than four vCPUs, use the **`tiny`** template for [**`node_tune`**](/docs/node/param#node_tune) and [**`pg_conf`**](/docs/pgsql/param#pg_conf). This reduces resource use.
 - With **`-v`**, change [**`pg_version`**](/docs/pgsql/param#pg_version) and `pg18-*` package-group aliases to the specified major version. Exclude the fixed-kernel templates `polar` and `pg19`.
 - With **`-g`**, replace recognized default passwords with strong random passwords. This is **strongly recommended**. Review other values against the [**Default Credentials Checklist**](/docs/concept/sec/compliance#default-credentials-checklist).
 - For PG major versions ≥ 17, prefer the built-in **`C.UTF-8`** locale, or the OS-supported **`C.UTF-8`**.
+- Write a temporary inventory in the output directory. When PyYAML is available, `bin/validate` checks for duplicate keys and exactly one primary per managed PostgreSQL cluster. A write or validation error leaves the original inventory intact. On success, replace it atomically with file mode `0600`.
 - Check that the core deployment dependency **`ansible`** is available.
 - Check that the deployment target accepts SSH connections and can run commands with sudo. Use **`-s`** to skip these checks.
 
 
 
-The `-v` range depends on the template. `fat`, `rich`, `vibe`, `docker`, `supabase`, `app/supa`, `fork/pgsql`, `fork/pgedge`, `demo/demo`, and `demo/saas` accept PG15–18. `ha/citus` and `build/oss` accept PG15–19, `fork/mongo` and `app/jumpserver` accept PG16–19, `fork/oriole` accepts PG16–18, and `fork/mssql` accepts PG17–18. `fork/polar` requires PG17 and `fork/agens` requires PG18. `fork/ivory` and `fork/pgtde` accept PG18–19, while `fork/halo` and `pg19` require PG19. `demo/kernel` sets a major per cluster and rejects `-v`. On EL8, native PostgreSQL supports PG15–18 and `fork/ivory` also supports PG19.
+The `-v` range depends on the template. `fat`, `rich`, `vibe`, `docker`, `supabase`, `app/supa`, `demo/demo`, and `demo/saas` accept PG15–18. `fork/pgsql`, `fork/pgedge`, `ha/citus` and `build/oss` accept PG15–19, `fork/mongo` and `app/jumpserver` accept PG16–19, `fork/oriole` accepts PG16–18, and `fork/mssql` accepts PG17–18. `fork/polar` requires PG17 and `fork/agens` requires PG18. `fork/ivory` and `fork/pgtde` accept PG18–19, while `fork/halo`, `fork/mimus` and `pg19` require PG19. `demo/kernel` sets a major per cluster and rejects `-v`. On EL8, native PostgreSQL supports PG15–18 and `fork/ivory` also supports PG19.
 
 [`app/keycloak`](/docs/conf/keycloak/) defaults to PG18. The template check accepts PG14–18, but normal Linux detection rejects retired PG14 packages. Use PG15–18 on supported Linux hosts.
 
@@ -324,11 +325,11 @@ Run `bin/validate pigsty.yml` to check the inventory. Each PostgreSQL host must 
 | Template | Description                                                                     |
 |:--------:|:--------------------------------------------------------------------------------|
 |  `meta`  | **Default template**: Single-node installation with INFRA + NODE + ETCD + PGSQL |
-|  `rich`  | Feature-rich version: Includes almost all extensions, Silo, local repo          |
+| `rich` | Silo, a local package repository and an extension cache |
 |  `slim`  | Minimal version: PostgreSQL + ETCD only, no monitoring infrastructure           |
 |  `fat`   | Complete version: rich base with more extensions installed                      |
 | `pgsql`  | Pure PostgreSQL template                                                        |
-|  `pg19`  | Single-node PostgreSQL 19 with PostGIS and pgvector                              |
+| `pg19` | Single-node PostgreSQL 19 with PostGIS, pgvector and pg_repack |
 | `infra`  | Pure infrastructure template                                                    |
 
 ### HA Templates (`ha/`)

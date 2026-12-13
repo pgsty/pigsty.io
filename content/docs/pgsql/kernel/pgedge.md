@@ -17,7 +17,7 @@ It uses [**Spock**](https://docs.pgedge.com/spock-v5) multi-master logical repli
 
 Pigsty integrates pgEdge through `pg_mode: pgedge` and delivers it through the standard PostgreSQL cluster workflow:
 
-- The `fork/pgedge` template supports PG15–18 and defaults to PG18.
+- The `fork/pgedge` template supports PG15–19 and defaults to PG18. EL8 supports up to PG18. pgEdge 19 provides native `REPACK`, so the default extension list omits `pg_repack`.
 - [`spock`](/ext/e/spock/): Active-active multi-master logical replication
 - [`snowflake`](/ext/e/snowflake/): Distributed unique sequences
 - [`lolor`](/ext/e/lolor/): Large object logical replication compatibility layer

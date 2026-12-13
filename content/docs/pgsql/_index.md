@@ -85,7 +85,7 @@ They cover fleets, clusters, instances, databases, tables, queries, sessions, tr
 
 ## Parameter Groups
 
-The [PGSQL parameter reference](/docs/pgsql/param/) covers the defaults and usage of all 127 parameters in 10 groups.
+The [PGSQL parameter reference](/docs/pgsql/param/) covers the defaults and usage of all 128 parameters in 10 groups.
 
 - `PG_ID`: cluster and instance identity.
 - `PG_BUSINESS`: users, databases, services, and other business objects.

@@ -112,7 +112,7 @@ Common parameters:
 | `CORE_HOST` | `http://192.168.250.4:8080` | Internal JumpServer core endpoint |
 | `HTTP_PORT` | `8080` | Web ingress port |
 | `SSH_PORT` | `2222` | KoKo host SSH/SFTP port; container port stays `2222` |
-| `KOKO_WEB_PROXY_PORT` | `5001` | KoKo website proxy port |
+| `KOKO_WEB_PROXY_PORT` | `5005` | KoKo website proxy port |
 | `KOKO_PRIVILEGED` | `true` | Preserve the upstream KoKo default; SSH was also tested with this disabled |
 | `WEB_PROXY_ALLOWED_HOSTS` | `localhost,127.0.0.1` | Allowed Website asset target hosts; retain loopback hosts for KoKo's control API |
 | `ANSIBLE_DOCKER_ENABLED` | `false` | No standalone SSH job executor is deployed |

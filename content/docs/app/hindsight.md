@@ -29,14 +29,14 @@ vi pigsty.yml                 # edit domain, database password, and LLM settings
 Default access URLs:
 
 - UI: `http://hs.pigsty` or `http://<IP>:9999`
-- API: `http://hs-api.pigsty` or `http://<IP>:8888`
+- API: `http://hs-api.pigsty` or `http://<IP>:8892`
 
 ## Key Settings
 
 `conf/app/hindsight.yml` overrides `/opt/hindsight/.env` through `apps.hindsight.conf`. Key parameters:
 
 - `HINDSIGHT_API_PORT`: API port inside the container, default `8888`; the control plane's `HINDSIGHT_CP_DATAPLANE_API_URL` follows this port by default
-- `HINDSIGHT_API_PUBLISH_PORT`: published API port on the host, default `8888`
+- `HINDSIGHT_API_PUBLISH_PORT`: published API port on the host, default `8892`
 - `HINDSIGHT_UI_PUBLISH_PORT`: published UI port on the host, default `9999`
 - `HINDSIGHT_DB_HOST` / `HINDSIGHT_DB_PORT` / `HINDSIGHT_DB_NAME` / `HINDSIGHT_DB_USER` / `HINDSIGHT_DB_PASSWORD`
 - `HINDSIGHT_API_VECTOR_EXTENSION`: default `pgvector`

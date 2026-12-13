@@ -173,7 +173,7 @@ To switch to Kong, run the following command in the deployed `/opt/supabase` dir
 docker compose -f docker-compose.yml -f docker-compose.kong.yml up -d --wait
 ```
 
-Both gateways publish HTTP through `API_GW_HTTP_PORT`, set to `127.0.0.1:8000` in the inventory. Only Kong also publishes `KONG_HTTPS_PORT`, which defaults to `127.0.0.1:8443`.
+Both gateways publish HTTP through `API_GW_HTTP_PORT`, set to `127.0.0.1:8000` in the inventory. Only Kong also publishes `KONG_HTTPS_PORT`, which defaults to `127.0.0.1:8844`.
 
 </details>
 
@@ -199,7 +199,7 @@ Use `app.yml`, `app/supabase/`, `conf/supabase.yml`, and SQL files from the same
 **Realtime and Logflare apply one-way migrations at startup.** Schedule downtime and stop writes. Verify that you can restore `postgres`, `_supabase`, Silo or S3 objects, functions, snippets, the inventory, `.env`, certificates, and local overrides. Rehearse on a copy first. Rollback requires the previous images and their matching data and configuration.
 
 1. Merge the new settings into your existing inventory and retain all credentials and encryption keys. Do not rerun `configure -g`, `deploy.yml`, or the fresh-install baseline `files/supabase.sql` during an upgrade.
-2. If the gateway and Nginx share a host, set `API_GW_HTTP_PORT` to `"127.0.0.1:8000"` and `KONG_HTTPS_PORT` to `"127.0.0.1:8443"`. Old numeric overrides publish on all interfaces. Update the [Nginx portal](#advanced-domain-configuration) separately. Review the upstream address, HTTPS redirect, and signup policy.
+2. If the gateway and Nginx share a host, set `API_GW_HTTP_PORT` to `"127.0.0.1:8000"` and `KONG_HTTPS_PORT` to `"127.0.0.1:8844"`. Old numeric overrides publish on all interfaces. Update the [Nginx portal](#advanced-domain-configuration) separately. Review the upstream address, HTTPS redirect, and signup policy.
 3. Back up custom functions and local changes. Deploy the Compose files, Realtime entrypoint, gateway templates, complete Edge Functions worker, and Vector configuration together. Run `./app.yml -l supabase` for the default Envoy and HS256 stack. For custom overrides, run `./app.yml -l supabase -t app_install,app_config` first. Then start the stack in `/opt/supabase` with your original `-f` combination and wait for readiness.
 4. Verify login, PostgREST, Realtime subscriptions, file uploads and downloads, Edge Functions, and Studio logs. The portal and Envoy use 300-second idle timeouts. Check the gateway’s content security policy (CSP) on Storage, REST, and function responses. Signed upload URLs now expire after 7200 seconds by default. Set `UPLOAD_SIGNED_URL_EXPIRATION_TIME: 60` to keep the old window.
 
@@ -362,7 +362,7 @@ all:
           supabase:                                         # Supabase app definition
             conf:                                           # Override /opt/supabase/.env
               API_GW_HTTP_PORT: "127.0.0.1:8000"
-              KONG_HTTPS_PORT: "127.0.0.1:8443"
+              KONG_HTTPS_PORT: "127.0.0.1:8844"
               SITE_URL: https://supa.pigsty.io              # <------- Change to your external domain name
               API_EXTERNAL_URL: https://supa.pigsty.io/auth/v1 # <--- Auth external URL; keep /auth/v1
               SUPABASE_PUBLIC_URL: https://supa.pigsty.io   # <------- Don't forget to set this in infra_portal!

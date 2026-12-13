@@ -17,7 +17,7 @@ The `app/jumpserver` template deploys JumpServer `v5.2.1-ce` with Pigsty-managed
 - Node Count: Single node
 - Web Port: `8080`
 - SSH Port: `2222`
-- KoKo Website Proxy Port: `5001`
+- KoKo Website Proxy Port: `5005`
 - Image Namespace: `registry.cn-beijing.aliyuncs.com/jumpservice`
 - Startup check on PostgreSQL 18.7 with amd64 images emulated on ARM64. Version `v5.2.1-ce` completed migrations and all seven long-running services became healthy. Native ARM64 images and in-place upgrades remain unverified.
 - Related: [`meta`](/docs/conf/meta/)

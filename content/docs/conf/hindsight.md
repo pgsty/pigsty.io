@@ -48,11 +48,11 @@ The `app/hindsight` template deploys by default:
 
 - Hindsight container: `ghcr.io/vectorize-io/hindsight:latest`
 - UI port: `9999`
-- API port: `8888`
+- API port: `8892`
 - PostgreSQL database: `hindsight`
 - Default vector extension: `vector`; also creates `pg_trgm` in `public`
 - Persists models in the `hindsight-cache` named volume, with `HF_HUB_OFFLINE=1` by default
-- Nginx entrypoints: `hs.pigsty` -> `9999`, `hs-api.pigsty` -> `8888`
+- Nginx entrypoints: `hs.pigsty` -> `9999`, `hs-api.pigsty` -> `8892`
 
 **Access**:
 
@@ -60,7 +60,7 @@ The `app/hindsight` template deploys by default:
 http://hs.pigsty
 http://hs-api.pigsty
 http://<IP>:9999
-http://<IP>:8888
+http://<IP>:8892
 ```
 
 With the default `HINDSIGHT_API_LLM_PROVIDER=none`, Hindsight can retain text and recall it using local models. Fact extraction and reflection require a real LLM backend. To use an uncached Hugging Face model, set `HF_HUB_OFFLINE=0` and provide outbound network access.

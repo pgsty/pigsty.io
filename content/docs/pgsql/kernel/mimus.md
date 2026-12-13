@@ -26,7 +26,7 @@ The `fork/mimus` template selects `pg_mode: mimus`, installs the kernel and comm
 The development templates apply the following settings for `pg_mode: mimus`.
 
 - **Backup page checksums (`checksum-page=n`)**: Because `pg_tde` encrypts 8 KiB relation pages at the storage layer, `pgbackrest.conf` sets `checksum-page=n`. Differential and incremental backups inherit `checksum-page` from the prior backup; after changing this setting on an existing backup chain, take a new full backup (`/pg/bin/pg-backup full`) on the primary.
-- **Encrypted rewind**: When `pg_libs` includes `pg_tde`, the Patroni templates set `postgresql.bin_name.pg_rewind` to `pg_tde_rewind`.
+- Patroni uses `/pg/bin/pg-tde-basebackup` to create replicas. It selects `fetch` when the source reports `mimus_wal_requires_tde` as `on` and `stream` when it reports `off`. With `fetch`, give replicas access to the keys and size `wal_keep_size` on the source to retain WAL throughout the base backup. For encrypted WAL, protect the repository first and configure [`pgbackrest_tde_wal`](/docs/pgsql/param/#pgbackrest_tde_wal).
 - **Native `REPACK`**: Mimus 19 provides PostgreSQL 19's native `REPACK` command, so Pigsty omits the external `pg_repack` extension from `pg_default_extensions`.
 
 The Mimus manual covers protocol compatibility, extensions, and kernel configuration. [Mimus manual](https://mimus.pgsty.com/docs/)

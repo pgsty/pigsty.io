@@ -1,6 +1,6 @@
 ---
 title: Parameters
-description: Defaults, scope, and examples for the 127 PGSQL parameters in 10 groups.
+description: Defaults, scope, and examples for the 128 PGSQL parameters in 10 groups.
 weight: 2000
 icon: fa-solid fa-sliders
 categories: [Reference]
@@ -23,7 +23,7 @@ You can upgrade a standard PGSQL cluster to a distributed database cluster in pl
 ------------------------------
 
 
-The CMDB registers 127 PGSQL parameters in 10 groups.
+The CMDB registers 128 PGSQL parameters in 10 groups.
 
 | Group | Parameters | Purpose |
 |:---|---:|:---|
@@ -32,7 +32,7 @@ The CMDB registers 127 PGSQL parameters in 10 groups.
 | [`PG_INSTALL`](#pg_install) | 10 | PostgreSQL installation: version, paths, packages |
 | [`PG_BOOTSTRAP`](#pg_bootstrap) | 39 | PostgreSQL cluster initialization: Patroni high availability |
 | [`PG_PROVISION`](#pg_provision) | 9 | PostgreSQL cluster template provisioning: roles, privileges, extensions |
-| [`PG_BACKUP`](#pg_backup) | 5 | pgBackRest backup and recovery configuration |
+| [`PG_BACKUP`](#pg_backup) | 6 | pgBackRest backup and recovery configuration |
 | [`PG_PITR`](#pg_pitr-group) | 1 | Point-in-time recovery target and options |
 | [`PG_ACCESS`](#pg_access) | 17 | Connection pooling, services, VIPs, DNS, and PostgreSQL certificate SANs |
 | [`PG_MONITOR`](#pg_monitor) | 18 | PostgreSQL monitoring exporter configuration |
@@ -143,7 +143,7 @@ The CMDB registers 127 PGSQL parameters in 10 groups.
 | [`pg_lc_ctype`](#pg_lc_ctype)                       |   `enum`   | `C`   | database character type, `C` by default                              |
 | [`pg_io_method`](#pg_io_method)                     |   `enum`   | `C`   | PostgreSQL IO method: `auto`, `sync`, `worker`, `io_uring`           |
 | [`pg_etcd_password`](#pg_etcd_password)             | `password` | `C`   | etcd password for this PostgreSQL cluster, cluster name by default   |
-| [`pg_ssl_groups`](#pg_ssl_groups) | `string` | `G/C` | TLS key exchange groups for PostgreSQL 18+, default `default` |
+| [`pg_ssl_groups`](#pg_ssl_groups) | `string` | `G/C` | TLS key exchange groups for PostgreSQL 18+, default `auto` |
 | [`pg_secret_key`](#pg_secret_key)                   |  `string`  | `C`   | server secret key (vault/pgsodium), 64 hex digits, sha256(pg_cluster) |
 | [`pg_getkey_script`](#pg_getkey_script)             |   `path`   | `C`   | getkey script template path, uses template `pg-getkey` by default    |
 {.wide .expand}
@@ -175,6 +175,7 @@ The CMDB registers 127 PGSQL parameters in 10 groups.
 | [`pgbackrest_log_dir`](#pgbackrest_log_dir)         | `path` | `C`   | pgbackrest log dir, `/pg/log/pgbackrest` by default       |
 | [`pgbackrest_method`](#pgbackrest_method)           | `enum` | `C`   | pgbackrest repo method: local,minio,etc...                |
 | [`pgbackrest_init_backup`](#pgbackrest_init_backup) | `bool` | `C`   | perform full backup after init? `true` by default         |
+| [`pgbackrest_tde_wal`](#pgbackrest_tde_wal) | `bool` | `C` | Use TDE tools to archive and restore WAL, default `false` |
 | [`pgbackrest_repo`](#pgbackrest_repo)               | `dict` | `G/C` | pgbackrest repo definition                                |
 {.full-width}
 
@@ -1145,7 +1146,7 @@ pg_encoding: UTF8                 # database cluster encoding, `UTF8` by default
 pg_locale: C                      # database cluster local, `C` by default
 pg_lc_collate: C                  # database cluster collate, `C` by default
 pg_lc_ctype: C                    # database character type, `C` by default
-pg_ssl_groups: default            # TLS key exchange groups (PG18+)
+pg_ssl_groups: auto               # TLS key exchange groups (PG18+)
 #pg_secret_key: ""                # server secret key (64 hex digits) for vault/pgsodium, default to sha256(pg_cluster)
 #pg_getkey_script: ""             # getkey script template path, `pg-getkey` by default (-> /pg/bin/pg-getkey)
 ```
@@ -1809,7 +1810,7 @@ Patroni and vip-manager use this password to authenticate to etcd. Playbook vali
 
 ### `pg_ssl_groups`
 
-Type `string`, global or cluster scope. On a new PostgreSQL 18+ cluster, Patroni writes the selection to the DCS at bootstrap. All members inherit it. PostgreSQL 17 and earlier and `gpsql` skip this setting.
+The default is `auto`. Set this string globally or per cluster. On a new PostgreSQL 18+ cluster, Patroni writes the selection to the DCS at bootstrap. All members inherit it. PostgreSQL 17 and earlier and `gpsql` skip this setting.
 
 - `default`, an empty string, or `null` uses PostgreSQL’s built-in `X25519:prime256v1`.
 - `auto` enables hybrid post-quantum key exchange with classical fallback for `pgsql` and `citus` on EL 9.7+, EL 10.1+, Debian 13+, or Ubuntu 26.04+. An explicit `ssl_groups` or `ssl_ecdh_curve` in `pg_parameters` takes precedence.
@@ -2064,7 +2065,7 @@ pg_default_extensions: # default extensions to be created
 ```
 
 `pg_repack` is the only third-party extension in this list. PostgreSQL Contrib supplies the other entries.
-When `pg_mode` is `ivory` or `mimus` and `pg_version` is 19 or later, the default list omits `pg_repack`. The kernel provides the native `REPACK` command.
+When `pg_mode` is `ivory`, `mimus` or `pgedge` and `pg_version` is 19 or later, the default list omits `pg_repack`. The kernel provides the native `REPACK` command.
 
 By default, Pigsty installs monitoring extensions in `monitor`.
 [`pg_default_schemas`](#pg_default_schemas) creates this schema.
@@ -2172,6 +2173,7 @@ pgbackrest_enabled: true          # enable pgBackRest on pgsql host?
 pgbackrest_log_dir: /pg/log/pgbackrest # pgbackrest log dir, default is `/pg/log/pgbackrest`
 pgbackrest_method: local          # pgbackrest repo method: local, minio, [user defined...]
 pgbackrest_init_backup: true      # perform a full backup immediately after pgbackrest init?
+pgbackrest_tde_wal: false         # handle encrypted WAL on pgtde or mimus clusters
 pgbackrest_repo:                  # pgbackrest repo: https://pgbackrest.org/configuration.html#section-repository
   local:                          # default pgbackrest repo with local posix filesystem
     path: /pg/backup              # local backup directory, default is `/pg/backup`
@@ -2250,6 +2252,15 @@ The task runs only on the primary when [`pg_upstream`](#pg_upstream) is undefine
 Only a successful backup writes `/etc/pgbackrest/initial.done`. Deployment continues after either failure. Outside check mode, `pg_done` prints `[WARN]` and a [retry command](/docs/pgsql/backup/admin/#enable-backup). Verify the backup with `pig pb info`.
 
 
+
+
+### `pgbackrest_tde_wal`
+
+This cluster-level boolean defaults to `false`. It applies to [Percona TDE](/docs/pgsql/kernel/percona/) and [Mimus](/docs/pgsql/kernel/mimus/) clusters with pgBackRest enabled.
+
+When enabled, `pg_tde_archive_decrypt` decrypts WAL before archiving and `pg_tde_restore_encrypt` re-encrypts it during recovery, including PITR. pgBackRest disables asynchronous archiving and WAL header checks. Explicit `archive_command` or `restore_command` settings in `pg_parameters` take precedence over the corresponding generated commands.
+
+Protect the backup repository separately and retain the keys needed for recovery. This setting does not enable `pg_tde.wal_encrypt`.
 
 
 ### `pgbackrest_repo`

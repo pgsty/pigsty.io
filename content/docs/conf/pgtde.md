@@ -77,6 +77,7 @@ ALTER TABLE existing_table SET ACCESS METHOD tde_heap;
 
 **Notes**:
 - `fork/pgtde` defaults to Percona Server for PostgreSQL 19.0.1 (PG19 with `pg_tde` 2.3). Use `./configure -c fork/pgtde -v 18` for PG18, including on EL8. The `pgsql` repository module supplies the kernel and matching contrib packages under `/usr/pgtde-$v`.
+- For encrypted WAL, protect the repository first and configure [`pgbackrest_tde_wal`](/docs/pgsql/param/#pgbackrest_tde_wal).
 - Encryption adds some performance overhead, typically 5-15%.
 - Encryption keys must be properly managed
 - Both `x86_64` and `aarch64` packages are available on the listed distributions

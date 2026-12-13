@@ -45,7 +45,7 @@ The `pgedge` template enables `pg_mode: pgedge` in `pg-meta`. It pre-installs pg
 
 **Key features**:
 
-- Uses the `pgedge` kernel package (PG15/16/17/18 compatible, default PG18)
+- `pgedge` supports PG15–19 and defaults to PG18. EL8 supports up to PG18. Use `./configure -c pgedge -v 19` to select PG19.
 - The `pgedge-$v` kernel package includes `spock`, `snowflake`, and `lolor`. The template creates these extensions in the `meta` database by default.
 - Preloads [`spock`](/ext/e/spock/) and [`lolor`](/ext/e/lolor/) for multi-master setup readiness
 - Keeps Pigsty standard backup, monitoring, and operations workflow

@@ -48,7 +48,8 @@ The template sets `pg_mode: mimus`. In `pg_packages`, the `mimus` alias installs
 
 - Mimus 19 provides native `REPACK`, so the default extension list omits `pg_repack`.
 - The instance preloads `pg_tde`, `pg_mysql`, `pg_stat_statements`, and `auto_explain`. The other native packages are available on demand. For example, run `CREATE EXTENSION vector` in a database that needs it.
-- With `pg_tde` preloaded, Patroni uses `pg_tde_rewind` to rejoin a former primary. The `mimus` mode sets `checksum-page=n` in pgBackRest. Run `pg-backup full` after changing this option. [Backup configuration](/docs/pgsql/backup/mechanism/)
+- Patroni uses `/pg/bin/pg-tde-basebackup` to create replicas. It selects `fetch` when the source reports `mimus_wal_requires_tde` as `on` and `stream` when it reports `off`. For encrypted WAL, protect the repository first and configure [`pgbackrest_tde_wal`](/docs/pgsql/param/#pgbackrest_tde_wal).
+- The `mimus` mode sets `checksum-page=n` in pgBackRest. Run `pg-backup full` after changing this option. [Backup configuration](/docs/pgsql/backup/mechanism/)
 - When building a local repository, the template uses `repo_extra_packages` to fetch both the `mimus` and `mimus-extra` groups. [Parameter reference](/docs/infra/param/#repo_extra_packages)
 
 ## Write an encrypted table from MySQL

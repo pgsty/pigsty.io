@@ -59,7 +59,7 @@ The `supabase` template provides a complete self-hosted Supabase configuration. 
 **Architecture**:
 - **PostgreSQL**: Production-grade Pigsty-managed PostgreSQL (with HA support)
 - **Docker Containers**: Supabase stateless services (Auth, Storage, Realtime, Edge Functions, etc.)
-- **API Gateway**. The `api-gw` service runs Envoy on `127.0.0.1:8000` behind local Nginx with HTTPS. The optional Kong override also binds `127.0.0.1:8443`.
+- **API Gateway**. The `api-gw` service runs Envoy on `127.0.0.1:8000` behind local Nginx with HTTPS. The optional Kong override also binds `127.0.0.1:8844`.
 - **Silo**: S3-compatible object storage deployed by the MINIO module for file storage and PostgreSQL backup
 - **Nginx**: Reverse proxy and HTTPS termination
 

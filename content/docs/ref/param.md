@@ -8,9 +8,9 @@ categories: [Reference]
 
 Use this page to find Pigsty v4.x parameters. For full explanations, read each module's `param` page.
 
-The `files/cmdb.sql` defaults contain **405 public parameters** across 12 modules, including deployment and protected removal settings. See [**Modules**](/docs/ref/module/) for maturity levels.
+The `files/cmdb.sql` defaults contain **406 public parameters** across 12 modules, including deployment and protected removal settings. See [**Modules**](/docs/ref/module/) for maturity levels.
 
-New v4.7.0 settings include [additional PostgreSQL certificate SANs](/docs/pgsql/param/#pg_sans), [dnsmasq upstream resolvers](/docs/infra/param/#dns_upstreams), [Grafana anonymous access](/docs/infra/param/#grafana_anon_enabled), [PostgreSQL TLS key exchange groups](/docs/pgsql/param/#pg_ssl_groups), [the Docker firewall backend](/docs/docker/param/#docker_firewall_backend), and [OpenBao audit log retention](/docs/vault/param/#vault_audit_retention). Nginx replaces the three Certbot settings with [`acme_sign`](/docs/infra/param/#acme_sign), [`acme_curve`](/docs/infra/param/#acme_curve), and [`acme_options`](/docs/infra/param/#acme_options). Supabase Vault and pgsodium share [`pg_secret_key`](/docs/pgsql/param/#pg_secret_key) and [`pg_getkey_script`](/docs/pgsql/param/#pg_getkey_script).
+New v4.7.0 settings include [additional PostgreSQL certificate SANs](/docs/pgsql/param/#pg_sans), [dnsmasq upstream resolvers](/docs/infra/param/#dns_upstreams), [Grafana anonymous access](/docs/infra/param/#grafana_anon_enabled), [PostgreSQL TLS key exchange groups](/docs/pgsql/param/#pg_ssl_groups), [the Docker firewall backend](/docs/docker/param/#docker_firewall_backend), and [OpenBao audit log retention](/docs/vault/param/#vault_audit_retention). Nginx replaces the three Certbot settings with [`acme_sign`](/docs/infra/param/#acme_sign), [`acme_curve`](/docs/infra/param/#acme_curve), and [`acme_options`](/docs/infra/param/#acme_options). Supabase Vault and pgsodium share [`pg_secret_key`](/docs/pgsql/param/#pg_secret_key) and [`pg_getkey_script`](/docs/pgsql/param/#pg_getkey_script). [`pgbackrest_tde_wal`](/docs/pgsql/param/#pgbackrest_tde_wal) adds WAL archive and restore support for Percona TDE and Mimus.
 
 --------
 
@@ -18,7 +18,7 @@ New v4.7.0 settings include [additional PostgreSQL certificate SANs](/docs/pgsql
 
 | Module | Groups | Parameters | Description |
 |:----------------------------------:|:------:|:-------:|:-------------------------------------|
-| [**`PGSQL`**](/docs/pgsql/param) | 10 | 127 | PostgreSQL HA, backups, and PITR |
+| [**`PGSQL`**](/docs/pgsql/param) | 10 | 128 | PostgreSQL HA, backups, and PITR |
 | [**`INFRA`**](/docs/infra/param) | 10 | 75 | Repositories and Victoria observability |
 | [**`NODE`**](/docs/node/param) | 11 | 73 | Node initialization, tuning, and operations baseline |
 | [**`ETCD`**](/docs/etcd/param) | 2 | 13 | ETCD clusters and removal safeguards |
@@ -30,7 +30,7 @@ New v4.7.0 settings include [additional PostgreSQL certificate SANs](/docs/pgsql
 | [**`VIBE`**](/docs/vibe/param) | 6 | 18 | Code/Jupyter/Node.js/Claude/Codex |
 | [**`KAFKA`**](/docs/kafka/param) | 2 | 19 | Kafka deployment, including kafka_jmx_exporter_enabled, and removal safeguards |
 | [**`MYSQL`**](/docs/mysql/param) | 6 | 16 | Native MySQL 8.4 deployment, backups, monitoring, and removal |
-| **Total** | **55** | **405** | Default records in files/cmdb.sql |
+| **Total** | **55** | **406** | Default records in files/cmdb.sql |
 {.wide .expand}
 
 > The CMDB registers 54 parameter groups. The navigation table lists 55 because it shows `INFRA_ID` and `INFRA_PACKAGE` separately. NODE also defines platform-derived `node_tuned_profile_dir` in `defaults/main.yml`, so its [**parameter page**](/docs/node/param) lists 74 entries. Native [**MYSQL 8.4**](/docs/mysql/param/#quick-reference) exposes 16 parameters, including `mysql_data`, `mysql_backup_dir`, `mysql_backup_retention`, and 3 removal safeguards. Fixed ports, versions, and timers are not public parameters.

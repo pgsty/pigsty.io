@@ -28,13 +28,13 @@ Use `./configure -c <conf>`, where `<conf>` is a path relative to `conf/` withou
 ```bash
 ./configure                     # Default to meta.yml configuration template
 ./configure -c meta             # Explicitly specify meta.yml single-node template
-./configure -c rich             # Use feature-rich template with all extensions and Silo
+./configure -c rich             # Local extension cache and Silo
 ./configure -c slim             # Use minimal single-node template
 
 # Select different database kernels and compatibility stacks
-./configure -c pgsql            # Native PostgreSQL kernel, basic features (15–18)
-./configure -c pg19             # PostgreSQL 19 with PostGIS and pgvector
-./configure -c mimus            # Available in checkouts containing conf/fork/mimus.yml
+./configure -c pgsql            # Native PostgreSQL kernel, basic features (15–19, up to 18 on EL8)
+./configure -c pg19             # PostgreSQL 19 with PostGIS, pgvector and pg_repack
+./configure -c mimus            # Mimus 19, added in v4.7.0, unavailable on EL8
 ./configure -c mssql            # Babelfish kernel, SQL Server protocol compatible (17/18)
 ./configure -c polar            # PolarDB PG kernel, Aurora/RAC style (17)
 ./configure -c ivory            # IvorySQL 6.0 with Oracle syntax support (PG19)
@@ -42,7 +42,7 @@ Use `./configure -c <conf>`, where `<conf>` is a path relative to `conf/` withou
 ./configure -c pgtde            # Percona PostgreSQL Server transparent encryption (PG19 by default, PG18 on EL8)
 ./configure -c oriole           # OrioleDB kernel, OLTP enhanced (16~18)
 ./configure -c agens            # AgensGraph graph database (18); equivalent to fork/agens
-./configure -c pgedge           # pgEdge distributed database kernel (15~18, default 18)
+./configure -c pgedge           # pgEdge distributed database kernel (15–19, up to 18 on EL8, default 18)
 ./configure -c mongo            # FerretDB / MongoDB protocol stack; equivalent to fork/mongo
 ./configure -c mysql            # native MySQL 8.4 deployment; equivalent to demo/mysql
 ./configure -c ha/citus         # Distributed Citus HA cluster (PG18 by default)
@@ -62,6 +62,8 @@ If no template is specified, Pigsty defaults to the `meta.yml` single-node confi
 
 ## Template List
 
+The v4.7.0 source tree has 54 distinct templates and a compatibility link from `app/supa` to `supabase`. Release archives omit the build-only `build/oss` template, leaving 53 templates accessible through 54 names.
+
 ### Main Templates
 
 Use these templates to install Pigsty on one server:
@@ -78,8 +80,8 @@ Templates for various database management systems and kernels:
 
 | Template | Description |
 |----------------------------------------------|---------------------------------------|
-| [**`fork/pgsql.yml`**](/docs/conf/pgsql/) | Native PostgreSQL with core functionality (15–18) |
-| [**`pg19.yml`**](/docs/conf/pg19/) | PostgreSQL 19 with PostGIS and pgvector |
+| [**`fork/pgsql.yml`**](/docs/conf/pgsql/) | Native PostgreSQL with core functionality (15–19, up to 18 on EL8) |
+| [**`pg19.yml`**](/docs/conf/pg19/) | PostgreSQL 19 with PostGIS, pgvector and pg_repack |
 | [**`fork/mssql.yml`**](/docs/conf/mssql/) | Babelfish, SQL Server protocol compatibility (17/18) |
 | [**`fork/polar.yml`**](/docs/conf/polar/) | PolarDB PG, Aurora/RAC-style architecture (17) |
 | [**`fork/ivory.yml`**](/docs/conf/ivory/) | IvorySQL 6.0 with Oracle syntax support (PG19) |
@@ -87,7 +89,7 @@ Templates for various database management systems and kernels:
 | [**`fork/pgtde.yml`**](/docs/conf/pgtde/) | Percona PostgreSQL Server with transparent encryption (PG19 by default, PG18 on EL8) |
 | [**`fork/oriole.yml`**](/docs/conf/oriole/) | OrioleDB, enhanced OLTP (16–18) |
 | [**`fork/agens.yml`**](/docs/conf/agens/) | AgensGraph graph database (18) |
-| [**`fork/pgedge.yml`**](/docs/conf/pgedge/) | pgEdge distributed database (15–18, default 18) |
+| [**`fork/pgedge.yml`**](/docs/conf/pgedge/) | pgEdge distributed database (15–19, up to 18 on EL8, default 18) |
 | [**`fork/mimus.yml`**](/docs/conf/mimus/) | Mimus 19 with all 17 extension packages and pg_tde and pg_mysql enabled in the demo database |
 | [**`fork/mongo.yml`**](/docs/conf/mongo/) | FerretDB / MongoDB compatibility example |
 | [**`supabase.yml`**](/docs/conf/supabase/) | Self-hosted Supabase (15–18) |

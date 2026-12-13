@@ -55,6 +55,8 @@ Fix the underlying error, then retry just these tasks.
 ./pgsql.yml -i pigsty.yml -l pg-meta -t pgbackrest_init,pgbackrest_backup,pg_done
 ```
 
+Use the original inventory for retries. The command in the `pg_done` warning selects the failed host with `-l`. For Citus, use the inventory hostname because a logical cluster name may not be an Ansible group.
+
 Pigsty writes `/etc/pgbackrest/initial.done` only after the initial backup succeeds to prevent repeat backups.
 `[DONE]` summarizes the current run. Running `pg_done` alone or using `--check` cannot verify the backup.
 Run `pig pb info` on the primary to confirm that the repository contains a usable backup.

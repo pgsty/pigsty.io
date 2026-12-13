@@ -46,7 +46,7 @@ Source: [`pigsty/conf/fork/pgsql.yml`](https://github.com/pgsty/pigsty/blob/main
 
 **Version Support**:
 - PostgreSQL 18 (default)
-- PostgreSQL 17, 16, 15 (`fork/pgsql` enables `timescaledb` and supports PG 15–18 directly, not PG 19; use `./configure -c pg19` for PostgreSQL 19)
+- PostgreSQL 15, 16, 17 and 19. EL8 supports up to PostgreSQL 18.
 
 **Use Cases**:
 - Running native PostgreSQL with `postgis`, `timescaledb`, `pgvector`, and `pg_wait_sampling` preconfigured
@@ -55,5 +55,5 @@ Source: [`pigsty/conf/fork/pgsql.yml`](https://github.com/pgsty/pigsty/blob/main
 
 **Differences from `meta`**:
 - `fork/pgsql` installs and preloads `timescaledb` and `pg_wait_sampling` (`pg_libs: 'timescaledb, pg_stat_statements, auto_explain, pg_wait_sampling'`) and creates `timescaledb` in the `meta` database; `meta` installs only `postgis` and `pgvector`
-- Because it enables `timescaledb`, `fork/pgsql` supports PostgreSQL 15–18 (not PG 19; use [`pg19`](/docs/conf/pg19/) for PG 19)
+- Use `./configure -c fork/pgsql -v 19` for PG19 with TimescaleDB. The [`pg19` template](/docs/conf/pg19/) offers a smaller extension set.
 - `fork/pgsql` omits the `app` (Docker / pgAdmin) group and extra demo defaults from `meta`, focusing on a baseline native PostgreSQL kernel setup
