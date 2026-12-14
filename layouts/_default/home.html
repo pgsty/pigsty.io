@@ -165,11 +165,12 @@
 
           <div class="command-box anim" style="--d:4">
             <span class="command-prompt">$</span>
-            <code class="command-text">{{ $installCommandBase }}</code>
+            <code class="command-text">{{ $installCommand }}</code>
             <button class="command-copy" data-copy-text="{{ $installCommand }}" title="Copy install command" aria-label="Copy install command">
               <i class="fas fa-copy"></i>
             </button>
           </div>
+          <p class="anim" style="--d:4"><small>This command requires the {{ .Site.Params.version }} release. Until then, <a class="hero-sub-link" href="/docs/deploy/install/#source-v47">install from source</a>.</small></p>
         </div>
 
         <div class="hero-board anim" style="--d:2">
@@ -280,7 +281,7 @@
           <ul class="module-list">
             <li>Define your desired state. Pigsty makes it real — no fuss</li>
             <li>Idempotent playbooks. Linux-native, no K8s or Docker required</li>
-            <li>One architecture fits all: Prod, UAT, Devbox — just swap the config</li>
+            <li>{{ .Site.Params.module_count }} modules and {{ .Site.Params.parameter_count }} public parameters share one configuration format across environments</li>
           </ul>
           <p class="module-value">Provision in one pass. Scale without sweat</p>
         </div>
@@ -290,12 +291,13 @@
             <pre class="code-body" tabindex="0" role="region" aria-label="Configuration example"><span class="c"># Define a 3-node HA cluster</span>
 <span class="k">pg-test</span>:
   <span class="k">hosts</span>:
-    <span class="v">10.10.10.11</span>: { <span class="k">pg_role</span>: <span class="s">primary</span> }
-    <span class="v">10.10.10.12</span>: { <span class="k">pg_role</span>: <span class="s">replica</span> }
-    <span class="v">10.10.10.13</span>: { <span class="k">pg_role</span>: <span class="s">replica</span> }
+    <span class="v">10.10.10.11</span>: { <span class="k">pg_seq</span>: <span class="v">1</span>, <span class="k">pg_role</span>: <span class="s">primary</span> }
+    <span class="v">10.10.10.12</span>: { <span class="k">pg_seq</span>: <span class="v">2</span>, <span class="k">pg_role</span>: <span class="s">replica</span> }
+    <span class="v">10.10.10.13</span>: { <span class="k">pg_seq</span>: <span class="v">3</span>, <span class="k">pg_role</span>: <span class="s">replica</span> }
   <span class="k">vars</span>:
     <span class="k">pg_cluster</span>: <span class="s">pg-test</span>
     <span class="k">pg_version</span>: <span class="v">18</span>
+    <span class="k">pg_extensions</span>: [ <span class="s">pgvector</span> ]
     <span class="k">pg_users</span>:
       - { <span class="k">name</span>: <span class="s">dbuser_app</span>, <span class="k">password</span>: <span class="s">DBUser.App</span> }
     <span class="k">pg_databases</span>:
@@ -331,8 +333,8 @@
           <h3 class="module-title"><a href="/ext/">Batteries Included</a></h3>
           <p class="module-motto"><i class="fas fa-cubes"></i> Fully packed. Plug and play</p>
           <ul class="module-list">
-            <li><strong>{{ .Site.Params.pgext_count }}</strong> packaged PG extensions in a build matrix spanning <strong>16</strong> Linux targets</li>
-            <li><strong>{{ .Site.Params.pg_kernel_count }} kernels</strong> with support for the Oracle, SQL Server, MySQL, and MongoDB wire protocols</li>
+            <li><strong>{{ .Site.Params.pgext_count }}</strong> packaged extensions across <strong>16</strong> Linux OS and CPU architecture combinations</li>
+            <li><strong>{{ .Site.Params.pg_kernel_count }} kernels and solutions</strong>, including options for Oracle, SQL Server, MySQL, and MongoDB compatibility</li>
             <li>Modules: MinIO, Redis, Docker, Vault, Kafka, MySQL</li>
           </ul>
           <p class="module-value">Install what you want. Full freedom, full control</p>
@@ -356,7 +358,7 @@
       <div class="section-head" data-reveal>
         <p class="section-eyebrow"><span class="silkscreen">ECOSYSTEM</span><span class="eyebrow-trace" aria-hidden="true"></span></p>
         <h2 class="section-title">Ultimate Extensibility</h2>
-        <p class="section-subtitle">{{ lang.FormatNumberCustom 0 (len hugo.Data.pgext.extension) }} extensions catalogued on pgext.cloud, including {{ .Site.Params.pgext_count }} packaged extensions</p>
+        <p class="section-subtitle">PGEXT 1.11.0 lists {{ lang.FormatNumberCustom 0 (len hugo.Data.pgext.extension) }} extensions, including {{ .Site.Params.pgext_count }} packaged ones. Alongside the options below, <a href="/docs/pgsql/kernel/citus/">Citus</a> distributes PostgreSQL across nodes.</p>
       </div>
 
       {{ partial "landing/pgext-stats.html" . }}
@@ -1064,7 +1066,7 @@
       <div class="section-head" data-reveal>
         <p class="section-eyebrow"><span class="silkscreen">GET STARTED</span><span class="eyebrow-trace" aria-hidden="true"></span></p>
         <h2 class="section-title">Up and Running in Minutes</h2>
-        <p class="section-subtitle">Three commands to deliver an enterprise-grade PostgreSQL cluster</p>
+        <p class="section-subtitle">These commands require the {{ .Site.Params.version }} release. Until then, <a href="/docs/deploy/install/#source-v47">install the development version from source</a>.</p>
       </div>
 
       <div class="steps-rail" data-reveal>
@@ -1084,7 +1086,7 @@
             <a href="/docs/setup/install/#configure" class="step-title">Configure</a>
           </div>
           <div class="step-cmd">
-            <code class="step-cmd-text" data-copy="cd ~/pigsty; ./configure -g">./configure</code>
+            <code class="step-cmd-text" data-copy="cd ~/pigsty &amp;&amp; ./configure -g">cd ~/pigsty &amp;&amp; ./configure -g</code>
             <button class="step-cmd-copy" title="Copy command" aria-label="Copy command"><i class="fas fa-copy"></i></button>
           </div>
         </div>

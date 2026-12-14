@@ -298,7 +298,7 @@ menus:
       icon: fas fa-puzzle-piece
       pigsty_group: Extensions
       pigsty_column: 1
-      description: Browse 632 packaged PostgreSQL extensions
+      description: Browse 636 packaged PostgreSQL extensions
   - identifier: ext-ext-rpm
     parent: ext
     name: RPM Packages
@@ -657,16 +657,20 @@ cascade:
 #=======================================#
 params:
   # metadata
-  description: 'Pigsty is a free and open-source PostgreSQL distribution, a local-first RDS with battery-included monitoring, HA, PITR, IaC, 632 packaged PG extensions, and 12 kernels and solutions'
+  description: 'Pigsty is a free and open-source PostgreSQL distribution, a local-first RDS with monitoring, HA, PITR, IaC, 636 packaged extensions, 13 kernels and solutions including Citus.'
   version: v4.7.0           # Exact release tag for install commands, downloads, and software metadata.
   docs_version: v4.7        # The manual covers the vX.Y release series.
-  pg_version: '18.7'        # Latest PostgreSQL minor release, {{< param pg_version >}} in content
-  pgext_count: 632          # pgsty/pgext v1.10.0
-  pg_kernel_count: 12      # PostgreSQL forks and the Supabase and DocumentDB solutions shown on the homepage
+  pg_version: '18.7'        # Default PostgreSQL 18 baseline, {{< param pg_version >}} in content
+  pgext_count: 636          # pgsty/pgext v1.11.0
+  pg_kernel_count: 13       # 10 forks plus Supabase, Citus and DocumentDB, excluding native PostgreSQL
+  module_count: 12          # Modules with public parameters in files/cmdb.sql
+  parameter_count: 406
+  playbook_count: 32        # 28 module playbooks and 4 utility playbooks
+  template_count: 54        # Includes build/oss and excludes the app/supa symlink
   # Dashboard and rule counts follow /docs/concept/monitor/.
   dashboard_count: 68
   recording_rule_count: 791  # 776 static rules plus 15 availability rules from agent.yml.
-  alert_rule_count: 80
+  alert_rule_count: 81
   pgext_url: https://pgext.cloud  # PG extension catalog site; link prefix for the landing-page extension index and metric cards
   copyright:
     authors: Ruohang Feng

@@ -36,7 +36,13 @@ Press {{< kbd "⌘" "K" >}} on macOS, or {{< kbd "Ctrl" "K" >}}, to open local s
 
 ## Version Scope
 
-This manual covers installation, configuration, and operation of **Pigsty {{< param docs_version >}}**. For existing deployments, see the [upgrade guidance](/docs/about/release/#v470-upgrade).
+This manual covers the **Pigsty {{< param docs_version >}} development tree**. The default is PostgreSQL 18 with {{< param pg_version >}} as the baseline. The selected repository supplies the minor version. Native PostgreSQL supports PG15–19, up to PG18 on EL8.
+
+The download commands below require the {{< param version >}} release. Until then, [install from source](/docs/deploy/install/#source-v47). For existing installations, read the [upgrade notes](/docs/about/release/#v470-upgrade).
+
+- [{{< param module_count >}} modules](/docs/ref/module/) expose [{{< param parameter_count >}} public parameters](/docs/ref/param/). [{{< param playbook_count >}} top-level playbooks](/docs/ref/playbook/) cover deployment, operations, and utilities.
+- Git contains [{{< param template_count >}} independent inventory templates](/docs/conf/). The standard source archive has 53 because it excludes `build/oss`. `app/supa` is an alias for `supabase`.
+- [Monitoring](/docs/concept/monitor/) includes {{< param dashboard_count >}} dashboards, {{< param recording_rule_count >}} recording rules, and {{< param alert_rule_count >}} alerting rules.
 
 ## Getting Started
 
@@ -72,15 +78,15 @@ Plan and prepare a multi-node, high-availability Pigsty deployment. Then deploy 
 ```bash {title="Terminal" copy="all" label="Pigsty Quick Install"}
 curl -fsSL https://repo.pigsty.io/get | bash -s {{< param version >}}   # download the Pigsty source
 cd ~/pigsty      # enter source dir
-./configure      # generate config
+./configure -g   # generate an inventory and random passwords for a fresh installation
 ./deploy.yml     # run installation
 ```
 
 [**Download**](/docs/setup/install#install), [**Configure**](/docs/setup/install#configure), and [**Deploy**](/docs/setup/install#deploy) Pigsty. Installation takes minutes. You can [**add more nodes**](/docs/deploy/install) and database clusters later.
 
-Next, explore the [**Web UI**](/docs/setup/webui). Access [**PostgreSQL services**](/docs/pgsql/service/) on port `5432` and Grafana dashboards on port `3000`. The Grafana username and password are `admin` and `pigsty`.
+Connect to [PostgreSQL](/docs/pgsql/service/) on port `5432` or open Grafana at `/ui/` in the [Web UI](/docs/setup/webui/). The default user is `admin`. Find the password under `grafana_admin_password` in the inventory.
 
-You can also run various [**PostgreSQL kernels and solutions**](/docs/pgsql/kernel/) as RDS services: [**Supabase**](/docs/pgsql/kernel/supabase), [**Mimus**](/docs/pgsql/kernel/mimus), [**WiltonDB**](/docs/pgsql/kernel/babelfish), [**IvorySQL**](/docs/pgsql/kernel/ivorysql), [**OpenHalo**](/docs/pgsql/kernel/openhalo), [**DocumentDB**](/docs/pgsql/kernel/documentdb), [**OrioleDB**](/docs/pgsql/kernel/orioledb), [**pgEdge**](/docs/pgsql/kernel/pgedge), [**Percona**](/docs/pgsql/kernel/percona), [**PolarDB**](/docs/pgsql/kernel/polardb), [**AgensGraph**](/docs/pgsql/kernel/agensgraph), and [**Cloudberry**](/docs/pgsql/kernel/cloudberry).
+Alongside native PostgreSQL, Pigsty offers [**{{< param pg_kernel_count >}} kernels and solutions**](/docs/pgsql/kernel/), including [**Citus**](/docs/pgsql/kernel/citus/), [**Supabase**](/docs/pgsql/kernel/supabase), [**Mimus**](/docs/pgsql/kernel/mimus), [**WiltonDB**](/docs/pgsql/kernel/babelfish), [**IvorySQL**](/docs/pgsql/kernel/ivorysql), [**OpenHalo**](/docs/pgsql/kernel/openhalo), [**DocumentDB**](/docs/pgsql/kernel/documentdb), [**OrioleDB**](/docs/pgsql/kernel/orioledb), [**pgEdge**](/docs/pgsql/kernel/pgedge), [**Percona**](/docs/pgsql/kernel/percona), [**PolarDB**](/docs/pgsql/kernel/polardb), [**AgensGraph**](/docs/pgsql/kernel/agensgraph), and [**Cloudberry**](/docs/pgsql/kernel/cloudberry).
 
 ## Modules
 
