@@ -11,25 +11,25 @@ categories: [Reference]
 
 ## China PostgreSQL Ecosystem Projects
 
-Sorted by the GitHub repository API's `stargazers_count` in descending order. Last updated on 2026-12-11 (Beijing time).
+At 20:46 Beijing time on 2026-12-14, Pigsty had **6,000** [GitHub stars](https://api.github.com/repos/pgsty/pigsty), the most among the 22 projects listed here. Both tables use the GitHub repository API's `stargazers_count` field and sort repositories by descending star count.
 
 | Project                                                                                                 |                                      Star                                       | Author                   |     Type     | Summary                                               |
 |---------------------------------------------------------------------------------------------------------|:-------------------------------------------------------------------------------:|--------------------------|:------------:|-------------------------------------------------------|
-| [`pgsty/pigsty`](https://github.com/pgsty/pigsty) | [**5995**](https://github.com/pgsty/pigsty/stargazers) | Ruohang Feng @ **PGSTY** | Distribution | PostgreSQL distribution that works out of the box |
+| [`pgsty/pigsty`](https://github.com/pgsty/pigsty) | [**6000**](https://github.com/pgsty/pigsty/stargazers) | Ruohang Feng @ **PGSTY** | Distribution | PostgreSQL distribution that works out of the box |
 | [`polardb/PolarDB-for-PostgreSQL`](https://github.com/polardb/PolarDB-for-PostgreSQL) | [**3214**](https://github.com/polardb/PolarDB-for-PostgreSQL/stargazers) | Alibaba Cloud | Kernel | Open-source PolarDB for PostgreSQL kernel |
 | [`tensorchord/pgvecto.rs`](https://github.com/tensorchord/pgvecto.rs)                                   |        [**2189**](https://github.com/tensorchord/pgvecto.rs/stargazers)         | TensorChord              |  Extension   | Vector search extension written in Rust               |
 | [`supervc-stack/VectorChord`](https://github.com/supervc-stack/VectorChord) | [**1848**](https://github.com/supervc-stack/VectorChord/stargazers) | TensorChord | Extension | Next-generation vector search extension |
-| [`apache/cloudberry`](https://github.com/apache/cloudberry) | [**1455**](https://github.com/apache/cloudberry/stargazers) | HashData | Kernel | Open-source MPP data warehouse kernel |
+| [`apache/cloudberry`](https://github.com/apache/cloudberry) | [**1456**](https://github.com/apache/cloudberry/stargazers) | HashData | Kernel | Open-source MPP data warehouse kernel |
 | [`Tencent/TBase`](https://github.com/Tencent/TBase)                                                     |             [**1442**](https://github.com/Tencent/TBase/stargazers)             | Tencent Cloud            |    Kernel    | Tencent distributed HTAP database kernel              |
-| [`pgplex/pgschema`](https://github.com/pgplex/pgschema) | [**1106**](https://github.com/pgplex/pgschema/stargazers) | Tianzhou Chen | Tool | Declarative PostgreSQL schema migration CLI |
+| [`pgplex/pgschema`](https://github.com/pgplex/pgschema) | [**1109**](https://github.com/pgplex/pgschema/stargazers) | Tianzhou Chen | Tool | Declarative PostgreSQL schema migration CLI |
 | [`IvorySQL/IvorySQL`](https://github.com/IvorySQL/IvorySQL) | [**1084**](https://github.com/IvorySQL/IvorySQL/stargazers) | HighGo | Kernel | Oracle-compatible PostgreSQL fork |
-| [`amutu/zhparser`](https://github.com/amutu/zhparser)                                                   |             [**876**](https://github.com/amutu/zhparser/stargazers)             | Jov                      |  Extension   | Chinese full-text parser based on SCWS                |
+| [`amutu/zhparser`](https://github.com/amutu/zhparser)                                                   |             [**877**](https://github.com/amutu/zhparser/stargazers)             | Jov                      |  Extension   | Chinese full-text parser based on SCWS                |
 | [`opengauss-mirror/openGauss-server`](https://github.com/opengauss-mirror/openGauss-server)             |   [**798**](https://github.com/opengauss-mirror/openGauss-server/stargazers)    | Huawei                   |    Kernel    | Early PostgreSQL 9.2 kernel fork                      |
 | [`jaiminpan/pg_jieba`](https://github.com/jaiminpan/pg_jieba)                                           |           [**427**](https://github.com/jaiminpan/pg_jieba/stargazers)           | Pan Jiamin               |  Extension   | Chinese full-text search extension based on Jieba     |
-| [`alitrack/duckdb_fdw`](https://github.com/alitrack/duckdb_fdw)                                         |          [**420**](https://github.com/alitrack/duckdb_fdw/stargazers)           | Li Hongyan               |  Extension   | DuckDB foreign data wrapper                           |
+| [`alitrack/duckdb_fdw`](https://github.com/alitrack/duckdb_fdw)                                         |          [**421**](https://github.com/alitrack/duckdb_fdw/stargazers)           | Li Hongyan               |  Extension   | DuckDB foreign data wrapper                           |
 | [`HaloTech-Co-Ltd/openHalo`](https://github.com/HaloTech-Co-Ltd/openHalo)                               |        [**419**](https://github.com/HaloTech-Co-Ltd/openHalo/stargazers)        | HaloTech                 |    Kernel    | PostgreSQL kernel compatible with MySQL wire protocol |
 | [`supervc-stack/VectorChord-bm25`](https://github.com/supervc-stack/VectorChord-bm25)                       |      [**382**](https://github.com/supervc-stack/VectorChord-bm25/stargazers)      | TensorChord              |  Extension   | Native BM25 ranking index for PostgreSQL              |
-| [`pgsty/pg_exporter`](https://github.com/pgsty/pg_exporter)                                             |           [**371**](https://github.com/pgsty/pg_exporter/stargazers)            | Ruohang Feng @ **PGSTY** |     Tool     | Metrics exporter for PostgreSQL and Pgbouncer         |
+| [`pgsty/pg_exporter`](https://github.com/pgsty/pg_exporter)                                             |           [**372**](https://github.com/pgsty/pg_exporter/stargazers)            | Ruohang Feng @ **PGSTY** |     Tool     | Metrics exporter for PostgreSQL and PgBouncer         |
 | [`ChenHuajun/pg_roaringbitmap`](https://github.com/ChenHuajun/pg_roaringbitmap)                         |      [**293**](https://github.com/ChenHuajun/pg_roaringbitmap/stargazers)       | Chen Huajun @ Suning     |  Extension   | PostgreSQL RoaringBitmap bitmap extension             |
 | [`pgsty/pig`](https://github.com/pgsty/pig) | [**206**](https://github.com/pgsty/pig/stargazers) | Ruohang Feng @ **PGSTY** | Tool | PostgreSQL extension package manager |
 | [`wublabdubdub/PDU-PostgreSQLDataUnloader`](https://github.com/wublabdubdub/PDU-PostgreSQLDataUnloader) | [**124**](https://github.com/wublabdubdub/PDU-PostgreSQLDataUnloader/stargazers) | Zhang Chen               |     Tool     | PostgreSQL database rescue and unloading tool         |
@@ -130,7 +130,7 @@ series:
       position: right
       formatter: $fn:labfmt
       fontWeight: 600
-    data: [5995, 3214, 2189, 1848, 1455, 1442, 1106, 1084, 876, 798, 427, 420, 419, 382, 371, 293, 206, 124, 99, 46, 41, 37]
+    data: [6000, 3214, 2189, 1848, 1456, 1442, 1109, 1084, 877, 798, 427, 421, 419, 382, 372, 293, 206, 124, 99, 46, 41, 37]
 media:
   - query: { maxWidth: 600 }
     option:
@@ -155,21 +155,21 @@ media:
 
 ## PostgreSQL Distribution Impact Metrics
 
-Sorted by GitHub stars in descending order, with commercial products without public star counts listed last. Last updated on 2026-12-11 (Beijing time).
+As of 20:46 Beijing time on 2026-12-14, Pigsty ranked second among the 13 repositories listed below. Five additional products lack comparable public counts and appear last with a dash.
 
-| Project                                                                                                   |                                     Star                                     | Vendor        | Type         | License     | Summary                                                                |
+| Project                                                                                                   |                                     Star                                     | Project or vendor        | Type         | License     | Summary                                                                |
 |-----------------------------------------------------------------------------------------------------------|:----------------------------------------------------------------------------:|---------------|--------------|-------------|------------------------------------------------------------------------|
-| [CloudNativePG](https://github.com/cloudnative-pg/cloudnative-pg) | [**9728**](https://github.com/cloudnative-pg/cloudnative-pg/stargazers) | EDB | K8S Native | Apache-2.0 | Popular PG operator without a Patroni dependency. |
-| [Pigsty](https://github.com/pgsty/pigsty) | [**5995**](https://github.com/pgsty/pigsty/stargazers) | **PGSTY** | Linux Native | Apache-2.0 | Ansible-driven integrated PG distribution. |
+| [CloudNativePG](https://github.com/cloudnative-pg/cloudnative-pg) | [**9737**](https://github.com/cloudnative-pg/cloudnative-pg/stargazers) | [CloudNativePG](https://www.cncf.io/projects/cloudnativepg/) | K8S Native | Apache-2.0 | Popular PG operator without a Patroni dependency. |
+| [Pigsty](https://github.com/pgsty/pigsty) | [**6000**](https://github.com/pgsty/pigsty/stargazers) | **PGSTY** | Linux Native | Apache-2.0 | Ansible-driven integrated PG distribution. |
 | [Zalando Postgres Operator](https://github.com/zalando/postgres-operator) | [**5276**](https://github.com/zalando/postgres-operator/stargazers) | Zalando | K8S Native | MIT | Established PG operator based on Patroni/Spilo. |
-| [Autobase](https://github.com/autobase-tech/autobase) | [**4459**](https://github.com/autobase-tech/autobase/stargazers) | Autobase.tech | Linux Native | MIT | Automated deployment with Patroni/etcd/Consul. |
-| [PGO](https://github.com/CrunchyData/postgres-operator) | [**4458**](https://github.com/CrunchyData/postgres-operator/stargazers) | Crunchy Data | K8S Native | Apache-2.0 | Production operator with integrated backups and monitoring. |
+| [Autobase](https://github.com/autobase-tech/autobase) | [**4462**](https://github.com/autobase-tech/autobase/stargazers) | Autobase.tech | Linux Native | MIT | Automated deployment with Patroni/etcd/Consul. |
+| [PGO](https://github.com/CrunchyData/postgres-operator) | [**4459**](https://github.com/CrunchyData/postgres-operator/stargazers) | Crunchy Data | K8S Native | Apache-2.0 | Production operator with integrated backups and monitoring. |
 | [KubeBlocks](https://github.com/apecloud/kubeblocks) | [**3178**](https://github.com/apecloud/kubeblocks/stargazers) | ApeCloud | K8S Native | AGPL-3.0 | Unified operator platform for multiple databases. |
-| [StackGres](https://github.com/ongres/stackgres) | [**1450**](https://github.com/ongres/stackgres/stargazers) | OnGres | K8S Native | AGPL-3.0 | Integrated PG operator with CRDs, CLI, and web UI. |
+| [StackGres](https://github.com/ongres/stackgres) | [**1452**](https://github.com/ongres/stackgres/stargazers) | OnGres | K8S Native | AGPL-3.0 | Counts stars for the GitHub mirror of the StackGres operator. |
 | [Kubegres](https://github.com/reactive-tech/kubegres)                                                     |       [**1348**](https://github.com/reactive-tech/kubegres/stargazers)       | Reactive Tech | K8S Native   | Apache-2.0  | Minimal operator built on native streaming replication                 |
 | [Tembo (former Operator)](https://github.com/tembo/tembo)                                                          |            [**1265**](https://github.com/tembo/tembo/stargazers)             | Tembo         | Historical   | Unspecified | Current default branch contains only a README, with no Operator code                                   |
-| [pgEdge (Spock)](https://github.com/pgEdge/spock) | [**774**](https://github.com/pgEdge/spock/stargazers) | pgEdge | Linux Native | PostgreSQL | Distributed PG with Spock multi-master replication. |
-| [KubeDB (CLI)](https://github.com/kubedb/cli)                                                                   |             [**733**](https://github.com/kubedb/cli/stargazers)              | AppsCode      | K8S Native   | [AppsCode Community 1.0.0](https://github.com/kubedb/cli/blob/master/LICENSE.md)     | Multi-database operator with kubectl plugin                            |
+| [pgEdge (Spock)](https://github.com/pgEdge/spock) | [**774**](https://github.com/pgEdge/spock/stargazers) | pgEdge | Linux Native | PostgreSQL | Counts stars for Spock, the multi-master logical replication extension. |
+| [KubeDB (CLI)](https://github.com/kubedb/cli)                                                                   |             [**733**](https://github.com/kubedb/cli/stargazers)              | AppsCode      | K8S Native   | [AppsCode Community 1.0.0](https://github.com/kubedb/cli/blob/master/LICENSE.md)     | Counts stars for the kubectl plugin for KubeDB.                            |
 | [Percona Operator for PostgreSQL](https://github.com/percona/percona-postgresql-operator) | [**392**](https://github.com/percona/percona-postgresql-operator/stargazers) | Percona | K8S Native | Apache-2.0 | PG operator in the Percona ecosystem. |
 | [EDB TPA](https://github.com/EnterpriseDB/tpa)                                                            |           [**89**](https://github.com/EnterpriseDB/tpa/stargazers)           | EDB           | Linux Native | GPL-3.0     | EDB official Ansible delivery toolkit                                  |
 | [Percona Distribution for PostgreSQL](https://www.percona.com/software/postgresql-distribution)           |                                      -                                       | Percona       | Linux Native | Multi       | Integrated PostgreSQL distribution bundle                              |
@@ -187,7 +187,7 @@ The [official Star History chart](https://www.star-history.com/) below was fetch
 
 ![Star History of PostgreSQL distributions and high-availability projects (2026-12-11)](/img/pigsty/star-history-20261211.svg)
 
-The table below compares star growth from 2026-07-01 to 2026-12-11 (Beijing time). Both sets of values are exact snapshots of each repository's `stargazers_count`.
+From 2026-07-01 to 2026-12-14, Pigsty gained **805 stars** (**15.50%**), rising from 5,195 to 6,000. The table uses GitHub repository API snapshots for both dates and sorts by current star count.
 
 {{< star_history >}}
 

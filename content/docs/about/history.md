@@ -44,7 +44,7 @@ We added each operational solution to Pigsty. It grew from a monitoring system i
 
 In 2022, the Pigsty project received seed funding from Miracle Plus, initiated by Dr. Qi Lu, allowing me to work on this full-time.
 
-Pigsty has grown steadily as an open-source project. During the years of full-time work, its GitHub star count grew from a few hundred to 5,925 as of 2026-11-10; reaching the Hacker News front page helped accelerate that growth.
+During those years of full-time work, Pigsty reached the Hacker News front page. Its GitHub stars grew from a few hundred to [**6,000**](/docs/about/compare/impact/) by December 14, 2026.
 In November 2025, Pigsty received the **Magneto Award** at the PostgreSQL Ecosystem Conference. In 2026, its PGEXT.CLOUD subproject was selected for a talk at PGCon.Dev 2026.
 Pigsty became the first Chinese open-source project to present at this core PostgreSQL ecosystem conference.
 
