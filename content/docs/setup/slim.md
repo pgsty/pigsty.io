@@ -30,7 +30,7 @@ It does not install [INFRA](/docs/infra/), monitoring services, or a [local soft
 
 1. Download Pigsty and enter the source directory.
 2. Select the [`slim` configuration template](/docs/conf/slim/) with `./configure -g -c slim`.
-3. Run `./slim.yml` instead of `./deploy.yml`.
+3. Run `./slim.yml` to omit INFRA. The [full deployment playbook `deploy.yml`](https://github.com/pgsty/pigsty/blob/main/deploy.yml) includes INFRA.
 
 ```bash
 curl -fsSL https://repo.pigsty.io/get | bash -s {{< param version >}}
@@ -74,6 +74,8 @@ The [`conf/slim.yml` template](https://github.com/pgsty/pigsty/blob/main/conf/sl
 {{< include file="/docs/conf/yaml/slim.yml" code=true lang="yaml" >}}
 
 ## Deployment
+
+`conf/slim.yml` sets `baseline: cmdb.sql` for `meta`. Rerunning the baseline drops and recreates the `pigsty` and `pglog` schemas. To retain their data, remove [`baseline`](/docs/pgsql/config/db/#baseline) from that database entry after initial setup.
 
 Use the [`slim.yml` playbook](https://github.com/pgsty/pigsty/blob/main/slim.yml) for deployment.
 Run it from the Pigsty source directory:

@@ -15,7 +15,7 @@ aliases: [/docs/pilot/mysql/playbook]
 
 ## `mysql.yml`
 
-Selected clusters follow check → install → bootstrap → access → provision → backup → monitor:
+A full run proceeds through checks → installation → bootstrap → access → provisioning → monitoring → backup → summary.
 
 ```bash
 ./mysql.yml -l my-test --check     # preflight: validate declarations against the live state
@@ -25,11 +25,12 @@ Selected clusters follow check → install → bootstrap → access → provisio
 
 Usage rules:
 
-- **Full-cluster selection by default, with partial limits for independent phases**: full runs and bootstrap, configuration, or topology coordination require all cluster members in `-l`. Independent `-t mysql_provision` (including `mysql_db` and `mysql_user`, with the runtime PRIMARY included), `-t mysql_backup`, and `-t mysql_monitor` can target surviving subsets;
+- Select all members for deployment, bootstrap or configuration changes. `mysql_provision` and its aliases `mysql_db`, `mysql_user` and `mysql_platform_user` accept a subset that includes the current PRIMARY on apply. `mysql_backup`, `mysql_monitor` (alias `monitor`) and `mysql_exporter` also accept partial limits. With only `mysql_register`, `register` or `add_metrics` the playbook checks inventory identity and updates targets on INFRA without contacting MySQL hosts.
+- Use `-t mysql_backup` to refresh backups on a subset of members. Calling `mysql_backup_install`, `mysql_backup_config`, `mysql_backup_timer`, or `mysql_backup_init` directly still requires selecting the full cluster.
 - **Built-in recovery**: a full three-node `mysql.yml` run with all hosts reachable and all members `OFFLINE` selects the highest GTID and runs `rebootClusterFromCompleteOutage` with `force: false`. A fresh replacement at a failed host's IP triggers `rescan` to clear stale registration and Clone to rejoin;
-- **Idempotent:** Converged clusters return `changed=0` within seconds. After AdminAPI rejoin/clone, one expected `changed` can restore declared replication seeds.
-- **Check mode:** Fresh nodes preview through package installation only; later stages need installed components. Deployed clusters support full previews.
-- First deployment of three nodes takes about 2 minutes: certificates → configuration/init → AdminAPI cluster creation → Clone two replicas → Router bootstrap on each member → application objects → initial backup and monitoring registration.
+- Reruns on a converged cluster normally return `changed=0`. After AdminAPI rejoin or Clone, the next run may update replication seeds to match the inventory.
+- On fresh nodes `--check` ends after package preview. Existing deployments read local state and HA member roles. Cluster creation, rejoin, Clone, object provisioning and the initial backup run only on apply.
+- A new three-node deployment issues certificates, initializes instances, creates the cluster via AdminAPI, clones two secondaries and bootstraps Router on every member. It then provisions objects, registers monitoring targets and takes the first full backup.
 
 --------
 
@@ -48,8 +49,8 @@ mysql
 ├── mysql_access
 │   └── mysql_router  # bootstrap and verify Router on HA members (mysql_router_bootstrap / mysql_router_launch / mysql_router_verify)
 ├── mysql_provision   # reconcile platform accounts, databases, and users (mysql_db / mysql_user / mysql_platform_user are aliases of the full phase)
-├── mysql_backup      # install scripts, render units, enable timer, and create initial backup (mysql_backup_install/config/timer/init)
 ├── mysql_monitor     # configure mysql_exporter and register targets (mysql_register / register / add_metrics; alias monitor)
+├── mysql_backup      # install scripts, render units, enable timer, and create initial backup (mysql_backup_install/config/timer/init)
 └── mysql_done        # print instance and endpoint summary
 ```
 
@@ -61,6 +62,7 @@ Common tagged runs, all supporting `-l` on surviving subsets of a degraded clust
 ./mysql.yml -l my-test -t mysql_user         # alias of mysql_provision (runs the full provisioning phase, not a user-only subset)
 ./mysql.yml -l my-test -t mysql_backup       # backup scripts, timer, and initial backup only
 ./mysql.yml -l my-test -t mysql_monitor      # exporter and target registration only
+./mysql.yml -l 10.10.10.12 -t register      # Refresh only this member’s monitoring target on INFRA
 ```
 
 Run the full playbook for parameter and configuration changes. They require the rolling-restart workflow below.
@@ -87,7 +89,7 @@ Standalone restarts in place. Render-time `mysqld --validate-config` rejects inv
 
 | Refused scenario | Rationale |
 |:---|:---|
-| Partial member selection | Bootstrap, configuration, and cluster phases require every member; exceptions: `mysql_provision`, `mysql_db`, `mysql_user`, `mysql_backup`, `mysql_monitor` |
+| Partial member selection | Bootstrap, configuration and cluster coordination require every member. Only the provisioning, backup, monitoring and registration tags listed above accept a subset. |
 | Invalid topology | Member count must be 1 or 3, with consecutive `mysql_seq` |
 | Unsupported platform | Arch/OS outside the support matrix (e.g. Ubuntu ARM64) |
 | Placeholder or invalid passwords | Unreplaced `CHANGE_ME` prefix, or `%(...)s` INI interpolation in `mysql_monitor_password` |
@@ -142,7 +144,7 @@ Execution semantics and safeguards:
 - **Graceful member removal with automatic switchover**: AdminAPI runs through a survivor and requires an `ONLINE` target and `mysql_rm_data=true`. For a `PRIMARY` target, it first calls `setPrimaryInstance()` to transfer leadership, then `removeInstance(..., {force: false, timeout: 60})`, and cleans the target's local data/services;
 - **Stop the whole cluster with data retained**: `-e mysql_rm_data=false` requires selecting the entire cluster. It stops services and deregisters monitoring without writing retirement locks. Rerun `./mysql.yml -l <cluster>` at any time to start services and recover quorum automatically.
 
-Check mode (`--check`) validates all safeguards and previews actions without changing live state.
+`--check` validates target selection, the safeguard setting and applicable storage ownership checks. It skips AdminAPI detach, primary handover and service stops. Verify that the HA member is `ONLINE` and review survivors, backups and switchover impact before actual removal.
 
 --------
 

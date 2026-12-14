@@ -24,9 +24,11 @@ make up
 
 Default ports:
 
-- Proxy HTTP: `8000`
-- Proxy HTTPS: `8443`
+- Proxy HTTP: `8800` (`KONG_PORT`)
+- Proxy HTTPS: `8843` (`KONG_PORT_SSL`)
 - Admin API: `127.0.0.1:8001`, host loopback only; use an SSH tunnel for remote administration
+
+These are the standalone Kong defaults. Both proxy settings control the container listener and the published host port. Use numeric values and update clients, firewall rules, and reverse proxies together. The [Supabase gateway](/docs/app/supabase/) has separate settings.
 
 `make bootstrap` runs `kong migrations bootstrap`; it is not an upgrade command for an existing database. The template defaults to `kong:latest`. Before upgrading, record the image version, back up the database, and follow the Kong migration procedure for that version.
 
@@ -46,10 +48,11 @@ postgres://dbuser_kong:DBUser.Kong@10.10.10.10:5432/kong
 ## Common Commands
 
 ```bash
+make health
 make log
-make stop
-make clean
-make pull
+make stop   # Keep containers
+make start  # Start and wait for readiness
+make down   # Remove containers and the Compose network
 ```
 
 ## References

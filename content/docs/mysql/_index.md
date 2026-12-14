@@ -144,7 +144,8 @@ all:
         mysql_users: [ { name: app, password: DBUser.App, priv: { 'app.*': 'ALL PRIVILEGES' } } ]
 
   vars:
-    node_repo_modules: node,infra,mysql   # repos must include the mysql module
+    repo_enabled: false
+    node_repo_modules: node,infra,pgsql,mysql   # repos must include the mysql module
     mysql_root_password: MySQL.Root       # change all sample passwords in production
     mysql_monitor_password: MySQL.Monitor
     mysql_cluster_password: MySQL.Cluster
@@ -154,7 +155,7 @@ After [`NODE`](/docs/node) provisioning, deploy:
 
 ```bash
 ./node.yml  -l my-test             # node provisioning: repo, shared CA, monitoring agents
-./mysql.yml -l my-test --check     # preflight the complete three-node cluster
+./mysql.yml -l my-test --check     # On fresh nodes, stop after package preview
 ./mysql.yml -l my-test             # real run; a three-node cluster takes ~2 minutes
 
 mysql -h 10.10.10.11 -P 6446 -u app -pDBUser.App \

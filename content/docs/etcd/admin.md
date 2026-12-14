@@ -171,6 +171,8 @@ Work on one existing member at a time. Replace `<member-ip>` with its inventory 
 ./etcd.yml -t etcd_conf                                      # refresh /etc/etcd/etcd.conf, etcd.pass, etcd.service, and /etc/profile.d/etcdctl.sh only
 ```
 
+`env_etcd` updates `/etc/profile.d/etcdctl.sh` on standalone INFRA nodes and preserves existing files on hosts that also belong to `etcd`. Use `etcd_conf` on colocated members to refresh endpoints, certificate paths, and the authentication environment. If a new login reports `etcdserver: user name is empty`, check membership and file permissions, rerun `etcd_conf` on that member, and log in again. The `env_patroni` tag updates `/infra/conf/patronictl.yml`.
+
 **Refresh INFRA node client config:**
 
 ```bash
@@ -198,108 +200,42 @@ Work on one existing member at a time. Replace `<member-ip>` with its inventory 
 
 ## Add Member
 
-ETCD Reference: [Add a member](https://etcd.io/docs/v3.6/op-guide/runtime-configuration/#add-a-new-member)
+Add one member at a time. Check that the current voters are healthy, [NODE setup](/docs/node/) is complete on the new host, and its data directory is empty. Add this IP to the `etcd` group with a unique `etcd_seq`. Leave future members out of this inventory because the playbook builds `initial-cluster` from the group.
 
 ### Recommended: Utility Script
 
-Use `bin/etcd-add` script to add new members to existing etcd cluster:
+`bin/etcd-add` validates the target and runs the playbook with `etcd_init=existing`. The default `etcd_learner: false` adds a voter directly. Use the staged procedure below to synchronize data before changing the voting membership. Choose one procedure per member.
 
 ```bash
-# First add new member definition to config inventory, then:
-bin/etcd-add <ip>              # add single new member
-bin/etcd-add <ip1> <ip2> ...   # add multiple new members
+bin/etcd-add 10.10.10.11
 ```
-
-The script attempts these operations in order:
-- Validates the IP address
-- Sets `etcd_init=existing` automatically and runs the `etcd.yml` playbook
-- Provides safety warnings and countdown
-- Shows configuration refresh commands after completion
 
 ### Manual: Step-by-Step
 
-Add new member to existing etcd cluster:
-
-1. **Update config inventory**: Add new instance to `etcd` group
-2. **Notify cluster**: Run `etcdctl member add` (optional, playbook auto-does this)
-3. **Initialize new member**: Run playbook with `etcd_init=existing` parameter
-4. **Promote member**: Promote learner to full member (optional, required when using `etcd_learner=true`)
-5. **Reload config**: Update etcd endpoint references for all clients
+On the control node, add `10.10.10.11` as a learner. The `etcd_member` task runs `etcdctl member add --learner=true` for you. Check that only the new node is selected.
 
 ```bash
-# After config inventory update, initialize new member
-./etcd.yml -l <new_ins_ip> -e etcd_init=existing
-
-# If using learner mode, manually promote
-etcdctl member promote <new_ins_server_id>
+./etcd.yml -i pigsty.yml -l 10.10.10.11 -e etcd_init=existing -e etcd_learner=true --list-hosts --list-tasks
+./etcd.yml -i pigsty.yml -l 10.10.10.11 -e etcd_init=existing -e etcd_learner=true
 ```
 
-> [!WARNING] Important
-> When you add members, you must set `etcd_init=existing`. Otherwise, the new instance creates a new cluster instead of joining the existing cluster.
+On an existing voter with the [CLI environment](#cli-environment) configured, run `etcdctl member list -w table`. Verify the new member’s name and peer URL and record its hexadecimal ID. Check that it has started and `IS LEARNER` is `true`. In monitoring, confirm that `etcd_server_has_leader` is 1 and that `etcd_server_proposals_applied_total` is catching up with the leader. Allow time for the first scrape.
 
-> [!DETAILS]- Detailed: Add member to etcd cluster
-> This example starts with a single-instance etcd cluster:
->
-> ```yaml
-> etcd:
->   hosts:
->     10.10.10.10: { etcd_seq: 1 } # <--- only existing instance in cluster
->     10.10.10.11: { etcd_seq: 2 } # <--- add this new member to inventory
->   vars: { etcd_cluster: etcd }
-> ```
->
-> Add new member using utility script (recommended):
->
-> ```bash
-> $ bin/etcd-add 10.10.10.11
-> ```
->
-> For manual addition, first run `etcdctl member add`. This announces the new learner instance `etcd-2` to the existing etcd cluster:
->
-> ```bash
-> $ etcdctl member add etcd-2 --learner=true --peer-urls=https://10.10.10.11:2380
-> Member 33631ba6ced84cf8 added to cluster 6646fbcf5debc68f
->
-> ETCD_NAME="etcd-2"
-> ETCD_INITIAL_CLUSTER="etcd-2=https://10.10.10.11:2380,etcd-1=https://10.10.10.10:2380"
-> ETCD_INITIAL_ADVERTISE_PEER_URLS="https://10.10.10.11:2380"
-> ETCD_INITIAL_CLUSTER_STATE="existing"
-> ```
->
-> Run `etcdctl member list` or `em list`. The new member appears with the `unstarted` state:
->
-> ```bash
-> 33631ba6ced84cf8, unstarted, , https://10.10.10.11:2380, , true       # unstarted new member here
-> 429ee12c7fbab5c1, started, etcd-1, https://10.10.10.10:2380, https://10.10.10.10:2379, false
-> ```
->
-> Run the `etcd.yml` playbook to initialize the new instance, `etcd-2`. When the playbook completes, the new member is running:
->
-> ```bash
-> $ ./etcd.yml -l 10.10.10.11 -e etcd_init=existing    # must add existing parameter
-> ...
-> 33631ba6ced84cf8, started, etcd-2, https://10.10.10.11:2380, https://10.10.10.11:2379, true
-> 429ee12c7fbab5c1, started, etcd-1, https://10.10.10.10:2380, https://10.10.10.10:2379, false
-> ```
->
-> After the new member initializes and runs stably, promote it from learner to follower:
->
-> ```bash
-> $ etcdctl member promote 33631ba6ced84cf8   # promote learner to follower
-> Member 33631ba6ced84cf8 promoted in cluster 6646fbcf5debc68f
->
-> $ em list                # check again, new member promoted to full member
-> 33631ba6ced84cf8, started, etcd-2, https://10.10.10.11:2380, https://10.10.10.11:2379, false
-> 429ee12c7fbab5c1, started, etcd-1, https://10.10.10.10:2380, https://10.10.10.10:2379, false
-> ```
->
-> The new member is now part of the cluster. [Reload the configuration](#reload-config) so all clients can find it.
->
-> Repeat these steps to add more members. Production environments need at least 3 members.
+With authentication enabled, a learner can reject some requests, causing `endpoint status --cluster` to fail before promotion. Use a current voter’s endpoint to promote it. Replace `<member-id>` with the verified hexadecimal ID. If etcd reports that the learner is still behind, wait for it to catch up and retry.
+
+```bash
+etcdctl member promote '<member-id>'
+etcdctl member list -w table
+etcdctl endpoint health --cluster
+etcdctl endpoint status --cluster -w table
+```
+
+Confirm the new member now shows `IS LEARNER=false`, all endpoints are healthy, and they agree on one leader. If you added a voter directly, skip `member promote` and run the three checks. Then [refresh endpoint settings](#reload-config).
+
+When growing from one voter to three, both voters must stay online during the two-voter phase. Complete the third addition and promotion before scheduling a rolling restart. See [etcd runtime reconfiguration](https://etcd.io/docs/v3.6/op-guide/runtime-configuration/#add-a-new-member).
 
 
-
-----------------
+--------
 
 ## Remove Member
 

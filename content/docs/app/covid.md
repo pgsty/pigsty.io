@@ -1,7 +1,7 @@
 ---
 title: WHO COVID-19 Pandemic Dashboard
 date: 2022-01-18
-weight: 680
+weight: 670
 description: Visualize World Health Organization COVID-19 data in PostgreSQL and Grafana
 module: [APP]
 categories: [Reference]

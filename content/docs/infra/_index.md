@@ -189,7 +189,9 @@ To install INFRA on a node, add it to the `infra` inventory group. Assign an ins
 ```yaml
 # Configure single INFRA node
 infra: { hosts: { 10.10.10.10: { infra_seq: 1 } }}
+```
 
+```yaml
 # Configure two INFRA nodes
 infra:
   hosts:
@@ -296,7 +298,7 @@ Pigsty provides three playbooks related to the INFRA module:
 
 - [`infra.yml`](#infrayml): Initialize pigsty infrastructure on infra nodes
 - [`infra-rm.yml`](#infra-rmyml): Remove infrastructure components from infra nodes
-- [`deploy.yml`](#deployyml): Deploy the NODE, INFRA, ETCD, VAULT, MINIO, and PGSQL core chain in one pass
+- [`deploy.yml`](#deployyml): Deploy the NODE, INFRA, ETCD, MINIO, and PGSQL core chain in one pass
 
 ----------------
 
@@ -352,7 +354,7 @@ Full execution has no deletion safeguard and removes `infra_data`, `nginx_data`,
 
 ### `deploy.yml`
 
-The [`deploy.yml`](https://github.com/pgsty/pigsty/blob/main/deploy.yml) playbook deploys the NODE, INFRA, ETCD, VAULT, MINIO, and PGSQL core chain on **all nodes** in one pass. Optional modules such as Docker, Redis, Kafka, native MySQL, JUICE, and VIBE require their own playbooks.
+The [`deploy.yml`](https://github.com/pgsty/pigsty/blob/main/deploy.yml) playbook provisions NODE, INFRA, ETCD, MINIO, and PGSQL on their respective inventory targets. Optional modules such as VAULT, Docker, Redis, Kafka, native MySQL, JUICE, and VIBE require their own playbooks.
 
 This playbook is described in more detail in [Playbook: One-Time Installation](/docs/setup/playbook/#deploy-playbook).
 
@@ -388,21 +390,21 @@ This playbook is described in more detail in [Playbook: One-Time Installation](/
 > [![grafana-overview.jpg](/img/dashboard/grafana-overview.jpg)](https://demo.pigsty.cc/ui/d/grafana-instance)
 
 
-[VictoriaMetrics Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/vmetrics-instance.json): VictoriaMetrics scraping, querying, and storage metrics
+[VictoriaMetrics Instance (definition)](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/grafana/infra/vmetrics-instance.json): VictoriaMetrics scraping, querying, and storage metrics
 
-[VMAlert Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/vmalert-instance.json): Alert rule evaluation and queue status
+[VMAlert Instance (definition)](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/grafana/infra/vmalert-instance.json): Alert rule evaluation and queue status
 
-[Alertmanager Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/alertmanager-instance.json): Alert aggregation, notification pipelines, and Silences
+[Alertmanager Instance (definition)](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/grafana/infra/alertmanager-instance.json): Alert aggregation, notification pipelines, and Silences
 
-[VictoriaLogs Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/vlogs-instance.json): Log ingestion rate, query load, and index hits
+[VictoriaLogs Instance (definition)](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/grafana/infra/vlogs-instance.json): Log ingestion rate, query load, and index hits
 
-[VictoriaTraces Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/vtraces-instance.json): Trace/KV storage and Jaeger interface
+[VictoriaTraces Instance (definition)](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/grafana/infra/vtraces-instance.json): Trace/KV storage and Jaeger interface
 
 
-[Logs Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/logs-instance.json): Node log search based on Vector + VictoriaLogs
+[Logs Instance (definition)](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/grafana/infra/logs-instance.json): Node log search based on Vector + VictoriaLogs
 
 > [!DETAILS]- Logs Instance Dashboard
-> [![logs-instance.jpg](/img/dashboard/logs-instance.jpg)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/logs-instance.json)
+> [![logs-instance.jpg](/img/dashboard/logs-instance.jpg)](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/grafana/infra/logs-instance.json)
 
 
 [Inventory CMDB (definition)](https://github.com/pgsty/pigsty/blob/main/files/grafana/infra/inventory-cmdb.json): CMDB visualization

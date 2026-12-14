@@ -367,7 +367,8 @@ After installation, enter `/opt/jumpserver`:
 cd /opt/jumpserver
 
 make up        # Start JumpServer
-make down      # Stop JumpServer
+make stop      # Stop services and keep containers
+make down      # Stop services and remove containers and networks
 make restart   # Stop, then restart through the init dependency order (brief outage)
 make status    # Show container status
 make log       # Follow logs

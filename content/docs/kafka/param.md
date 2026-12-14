@@ -13,7 +13,7 @@ KAFKA exposes **19** public CMDB parameters in two sections:
 - [**`KAFKA`**](#parameter-overview): 16 cluster deployment and configuration parameters. The role derives topology, listeners, security, storage subdirectories, replication safety, and exporter placement consistently; additional persistent variables cannot override these derived settings.
 - [**`KAFKA_REMOVE`**](#removal-parameters): 3 cluster and member teardown parameters (`kafka_safeguard`, `kafka_rm_data`, `kafka_rm_pkg`), which can be persisted in `pigsty.yml` or overridden via `-e` when running `kafka-rm.yml`.
 
-One-time operational actions (rolling restart, credential/certificate rotation) use [transient protected operational variables](#transient-protected-operational-variables) passed only via `-e`.
+Pass [transient protected operational variables](#transient-protected-operational-variables) via `-e` for rolling restarts, credential or certificate rotation, and failed-node replacement.
 
 
 --------
@@ -47,7 +47,7 @@ One-time operational actions (rolling restart, credential/certificate rotation) 
 | Parameter                             | Type   | Level   | Default | Description                                                |
 |:--------------------------------------|:-------|:-------:|:--------|:-----------------------------------------------------------|
 | [`kafka_safeguard`](#kafka_safeguard) | `bool` | `G/C/A` | `false` | Prevent purging a running Kafka cluster                    |
-| [`kafka_rm_data`](#kafka_rm_data)     | `bool` | `G/C/A` | `true`  | Remove data directory and `/etc/kafka` recovery state      |
+| [`kafka_rm_data`](#kafka_rm_data) | `bool` | `G/C/A` | `null` | Delete for a whole cluster, retain for one member by default |
 | [`kafka_rm_pkg`](#kafka_rm_pkg)       | `bool` | `G/C/A` | `false` | Uninstall `kafka-stack` packages                           |
 {.full-width .wide .expand}
 
@@ -128,7 +128,7 @@ The data root directory, defaulting to `/data/kafka`:
 kafka_data: /data/kafka
 ```
 
-The role derives `${kafka_data}/data` and `${kafka_data}/metadata`. Use a dedicated absolute path. Forbidden roots are `/`, `/data`, `/var`, `/etc`, `/opt`, `/usr`, `/home`, `/root`, and `/pg`. [`kafka-rm.yml`](/docs/kafka/playbook#cluster-teardown) deletes the whole root by default. Do not store other service or business files there.
+The role derives `${kafka_data}/data` and `${kafka_data}/metadata`. Use a dedicated absolute path. Forbidden roots are `/`, `/data`, `/var`, `/etc`, `/opt`, `/usr`, `/home`, `/root`, and `/pg`. Keep unrelated files elsewhere. See [`kafka_rm_data`](#kafka_rm_data) for cleanup rules.
 
 
 ### `kafka_heap_opts`
@@ -279,7 +279,7 @@ Constraints:
 - Operations: `Read`, `Write`, `Create`, `Delete`, `Alter`, `Describe`, `ClusterAction`, `DescribeConfigs`, `AlterConfigs`, `IdempotentWrite`.
 - Quotas: `producer_byte_rate`, `consumer_byte_rate`, `request_percentage`, `controller_mutation_rate`.
 
-The role applies each declared user's SCRAM password, full ACL set, and specified quota fields. Removing entries does not delete principals or credentials. Deletion and revocation require separate audited operations.
+For each declared user the role manages the SCRAM password and supported `ALLOW` grants for host `*`. It adds missing grants before revoking excess ones. **Omitting `acls` on a declared user is equivalent to `acls: []` and revokes those managed grants.** Omitted quota keys keep their values. Removing the user entry from `kafka_users` leaves the principal, credentials, and existing grants in place.
 
 
 ### `kafka_topics`
@@ -297,7 +297,7 @@ kafka_topics:
       retention.ms: 604800000
 ```
 
-Prechecks validate unique `name` values and require `replication_factor` to be no lower than effective `min.insync.replicas` (the topic's `config`, else the frozen cluster value). Kafka checks partitions and RF bounds at creation: both must be at least 1; RF cannot exceed current broker count. Those broker-side errors appear during resource convergence, not `--check`. The rules are:
+Validation, including `--check`, checks unique names and requires positive integer partition counts, RF and minISR with `minISR ≤ RF ≤ broker count`. A topic-level `config` overrides the frozen cluster minISR. A replicated topic with `minISR = RF` passes declaration checks but blocks a roll. Apply also checks existing topics.
 
 - Create missing topics idempotently.
 - Increase partitions only; decreases fail.
@@ -320,7 +320,7 @@ For `kafka-rm.yml` only, level `G/C/A`, default `false`. When `true`, abort befo
 
 ### `kafka_rm_data`
 
-For `kafka-rm.yml` only, level `G/C/A`, default `true`. Delete all of `kafka_data` and `/etc/kafka`, including the manifest, credentials, and recovery state needed to readopt retained storage. `false` keeps both paths. It still deregisters targets, stops services, and removes runtime integration configuration.
+For `kafka-rm.yml` only, level `G/C/A`, default `null`. Whole-cluster teardown deletes storage by default. Single-member shrink retains it by default. `false` keeps storage and `/etc/kafka` recovery files including the manifest and credential copies. `true` permits deletion of verified storage and recovery files. Only `data` and `metadata` are removed under a mounted data root. Replacement forbids wiping storage. See [Cluster Teardown](/docs/kafka/playbook#cluster-teardown).
 
 
 ### `kafka_rm_pkg`
@@ -339,6 +339,7 @@ Use these variables only with command-line `-e` for individual operations. They 
 | Gated rolling restart | `kafka.yml` | `kafka_restart=true` (cluster-wide extra-var or per-host var) | Complete cluster; runs behind quorum and min-ISR pre/post gates (e.g. after package upgrade) |
 | Rotate internal credentials | `kafka.yml`    | `kafka_rotate_credentials=true`, `kafka_rotate_confirm=<cluster>`                    | A healthy, fully-formatted `scram` cluster with no unfinished prior rotation |
 | Rotate certificates | `kafka.yml`    | `kafka_rotate_certificates=true`, `kafka_rotate_confirm=<cluster>`                   | A healthy, fully-formatted `scram` cluster |
+| Failed-node replacement | `kafka-rm.yml` | `kafka_replace=true` | One member only, keep data and packages, another live ISR for each affected partition |
 {.full-width .wide .expand}
 
 Rotation actions are mutually exclusive and require one exact complete cluster. See [Playbooks](/docs/kafka/playbook) for commands and details.

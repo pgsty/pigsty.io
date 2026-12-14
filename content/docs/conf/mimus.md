@@ -24,7 +24,7 @@ The Pigsty `pgsql` repository provides `mimus-19`, `mimus-19-contrib`, and all 1
 ```bash
 ./bootstrap
 ./configure -c fork/mimus -g
-./deploy.yml
+./deploy.yml -i pigsty.yml -l 'localhost,pg-meta'
 ```
 
 Mimus has a single major version, PostgreSQL 19, so `-v` accepts only `19`. With OS detection enabled, `configure` rejects this template on EL8.
@@ -53,6 +53,8 @@ The template sets `pg_mode: mimus`. In `pg_packages`, the `mimus` alias installs
 - When building a local repository, the template uses `repo_extra_packages` to fetch both the `mimus` and `mimus-extra` groups. [Parameter reference](/docs/infra/param/#repo_extra_packages)
 
 ## Write an encrypted table from MySQL
+
+> To use OpenBao, follow the [single-node encryption guide](/docs/pgsql/admin/tde/) for `dbuser_mimus` in `mimus`. Skip the local key file steps and start with the MariaDB client connection. Use separate instances for the two providers.
 
 Check the new instance. The three settings should read `tde,mysql`, `heap`, and `off`. The inventory declares the required features through `mimus_required_features`. Ordinary tables use `heap` by default, and WAL encryption is off.
 

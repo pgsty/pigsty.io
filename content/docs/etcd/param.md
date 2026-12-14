@@ -106,27 +106,9 @@ You can modify this parameter when you want to deploy an additional etcd cluster
 
 Parameter: `etcd_learner`, Type: `bool`, Level: `I/A`
 
-Specifies whether to initialize the etcd instance as a learner. The default is `false`.
+Used when adding a member to an existing cluster (`etcd_init=existing`). The default is `false`, which adds a voter directly. When `true`, the `etcd_member` task passes `--learner=true` to `etcdctl member add`. It has no effect on existing members or initial cluster bootstrap.
 
-If this parameter is `true`, Pigsty initializes the instance as a learner. A learner cannot vote in etcd cluster elections.
-
-**Use Cases**:
-
-- **Cluster Expansion**: Add members as learners to preserve the current quorum requirements until data synchronization completes.
-- **Safe Migration**: During a rolling upgrade or migration, add the member as a learner. Confirm data synchronization before you promote it.
-
-**Workflow**:
-
-1. Set `etcd_learner: true` to initialize the new member as a learner
-2. Wait for data synchronization to complete (check with `etcdctl endpoint status`)
-3. Use `etcdctl member promote <member_id>` to promote it to a full member
-
-> [!NOTE] Note
-> Learners do not count toward cluster quorum. A 3-node cluster with 1 learner has 2 voting members. It cannot tolerate a voting member failure.
-
-
-
-
+A learner synchronizes data without voting. A cluster with two voters and one learner still needs both votes for quorum. Follow [Add Member](/docs/etcd/admin/#add-member) to check progress, run `etcdctl member promote` after catch-up, and verify membership and endpoint health.
 
 
 ### `etcd_data`

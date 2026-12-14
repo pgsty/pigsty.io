@@ -16,6 +16,7 @@ Common VAULT administration procedures:
 - [Remove Members](#remove-members): retire existing members.
 - [Rebuild a Member](#rebuild-a-member): recover from damaged data or replace hardware.
 - [Update Configuration](#update-configuration): refresh configuration and certificates.
+- [Local proxy](#local-proxy) covers HAProxy backend changes in the four-host example.
 - [VIP Endpoint](#vip-endpoint): handle a failed member that holds the VIP, or retire it.
 - [Backups](#backups): create snapshots manually and keep off-site copies.
 - [Restore a Snapshot](#restore-a-snapshot): roll back data or rebuild after total data loss.
@@ -29,7 +30,7 @@ See the [VAULT FAQ](/docs/vault/faq) for other questions.
 
 ## Create a Cluster
 
-Define the `vault` group in the [inventory](/docs/setup/config), and resolve its service domain with `node_etc_hosts`. See [Configuration](/docs/vault/config) for details:
+For [`demo/vault`](/docs/conf/vault/), follow the template guide and verify each [local proxy](#local-proxy). The following alternative uses a Layer 2 VIP for the `vault` group in the [inventory](/docs/setup/config). Resolve its service domain using `node_etc_hosts`. See [Configuration](/docs/vault/config).
 
 ```yaml
 vault:
@@ -95,7 +96,7 @@ bao operator raft list-peers                 # node_id, address, role, and voter
 bao operator raft autopilot state            # Cluster health, fault tolerance, and member health
 ```
 
-Health endpoints require no token and can be accessed by service domain from any managed node:
+Health checks require no token. Use the VIP on nodes where the domain resolves to it, or check the [local proxy](#local-proxy) if configured.
 
 ```bash
 curl -s --cacert /etc/pki/ca.crt 'https://vault.pigsty:8200/v1/sys/health?standbyok=true'   # 200 once the answering member is unsealed
@@ -156,7 +157,7 @@ If configuration or certificates change, `vault_launch` restarts existing member
 
 ### Scale from One to Three Nodes
 
-When scaling to three production members, the service domain changes from pointing to one member to pointing to a VIP. Existing certificates must include the VIP:
+If you choose a VIP when scaling to three members, point the service domain at the VIP. Include that address in existing member certificates.
 
 1. Add two members and configure `node_cluster`, `vip_enabled`, `vip_vrid`, and `vip_address` on the `vault` group.
 2. Provision nodes and the VIP with `./node.yml -l vault`. Already managed nodes need only `./node.yml -l vault -t node_vip`.
@@ -276,6 +277,24 @@ rm -f files/pki/vault/vault-*.crt                   # Remove old certificates; r
 
 ------
 
+## Local proxy
+
+[`demo/vault`](/docs/conf/vault/) listens on `127.0.0.1:18200` on each host. On a member, `bao status` defaults to the local OpenBao API on `8200`. Test the proxy separately.
+
+After membership or IP changes, verify Raft membership and update `servers` for `openbao` under `haproxy_services`. From the admin node, refresh every proxy host. The command below targets the four-node example.
+
+```bash
+./node.yml -i pigsty.yml -l all -t haproxy_config
+```
+
+Check each local endpoint for HTTP `200` and `standby: false`. If the check fails, verify local HAProxy, backend addresses and ports, certificate validation, and the Raft election state.
+
+```bash
+curl -fsS --cacert /etc/pki/ca.crt https://127.0.0.1:18200/v1/sys/health
+```
+
+------
+
 ## VIP Endpoint
 
 With a VIP enabled, `vault.pigsty` points to the VIP and the member holding it answers directly. NODE's keepalived manages the VIP and VAULT takes no part in it: the VIP moves on node or keepalived failure, but it does **not follow OpenBao process health**.
@@ -320,7 +339,9 @@ sudo journalctl -t vault-backup
 
 NODE installs cron (cronie on EL) and logrotate by default. On a minimal image without NODE, install both and check `systemctl is-active cron` (`crond` on EL). The playbook can write the schedule and complete the first backup even when no scheduler is running.
 
-**The admin node automatically retrieves two snapshots, one after initialization and one before deleting all cluster data.** Both go into `files/pki/vault/backup/`. If initial retrieval was interrupted, rerun `./vault.yml -l vault`. When the admin node has `init.json` and no `vault-*.snap` in that directory, the lowest-sequence member takes a fresh snapshot for retrieval. Scheduled snapshots stay on the members. Arrange off-site copies of recent snapshots, the matching `unseal.key`, the original `init.json`, the inventory and CA material. Keep snapshots separate from the seal key and rehearse recovery regularly.
+**The VAULT playbooks retrieve a snapshot after initialization and a final one before deleting all cluster data.** Both go into `files/pki/vault/backup/`. If initial retrieval was interrupted, rerun `./vault.yml -l vault`. When the admin node has `init.json` and no `vault-*.snap` in that directory, the lowest-sequence member takes a fresh snapshot for retrieval. Scheduled snapshots stay on the members. Arrange off-site copies of recent snapshots, the matching `unseal.key`, the original `init.json`, the inventory and CA material. Keep snapshots separate from the seal key and rehearse recovery regularly.
+
+For [single-node TDE](/docs/pgsql/admin/tde/), the initial snapshot predates the keys. `pgsql-tde.yml` retrieves a separate `files/pki/vault/backup/vault-tde-<pg_cluster>.snap`. Take a fresh snapshot after key changes and keep a readable copy off site.
 
 > [!CAUTION] Avoid circular dependencies
 > If object storage relies on KES keys held in VAULT, keep an independently accessible copy of the snapshots and recovery material.

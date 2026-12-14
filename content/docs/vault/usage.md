@@ -25,19 +25,21 @@ OpenBao's API is largely compatible with HashiCorp Vault, so common Vault client
 
 ## Endpoint
 
-All clients should use the service domain over HTTPS and validate the server certificate with Pigsty CA:
+Use HTTPS and verify the server certificate with the Pigsty CA. Select an endpoint for your deployment.
 
 | Item | Value |
 |:---|:---|
-| Address | `https://vault.pigsty:8200` |
+| Local proxy in [`demo/vault`](/docs/conf/vault/) | `https://127.0.0.1:18200` on hosts with a proxy only |
+| Single member or VIP with name resolution | `https://vault.pigsty:8200` |
 | CA certificate | `/etc/pki/ca.crt` on managed nodes; `files/pki/ca/ca.crt` on the admin node |
 | TLS version | TLS 1.3 minimum |
 {.full-width}
 
-In a three-member cluster `vault.pigsty` points to the VIP. A standby holding it forwards requests to the active member. Leader elections may cause a `307` redirect or `5xx` error. Retry reads after a delay. Verify the outcome of a write before retrying it.
+The local proxy forwards only to the active member. With a VIP and name resolution configured, `vault.pigsty` points to the VIP. A standby holding it forwards requests to the active member. Elections can cause `307` redirects or `5xx` errors. Retry reads after a short delay. Check whether a write took effect before retrying it.
 
 ```bash
-export BAO_ADDR=https://vault.pigsty:8200
+export BAO_ADDR=https://127.0.0.1:18200     # Local proxy in demo/vault
+# export BAO_ADDR=https://vault.pigsty:8200  # Use this with a service domain
 export BAO_CACERT=/etc/pki/ca.crt
 ```
 
@@ -140,8 +142,8 @@ Clients connect to OpenBao directly, and a request forwarded by a standby keeps 
 Clients without `bao` can call the HTTP API directly. For example, log in with AppRole and read a secret:
 
 ```bash
-CA=/etc/pki/ca.crt
-URL=https://vault.pigsty:8200
+CA="${BAO_CACERT:-/etc/pki/ca.crt}"
+URL="${BAO_ADDR:?Set BAO_ADDR for your endpoint first}"
 
 # Log in with AppRole to obtain a client token
 TOKEN=$(jq -n '{role_id: env.ROLE_ID, secret_id: env.SECRET_ID}' | \
@@ -154,8 +156,8 @@ curl -s --cacert $CA -H "X-Vault-Token: $TOKEN" $URL/v1/secret/data/app/db | jq 
 Unauthenticated endpoints support health checks and monitoring:
 
 ```bash
-curl -s --cacert /etc/pki/ca.crt 'https://vault.pigsty:8200/v1/sys/health?standbyok=true'   # Health: 200 once the answering member is unsealed
-curl -s --cacert /etc/pki/ca.crt https://vault.pigsty:8200/v1/sys/leader                    # Active member
+curl -s --cacert /etc/pki/ca.crt "$BAO_ADDR/v1/sys/health?standbyok=true"   # Health of the responding member
+curl -s --cacert /etc/pki/ca.crt "$BAO_ADDR/v1/sys/leader"                  # Active member
 ```
 
 
@@ -167,9 +169,10 @@ These paths and names are used by Pigsty or reserved for future features; do not
 
 | Path / Name | Purpose |
 |:---|:---|
-| `tde/<pg_cluster>` | Reserved for PGSQL `pg_tde` keys, KV v2, one per PG cluster |
+| `tde/<pg_cluster>` | KV v2 mount created by [`pgsql-tde.yml`](/docs/pgsql/admin/tde/) on a single node for separate database and WAL keys |
 | `kes/<minio_cluster>` | Reserved for MINIO KES keys, KV v2, one per object-storage cluster |
-| `tde-*`, `kes-*` policies | Reserved for those consumers |
+| `tde-<pg_cluster>` | Read-only policy created by `pgsql-tde.yml` for the database to read the keys |
+| `kes-*` | Policy names reserved for KES |
 | `vault-backup` policy | Backup token; read-only access to `sys/storage/raft/snapshot` |
 {.full-width}
 

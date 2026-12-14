@@ -1,7 +1,7 @@
 ---
 title: 'Wiki.js: OSS Wiki Software'
 date: 2022-05-25
-weight: 600
+weight: 590
 description: Self-host Wiki.js with Pigsty-managed PostgreSQL as its backend database.
 
 module: [SOFTWARE]

@@ -22,11 +22,11 @@ The current [`files/grafana/infra`](https://github.com/pgsty/pigsty/tree/main/fi
 | [INFRA Overview](https://demo.pigsty.cc/ui/d/infra-overview) | Pigsty infrastructure self-monitoring overview |
 | [Nginx Instance](https://demo.pigsty.cc/ui/d/nginx-instance) | Nginx metrics and logs |
 | [Grafana Instance](https://demo.pigsty.cc/ui/d/grafana-instance) | Grafana metrics and logs |
-| [VictoriaMetrics Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/vmetrics-instance.json) | VictoriaMetrics scraping/query status |
-| [VMAlert Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/vmalert-instance.json) | Alert rule execution status |
-| [Alertmanager Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/alertmanager-instance.json) | Alert aggregation and notifications |
+| [VictoriaMetrics Instance (definition)](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/grafana/infra/vmetrics-instance.json) | VictoriaMetrics scraping/query status |
+| [VMAlert Instance (definition)](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/grafana/infra/vmalert-instance.json) | Alert rule execution status |
+| [Alertmanager Instance (definition)](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/grafana/infra/alertmanager-instance.json) | Alert aggregation and notifications |
 | [VictoriaLogs Instance (definition)](https://github.com/pgsty/pigsty/blob/main/files/grafana/infra/vlogs-instance.json) | Log ingestion, querying, and indexing |
-| [Logs Instance (definition)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/infra/logs-instance.json) | View log information on a single node |
+| [Logs Instance (definition)](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/grafana/infra/logs-instance.json) | View log information on a single node |
 | [VictoriaTraces Instance (definition)](https://github.com/pgsty/pigsty/blob/main/files/grafana/infra/vtraces-instance.json) | Trace storage and querying |
 | [Inventory CMDB (definition)](https://github.com/pgsty/pigsty/blob/main/files/grafana/infra/inventory-cmdb.json) | Browse PostgreSQL clusters, instances, services, and databases plus Redis clusters, instances, and nodes from CMDB views |
 | [ETCD Overview](https://demo.pigsty.cc/ui/d/etcd-overview) | etcd cluster monitoring |
@@ -47,12 +47,13 @@ On Pigsty Home and INFRA Overview, the `Firing` and `Pending` counts reflect the
 
 Pigsty provides the following two alert rules for the INFRA module:
 
-| Alert Rule | Description |
-|:---------|:-----|
-| `InfraDown` | Infrastructure component is down |
-| `AgentDown` | Monitoring agent is down |
+| Alert | Severity | For | Condition | Description |
+|---|:---:|:---:|---|---|
+| `InfraDown` | CRIT | 1m | `infra_up < 1` | Infrastructure scrape target unavailable |
+| `AgentDown` | CRIT | 1m | `agent_up < 1` | Agent scrape target unavailable |
+{.full-width}
 
-Both alerts fire when the corresponding recorded metric stays below `1` for one minute, with severity `CRIT`. `AgentDown` covers the actual exclusion list in `agent_up`, not every exporter; see [Current Recording Rules](/docs/infra/metric#current-recording-rules). Source comments and alert summaries still contain older component names and the `type` label. Current registration uses `cls` / `ins`; troubleshoot using expressions and actual labels.
+`InfraDown` identifies the target by `ins` and `instance` in the `infra` job. `AgentDown` covers the targets selected by [the `agent_up` exclusion list](/docs/infra/metric#current-recording-rules). Check the scrape job’s `job` label as well.
 
 You can modify or add new infrastructure alert rules in [`files/victoria/rules/infra.yml`](https://github.com/pgsty/pigsty/blob/main/files/victoria/rules/infra.yml).
 
@@ -60,31 +61,28 @@ You can modify or add new infrastructure alert rules in [`files/victoria/rules/i
 ### Alert Rule Configuration
 
 ```yaml
-################################################################
-#                Infrastructure Alert Rules                    #
-################################################################
 - name: infra-alert
   rules:
+
 
     #==============================================================#
     #                       Infra Aliveness                        #
     #==============================================================#
-    # infra components (prometheus,grafana) down for 1m triggers a P1 alert
+    # infrastructure target down for 1m
     - alert: InfraDown
       expr: infra_up < 1
       for: 1m
       labels: { level: 0, severity: CRIT, category: infra }
       annotations:
-        summary: "CRIT InfraDown {{ $labels.type }}@{{ $labels.instance }}"
+        summary: "CRIT InfraDown {{ $labels.ins }}@{{ $labels.instance }}"
         description: |
-          infra_up[type={{ $labels.type }}, instance={{ $labels.instance }}] = {{ $value  | printf "%.2f" }} < 1
+          infra_up[ins={{ $labels.ins }}, instance={{ $labels.instance }}] = {{ $value  | printf "%.2f" }} < 1
 
     #==============================================================#
     #                       Agent Aliveness                        #
     #==============================================================#
 
-    # agent aliveness are determined directly by exporter aliveness
-    # including: node_exporter, pg_exporter, pgbouncer_exporter, haproxy_exporter
+    # agent_up selects scrape targets outside the dedicated jobs listed above
     - alert: AgentDown
       expr: agent_up < 1
       for: 1m
@@ -94,3 +92,26 @@ You can modify or add new infrastructure alert rules in [`files/victoria/rules/i
         description: |
           agent_up[ins={{ $labels.ins }}, instance={{ $labels.instance }}] = {{ $value  | printf "%.2f" }} < 1
 ```
+
+
+### Update and reload rules
+
+After editing `files/victoria/rules/*.yml` on the control node, review the targets and tasks, then distribute the rules.
+
+```bash
+./infra.yml -i pigsty.yml -l infra -t vmetrics_config --list-hosts --list-tasks
+./infra.yml -i pigsty.yml -l infra -t vmetrics_config
+```
+
+`vmetrics_config` updates the VictoriaMetrics configuration, scripts, and rule files in `/infra/rules/`. The `vmalert_config` tag renders the VMAlert unit and environment file only. If you deleted or renamed a source file, check each node for leftover `.yml` files.
+
+On each INFRA node running VMAlert, validate the rules, reload the service after validation succeeds, and inspect the loaded rules. The example uses the default port.
+
+```bash
+sudo -u victoria /usr/bin/vmalert -dryRun -rule='/infra/rules/*.yml' &&
+  sudo systemctl reload vmalert
+curl -fsS http://127.0.0.1:8880/api/v1/rules |
+  jq '[.data.groups[].rules[]] | {total: length, unhealthy: [.[] | select(.health != "ok") | .name]}'
+```
+
+Wait for an evaluation cycle, confirm your changes are active, and check that `unhealthy` is empty. The default set contains **872** rules, with **791** recording rules and **81** alerting rules. Custom rules change the total.

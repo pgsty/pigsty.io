@@ -2,7 +2,7 @@
 title: NOAA ISD Global Weather Station Historical Data Query
 linkTitle: ISD Global Weather Data Query
 date: 2021-01-04
-weight: 675
+weight: 665
 description: Demonstrate how to import data into a database using the ISD dataset
   as an example
 module: [APP]

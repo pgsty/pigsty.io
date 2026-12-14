@@ -47,8 +47,8 @@ Use the `docker` template for development and validation inside containers.
 
 **Key Features**:
 - Disables local repository builds with `repo_enabled: false`. This reduces the build overhead inside the container.
-- Simplifies node behavior by disabling NTP, kernel module loading, and `/etc/hosts` rewrite
-- Uses PostgreSQL 18 by default with a broad preset extension package bundle (`pg18-*`)
+- Disables NTP, kernel module loading and `/etc/hosts` rewriting with `node_ntp_enabled: false`, `node_kernel_modules: []` and `node_write_etc_hosts: false`.
+- Defaults to PostgreSQL 18 and supports PG15–19 (up to PG18 on EL8). `-v` switches the `pg18-*` extension package groups to the selected major.
 - Allows password access from both `intra` and `world` ranges in `pg_hba_rules` for fast testing
 - Keeps optional capabilities (Code-Server, Jupyter, JuiceFS, Claude CLI) as commented settings
 

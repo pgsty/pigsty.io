@@ -73,7 +73,7 @@ The [NODE](/docs/node) module configures target nodes to the required state. It 
 | [`node_hugepage_count`](#node_hugepage_count)           |    `int`    |   `C`   | number of 2MB hugepage, take precedence over ratio       |
 | [`node_hugepage_ratio`](#node_hugepage_ratio)           |   `float`   |   `C`   | node mem hugepage ratio, 0 disable it by default         |
 | [`node_overcommit_ratio`](#node_overcommit_ratio)       |   `float`   |   `C`   | node mem overcommit ratio (50-100), 0 disable it         |
-| [`node_tune`](#node_tune)                               |   `enum`    |   `C`   | node tuned profile: none,oltp,olap,crit,tiny             |
+| [`node_tune`](#node_tune-1)                               |   `enum`    |   `C`   | node tuned profile: none,oltp,olap,crit,tiny             |
 | [`node_tuned_profile_dir`](#node_tuned_profile_dir)     |   `path`    |   `C`   | tuned profile directory selected by platform mapping     |
 | [`node_sysctl_params`](#node_sysctl_params)             |   `dict`    |   `C`   | extra sysctl parameters in k:v format                    |
 {.wide .expand}
@@ -97,7 +97,7 @@ The [NODE](/docs/node) module configures target nodes to the required state. It 
 | [`node_admin_uid`](#node_admin_uid)                         |    `int`    |   `C`   | uid and gid for node admin user                        |
 | [`node_admin_username`](#node_admin_username)               | `username`  |   `C`   | name of node admin user, `dba` by default              |
 | [`node_admin_sudo`](#node_admin_sudo)                       |   `enum`    |   `C`   | admin sudo privilege: nopass, all, limit               |
-| [`node_admin_ssh_exchange`](#node_admin_ssh_exchange)       |   `bool`    |   `C`   | exchange admin ssh key among nodes                     |
+| [`node_admin_ssh_exchange`](#node_admin_ssh_exchange)       |   `bool`    |   `C`   | exchange admin SSH public keys between nodes                     |
 | [`node_admin_pk_current`](#node_admin_pk_current)           |   `bool`    |   `C`   | add current user's ssh pk to admin authorized_keys     |
 | [`node_admin_pk_list`](#node_admin_pk_list)                 | `string[]`  |   `C`   | ssh public keys to be added to admin user              |
 | [`node_aliases`](#node_aliases)                             |   `dict`    |  `C/I`  | shell aliases in K:V dict format                       |
@@ -232,7 +232,7 @@ name: `node_cluster`, type: `string`, level: `C`
 
 Explicit node cluster name. Set this parameter at the node cluster level. The default empty value uses `nodes` as the cluster identity, subject to the PostgreSQL identity rule below.
 
-If [`node_id_from_pg`](#node_id_from_pg) is enabled and `node_cluster` is unset, [`node_cluster`](#node_cluster) tries to use `${pg_cluster}`. This behavior is enabled by default. If the cluster has no PGSQL module, it uses `nodes`.
+[`node_id_from_pg`](#node_id_from_pg) defaults to true. When `pg_cluster` is set and `node_cluster` is missing, empty, or set to the default `nodes`, the node inherits `pg_cluster`. Other explicit `node_cluster` values take precedence.
 
 
 
@@ -1472,11 +1472,12 @@ Vector is the log collection agent used by Pigsty since v4, replacing Promtail f
 
 name: `vector_clean`, type: `bool`, level: `G/A`
 
-Specifies whether to delete the existing data directory during Vector installation. The default is `false`, which preserves the directory.
+Controls cleanup during Vector installation. The default `false` preserves the current data and configuration.
 
-If enabled, Pigsty deletes [`vector_data`](#vector_data) during Vector deployment. Vector then collects all logs on the node again and sends them to VictoriaLogs.
+When enabled, `node_monitor` stops Vector and deletes both [`vector_data`](#vector_data) and **the entire `/etc/vector` directory**. This removes local buffers and read checkpoints. Some logs may be ingested again. Node tasks restore the base configuration and node logs only. Register PostgreSQL, Redis, or INFRA log sources again if you collect them.
 
-
+> [!CAUTION] Node removal
+> The `vector` tasks in [`node-rm.yml`](/docs/node/playbook/#node-rmyml) stop the service and delete `vector_data` regardless of `vector_clean`. Before removing a node, confirm that Vector has flushed its buffers or save any data you need to keep.
 
 
 ### `vector_data`

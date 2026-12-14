@@ -1,7 +1,7 @@
 ---
 title: "Silo: S3 Object Storage"
 aliases: [/docs/app/minio/]
-weight: 615
+weight: 616
 description: Deploy standalone Silo object storage with Docker Compose, providing an S3 API and web console.
 module: [SOFTWARE]
 categories: [Reference]

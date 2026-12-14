@@ -1,7 +1,7 @@
 ---
 title: AWS & Aliyun Server Pricing
 date: 2024-03-11
-weight: 695
+weight: 685
 description: Analyze compute and storage pricing on Aliyun / AWS (ECS/ESSD)
 module: [APP]
 categories: [Reference]

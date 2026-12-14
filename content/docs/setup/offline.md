@@ -97,17 +97,25 @@ Within the same Linux major version and architecture, use an Internet-connected 
 To build a package for another operating system, use the [`cache.yml` playbook](https://github.com/pgsty/pigsty/blob/main/cache.yml).
 
 1. Find a node with exactly the same OS version and Internet access.
-2. Perform an [**online installation**](/docs/setup/install/) with [**`rich`**](/docs/conf/rich/) (`./configure -c rich`), and confirm `/www/pigsty` exists on the target Infra node. If needed, run `./infra.yml -t repo` there first.
+2. Perform an [**online installation**](/docs/setup/install/) with [**`rich`**](/docs/conf/rich/) (`./configure -c rich`), and confirm `/www/pigsty` exists on the target Infra node. If needed, run `./infra.yml -i pigsty.yml -l <infra-host> -t repo` there first.
 3. Select one Infra node with a local repository, build an archive, and retrieve it. This example writes to `/var/tmp/pigsty-dist/`:
 
    ```bash
    cd ~/pigsty
-   ./cache.yml -l <infra-host> -e 'cache_pkg_dir=/var/tmp/pigsty-dist/${version}'
+   ./cache.yml -i pigsty.yml -l <infra-host> -e 'cache_pkg_dir=/var/tmp/pigsty-dist/${version}'
    ```
 
 4. Retrieve `pigsty-pkg-<version>.<os>.<arch>.tgz` from `/var/tmp/pigsty-dist/<version>/` on the admin node. Transfer it to `/var/tmp/pkg.tgz` in the offline environment, then run `./bootstrap -p /var/tmp/pkg.tgz`.
 
-Replace `<infra-host>` with one Infra host from the inventory. `cache.yml` uses `sow create --pigsty` to remove 32-bit multiarch and conflicting old packages, retaining `*-docs` required by other packages, then rebuilds indexes. It creates the archive under the target's `cache_tmp_dir`, verifies it with `gzip -t`, retrieves it through `delegate_to: localhost`, and generates checksums. Both nodes need `rsync`. Nodes on the same platform produce the same filename, so select one build node at a time. `bin/boot-pkg` supports parallel distribution/bootstrap in multi-distribution build environments.
+Replace `<infra-host>` with one builder from the inventory. Install `rsync` on both the admin node and the builder. Select one builder per platform to avoid overwriting files with identical names.
+
+**Packaging modifies the main repository in place on the builder.** Run `sow help create` to check for `--trim` and `--protect`. Use the same inventory as the download step.
+
+- For the main repository alone, `cache_create` runs `sow create --pigsty --trim`. It passes the expanded `repo_packages` and `repo_extra_packages` plus the filenames from `repo_url_packages` to `--protect`. An unidentified download filename disables optional trimming.
+- On EL9 and later, SOW can trim optional `proj-data` packages. Debian and Ubuntu keep the data required by PROJ and the `pinentry-curses` provider for `gpg-agent`. SOW trims unrequested alternative frontends and their exclusive dependencies.
+- Multi-repository bundles omit `--trim` to preserve cross-repository dependencies. Running only `-t cache_tgz` archives the current directories on the builder. It skips retrieval and checksums. Download any previously trimmed packages again if you need them.
+
+The full playbook builds a temporary archive under `cache_tmp_dir` on the builder and replaces `pkg.tgz` only after `gzip -t` succeeds. `cache_fetch` pulls the file back to the admin node, where `cache_info` generates the checksum manifests.
 
 Override these main `cache.yml` parameters with extra variables:
 
@@ -119,15 +127,13 @@ Override these main `cache.yml` parameters with extra variables:
 | `cache_repo` | `pigsty` | Local repository to package on the target node; separate multiple repositories with commas |
 {.wide .expand}
 
-If `dist/<version>/pigsty-<version>.tgz` exists on the admin node and the main repository is included, `cache_src` copies the source archive into that repository.
+`cache_src` looks for a prebuilt source archive at `dist/<version>/pigsty-<version>.tgz` on the admin node. It copies the file only when present and when the main repository is included. Changing `cache_pkg_dir` affects only the output directory.
 
-When building a v4.7.0 offline repository, check the target OS, architecture, and modules. Public Nginx certificates require lego 5 or later. VAULT needs OpenBao, which `demo/vault` caches through `repo_extra_packages: [openbao]`. Include KES or JuiceFS explicitly when needed. See [package aliases](/docs/pgsql/config/alias/) and the [VAULT inventory](/docs/conf/vault/).
+When building a v4.7.0 offline repository, check the target OS, architecture, and modules. Public Nginx certificates require lego 5 or later. `demo/vault`, `demo/minio`, and `demo/mysql` install from upstream repositories by default (`repo_enabled: false`). For offline use, cache OpenBao, Silo, or MySQL as required and switch managed nodes to the local repository. Include KES or JuiceFS explicitly when needed. See [package aliases](/docs/pgsql/config/alias/) and the [VAULT inventory](/docs/conf/vault/).
 
 **Verify custom archives.** In v4.7.0, `cache_info` calculates a SHA-256 digest for each `*.tgz` in the admin node’s output directory and writes two identical regular files, `SHA256SUMS` and `checksums`. Run `sha256sum -c SHA256SUMS` in that directory, or `shasum -a 256 -c SHA256SUMS` on macOS. If you transfer a single archive and rename it to `/var/tmp/pkg.tgz`, run `sha256sum /var/tmp/pkg.tgz` on the target and compare the digest with the entry for its original filename.
 
-After rebuilding the source archive or replacing a platform archive, collect the final files in the same output directory. Run `./cache.yml -i <inventory> -t cache_info --skip-tags always` with the build inventory. This skips fact gathering on the build hosts and recalculates the digests on the admin node. Verify the set with `sha256sum -c SHA256SUMS`.
-
-`cache_create` cleans up old packages in the target repository. When packaging the main DEB repository alone, it keeps `pinentry-curses` for `gpg-agent` and removes alternative frontends and their exclusive dependencies when no other package or inventory request needs them. Multi-repository builds keep all frontends. Running `-t cache_tgz` alone packages the repository as it stands and replaces the archive after `gzip -t` succeeds.
+After rebuilding the source archive or replacing a platform archive, collect the final files in the same output directory. Run `./cache.yml -i pigsty.yml -l <infra-host> -t cache_info --skip-tags always -e 'cache_pkg_dir=/var/tmp/pigsty-dist/${version}'` with the build inventory. This skips fact gathering on the build hosts and recalculates the digests on the admin node. Verify the set with `sha256sum -c SHA256SUMS`.
 
 [Paid services](/docs/about/service/) build and verify offline packages for a specified Linux baseline, with a reference price of **¥300**. Contact us to confirm scope and pricing.
 

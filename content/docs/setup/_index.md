@@ -42,13 +42,16 @@ Choose the installation method that meets your requirements:
 
 ## Quick Start
 
+> [!NOTE] Choosing a v4.7 build
+> The installer and archive commands below target `{{< param version >}}`. Check the [release list](https://github.com/pgsty/pigsty/releases) first. Until the release is available, [install from source](/docs/deploy/install/#source-v47) in a test environment.
+
 1. [Prepare a node](/docs/deploy/prepare#node) with a [supported Linux operating system](/docs/ref/linux/).
 2. Use an [administration account](/docs/deploy/admin) with passwordless [SSH](/docs/deploy/admin#ssh) and [sudo](/docs/deploy/admin#sudo) access.
 3. Run the commands below.
 
 ```bash
 curl -fsSL https://repo.pigsty.io/get | bash -s {{< param version >}}  # Install Pigsty and dependencies
-cd ~/pigsty; ./configure -g                   # Generate config (with 1-node template, -g generates random passwords)
+cd ~/pigsty && ./configure -g                   # Generate config (with 1-node template, -g generates random passwords)
 ./deploy.yml                                  # Execute deployment playbook
 ```
 

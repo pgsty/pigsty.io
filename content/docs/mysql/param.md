@@ -186,7 +186,7 @@ Control the daily `mysql-backup.timer`, which adds up to 30 minutes of random de
 mysql_backup_enabled: true
 ```
 
-When enabled, if `<mysql_backup_dir>/<mysql_cluster>/latest/backup.ok` is absent, the `mysql_backup` phase creates an initial baseline on the current writable primary. Setting this to `false` disables the timer and removes `/var/lib/node_exporter/textfile/mysql.prom`, while retaining existing backups and scripts.
+The `mysql_backup` phase runs `mysql-backup --initial` on a writable standalone or an online writable PRIMARY. Reusing the local `latest` requires a matching backup ID in `backup.ok`, a `source_uuid` matching the server or replication group, and `full-prepared` in `xtrabackup_checkpoints`. A missing positive success timestamp in an existing textfile collector directory also triggers a new backup. Disabling backups stops the timer and removes `/var/lib/node_exporter/textfile/mysql.prom`. Committed backups remain.
 
 ### `mysql_backup_dir`
 
@@ -206,7 +206,7 @@ Number of committed full physical backups to retain locally (`1..9999`), default
 mysql_backup_retention: 3
 ```
 
-After a new backup completes `--prepare` and atomically updates `latest`, the script removes backups beyond the retention count. See [Administration](/docs/mysql/admin#manage-backups) for layout and recovery.
+Retention applies **per host and source UUID**. Standalone uses `server_uuid` and HA uses `group_replication_group_name`. After `--prepare` and the atomic `latest` update, pruning covers only committed backups from that source. Review other sources and unmarked older backups separately. Reserve room for a fresh full backup before rebuilding a cluster under the same name. See [Manage Backups](/docs/mysql/admin#manage-backups).
 
 --------
 

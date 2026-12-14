@@ -11,7 +11,7 @@ aliases: [/docs/pilot/kafka/faq]
 
 ## How mature is the current KAFKA module?
 
-The v1 baseline provides dynamic KRaft, full-cluster checks, cold start and repair, serial broker admission, and dynamic controller join. It supports retirement of live or dead members and three-command failed-node replacement. It also provides strict rolling restarts, TLS/SCRAM/ACL, declared topics and users, protected credential and certificate rotation, and complete monitoring.
+KAFKA supports dynamic KRaft, cold start and repair, one-at-a-time admission and retirement, failed-node replacement, rolling restarts, TLS/SCRAM/ACLs, declarative topics and users, credential and certificate rotation, and monitoring.
 
 Production requires `kafka_security: scram`, an odd controller count, and sufficient brokers, RF, and minISR. You must plan capacity, reassignment, balancing, upgrades, backup, restore, and failure exercises. This module does not provide a managed Kafka service. Default `plaintext` suits only development or trusted isolated networks.
 
@@ -22,7 +22,7 @@ Production requires `kafka_security: scram`, an odd controller count, and suffic
 
 The module targets Kafka 4.1+ with native dynamic KRaft. It installs no ZooKeeper and creates no static quorum. Every member renders `controller.quorum.bootstrap.servers`. New clusters format explicitly with `--initial-controllers`/`--no-initial-controllers`. After startup, the role verifies that initial controller Directory IDs entered live quorum.
 
-The manifest records initial controller identities. After commissioning, live Raft quorum defines membership. `kafka.yml` adds controllers through observer catch-up and `add-controller`. Strict-subset `kafka-rm.yml` runs retire them through `remove-controller`. Edit the inventory and run the matching playbook.
+The manifest records initial controller identities. After commissioning the live Raft quorum determines membership. `kafka.yml` adds a controller through observer catch-up and `add-controller`. Keep the original inventory while `kafka-rm.yml` runs `remove-controller` through a survivor.
 
 
 --------
@@ -113,7 +113,9 @@ Security mode is a bootstrap-only setting. Ordinary playbooks cannot migrate for
 
 No. Removing an entry from the inventory never implicitly deletes a topic or a user.
 
-Topics are created idempotently. Partitions only increase, declared settings alone change, and RF changes require explicit reassignment. Declared users receive their password, complete ACL set, and specified quota fields. Topic deletion, user deletion, and full privilege revocation remain separate audited operations.
+Topic partition counts can only increase. RF changes require explicit reassignment.
+
+For each declared user the role manages the SCRAM password and supported `ALLOW` grants for host `*`. It adds missing grants before revoking excess ones. **Omitting `acls` on a declared user is equivalent to `acls: []` and revokes those managed grants.** Omitted quota keys keep their values. Removing the user entry from `kafka_users` leaves the principal, credentials, and existing grants in place.
 
 
 --------
@@ -202,10 +204,11 @@ See [Quickstart: why applications should connect directly to multiple brokers](/
 
 ## Can I just add or remove a broker or controller?
 
-Yes. Edit the inventory and use playbooks for each [KRaft membership change](https://kafka.apache.org/43/operations/kraft/#controller-membership-changes):
+Inventory changes follow a different order for admission and retirement.
 
 - **Add:** Declare a `broker`, `combined`, or `controller` member. Run `./kafka.yml -l <cls>` on the **complete cluster**, not just the new node. Pure brokers format, start, and verify registration one at a time. Combined/controller members format with `--no-initial-controllers`, catch up as observers, and promote through `add-controller`. Every step checks health.
-- **Remove:** Run `./kafka-rm.yml -l <ip>` on a strict subset. A surviving member performs `remove-controller` and broker unregistration, even if the target is unreachable. Then remove the inventory entry.
+- **Shrink** by draining all replicas and running `./kafka-rm.yml -l <ip>` for one member. Remove the inventory entry only after success.
+- **Replace** by isolating the failed member, keeping the inventory and assignments, and adding `-e kafka_replace=true`. See [Replace Failed Node](/docs/kafka/admin#replace-failed-node).
 
 Plan each membership change. Retain an odd controller count with a live majority. Change one member at a time. Drain departing broker partitions first, or replace it with the same `kafka_seq`. New brokers do not receive existing partitions automatically. Run and monitor reassignment separately; registration does not imply balanced capacity.
 
@@ -232,6 +235,6 @@ Pigsty's `kafka` role therefore **never deletes** a SCRAM credential: credential
 
 ## How do I safely wipe Kafka data?
 
-`kafka.yml` never performs cleanup. `kafka-rm.yml` owns deletion. The playbook requires an explicit, nonempty `-l/--limit`; a bare run fails. Selecting a whole cluster with `-l` performs teardown. A strict subset performs retirement. Default `kafka_rm_data=true` permanently deletes data, KRaft metadata, node-local `/etc/kafka` recovery state, and monitoring targets. `kafka_rm_data=false` retains data and recovery state; `kafka_safeguard=true` blocks all deletion.
+Only `kafka-rm.yml` performs cleanup. `kafka_rm_data` defaults to `null` and the operation determines the outcome. **Full teardown wipes storage by default** and requires the exact group name matching `kafka_cluster`. Pass `-e kafka_rm_data=false` to retain storage and `/etc/kafka`.
 
-This playbook has no extra gate such as a confirmation string; the command performs deletion directly. Before running it, verify the exact `-l` targets, recoverable backups or explicit rebuild intent, and that application traffic has stopped. Retirement removes the KRaft Voter before stopping services and aborts immediately on failure. Broker deregistration after stopping tolerates only the already-unregistered case. After execution, check Quorum, Broker registration, and replica health. See [Playbooks: `kafka-rm.yml`](/docs/kafka/playbook#kafka-rmyml) for full semantics.
+For permanent shrink, retire one drained member at a time. Data stays by default. Explicit `-e kafka_rm_data=true` permits deletion during retirement. Replacement requires retention of data and packages. `kafka_safeguard=true` blocks removal. Verify backups, paths, inventory and client impact, then follow the [removal preflight](/docs/kafka/playbook#kafka-rmyml).

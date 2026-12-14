@@ -24,6 +24,7 @@ Use this template to build a local software repository, use Silo backup storage,
 
 This template's main enhancements over `meta`:
 
+- PostgreSQL defaults to PG18 and supports PG15–19 (up to PG18 on EL8). Run `./configure -c rich -v 19` to select PG19 with TimescaleDB.
 - Builds local software repository (`repo_enabled: true`), downloads standard PG extension package groups
 - Enables single-node Silo as PostgreSQL backup storage
 - Preinstalls TimescaleDB, pgvector, pg_wait_sampling and other extensions

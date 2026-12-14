@@ -43,6 +43,8 @@ Source: [`pigsty/conf/demo/mysql.yml`](https://github.com/pgsty/pigsty/blob/main
 
 ## Explanation
 
+With `repo_enabled: false` and `node_repo_modules: node,infra,pgsql,mysql`, all nodes install directly from upstream repositories. For a local build, retain `pgsql` for the default package set and add the `mysql` repository to cache MySQL packages. See [Select package repositories](/docs/mysql/config/#select-package-repositories).
+
 - MySQL Server, Client, Shell, Router, and XtraBackup use the fixed 8.4 platform. The default `mysql_data: /data/mysql` also holds binlogs and temporary files.
 - A single node uses `3306`. A three-node cluster also uses Group Replication port `33061` and provides Router RW `6446` and RO `6447` on every member. Enable a Layer 2 VIP (`vip_enabled`, `vip_address`, `vip_vrid`) on the `my-test` node cluster for shared `<vip>:6446` read/write and `<vip>:6447` read-only endpoints. The VIP is automatically included in node TLS certificate SANs.
 - When all three declared members are reachable, normal `mysql.yml` convergence supports two deterministic recovery paths: clearing stale registration and cloning a replacement node at the same address back into the cluster, and safely rebootstrapping a completely stopped cluster from the most advanced member through AdminAPI (`rebootClusterFromCompleteOutage`). If any member is unreachable, automatic recovery stops for operator review.

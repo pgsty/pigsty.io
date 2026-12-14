@@ -24,7 +24,7 @@ Protect these assets:
 - `pigsty.yml` and other inventories. They normally contain system and application credentials.
 - `files/pki/ca/ca.key`. This key can issue certificates that the deployment trusts.
 - `files/pki/vault/` (`0700`, when VAULT is enabled). Holds `unseal.key`, `init.json`, `backup.token`, snapshots, and server private keys.
-- The administration account's SSH private key. By default, this account can use `sudo` on managed nodes (`node_admin_ssh_exchange` defaults to `false` since v4.7.0, so managed nodes no longer exchange admin keys automatically).
+- The admin account’s SSH private key. Admins can run `sudo` on managed nodes by default. Since v4.7.0, [`node_admin_ssh_exchange`](/docs/node/param/#node_admin_ssh_exchange) defaults to `false`. When enabled, participating nodes exchange only their admins’ **public keys**. Private keys stay on their respective nodes.
 - Private keys for client certificates and backup encryption.
 - Generated `/pg/tmp/pg-user-*.sql` files.
 

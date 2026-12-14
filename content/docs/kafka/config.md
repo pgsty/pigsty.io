@@ -148,7 +148,7 @@ Live cluster state is authoritative for runtime facts:
 - Formatted storage without any member manifest blocks execution. Restore a manifest copy on any member first.
 - A formatted `scram` cluster without secret material on any member also blocks execution.
 
-The manifest records bootstrap facts. After commissioning, live Raft state controls membership. Playbooks join new combined/controller members by fresh formatting, observer catch-up, and `add-controller` promotion. A strict-subset `kafka-rm.yml` run retires members with `remove-controller` and broker unregistration. See [Expand Cluster](/docs/kafka/admin#expand-cluster) and [Shrink Cluster](/docs/kafka/admin#shrink-cluster).
+After commissioning, live Raft state determines membership. A new combined node or controller catches up as an observer before promotion to voter. Keep the original inventory during retirement and select one member at a time. Drain replicas for shrink. For replacement, isolate the old machine and pass `kafka_replace=true`. See [Shrink Cluster](/docs/kafka/admin#shrink-cluster).
 
 
 --------
@@ -332,7 +332,9 @@ kafka_topics:
       cleanup.policy: delete
 ```
 
-Topic creation is idempotent. Partitions can only increase, and only declared settings change. RF changes fail with a reassignment instruction. User passwords, ACLs, and specified quota fields converge idempotently. Removing topic or user entries does not delete those resources.
+Topics are created as needed. Partitions can only increase. Only declared settings change. RF changes require explicit reassignment. Removing a topic entry leaves the topic in place.
+
+For each declared user the role manages the SCRAM password and supported `ALLOW` grants for host `*`. It adds missing grants before revoking excess ones. **Omitting `acls` on a declared user is equivalent to `acls: []` and revokes those managed grants.** Omitted quota keys keep their values. Removing the user entry from `kafka_users` leaves the principal, credentials, and existing grants in place.
 
 Ordinary playbooks cannot change the security profile after bootstrap. [Protected rotation](/docs/kafka/playbook#protected-rotation) changes internal credentials or certificates. Online `plaintext` to `scram` migration still needs a separate state machine planned for future work.
 

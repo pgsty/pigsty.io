@@ -11,9 +11,8 @@ aliases: [/docs/pilot/kafka/playbook]
 
 [`kafka.yml`](https://github.com/pgsty/pigsty/blob/main/kafka.yml) deploys Apache Kafka 4.1+ dynamic KRaft and applies security, resources, and monitoring. [`kafka-rm.yml`](https://github.com/pgsty/pigsty/blob/main/kafka-rm.yml) removes members or tears down clusters.
 
-> [!WARNING] Cluster Completeness Constraint
-> Each selected `kafka_cluster` must include every member. Partial selection fails before writes. One cluster, several complete clusters, and a bare whole-inventory run are permitted.
-> First run `--check` against the identical target. Before execution, manually verify backup or rebuild intent, capacity, business window, rollback, and change approval.
+> [!WARNING] Target selection differs between playbooks
+> `kafka.yml` requires every member of each selected cluster. Omitting `-l` selects all clusters. `kafka-rm.yml` requires either one exact cluster group name or one member of a multi-node cluster.
 
 
 --------
@@ -25,7 +24,7 @@ aliases: [/docs/pilot/kafka/playbook]
 ./kafka.yml -l kf-main                          # create or converge one cluster
 ./kafka.yml                                     # bare run: create / converge ALL kafka clusters
 ./kafka.yml -l kf-main -e kafka_restart=true    # gated rolling restart of every node (e.g. after package upgrade)
-./kafka.yml -l kf-main --skip-tags kafka_launch # reconcile resources/monitoring while skipping Kafka launch/restart (reachable degraded cluster)
+./kafka.yml -l kf-main -t kafka_provision      # Apply online resources without a roll
 ```
 
 **Every selected cluster must be complete.** Select one cluster, several clusters, or the whole inventory without a limit. Execution is serial within each cluster and concurrent across clusters. Partial cluster selection is rejected.
@@ -119,15 +118,17 @@ Main `kafka-rm.yml` tags:
 |:------------------------------------------------|:-----------------------------------------|
 | `kafka-id` | Always-run identity and path safety assertions (`always`) |
 | `kafka_safeguard` | Always-run deletion safeguard gate (`always`) |
-| `kafka_retire` | For proper-subset retirement, remove KRaft Voters before stopping and unregister Brokers afterward through survivors |
+| `kafka_retire` | Check replicas through a survivor, remove the voter, stop services and unregister the broker |
 | `kafka_deregister` / `deregister` / `rm_metrics` | Remove VictoriaMetrics file-discovery targets |
 | `kafka` | Stop and disable `kafka_exporter` and `kafka` services |
 | `kafka_config` | Stop and disable services, and delete exporter configuration, systemd units/environment files, and health scripts |
-| `kafka_data` | For proper subsets, run `kafka_retire` (voter + broker) and stop services before deleting data roots and `/etc/kafka` according to `kafka_rm_data` (refuses a partial wipe if `kafka_retire` is skipped) |
+| `kafka_data` | Includes retirement and service stop for one member. Applies storage and recovery file policy |
 | `kafka_pkg` | Uninstall `kafka-stack` according to `kafka_rm_pkg` |
 {.full-width}
 
-Run full `kafka.yml` for ordinary configuration changes. Let the role select the lifecycle path. Only `kafka_install` and `register` are standalone entrypoints; while a cluster is degraded (all selected machines Ansible-reachable and a broker able to serve admin requests, e.g. a stopped Kafka process or under-replicated partitions), `--skip-tags kafka_launch` still converges users, ACLs, quotas, topics, and monitoring while skipping Kafka launch and rolling restarts (`kafka_exporter` may still update during monitoring), and any config rendered meanwhile is rolled out by the next full run. Do not bypass the state machine with `-t kafka_config` or single-node limits.
+Run full `kafka.yml` for static changes. Use `kafka_install` for installation and `register` for registration alone. Avoid running `kafka_config` in isolation.
+
+Use `./kafka.yml -l kf-main -t kafka_provision` to apply resource changes alone, for example to fix topic `min.insync.replicas` before a roll. Select a complete commissioned cluster with readable member state and a live admin broker. Omit restart and rotation flags. This path updates the helper on the admin broker as needed, applies the frozen cluster minISR and reconciles users (including the monitor in `scram` mode) and topics. It skips static configuration, service restarts and monitoring registration.
 
 
 --------
@@ -174,7 +175,7 @@ If an earlier run renders new configuration and fails before restarting a node, 
 
 ## Resource Convergence and Monitoring Registration
 
-After full cluster health, resource and monitoring stages run in order:
+`--check` reads member state and validates resource declarations on the control node. It skips online reconciliation. On apply, the helper checks all declared topics for partition decreases and RF mismatches before writing any resources. Later changes take effect individually and do not roll back automatically. A full run proceeds in this order after the cluster is healthy.
 
 1. Apply role-managed dynamic cluster min-ISR.
 2. Idempotently apply `kafka_users` credentials, ACLs, and declared quotas.
@@ -232,46 +233,38 @@ The Pigsty CA reissues per-node private keys and certificates in place under `fi
 
 ## `kafka-rm.yml`
 
-Removal uses the separate [`kafka-rm.yml`](https://github.com/pgsty/pigsty/blob/main/kafka-rm.yml) playbook, not `kafka.yml`.
-A **nonempty `-l/--limit` is mandatory**; running without it fails before entering the role. Selecting **all members** of a cluster decommissions the cluster; selecting a **proper subset** retires those members, in this order:
+The [removal playbook](https://github.com/pgsty/pigsty/blob/main/kafka-rm.yml) requires an explicit, nonempty `-l`. Keep the original inventory. Verify the target, recovery plan and maintenance window, then run `--check` with the same options. `kafka_safeguard: true` blocks removal. Control cleanup with `kafka_rm_data` and `kafka_rm_pkg`. The role rejects skipping critical removal stages.
 
-1. Remove KRaft Voter entries through a survivor (`kafka_retire`, proper subsets only, **before stopping services or deleting disks**). Quorum must be readable; an unreadable Quorum or failed `remove-controller` aborts the entire play before further stops or deletion;
-2. Deregister VictoriaMetrics targets (`kafka_deregister`);
-3. Stop and disable `kafka_exporter` and `kafka` (`kafka`). Full-cluster teardown with `kafka_rm_data=true` sends `SIGKILL` to Kafka first so teardown completes immediately instead of waiting for a 180-second controlled-shutdown timeout when no quorum survives; member retirement and `kafka_rm_data=false` still stop gracefully;
-4. Unregister Brokers through a survivor (`kafka_retire`, proper subsets only, using `kafka-cluster.sh unregister` after stopping). Only already-unregistered results are tolerated; other errors abort;
-5. Delete exporter configuration, systemd environment/unit files, and helper scripts (`kafka_config`);
-6. Delete data directories and node-local `/etc/kafka` recovery state (`kafka_data`, controlled by `kafka_rm_data`);
-7. Optionally uninstall packages (`kafka_pkg`, controlled by `kafka_rm_pkg`).
-
-Before any retirement, deregistration, or stop, the role verifies that `kafka_data` is a dedicated safe absolute path without `.` or `..` components. It cannot be `/`, `/data`, `/var`, `/etc`, `/opt`, `/usr`, `/home`, `/root`, or `/pg`.
-`kafka_safeguard` protects against accidental deletion: when `true` in the CLI or inventory, the playbook aborts without deleting anything. Identity conflicts, exporter errors, and ordinary startup failures are not reasons to delete data. First converge with [`kafka.yml`](#kafkayml) and inspect the failure.
+| Operation | Selection | Storage and `/etc/kafka` recovery files |
+|:---|:---|:---|
+| Cluster teardown | Exact inventory group, e.g. `-l kf-main` | Deleted by default. Pass `-e kafka_rm_data=false` to keep them. |
+| Permanent shrink | One member with no remaining assignments | Retained by default. Explicit `-e kafka_rm_data=true` permits deletion. |
+| Replacement | One member plus `-e kafka_replace=true` | Both storage and packages must be retained. |
+{.full-width .wide .expand}
 
 ### Cluster Teardown
 
+The literal `-l` value must equal `kafka_cluster`. Both the group and the selection must contain exactly the cluster members. Use the group name even for a single-node cluster. An IP list, wildcard or group expression cannot substitute for the name.
+
 ```bash
-./kafka-rm.yml -l kf-main                          # Remove the cluster: deregister monitoring and stop services; deletes data and /etc/kafka recovery state by default
-./kafka-rm.yml -l kf-main -e kafka_rm_data=false   # Keep data and /etc/kafka recovery state; remove only service integration
-./kafka-rm.yml -l kf-main -e kafka_rm_pkg=true     # Also uninstall the kafka-stack packages (the shared Java runtime is not removed)
+./kafka-rm.yml -l kf-main --check
 ```
 
-> [!CAUTION] Permanent Deletion
-> `kafka_rm_data` defaults to `true`. One default `kafka-rm.yml` run deletes selected nodes' data, KRaft metadata, and `/etc/kafka` recovery state.
-> There is no additional confirmation string. Before execution, manually verify the `-l` target, backups or explicit rebuild intent, and producer/consumer impact.
+> [!DANGER] Cluster teardown deletes data by default
+> Stop clients and verify recovery before running `./kafka-rm.yml -l kf-main`. There is no interactive confirmation. A full wipe force-stops Kafka's main process. To keep data, add `-e kafka_rm_data=false` to both the check and the actual run.
 
+The playbook checks member identities, dedicated paths, data and metadata directories. It disables Kafka and its exporter, removes monitoring targets and cleans runtime files. A wipe removes verified storage and `/etc/kafka`. For a mounted data root it deletes only `data` and `metadata` under the mount, preserving the mount and `lost+found`. Unrelated files block deletion. Packages remain by default. `kafka_rm_pkg=true` uninstalls the Kafka stack while retaining the shared Java runtime.
+
+After a full wipe force-stops the main process, systemd may retain `ActiveState=failed` and `Result=signal`. Run `systemctl show kafka -p MainPID -p ActiveState -p Result` and verify `MainPID=0`, then check storage, recovery files and packages against the requested policy. Investigate any process that is still running.
 
 ### Member Retirement
 
-```bash
-./kafka-rm.yml -l 10.10.10.13                      # retire one member: remove Voter, stop, unregister Broker, clean local state
-```
+Select one member at a time. The remaining inventory needs a broker and a controller. One combined node can serve both roles. A surviving broker checks cluster identity, the voter set, a caught-up majority and replica assignments. These online checks also run in `--check` mode. Pause other membership changes and reassignments during retirement.
 
-Partial retirement requires at least one Broker-capable (`combined`/`broker`) and one Controller-capable (`combined`/`controller`) member outside `-l`.
-They may be the same Combined node. Without either survivor, the playbook fails before retirement, deregistration, or stopping.
-While target services are still running, the playbook uses a survivor to run `remove-controller`. Multiple members are retired strictly serially; shrinking two Voters to one is supported. If dead and live targets coexist, retire dead members first to restore writable Quorum. After successful removal, it deregisters monitoring, stops local services, then uses a survivor to `unregister` the Broker and cleans local data.
-Metadata operations are delegated to survivors, so they also work for dead, unreachable targets. This is the first step in [replacing a failed node](/docs/kafka/admin#replace-failed-node).
-Voter removal and Broker deregistration both fail closed. Only an already-absent Voter or already-unregistered Broker (`no longer registered` / `IdNotRegisteredException`) is accepted for idempotent reruns. After execution, verify live Quorum, Broker registration, and replica health.
+- **Shrink** requires reassignment of every replica, including internal topics. Any remaining assignment blocks retirement.
+- **Replacement** requires an isolated predecessor. Assignments remain in place. Each affected partition needs another live in-sync replica. An unreachable host is left untouched and must stay offline.
 
-Plan retirement even with automation. Remaining controllers should have an odd count and live majority. Remaining brokers must support the highest topic RF. The playbook warns if departing brokers still hold replicas. For planned shrink, drain them through reassignment first.
+For a voter, a survivor runs `remove-controller` first. The playbook then stops target services, unregisters the broker, removes monitoring and runtime files and applies storage and package policy. Verify the quorum, broker registrations and ISR afterwards. See [Shrink Cluster](/docs/kafka/admin#shrink-cluster) and [Replace Failed Node](/docs/kafka/admin#replace-failed-node).
 
 
 --------

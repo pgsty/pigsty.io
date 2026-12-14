@@ -111,7 +111,7 @@ These switches are independent task conditions. `false` skips the corresponding 
 ## Deployment Order
 
 ```bash
-./deploy.yml      # declared NODE, INFRA, ETCD, VAULT, MINIO, and PGSQL modules
+./deploy.yml      # declared NODE, INFRA, ETCD, MINIO, and PGSQL modules
 ./juice.yml       # optional shared storage
 ./vibe.yml        # VIBE
 ```

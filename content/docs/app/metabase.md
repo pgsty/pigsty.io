@@ -1,6 +1,6 @@
 ---
 title: "Metabase: BI Analytics Tool"
-weight: 615
+weight: 605
 description: Use Metabase for rapid business intelligence analysis with a user-friendly interface for team self-service data exploration.
 module: [SOFTWARE]
 categories: [Reference]

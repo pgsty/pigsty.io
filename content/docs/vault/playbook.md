@@ -137,6 +137,8 @@ After adding or removing members, the scripts remind you to refresh the remainin
 ./node.yml  -l vault -t vip_refresh   # If vip_enabled, refresh VIP unicast peers
 ```
 
+With [`demo/vault`](/docs/conf/vault/), also update the backend list in `haproxy_services` after membership changes and [refresh all local proxies](/docs/vault/admin/#local-proxy).
+
 
 
 --------

@@ -34,11 +34,14 @@ Red bands indicate instance downtime. A blue-gray area below the bands indicates
 
 Pigsty provides five preset alert rules for etcd, defined in [`files/victoria/rules/etcd.yml`](https://github.com/pgsty/pigsty/blob/main/files/victoria/rules/etcd.yml):
 
-- `EtcdServerDown`: etcd node down, CRIT alert
-- `EtcdNoLeader`: etcd cluster no leader, CRIT alert
-- `EtcdQuotaFull`: etcd quota > 90%, WARN alert
-- `EtcdNetworkPeerRTSlow`: etcd network latency slow, INFO alert
-- `EtcdWalFsyncSlow`: etcd disk fsync slow, INFO alert
+| Alert | Severity | For | Condition | Description |
+|---|:---:|:---:|---|---|
+| `EtcdServerDown` | CRIT | 1m | `etcd_up < 1` | Member unavailable |
+| `EtcdNoLeader` | CRIT | 15s | `min(etcd_server_has_leader) by (cls) < 1` | At least one reporting member sees no leader |
+| `EtcdQuotaFull` | WARN | 1m | `etcd:cls:quota_usage > 0.90` | Cluster quota usage exceeds 90% |
+| `EtcdNetworkPeerRTSlow` | INFO | 1m | `etcd:ins:network_peer_rt_p95_5m > 0.200` | Five-minute p95 peer RTT exceeds 200 ms |
+| `EtcdWalFsyncSlow` | INFO | 1m | `etcd:ins:wal_fsync_rt_p95_5m > 0.050` | Five-minute p95 WAL fsync exceeds 50 ms |
+{.full-width}
 
 ```yaml
 #==============================================================#

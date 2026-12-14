@@ -17,17 +17,20 @@ Use `app.yml`, `app/<name>/`, and `conf/` from the same release to keep template
 
 ## Application Model
 
-First [install Pigsty](/docs/deploy/install/) on the admin node, then configure the application template and run its playbooks.
+For a fresh [Keycloak](/docs/app/keycloak/) installation, prepare the Pigsty directory on the admin node. Review and validate the inventory, then run the playbooks in dependency order.
 
 ```bash
 cd ~/pigsty
 ./bootstrap
-./configure -c <template> -g  # fresh install, e.g. app/dify, app/keycloak, supabase
-vi pigsty.yml                 # edit passwords, domains, IPs, and secrets
-./deploy.yml                  # deploy infrastructure and databases
-./docker.yml                  # install Docker
-./app.yml                     # launch applications
+./configure -c app/keycloak -g
+vi pigsty.yml
+bin/validate pigsty.yml
+./deploy.yml -i pigsty.yml -l 'localhost,all'
+./docker.yml -i pigsty.yml -l keycloak
+./app.yml -i pigsty.yml -l keycloak
 ```
+
+When switching apps, change both the template and the target group. `app.yml` checks `app` and `docker_enabled` on every selected host. Set `docker_enabled: true` in the inventory. For example, `app/electric` uses `infra`, and `fork/mongo` deploys FerretDB to `pg-meta`. On existing installations, run only the steps for missing components.
 
 `app.yml` copies `app/<name>` to `/opt/<name>` (or `apps.<name>.dest`), prepares directories from `apps.<name>.file`, then runs `make`. Use `apps.<name>.args` to select other Make targets. Startup inherits `proxy_env`. Check mode (`--check`) skips startup.
 
@@ -37,6 +40,30 @@ vi pigsty.yml                 # edit passwords, domains, IPs, and secrets
 - **Change settings only.** On an installed application, `-t app_config` updates only the keys in the inventory and preserves other lines. For the default Supabase stack, `./app.yml -l supabase -t app_config,app_launch` also recreates affected containers.
 
 Values in `apps.<name>.conf` are written deterministically to `.env` as **literals**: `null` becomes an empty value, booleans become lowercase `true` / `false`, and `$` is escaped as `$$`. Strings containing `$`, whitespace, quotes, `#`, `\`, or non-ASCII characters are enclosed in JSON double quotes. Passwords, hashes, and `${OTHER_VARIABLE}` in this configuration therefore **do not** undergo a second round of Docker Compose expansion. Evaluate dynamic connection strings through Ansible/Jinja first, with special characters in passwords still URL-encoded. Compose interpolation remains available only in unescaped lines edited directly in `.env`.
+
+### Start, verify, and stop an app
+
+Pigsty ships 27 Compose templates. In the installed directory, such as `/opt/keycloak`, validate local settings with `docker compose config -q` and review images with `docker compose config --images`. To pin an image, use the full reference supported by that template. For example, set `apps.pgweb.conf.PGWEB_IMAGE` to a repository and tag or digest.
+
+| Command | Behavior |
+|:---|:---|
+| `make up` | Apply configuration and wait for readiness. Templates with `WAIT_TIMEOUT` accept `make up WAIT_TIMEOUT=900` for a longer wait. |
+| `make health` | Check the main service. Inspect workers and one-shot jobs with `docker compose ps -a` and test an application request through the portal. |
+| `make stop` / `make start` | Stop while retaining containers. Use `make up` to apply configuration changes. |
+| `make down` | Stop and remove containers. Check backups for host directories and volumes separately. |
+
+Most templates use `docker compose up --wait`. Discourse handles its own build and readiness checks. PG Exporter probes its HTTP endpoint from the host. For services without health checks, Compose can confirm only that the process is running. Follow the individual guides for Kong bootstrap and Odoo initialization.
+
+### Share a host between apps
+
+Container ports and published host ports can differ. These host defaults avoid common conflicts. Existing overrides remain in effect during upgrades. Check firewall rules, clients, and Nginx upstreams together.
+
+| Service | Host port | Setting |
+|:---|:---|:---|
+| [JumpServer](/docs/app/jumpserver/) KoKo | `5005` | `KOKO_WEB_PROXY_PORT` |
+| [Hindsight](/docs/app/hindsight/) API | `8892` | `HINDSIGHT_API_PUBLISH_PORT` |
+| Standalone [Kong](/docs/app/kong/) HTTP / HTTPS | `8800` / `8843` | `KONG_PORT` / `KONG_PORT_SSL` |
+| [Supabase](/docs/app/supabase/) optional Kong HTTPS | `127.0.0.1:8844` | `KONG_HTTPS_PORT` |
 
 ## Maintained Config Templates
 
@@ -72,7 +99,8 @@ make up
 To manage these apps with Pigsty IaC, run:
 
 ```bash
-./app.yml -e app=<name>
+cd ~/pigsty
+./app.yml -i pigsty.yml -l <host> -e app=<name>
 ```
 
 See each application page for database, directory, and initialization requirements. Hermes uses a Python virtual environment and has no Compose or `app.yml` deployment entry point.

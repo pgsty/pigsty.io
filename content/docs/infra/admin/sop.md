@@ -144,6 +144,8 @@ Common maintenance commands:
 ./infra.yml -t grafana_provision                  # Sync and reload Grafana dashboards only (for datasources, use grafana_config,grafana_launch and add_ds)
 ```
 
+For changes to recording or alerting rules, see [Update and reload rules](/docs/infra/monitor/#update-and-reload-rules).
+
 
 ----------------
 

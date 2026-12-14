@@ -1,6 +1,6 @@
 ---
 title: 'Module: Kubernetes'
-weight: 5070
+weight: 5020
 description: Deploy Kubernetes, the Production-Grade Container Orchestration Platform.
 icon: fas fa-dharmachakra
 module: [PILOT]

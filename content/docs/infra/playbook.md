@@ -10,7 +10,7 @@ aliases: [/docs/infra/admin/playbook/]
 
 Pigsty provides three playbooks related to the INFRA module:
 
-- [`deploy.yml`](#deployyml): deploy the six core modules INFRA, NODE, ETCD, VAULT, MINIO, and PGSQL across all nodes
+- [`deploy.yml`](#deployyml): initialize NODE, INFRA, ETCD, MINIO, and PGSQL according to the inventory
 - [`infra.yml`](#infrayml): Initialize Pigsty infrastructure on infra nodes
 - [`infra-rm.yml`](#infra-rmyml): Remove infrastructure components from infra nodes
 
@@ -18,7 +18,7 @@ Pigsty provides three playbooks related to the INFRA module:
 
 ## `deploy.yml`
 
-Deploy INFRA, NODE, ETCD, VAULT, MINIO, and PGSQL together across all nodes, resolving the INFRA/NODE circular dependency.
+Deploy NODE, INFRA, ETCD, MINIO, and PGSQL according to the inventory, resolving the INFRA/NODE circular dependency.
 
 The playbook interleaves subtasks from `infra.yml` and `node.yml`. It deploys core components in this order:
 
@@ -29,22 +29,17 @@ The playbook interleaves subtasks from `infra.yml` and `node.yml`. It deploys co
 5. **infra**: Initialize Nginx, DNS, VictoriaMetrics, Grafana, etc.
 6. **node-monitor**: Initialize node-exporter, vector
 7. **etcd**: Initialize etcd (required for PostgreSQL HA)
-8. **vault**: initialize optional Vault (OpenBao secrets management, for consumers such as `pg_tde`)
-9. **minio**: initialize optional Silo
-10. **pgsql**: initialize PostgreSQL clusters and monitoring
+8. **minio**: initialize optional Silo
+9. **pgsql**: initialize PostgreSQL clusters and monitoring
 
-This is equivalent to running these six playbooks in sequence:
+Keep `localhost` in the limit on first deployment so that the CA play runs. The `repo` and `infra` plays target the `infra` group, and `etcd` targets the `etcd` group. The `minio` and `pgsql` plays target `all` but skip hosts without `minio_cluster` and `pg_cluster` respectively.
 
 ```bash
-./infra.yml -l infra    # Deploy infrastructure on infra group
-./node.yml              # Initialize all nodes
-./etcd.yml              # Initialize etcd cluster
-./vault.yml -l vault    # initialize the optional Vault (OpenBao) cluster
-./minio.yml             # Initialize MINIO (Silo) cluster (optional)
-./pgsql.yml             # Initialize PostgreSQL clusters
+./deploy.yml -i pigsty.yml -l 'localhost,all' --list-hosts --list-tasks
+./deploy.yml -i pigsty.yml -l 'localhost,all'
 ```
 
-`deploy.yml` does not currently deploy the Docker module. If Docker is required, set `docker_enabled: true` and run `docker.yml` separately.
+For OpenBao, run `./vault.yml -i pigsty.yml -l vault` after node setup. For Docker, set `docker_enabled: true` and run `docker.yml` separately.
 
 
 ----------------

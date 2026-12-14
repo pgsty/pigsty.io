@@ -1,6 +1,6 @@
 ---
 title: 'Module: DuckDB'
-weight: 5050
+weight: 5070
 description: Install DuckDB, a high-performance embedded analytical database component.
 icon: fas fa-crow
 module: [PILOT]

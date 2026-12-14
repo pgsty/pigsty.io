@@ -21,10 +21,10 @@ This configuration is intended for developers and contributors only.
 - OS Distro: `el9`, `el10`, `d12`, `d13`, `u22`, `u24`, `u26`
 - OS Arch: `x86_64`, `aarch64`
 
-The build inventory ships in the Git working tree. From the root of the checkout, copy the template and edit `pigsty.yml` for your hosts. If you installed from the source archive, save the YAML on this page as `pigsty.yml` instead.
+`bin/release` excludes `conf/build/`. From the root of a Git checkout, copy the template to a separate file, update the hosts and mirrors as described below, then pass `-i build-oss.yml` to the playbook. If using the standard source archive, save this page’s YAML as `build-oss.yml` and skip the copy command.
 
 ```bash
-cp conf/build/oss.yml pigsty.yml
+cp -i conf/build/oss.yml build-oss.yml
 ```
 
 > The IP addresses, `ansible_host` aliases, and `m0.vonng.com` package mirror belong to the maintainer’s build environment. To use the inventory elsewhere, update the host addresses and SSH aliases. Replace the mirror URLs in `repo_upstream` with reachable repositories, or omit the entire override to use the platform defaults.
@@ -65,9 +65,13 @@ The `vm_cpu`, `vm_mem`, and `vm_image` values are descriptive inventory metadata
 Prepare the local repository on each build node, then create and fetch the offline packages.
 
 ```bash
-./infra.yml -t repo
-./cache.yml -l infra
+bin/validate build-oss.yml
+./infra.yml -i build-oss.yml -l infra -t repo --list-hosts
+./infra.yml -i build-oss.yml -l infra -t repo
+./cache.yml -i build-oss.yml -l infra
 ```
+
+A node with `repo_complete` reuses its repository. After changing the package list, [rebuild the repository](/docs/infra/admin/repo/) first. `cache_src` copies a matching source archive only if it exists on the admin node. To include the source, stage the archive and check the repository for older copies before packaging. Verify the contents of the finished bundle.
 
 **Use Cases**:
 - Pigsty developers building new versions

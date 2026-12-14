@@ -1,7 +1,7 @@
 ---
 title: "Enterprise Self-Hosted Supabase"
 weight: 555
-description: Self-host enterprise-grade Supabase with Pigsty, featuring monitoring, high availability, PITR, IaC, and access to 632 packaged PostgreSQL extensions.
+description: Self-host enterprise-grade Supabase with Pigsty, featuring monitoring, high availability, PITR, IaC, and access to 636 packaged PostgreSQL extensions.
 module: [SOFTWARE]
 categories: [Reference]
 ---
@@ -109,7 +109,7 @@ Supabase deployments [install](/docs/pgsql/ext/install) most extensions by defau
 
 Pigsty manages the [highly available](/docs/concept/ha/) [PostgreSQL](/docs/pgsql/) and [Silo](/docs/minio/) object storage clusters. It also manages [Docker](/docs/docker/), the [Nginx](/docs/infra/admin/portal) reverse proxy, [domains](/docs/infra/admin/domain), and [HTTPS certificates](/docs/infra/admin/cert). Run any number of stateless Supabase container clusters with Docker Compose. Store their state in external Pigsty-managed database services.
 
-The current template supports PostgreSQL 15-18, with 18 as the default. You can install [**{{< param pgext_count >}}**](/ext/list/) extensions and scale Supabase, PostgreSQL, and Silo independently. You are responsible for operating and securing this infrastructure.
+The current template supports PostgreSQL 15–19, with 18 as the default and the maximum on EL8. You can install [**{{< param pgext_count >}}**](/ext/list/) extensions and scale Supabase, PostgreSQL, and Silo independently. You are responsible for operating and securing this infrastructure.
 
 
 ------

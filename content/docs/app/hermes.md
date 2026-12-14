@@ -1,6 +1,6 @@
 ---
 title: "Hermes: AI Agent"
-weight: 568
+weight: 569
 description: Install a pinned Hermes Agent release in a Python virtual environment on a Pigsty host and connect it to an external model provider.
 module: [SOFTWARE]
 categories: [Reference]

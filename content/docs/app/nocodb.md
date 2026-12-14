@@ -1,6 +1,6 @@
 ---
 title: "NocoDB: Open-Source Airtable"
-weight: 585
+weight: 575
 description: Use NocoDB to transform PostgreSQL databases into smart spreadsheets, a no-code database application platform.
 module: [SOFTWARE]
 categories: [Reference]

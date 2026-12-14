@@ -72,7 +72,7 @@ The INFRA module deploys Pigsty infrastructure. This includes the local software
 | [`repo_upstream`](#repo_upstream)             | `upstream[]` |   `G`   | Upstream repo definitions                      |
 | [`repo_packages`](#repo_packages)             |  `string[]`  |   `G`   | Packages to download from upstream             |
 | [`repo_extra_packages`](#repo_extra_packages) |  `string[]`  | `G/C/I` | Extra packages to download                     |
-| [`repo_url_packages`](#repo_url_packages)     | `(string|dict)[]` |   `G`   | Extra packages downloaded via URL              |
+| [`repo_url_packages`](#repo_url_packages)     | `(string\|dict)[]` |   `G`   | Extra packages downloaded via URL              |
 {.wide .expand}
 
 [`INFRA_PACKAGE`](#infra_package) parameters define RPM/DEB packages to install on infrastructure nodes.

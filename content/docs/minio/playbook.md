@@ -58,7 +58,7 @@ The role checks for `ActiveState=active` and a new `InvocationID` every 5 second
 
 </details>
 
-If you run `minio.yml` again, it can restart a running object-storage service. It does not proactively rebuild data. Schedule production runs according to the cluster's failure budget.
+A full rerun of `minio.yml` restarts the selected members, rewrites DNS entries, and reapplies aliases, buckets, policies, and users. Check mode can report DNS changes and skips the actual restart. Schedule a maintenance window and verify drives and buckets afterward.
 
 
 --------

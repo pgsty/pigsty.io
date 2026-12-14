@@ -83,7 +83,7 @@ The removal playbook uses the [`etcd_remove`](https://github.com/pgsty/pigsty/bl
 
 ```bash
 ./etcd.yml                                      # Initialize etcd cluster
-./etcd.yml -t etcd_launch                       # Restart entire etcd cluster
+./etcd.yml -l 10.10.10.11 -t etcd_launch         # Restart one member while the remaining voters retain quorum
 ./etcd.yml -t etcd_conf                         # Refresh /etc/etcd/etcd.conf with latest state
 ./etcd.yml -t etcd_cert                         # Regenerate etcd TLS certificates
 ./etcd.yml -l 10.10.10.12 -e etcd_init=existing # Scale out: add new member to existing cluster

@@ -315,7 +315,8 @@ make view     # Print access URLs
 make info     # Show container status
 make log      # Follow logs
 make restart  # Restart containers
-make down     # Stop containers
+make stop      # Stop services and keep containers
+make down      # Stop services and remove containers and networks
 make clean    # Remove stopped containers
 make edit     # Edit .env
 ```

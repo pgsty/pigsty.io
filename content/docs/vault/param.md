@@ -12,7 +12,7 @@ VAULT provides **nine** parameters in two groups:
 - [**`VAULT`**](#vault): six parameters for deployment and configuration.
 - [**`VAULT_REMOVE`**](#vault_remove): three parameters controlling cluster removal.
 
-VAULT deliberately exposes few settings. Member count determines cluster mode, HA access reuses NODE's [VIP parameters](#related-parameters), and other ports, directories, engines, and backup policies follow [fixed conventions](#fixed-conventions).
+VAULT deliberately exposes few settings. Member count determines cluster mode, HA access reuses NODE’s [HAProxy or VIP parameters](#related-parameters), and other ports, directories, engines, and backup policies follow [fixed conventions](#fixed-conventions).
 
 
 ----------------
@@ -130,9 +130,9 @@ Name: `vault_domain`, type: `string`, level: `G`
 
 VAULT service domain, default `vault.pigsty`.
 
-Included in every member's server certificate SAN. All clients should use `https://<vault_domain>:<vault_port>`.
+Each member certificate includes this domain in its SANs. [`demo/vault`](/docs/conf/vault/) uses it to verify backends. If you change it, update the Host header, `check-sni`, and `verifyhost` under `haproxy_services` as well.
 
-Pigsty does not resolve this name automatically. Use [`node_etc_hosts`](/docs/node/param#node_etc_hosts) to point it to the single member or the three-member cluster's VIP; see [Service Domain](/docs/vault/config#service-domain).
+Clients connecting to `https://127.0.0.1:18200` need no DNS entry. For `https://<vault_domain>:<vault_port>`, use [`node_etc_hosts`](/docs/node/param#node_etc_hosts) to point the name to the single member or VIP. See [Service Domain](/docs/vault/config#service-domain).
 
 
 
@@ -231,6 +231,7 @@ VAULT reuses existing parameters for HA access and domain resolution:
 
 | Parameter | Module | Role in VAULT |
 |:---|:---|:---|
+| [`haproxy_services`](/docs/node/param/#haproxy_services) | NODE | In `demo/vault`, forward from `127.0.0.1:18200` on each host to the active member |
 | [`vip_enabled`](/docs/node/param#vip_enabled) | NODE | Enable an L2 VIP on the `vault` node cluster; the VIP is added to member certificate SANs |
 | [`vip_address`](/docs/node/param#vip_address) | NODE | VIP address to which `vault.pigsty` should resolve |
 | [`vip_vrid`](/docs/node/param#vip_vrid) | NODE | VRRP router ID, unique on the L2 network |

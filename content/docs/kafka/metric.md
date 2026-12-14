@@ -235,35 +235,37 @@ Healthy clusters should have exactly one active controller. Prioritize increases
 
 ## Recording Rule Metrics
 
+Each of the 19 metric names below links to its rule expression. For offset rates, the rules calculate `deriv` per partition, clamp negative rates to zero, take the maximum across exporters, then sum by topic or consumer group. Lag also clamps negative values to zero before deduplication and summation.
+
 ### Offset Progress
 
 | Metric | Aggregation Level | Window | Meaning |
 |:---|:---:|:---:|:---|
-| `kafka:topic:msg_rate1m` | Topic | 1m | Forward growth rate of current offset, deduplicated across exporters |
-| `kafka:topic:msg_rate5m` | Topic | 5m | Forward growth rate of current offset, deduplicated across exporters |
-| `kafka:cls:msg_rate1m` | Logical cluster | 1m | Message append rate, deduplicated across exporters |
-| `kafka:cls:msg_rate5m` | Logical cluster | 5m | Message append rate, deduplicated across exporters |
-| `kafka:csg_topic:commit_rate5m` | Group/Topic | 5m | Forward growth rate of commit offset |
-| `kafka:csg_topic:lag` | Group/Topic | current | Partition lag, deduplicated and summed |
-| `kafka:csg:lag` | Consumer group | current | Total group lag across topics |
-| `kafka:cls:lag` | Logical cluster | current | Total cluster lag across consumer groups |
+| [`kafka:topic:msg_rate1m`](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/victoria/rules/kafka.yml#L18) | Topic | 1m | Forward growth rate of current offset, deduplicated across exporters |
+| [`kafka:topic:msg_rate5m`](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/victoria/rules/kafka.yml#L23) | Topic | 5m | Forward growth rate of current offset, deduplicated across exporters |
+| [`kafka:cls:msg_rate1m`](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/victoria/rules/kafka.yml#L28) | Logical cluster | 1m | Message append rate, deduplicated across exporters |
+| [`kafka:cls:msg_rate5m`](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/victoria/rules/kafka.yml#L30) | Logical cluster | 5m | Message append rate, deduplicated across exporters |
+| [`kafka:csg_topic:commit_rate5m`](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/victoria/rules/kafka.yml#L35) | Group/Topic | 5m | Forward growth rate of commit offset |
+| [`kafka:csg_topic:lag`](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/victoria/rules/kafka.yml#L40) | Group/Topic | current | Partition lag, deduplicated and summed |
+| [`kafka:csg:lag`](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/victoria/rules/kafka.yml#L45) | Consumer group | current | Total group lag across topics |
+| [`kafka:cls:lag`](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/victoria/rules/kafka.yml#L47) | Logical cluster | current | Total cluster lag across consumer groups |
 {.full-width .wide .expand}
 
 ### JVM and Broker
 
 | Metric | Meaning |
 |:---|:---|
-| `kafka:ins:jvm_heap_used_ratio` | Heap used / heap max |
-| `kafka:ins:jvm_cpu_cores` | 5-minute JVM CPU core consumption |
-| `kafka:ins:load` | Saturation of the instance's busiest request thread pool |
-| `kafka:cls:load` | Average load across the cluster's instances |
-| `kafka:ins:jvm_gc_time_rate5m` | 5-minute GC time rate |
-| `kafka:ins:messages_in_rate5m` | Broker 5-minute message receive rate |
-| `kafka:ins:bytes_in_rate5m` | Broker 5-minute inbound client byte rate |
-| `kafka:ins:bytes_out_rate5m` | Broker 5-minute outbound client byte rate |
-| `kafka:ins:request_error_rate5m` | 5-minute rate of non-`NONE` request errors |
-| `kafka:cls:under_replicated_partitions` | Total under-replicated partitions in the cluster |
-| `kafka:cls:offline_partitions` | Offline partitions in the cluster |
+| [`kafka:ins:jvm_heap_used_ratio`](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/victoria/rules/kafka.yml#L56) | Heap used / heap max |
+| [`kafka:ins:jvm_cpu_cores`](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/victoria/rules/kafka.yml#L64) | 5-minute JVM CPU core consumption |
+| [`kafka:ins:load`](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/victoria/rules/kafka.yml#L70) | One minus the lower idle ratio of request handlers and network processors, bounded to the range 0–1. |
+| [`kafka:cls:load`](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/victoria/rules/kafka.yml#L77) | Average load across the cluster's instances |
+| [`kafka:ins:jvm_gc_time_rate5m`](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/victoria/rules/kafka.yml#L80) | 5-minute GC time rate |
+| [`kafka:ins:messages_in_rate5m`](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/victoria/rules/kafka.yml#L83) | Broker 5-minute message receive rate |
+| [`kafka:ins:bytes_in_rate5m`](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/victoria/rules/kafka.yml#L86) | Broker 5-minute inbound client byte rate |
+| [`kafka:ins:bytes_out_rate5m`](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/victoria/rules/kafka.yml#L89) | Broker 5-minute outbound client byte rate |
+| [`kafka:ins:request_error_rate5m`](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/victoria/rules/kafka.yml#L92) | 5-minute rate of non-`NONE` request errors |
+| [`kafka:cls:under_replicated_partitions`](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/victoria/rules/kafka.yml#L97) | Total under-replicated partitions in the cluster |
+| [`kafka:cls:offline_partitions`](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/victoria/rules/kafka.yml#L102) | Maximum offline partition count reported by controllers in the cluster. |
 {.full-width .wide .expand}
 
 

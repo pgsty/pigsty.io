@@ -15,6 +15,8 @@ Use this configuration for testing and development. It provides a complete softw
 
 ## Overview
 
+The default cache covers PG15–18. Selecting `./configure -c fat -v 19` also caches PG19 and its extensions.
+
 - Config Name: `fat`
 - Node Count: Single node
 - Description: Installs extension packages on one node and builds a local repository for PostgreSQL 15–18
@@ -28,7 +30,7 @@ Usage:
 ./configure -c fat [-i <primary_ip>]
 ```
 
-`-v` selects the major version of the local instance. Choose 15, 16, 17, or 18 (the default). The local repository caches all four versions with any selection.
+`-v` selects the local PostgreSQL major. The default is PG18. Choose PG15–19, up to PG18 on EL8. `repo_packages` keeps PG15–18 in the cache. When you select PG19, `repo_extra_packages` adds its server and extension packages.
 
 ```bash
 ./configure -c fat -v 16   # Use PostgreSQL 16
@@ -66,7 +68,7 @@ The `fat` template provides a **full-featured test configuration**. Use it to te
 | Database Kernels | PolarDB 17, IvorySQL 6.0 (PG19), and IvorySQL 5.6 (PG18 with contrib) |
 
 **Differences from rich**:
-- `fat` caches PostgreSQL 15–18. The `rich` template caches only the current default version.
+- `fat` caches PG15–18 by default and adds PG19 when selected. `rich` caches only the selected major.
 - `fat` contains additional enterprise components (Kafka, PolarDB, IvorySQL, etc.)
 - `fat` requires larger disk space and longer build time
 

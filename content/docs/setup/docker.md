@@ -14,11 +14,13 @@ If you use macOS or Windows, use Docker to try a local single-node installation.
 
 ## Quick Start
 
-Clone Pigsty using the Git option in [manual installation](/docs/deploy/install/#source-v47), then enter `docker/`. The `make source` target packages files from the Git working tree. On macOS it needs GNU tar (`gtar`). The public Dockerfile and Makefile default `PIG_VERSION` to `1.12.0`. The Dockerfile installs that version from APT. The examples select `1.13.0`, which is available in the repository. [Build argument](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/docker/Makefile#L47) · [PIG installation step](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/docker/Dockerfile#L101-L106)
+Clone Pigsty using the Git option in [manual installation](/docs/deploy/install/#source-v47), then enter `docker/`. The `make source` target runs `bin/release` to package tracked files from your working tree. On macOS it requires GNU tar (`gtar`).
+
+Both the [Makefile](https://github.com/pgsty/pigsty/blob/main/docker/Makefile) and [Dockerfile](https://github.com/pgsty/pigsty/blob/main/docker/Dockerfile) default `PIG_VERSION` to `1.13.0`. The build downloads the DEB release for the target architecture and `checksums.txt`, verifies the SHA-256 digest, then installs the local package.
 
 ```bash
 cd ~/pigsty/docker
-make build PIG_VERSION=1.13.0
+make build
 make launch
 ```
 
@@ -79,7 +81,7 @@ Images use **Debian 13.8 (Trixie)**, include [**`pig`**](https://pig.pgsty.com/d
 ## Launch
 
 Use the commands in the [`docker/` directory](https://github.com/pgsty/pigsty/tree/main/docker).
-After building the local image, `make launch` starts the container, generates its configuration, and runs deployment:
+For a fresh deployment, `make launch` starts the container, generates random passwords, and runs deployment. For an existing installation, keep the original inventory and restart with `make start` to preserve credentials.
 
 ```bash
 cd ~/pigsty/docker
@@ -100,7 +102,7 @@ To build the image locally, use these commands:
 
 ```bash
 cd ~/pigsty/docker
-make build PIG_VERSION=1.13.0           # Build image locally
+make build           # Build image locally
 make launch          # Start container + generate config + deploy
 ```
 
@@ -147,8 +149,8 @@ make down         # Stop and remove container
 make start        # Start stopped container
 make stop         # Stop container
 make restart      # Restart container
-PIGSTY_VERSION=v4.5.0 make pull  # Example: pull the published v4.5.0 image
-make config       # Run ./configure in container
+make pull         # Pull the tag specified in .env after checking it is available
+make config       # Run ./configure -c docker -g --ip 127.0.0.1 in the container
 make deploy       # Run ./deploy.yml in container
 make launch       # One-liner: up + config + deploy
 ```
@@ -173,9 +175,9 @@ Use these commands to build images:
 
 ```bash
 make source       # archive the current Git checkout as pigsty.tgz
-make build PIG_VERSION=1.13.0        # build locally; depends on make source
-make buildnc PIG_VERSION=1.13.0      # build without cache; depends on make source
-make push PIG_VERSION=1.13.0         # build and push multi-architecture images; depends on make source
+make build        # build locally; depends on make source
+make buildnc      # build without cache; depends on make source
+make push         # build and push multi-architecture images; depends on make source
 ```
 
 Before invoking `docker build` directly, run `make source` to create the required `pigsty.tgz` source archive under `docker/`.
@@ -245,11 +247,17 @@ The container has these properties:
 The image build runs these initialization steps:
 
 ```dockerfile
-# Install a pinned pig CLI version
+# Download the PIG release for the build architecture and verify SHA-256
 RUN echo "deb [trusted=yes] https://repo.pigsty.cc/apt/infra/ generic main" \
     > /etc/apt/sources.list.d/pigsty.list \
+    && cd /tmp \
+    && pkg="pig_${PIG_VERSION}-1_$(dpkg --print-architecture).deb" \
+    && url="https://repo.pigsty.cc/pkg/pig/v${PIG_VERSION}" \
+    && curl -fsSLO --retry 3 "$url/$pkg" \
+    && curl -fsSLO --retry 3 "$url/checksums.txt" \
+    && awk -v pkg="$pkg" '$2 == pkg' checksums.txt | sha256sum -c - \
     && apt-get update \
-    && apt-get install -y --no-install-recommends "pig=${PIG_VERSION}-*" \
+    && apt-get install -y --no-install-recommends "./$pkg" \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 

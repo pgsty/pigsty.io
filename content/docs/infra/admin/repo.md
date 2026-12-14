@@ -85,6 +85,22 @@ sow create --pigsty --timeout 10m -- /www/pigsty
 
 `repo_complete` contains SHA-256 checksums. Do not treat it as an empty marker. Its presence means SOW completed publication of local repository metadata. It does not prove that remote mirrors, signed repositories, or offline bundles have been synchronized.
 
+### Verify the repository from a target node
+
+Check the package files, the generated index and access from the target node. On a node using the local repository, request the index for its distribution. Replace the default admin address and repository name below as needed.
+
+```bash
+repo=http://10.10.10.10/pigsty
+# RPM
+curl -fsS -o /dev/null -w '%{http_code}\n' "$repo/repodata/repomd.xml"
+# APT
+curl -fsS -o /dev/null -w '%{http_code}\n' "$repo/Packages.gz"
+```
+
+- **403**. On the repository server, inspect each component with `namei -l /www/pigsty/repodata/repomd.xml` or `namei -l /www/pigsty/Packages.gz`. Follow the `/www` symlink to its target. The Nginx worker needs search permission on every directory and read permission on the file. Check the Nginx error log and SELinux contexts. `bootstrap` creates a new `/data/nginx` with mode `0755` and preserves permissions on existing directories.
+- **404**. Compare `repo_home` and `repo_name` with the URL on the node. Confirm the requested index exists.
+- **200 with missing packages**. Refresh the cache on the target node and check its OS, architecture and enabled repositories. If a package is absent, review `repo_modules`, `repo_packages` and `repo_extra_packages`. The default package set needs the `pgsql` repository even for standalone [VAULT](/docs/conf/vault/), [object storage](/docs/conf/minio/) or [MySQL](/docs/conf/mysql84/) deployments. If `repo_complete` already exists, force a rebuild as described above to fetch newly requested packages.
+
 
 ----------------
 

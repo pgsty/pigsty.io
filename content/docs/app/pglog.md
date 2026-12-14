@@ -2,7 +2,7 @@
 title: 'PGLOG: PostgreSQL Log Analysis Application'
 linkTitle: PGLOG CSV Log Analysis
 date: 2022-05-18
-weight: 670
+weight: 660
 description: A sample Applet included with Pigsty for analyzing PostgreSQL CSV log
   samples
 module: [APP]
@@ -27,13 +27,13 @@ catlog node-1 '2021-07-15' | pglog   # Analyze node-1's csvlog for 2021-07-15
 
 The screenshots show the dashboards with sample logs loaded. Each panel name and screenshot links to its Grafana dashboard definition.
 
-* [PGLOG Overview](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/app/pglog-overview.json):  Present the entire CSV log sample details, aggregated by multiple dimensions.
+* [PGLOG Overview](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/grafana/app/pglog-overview.json):  Present the entire CSV log sample details, aggregated by multiple dimensions.
 
-[![PGLOG overview dashboard](/img/dashboard/pglog-overview.jpg)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/app/pglog-overview.json)
+[![PGLOG overview dashboard](/img/dashboard/pglog-overview.jpg)](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/grafana/app/pglog-overview.json)
 
-* [PGLOG Session](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/app/pglog-session.json):  Present detailed information about a specific connection in the log sample.
+* [PGLOG Session](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/grafana/app/pglog-session.json):  Present detailed information about a specific connection in the log sample.
 
-[![PGLOG session dashboard](/img/dashboard/pglog-session.jpg)](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/app/pglog-session.json)
+[![PGLOG session dashboard](/img/dashboard/pglog-session.jpg)](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/grafana/app/pglog-session.json)
 
 The `catlog` command retrieves CSV database logs for a node and date, then writes them to `stdout`.
 

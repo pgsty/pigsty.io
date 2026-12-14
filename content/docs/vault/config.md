@@ -1,7 +1,7 @@
 ---
 title: Configuration
 weight: 4981
-description: Choose a single-node or three-node VAULT topology and configure the HA VIP endpoint and service domain.
+description: Choose a single-member or three-member VAULT topology and configure local proxies, a VIP, or DNS.
 icon: fa-solid fa-code
 module: [VAULT]
 categories: [Reference]
@@ -10,14 +10,14 @@ categories: [Reference]
 Before deploying VAULT, define a group named `vault` in the [inventory](/docs/setup/config). There is no profile or mode parameter: **the mode is derived entirely from the number of members in `vault`**.
 
 - [Single node](#single-node): no HA; suitable for development, testing, demos, and sandboxes.
-- [Three nodes](#three-nodes): tolerates one member failure and provides HA access with an L2 VIP; suitable for production.
+- [Three nodes](#three-nodes) tolerate one member failure. Choose a local HAProxy or a Layer 2 VIP for highly available access.
 - [Two nodes](#two-nodes): functional but has no fault tolerance; treat it as a single-node setup.
 
 | Members | Quorum | Tolerated Failures | Mode | Service Endpoint |
 |:----|:----|:------|:-----|:-----|
 | 1 | 1 | 0 | Lab | `vault.pigsty` points to the member |
 | 2 | 2 | 0 | Warning | Any member failure loses quorum |
-| 3 | 2 | 1 | Production | `vault.pigsty` points to the VIP; the member holding it answers |
+| 3 | 2 | 1 | Production | Local HAProxy to the active member or an optional VIP |
 {.full-width .wide}
 
 VAULT uses OpenBao's built-in Raft storage. Only one **active** member handles writes at a time; the remaining **standby** members forward requests to it.
@@ -43,7 +43,17 @@ Single-node VAULT usually shares a machine with INFRA, ETCD, and PGSQL, so **key
 
 ## Three Nodes
 
-Three members tolerate one failure. Enable NODE's L2 VIP on the `vault` group in production so the service endpoint is also highly available:
+Three members tolerate one failure.
+
+### Local HAProxy
+
+The [four-node example](/docs/conf/vault/) configures [`haproxy_services`](/docs/node/param/#haproxy_services) on one INFRA host and three VAULT members. On each host, applications can connect to `https://127.0.0.1:18200` without DNS or a VIP.
+
+HAProxy sends HTTPS checks to port `8200` and verifies the CA and `vault.pigsty`. Only a member returning `200` on `/v1/sys/health` receives traffic. HAProxy passes client TLS through. Every member certificate includes `127.0.0.1`. If you change `vault_domain`, `vault_port`, or the member addresses, update the health checks and backend list, then [refresh all proxies](/docs/vault/admin/#local-proxy).
+
+### Optional Layer 2 VIP
+
+For clients without local proxies, enable NODE’s Layer 2 VIP on the `vault` group.
 
 ```yaml
 vault:
@@ -83,7 +93,7 @@ OpenBao listens on all addresses (`0.0.0.0:8200`), so a VIP needs no extra load 
 
 With the VIP enabled, server certificate SANs include its address. Members must share the same [`node_cluster`](/docs/node/param#node_cluster); otherwise NODE derives different VRRP authentication values and VIP failover does not work.
 
-> [!TIP] Three nodes without a VIP
+> [!TIP] Pointing the domain at a single member
 > A three-member cluster can run without a VIP. Resolve `vault.pigsty` to one member; a standby forwards requests to the active member.
 > The cluster still tolerates one member failure, but the member named in DNS becomes a single point of failure for access.
 
@@ -105,7 +115,7 @@ Raft supports larger clusters, but VAULT is designed and validated for one or th
 
 ## Service Domain
 
-All clients should use [`vault_domain`](/docs/vault/param#vault_domain), defaulting to `vault.pigsty`. The full address is:
+Clients using a service domain connect to [`vault_domain`](/docs/vault/param#vault_domain), which defaults to `vault.pigsty`. The local proxy does not require client-side DNS.
 
 ```bash
 https://vault.pigsty:8200

@@ -459,14 +459,21 @@ Partitions cannot decrease. If `replication_factor` differs from live state, ord
 
 ### Apply the Change
 
-Whether you change static parameters or dynamic resources, run the full state machine:
+For static changes, including changes that also affect resources, run the full playbook against the entire cluster.
 
 ```bash
 ./kafka.yml --check -l kf-main
 ./kafka.yml -l kf-main
 ```
 
-Do not run only `-t kafka_config`. The role rolls nodes for static changes. Topic or user changes alone do not restart Kafka.
+The role rolls one node at a time for static changes. Avoid running `-t kafka_config` alone. For topic, user, ACL or quota changes on an existing commissioned cluster, use the commands below. Review `kafka_users` first. Omitting `acls` for a declared user revokes the managed grants.
+
+```bash
+./kafka.yml -l kf-main -t kafka_provision --check
+./kafka.yml -l kf-main -t kafka_provision
+```
+
+This path leaves Kafka running. Check mode validates declarations. Apply also compares partition counts and RF with live topics. See [Resource convergence and monitoring](/docs/kafka/playbook).
 
 The following keys belong to the role itself and must not be placed in `kafka_parameters`:
 

@@ -1,7 +1,7 @@
 ---
 title: StackOverflow Global Developer Survey
 date: 2023-06-11
-weight: 685
+weight: 675
 description: Analyze database-related data from StackOverflow's global developer survey
   over the past seven years
 module: [APP]

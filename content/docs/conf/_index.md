@@ -11,6 +11,8 @@ main_menu: True
 
 The templates below come from the [Pigsty v4.7.0 source tree](/docs/deploy/install/#source-v47).
 
+The `conf/` directory has 55 YAML paths for 54 distinct templates. `app/supa` is a symlink to [`supabase`](/docs/conf/supabase/). The standard archive built by `bin/release` omits [`build/oss`](/docs/conf/oss/), leaving 54 paths for 53 distinct templates.
+
 Use `-c` with [**`configure`**](/docs/concept/iac/configure) to select a template; the default is [**`meta`**](/docs/conf/meta/).
 `configure` accepts bare names (such as `full`) and searches in this order: `conf/ → ha/ → fork/ → app/ → demo/ → build/`.
 All subdirectories are under `conf/`. The first matching file wins. An explicit path such as `ha/full` selects only that template.

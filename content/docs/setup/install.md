@@ -18,6 +18,9 @@ The procedure has three stages: [Install](#install), [Configure](#configure), an
 [Prepare a node](/docs/deploy/prepare#node) with a [supported operating system](/docs/ref/linux/).
 Use an [administration account](/docs/deploy/admin) with passwordless [SSH](/docs/deploy/admin#ssh) and [sudo](/docs/deploy/admin#sudo) access.
 
+> [!NOTE] Choosing a v4.7 build
+> The installer and archive commands below target `{{< param version >}}`. Check the [release list](https://github.com/pgsty/pigsty/releases) first. Until the release is available, [install from source](/docs/deploy/install/#source-v47) in a test environment.
+
 Select a download source and run its command:
 
 ```bash {tab="pigsty.io (Global)" group="download-mirror" value="global" copy="all"}
@@ -143,6 +146,8 @@ You can also edit `pigsty.yml` directly without the wizard.
 Bare names are searched in `conf/ → ha/ → fork/ → app/ → demo/ → build/` order, with all subdirectories under `conf/`.
 The first match wins; explicit directory paths do not fall back. See [template lookup rules](/docs/concept/iac/configure#configuration-templates).
 
+The standard source archive includes [54 template paths](/docs/conf/), one of them an alias. The [`build/oss`](/docs/conf/oss/) inventory for building offline packages is available in the Git checkout.
+
 `configure` prints its version at startup and the next step after writing `pigsty.yml`. The excerpt below shows both.
 {{< eg num="1" id="configure-output" caption="Example configure output" >}}
 
@@ -208,6 +213,9 @@ Run it from the Pigsty source directory:
 ./deploy.yml     # Deploy the defined modules in the core path at once
 ```
 
+Before the first deployment, validate the inventory with `bin/validate pigsty.yml` and review targets and tasks with `./deploy.yml -i pigsty.yml -l 'localhost,all' --list-hosts --list-tasks`.
+In `--check` mode Ansible does not write new files. On a fresh host, CA creation can fail because the previous task only simulated creating the certificate request. On existing installations, scope `--check` to the module and group you plan to change.
+
 > [!DETAILS]- Deployment output
 > ```console {title="deploy output" copy=false collapse=10 label="Pigsty Deployment Output"}
 > ......
@@ -236,7 +244,7 @@ Run it from the Pigsty source directory:
 > [!WARNING] Repeated deployment can change running services
 > If Pigsty is already deployed, another run of [`deploy.yml`](https://github.com/pgsty/pigsty/blob/main/deploy.yml) can restart services.
 > It can also overwrite configuration files.
-> Examine the required changes before you run the playbook again.
+> If `meta` still uses `baseline: cmdb.sql`, provisioning it again drops and recreates the `pigsty` and `pglog` schemas. Check the [baseline SQL](/docs/pgsql/config/db/#baseline) before rerunning the playbook.
 
 ## Interface
 

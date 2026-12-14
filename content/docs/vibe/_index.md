@@ -44,7 +44,7 @@ Notes:
 
 ```bash
 ./configure -c vibe
-./deploy.yml        # deploy declared NODE, INFRA, ETCD, VAULT, MINIO, and PGSQL modules
+./deploy.yml        # deploy declared NODE, INFRA, ETCD, MINIO, and PGSQL modules
 ./juice.yml         # optional shared storage
 ./vibe.yml          # deploy VIBE
 ```

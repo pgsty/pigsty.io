@@ -1,6 +1,6 @@
 ---
 title: Data Applications
-weight: 665
+weight: 655
 sidebar_divider: true
 toc_hide: false
 ---

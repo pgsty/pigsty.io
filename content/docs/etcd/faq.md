@@ -51,10 +51,11 @@ By default, Pigsty uses etcd only as the Patroni DCS. A service restart preserve
 
 First, diagnose the failure and recover existing members. Rebuild only after you verify the topology, backups, and recovery procedure.
 
-To **restart** the etcd cluster:
+Before restarting a member in a healthy cluster, check that the remaining voters can maintain quorum. Select one member at a time and wait for all endpoints to recover before continuing. Restarting the only member temporarily interrupts the DCS. Replace the sample IP with a member from your inventory.
 
 ```bash
-./etcd.yml -t etcd_launch
+./etcd.yml -i pigsty.yml -l 10.10.10.11 -t etcd_launch
+etcdctl endpoint health --cluster
 ```
 
 If a full **reset/rebuild** is necessary, do it during a maintenance window. Then verify `etcdctl endpoint health`, `etcdctl member list`, and `patronictl list`:
@@ -89,19 +90,16 @@ For details, see the [official etcd maintenance guide](https://etcd.io/docs/v3.5
 
 ## Enable etcd auto garbage collection?
 
-For Pigsty v2.0-v2.5, enable etcd auto-compaction in production. This prevents unavailability caused by the storage quota.
+The current [configuration template](https://github.com/pgsty/pigsty/blob/main/roles/etcd/templates/etcd.conf#L29) enables periodic compaction with 24 hours of history and an 8 GiB backend quota. Inspect these three settings on each member.
 
-Edit the etcd configuration template, [`roles/etcd/templates/etcd.conf`](https://github.com/pgsty/pigsty/blob/main/roles/etcd/templates/etcd.conf#L29):
-
-```yaml
-auto-compaction-mode: periodic
-auto-compaction-retention: "24h"
-quota-backend-bytes: 17179869184
+```bash
+sudo grep -E '^(auto-compaction-mode|auto-compaction-retention|quota-backend-bytes):' /etc/etcd/etcd.conf
 ```
 
-Set the related PostgreSQL clusters to [**maintenance mode**](/docs/pgsql/admin/patroni#pause). Then redeploy etcd with `./etcd.yml`.
+If an older deployment lacks these settings, compare it with the template and the preceding example. Preserve the approved local quota and [apply the changes one member at a time](/docs/etcd/admin/#reload-config). Compaction discards old revisions. Continue monitoring backend space usage.
 
-This change increases the default quota from 2 GiB to 16 GiB. It retains writes from the last 24 hours to prevent unlimited growth.
+
+--------
 
 ## Where is PG HA data stored in etcd?
 
@@ -140,25 +138,16 @@ To use external etcd, define the cluster as usual. Skip `etcd.yml` because the c
 
 ## Add new member to existing etcd cluster?
 
-> For the full procedure, see [Add member to etcd cluster](/docs/etcd/admin#add-member).
-
-**Recommended: Utility script**
+Add one host with a unique `etcd_seq` to the `etcd` inventory group. By default, `bin/etcd-add 10.10.10.11` adds a voter. To synchronize the new member as a learner first, use the command below instead. Both methods let the playbook run `member add`.
 
 ```bash
-# First add new member to config inventory, then:
-bin/etcd-add <ip>             # add single new member
-bin/etcd-add <ip1> <ip2> ...  # add multiple new members
+./etcd.yml -i pigsty.yml -l 10.10.10.11 -e etcd_init=existing -e etcd_learner=true
 ```
 
-**Manual method:**
+Once the learner catches up, verify its ID on an existing voter, promote it manually, and check endpoint health and client configuration. See [Add Member](/docs/etcd/admin/#add-member).
 
-```bash
-etcdctl member add <etcd-?> --learner=true --peer-urls=https://<new_ins_ip>:2380 # announce new member
-./etcd.yml -l <new_ins_ip> -e etcd_init=existing                                 # initialize new member
-etcdctl member promote <new_ins_server_id>                                       # promote to full member
-```
 
-We recommend that you add one member at a time.
+--------
 
 ## Remove member from existing etcd cluster?
 

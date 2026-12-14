@@ -18,7 +18,7 @@ VAULT supplies KMS (key management) and secrets storage for a Pigsty deployment,
 - **Object storage encryption**: store keys for MINIO (Silo) KES server-side encryption.
 - **Application secrets**: use KV, Transit, and AppRole to store/access passwords and API keys or call encryption services.
 
-The first two integrations currently require manual configuration; automatic integration is still being developed. Applications can use the third immediately after deployment; see [Usage](/docs/vault/usage).
+On `fork/mimus` and `fork/pgtde`, deploy OpenBao on the same single node, then run [`pgsql-tde.yml`](/docs/pgsql/admin/tde/). A three-member VAULT cluster and KES require manual integration. To grant applications access after deployment, see [Usage](/docs/vault/usage).
 
 
 
@@ -39,7 +39,7 @@ VAULT names the secrets-vault capability rather than a specific engine, followin
 
 ## How Many Members Should a Cluster Have?
 
-Use one member for development, testing, and demos. Use three with an L2 VIP for production HA; see [Configuration](/docs/vault/config).
+One member suffices for development, tests, and demos. Use three for production and provide HA access through a local HAProxy or a Layer 2 VIP. See [Configuration](/docs/vault/config).
 
 Raft requires a majority. If half or more of the members are unavailable, the cluster cannot serve requests. Three members tolerate one failure.
 Two members tolerate no failures and offer lower availability than one. The playbook warns about this topology; use it only temporarily during scaling.
@@ -193,4 +193,4 @@ Audit logs stay local and survive VAULT removal. For `VaultAuditFailure`, check 
 
 Currently no. The module manages only OpenBao clusters deployed by Pigsty, not external or managed HashiCorp Vault, OpenBao, or cloud KMS services.
 
-Applications may still access your existing Vault directly, but Pigsty deployment, monitoring, and future automatic consumer integration do not manage it.
+Applications can access an existing Vault directly. Pigsty does not deploy or monitor external services, and `pgsql-tde.yml` requires local OpenBao.

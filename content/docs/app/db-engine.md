@@ -1,7 +1,7 @@
 ---
 title: DB-Engines Database Popularity Trend Analysis
 date: 2023-06-11
-weight: 690
+weight: 680
 description: Analyze database management systems on DB-Engines and browse their popularity
   evolution
 module: [APP]

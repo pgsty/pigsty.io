@@ -12,9 +12,11 @@ You can generate a configuration file with the [configuration wizard](/docs/conc
 You can also write the file yourself.
 This guide builds an [inventory](/docs/concept/iac/inventory/) in stages.
 
-The `deploy.yml` playbook deploys NODE, INFRA, ETCD, VAULT, MINIO, and PGSQL when the inventory defines them.
-Docker, Redis, Kafka, native MySQL, JUICE, and VIBE require their own playbooks.
+The `deploy.yml` playbook deploys NODE, INFRA, ETCD, MINIO, and PGSQL when the inventory defines them.
+VAULT, Docker, Redis, Kafka, native MySQL, JUICE, and VIBE require their own playbooks.
 The procedures below show the configuration and playbooks for each stage.
+
+Work in `~/pigsty` on the admin node. The examples show the inventory structure at each stage. Merge them into your existing `pigsty.yml`, keeping generated credentials and other global settings. After each change, run `bin/validate pigsty.yml` and check the addresses, groups and SSH access.
 
 ## Minimal Configuration
 
@@ -69,8 +71,14 @@ The NODE module uses these repositories to install the required packages.
 Other [NODE parameters](/docs/node/param/) control node names, DNS, NTP, kernel parameters, tuning, monitoring, and log collection.
 You can use the default values for the initial deployment.
 
-Run `node.yml` to apply the NODE configuration.
-The `deploy.yml` playbook also includes this stage.
+For the first standalone node in a fresh installation, initialize the local CA before running `node.yml`. The playbook distributes `files/pki/ca/ca.crt` to the target nodes. These commands use the `nodes` group defined above.
+
+```bash
+./deploy.yml -i pigsty.yml -l localhost,nodes -t ca
+./node.yml -i pigsty.yml -l nodes
+```
+
+For an existing deployment, keep the original admin node’s PKI. If you are going straight to INFRA in the next section, skip these two commands. `infra.yml` includes the CA and node setup steps.
 
 | ID | [NODE](/docs/node/) | [INFRA](/docs/infra/) | [**ETCD**](/docs/etcd/) | [PGSQL](/docs/pgsql/) | Description |
 |:--:|:-------------------:|:---------------------:|:-----------------------:|:---------------------:|:------------|
@@ -106,13 +114,12 @@ This [identity parameter](/docs/concept/iac/parameter#identity-parameters) disti
 Run `infra.yml` to install INFRA and NODE on `10.10.10.10`:
 
 ```bash title="~/pigsty"
-./infra.yml   # Install INFRA module on infra group (includes NODE module)
+./infra.yml -i pigsty.yml -l localhost,infra   # Prepare the CA and initialize the infra group
 ```
 
 {{< asciinema file="demo/infra.cast" markers="4:Execute" speed="1.3" autoplay="true" loop="true" >}}
 
-The inventory IP address also defines the NODE deployment target.
-NODE tasks are idempotent: they apply the changes necessary to reach the specified configuration.
+`infra.yml` reapplies the NODE configuration. Review existing repositories, networking and system tuning on the target first. Include `localhost` in the limit for the CA tasks.
 
 After this stage, the node has monitoring services and node monitoring.
 It does not yet have a PostgreSQL database service.
@@ -156,12 +163,11 @@ PGSQL uses ETCD for high-availability consensus.
 Run the module playbooks in this order:
 
 ```bash title="~/pigsty"
-./etcd.yml  -l etcd      # Install ETCD module on etcd group
-./pgsql.yml -l pg-meta   # Install PGSQL module on pg-meta group
+./etcd.yml  -i pigsty.yml -l etcd      # Install ETCD module on etcd group
+./pgsql.yml -i pigsty.yml -l pg-meta   # Install PGSQL module on pg-meta group
 ```
 
-You can also apply the core modules together with `./deploy.yml`.
-Before another deployment run, review the [effects on existing services](/docs/setup/install/#deploy).
+On a running installation, limit each module playbook to the new group. Check the targets with `--list-hosts` first. Rerunning the entire playbook [can affect existing services](/docs/setup/install/#deploy).
 After these playbooks complete successfully, PostgreSQL is available.
 
 | ID | [NODE](/docs/node/) | [INFRA](/docs/infra/) | [**ETCD**](/docs/etcd/) | [PGSQL](/docs/pgsql/) | Description                     |
@@ -178,6 +184,8 @@ The procedures use four playbooks to deploy four modules on one node:
 
 ## Define Databases and Users
 
+Only changes to `pg-meta` are shown here. Keep `infra`, `etcd` and `all.vars` from the previous stage. Define users and databases first, then create them in dependency order.
+
 Define PostgreSQL [databases](/docs/pgsql/config/db/) and [users](/docs/pgsql/config/user/) in the inventory:
 
 ```yaml title="~/pigsty/pigsty.yml"
@@ -191,18 +199,20 @@ all:
         pg_users:       # Define database users
           - { name: dbuser_meta ,password: DBUser.Meta ,pgbouncer: true ,roles: [dbrole_admin] ,comment: admin user  }
         pg_databases:   # Define business databases
-          - { name: meta ,baseline: cmdb.sql ,comment: pigsty meta database ,schemas: [pigsty] ,extensions: [vector] }
+          - { name: meta ,comment: pigsty meta database }
 ```
 
 [`pg_users`](/docs/pgsql/param/#pg_users) defines the `dbuser_meta` account with the example password `DBUser.Meta`.
-[`pg_databases`](/docs/pgsql/param/#pg_databases) defines the `meta` database with the `vector` extension.
-It also loads the optional [Pigsty CMDB schema](/docs/concept/iac/cmdb/).
+[`pg_databases`](/docs/pgsql/param/#pg_databases) defines the `meta` database.
 Replace the example password before deployment.
 
 Database and user parameters control their properties.
 If you define these parameters before deployment, [`pgsql.yml`](/docs/pgsql/playbook#pgsqlyml) creates the databases and users.
 
 For an existing cluster, use these commands to create or change [users](/docs/pgsql/admin/user/) and [databases](/docs/pgsql/admin/db/):
+
+> [!WARNING] Check the baseline on an existing `meta` database
+> This example omits `baseline`. If you started with `conf/meta.yml`, check the `meta` entry in `pg_databases`. Provisioning it again with `baseline: cmdb.sql` drops and recreates the `pigsty` and `pglog` schemas. To keep existing data, remove the field or [skip the baseline for this run](/docs/pgsql/config/db/#baseline). Initialize the [CMDB](/docs/concept/iac/cmdb/) separately if needed.
 
 ```bash title="~/pigsty"
 bin/pgsql-user pg-meta dbuser_meta      # Ensure user dbuser_meta exists in pg-meta
@@ -213,17 +223,16 @@ bin/pgsql-db   pg-meta meta             # Ensure database meta exists in pg-meta
 
 Pigsty supports [multiple PostgreSQL major versions](/docs/pgsql/config/kernel/) and [{{< param pgext_count >}} extensions](/docs/pgsql/ext/).
 The example below replaces PostgreSQL 18 with PostgreSQL 16.
-This procedure recreates `pg-meta`; it is not an in-place version change.
 
-Before removal, back up the cluster and confirm the target.
-Use check mode to examine the removal tasks:
+Use a disposable lab for this example. Replacing the cluster requires removing it and creating another one. Plan a migration separately for existing application data.
+
+> [!WARNING] Verify the target and an independent backup
+> `pgsql-rm.yml` deletes data and attempts to remove pgBackRest backups by default. The commands below only list targets and preview tasks. Confirm that the old cluster is disposable and the backup can be restored independently, then follow the [removal playbook](/docs/pgsql/playbook#pgsql-rmyml) before recreating the cluster.
 
 ```bash
-./pgsql-rm.yml -l pg-meta --check # Preflight old pg-meta removal; execute only after backup and target confirmation
+./pgsql-rm.yml -l pg-meta --list-hosts
+./pgsql-rm.yml -l pg-meta --check
 ```
-
-The `--check` command does not perform the removal.
-Complete the required removal before you recreate the cluster.
 
 Set these parameters in the new configuration:
 
@@ -242,8 +251,9 @@ all:
         pg_cluster: pg-meta
         pg_version: 16   # Specify PG version as 16
         pg_extensions: [ timescaledb, postgis, pgvector ]      # Install these extensions
-        pg_libs: 'timescaledb,pg_stat_statements,auto_explain'  # Preload these extension libraries
-        pg_databases: [ { name: meta ,baseline: cmdb.sql ,comment: pigsty meta database ,schemas: [pigsty] ,extensions: [vector, postgis, timescaledb ] } ]
+        pg_libs: 'timescaledb, pg_stat_statements, auto_explain'  # Preload these extension libraries
+        pg_databases:
+          - { name: meta ,comment: pigsty meta database ,extensions: [vector, postgis, timescaledb ] }
         pg_users: [ { name: dbuser_meta ,password: DBUser.Meta ,pgbouncer: true ,roles: [dbrole_admin] ,comment: admin user } ]
 
   vars:
@@ -256,30 +266,12 @@ all:
 Then run the PostgreSQL deployment playbook:
 
 ```bash
-./pgsql.yml -l pg-meta   # Install PG16 and extensions, recreate pg-meta cluster
+./pgsql.yml -i pigsty.yml -l pg-meta   # Install PG16 and extensions, recreate pg-meta cluster
 ```
 
 ## Add More Nodes
 
-Add the new node definitions to the inventory.
-Run `bin/node-add` to configure monitoring and repositories and install the node packages.
-Select the complete group or individual IP addresses:
-
-```bash
-# Add entire cluster at once, or add nodes individually
-bin/node-add pg-test
-
-bin/node-add 10.10.10.11
-bin/node-add 10.10.10.12
-bin/node-add 10.10.10.13
-```
-
-{{< asciinema file="demo/node.cast" markers="4:Execute" speed="1.3" autoplay="true" loop="true" >}}
-
-## Deploy HA PostgreSQL Cluster
-
-Define the `pg-test` cluster on the three new nodes.
-Set one node as the primary and two nodes as replicas:
+Add the `pg-test` group to the existing inventory first. The example shows how the groups fit together. Keep the existing users, databases and global configuration. All three new hosts must be reachable over SSH from the admin node.
 
 ```yaml
 all:
@@ -295,15 +287,34 @@ all:
       vars: { pg_cluster: pg-test }
 ```
 
-Deploy the cluster with the PGSQL playbook or its `bin/pgsql-add` wrapper.
-See the [high-availability requirements](/docs/concept/ha/) for the ETCD topology.
+Confirm that `pg-test` contains only the three new hosts, then initialize them. You can also use `bin/node-add 10.10.10.11` for one address at a time.
+
+```bash
+bin/validate pigsty.yml
+./node.yml -i pigsty.yml -l pg-test --list-hosts
+bin/node-add pg-test
+```
+
+{{< asciinema file="demo/node.cast" markers="4:Execute" speed="1.3" autoplay="true" loop="true" >}}
+
+
+--------
+
+## Deploy HA PostgreSQL Cluster
+
+Once the nodes are ready, deploy `pg-test` with the PGSQL playbook below or its `bin/pgsql-add pg-test` wrapper. Run one of the two.
+
+```bash
+./pgsql.yml -i pigsty.yml -l pg-test
+```
+
+PostgreSQL now has one primary and two replicas. The example still has a single etcd member. For production, plan the etcd quorum and failure domains using the [high availability requirements](/docs/concept/ha/) or see the [four-node template](/docs/conf/full/).
 
 {{< asciinema file="demo/pgsql.cast" markers="4:Execute" speed="1.3" autoplay="true" loop="true" >}}
 
 ## Deploy Redis Cluster
 
-Pigsty supports Redis as an optional cache for PostgreSQL applications.
-After you define a Redis cluster in the inventory, run the applicable command:
+These commands use the three groups in the [Redis demo inventory](/docs/conf/redis/). Merge the groups you need, configure credentials and initialize the corresponding nodes first. Deploy replication, Sentinel or Cluster as needed.
 
 ```bash
 bin/redis-add redis-ms
@@ -320,7 +331,7 @@ The [MINIO module](/docs/minio/) deploys Silo object storage.
 Silo implements the S3 interface and can store [PostgreSQL backups](/docs/pgsql/backup/repository/).
 The module, inventory group, and playbooks keep the `minio` name for compatibility.
 
-Run the module playbook:
+Define the `minio` group, data mounts and service endpoint using the [object storage demo](/docs/conf/minio/). Check directory ownership and available space.
 
 ```bash
 ./minio.yml -l minio
@@ -330,17 +341,16 @@ Choose a Silo topology for capacity and fault tolerance. `ha/trio` provides a co
 
 ## Deploy Docker Module
 
-To run [PostgreSQL tools and applications](/docs/app/) in containers, install the [DOCKER module](/docs/docker/):
+To run container applications on the `infra` group, set [`docker_enabled: true`](/docs/docker/param/#docker_enabled) under that group’s `vars`. The default is `false`, which skips Docker installation.
 
 ```bash
 ./docker.yml -l infra
 ```
 
-Use an application template to deploy the required software.
-For example, run this command to deploy [pgAdmin](/docs/app/pgadmin/):
+Follow the [pgAdmin instructions](/docs/app/pgadmin/) to configure sign-in details under `apps.pgadmin`. Verify the mounted files and port, then deploy to the same node group.
 
 ```bash
-./app.yml    -l infra -e app=pgadmin
+./app.yml -l infra -e app=pgadmin
 ```
 
 You can also deploy [Supabase](/docs/app/supabase/) with Pigsty.

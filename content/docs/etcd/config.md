@@ -104,6 +104,8 @@ Work on one existing member at a time. Replace `<member-ip>` with its inventory 
 ./infra.yml -t env_etcd,env_patroni                          # refresh etcdctl and patronictl config on INFRA nodes
 ```
 
+When INFRA and etcd share a host, `env_etcd` preserves an existing `etcdctl.sh`. Refresh the member’s client environment with `etcd_conf` and verify it in a new session.
+
 **Update Patroni's etcd endpoint ref:**
 
 ```bash

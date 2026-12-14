@@ -1,7 +1,7 @@
 ---
 title: "PG Exporter: Containerized Metrics"
 aliases: [/docs/app/pg_exporter/]
-weight: 655
+weight: 652
 description: Run PG Exporter with a standalone Docker Compose template and configure its database connection, listening port, and metrics path.
 module: [SOFTWARE]
 categories: [Reference]

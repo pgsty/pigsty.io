@@ -30,7 +30,7 @@ These CLI examples use the generated `/etc/kafka/admin.properties`. Keep `--comm
 | [**Expand Cluster**](#expand-cluster)   | `./kafka.yml -l <cls>`         | Declare new members: broker admission, controller join |
 | [**Shrink Cluster**](#shrink-cluster)   | `./kafka-rm.yml -l <ip>`       | Retire a member: remove voter entry & broker registration |
 | [**Remove Cluster**](/docs/kafka/playbook#cluster-teardown) | `./kafka-rm.yml -l <cls>` | Tear down a whole cluster; deletes data by default |
-| [**Replace Failed Node**](#replace-failed-node) | retire → provision → rejoin | Three commands; replicas are re-inherited automatically |
+| [**Replace Failed Node**](#replace-failed-node) | `./kafka-rm.yml -l <ip> -e kafka_replace=true` | Isolate the old host, preserve assignments, then rejoin on a new host |
 | [**Config Cluster**](#config-cluster)   | `./kafka.yml -l <cls>`         | Edit the inventory, then roll under safety gates   |
 | [**Rolling Restart**](#config-cluster)  | `./kafka.yml -l <cls> -e kafka_restart=true` | Gated rolling restart of every node (e.g. after package upgrade) |
 | [**Manage Topics**](#manage-topics)     | `./kafka.yml -l <cls>`         | Declaratively create topics, grow partitions, set configs |
@@ -185,7 +185,9 @@ kafka_users:
       consumer_byte_rate: 20971520
 ```
 
-A full run idempotently applies the password, user ACL set, and explicitly declared quota fields. Never commit plaintext passwords or print them in logs. Removing an entry does not delete the principal or credentials.
+For each declared user the role manages the SCRAM password and supported `ALLOW` grants for host `*`. It adds missing grants before revoking excess ones. **Omitting `acls` on a declared user is equivalent to `acls: []` and revokes those managed grants.** Omitted quota keys keep their values. Removing the user entry from `kafka_users` leaves the principal, credentials, and existing grants in place.
+
+Supply passwords through protected variables and keep them out of source control and logs.
 
 > [!WARNING] Do Not Manually Delete SCRAM Credentials on Kafka <= 4.4 (KAFKA-20774)
 > Up through Kafka 4.4 (fixed in 4.5 as [KAFKA-20774](https://issues.apache.org/jira/browse/KAFKA-20774)), deleting a SCRAM credential (`--delete-config SCRAM-SHA-512`) can cause a broker that rebuilds metadata from an empty base (restarting before its next metadata snapshot, or joining with an empty disk) to load **zero** SCRAM credentials and reject all clients and peers. Revoke a user by re-keying its password to a random unstored secret and removing its ACLs instead. See [FAQ: KAFKA-20774](/docs/kafka/faq#why-should-scram-credentials-be-re-keyed-instead-of-deleted-kafka-20774).
@@ -249,7 +251,7 @@ After editing `pigsty.yml`, run against complete clusters:
 ./kafka.yml --check -l kf-main
 ./kafka.yml -l kf-main
 ./kafka.yml -l kf-main -e kafka_restart=true      # gated rolling restart of every node (e.g. after package upgrade)
-./kafka.yml -l kf-main --skip-tags kafka_launch   # converge users/ACLs/topics/monitoring on a reachable degraded cluster while skipping Kafka launch/restart
+./kafka.yml -l kf-main -t kafka_provision        # Apply only dynamic resources
 ```
 
 Live health and systemd start timestamps compared against static file modification times determine the execution path:
@@ -260,7 +262,7 @@ Live health and systemd start timestamps compared against static file modificati
 - Healthy cluster with static changes (or `kafka_restart=true`): roll one node at a time, checking Controller majority and recent catch-up (`<= 5000ms`), Offline Partitions, Under Replicated Partitions, per-partition effective `min.insync.replicas` (`min(min.insync.replicas, RF)`), and ISR catch-up before and after each restart. Replicated topics (`RF > 1`) with `min.insync.replicas >= RF` fail fast and block the roll; single-replica topics warn and proceed. Sole-Controller, sole-Broker, and two-Controller (when both declared Controllers are active official Voters) topologies apply their respective preflight exemptions independently with a warning.
 - **No static changes:** Do not restart Kafka.
 
-Do not bypass the full state machine with `-t kafka_config`. `kafka_provision` applies topics, users, ACLs, and quotas. The role determines whether static changes require restarts.
+Use `./kafka.yml -l kf-main -t kafka_provision` to apply resource changes alone, for example to fix topic `min.insync.replicas` before a roll. Select a complete commissioned cluster with readable member state and a live admin broker. Omit restart and rotation flags. This path updates the helper on the admin broker as needed, applies the frozen cluster minISR and reconciles users (including the monitor in `scram` mode) and topics. It skips static configuration, service restarts and monitoring registration.
 
 
 --------
@@ -296,32 +298,37 @@ Apply the new static default with a safe full-cluster rolling restart. Do not by
 
 ## Shrink Cluster
 
-`kafka-rm.yml` retires a **strict subset** of cluster members. Selecting all members performs [**teardown**](/docs/kafka/playbook#cluster-teardown). Retirement uses a surviving member to remove the target from live metadata:
+Keep the departing member in the inventory. Check the `Replicas` column for all topics with `kafka-topics.sh --describe`. Reassign every replica on the broker, including internal topics. Wait for reassignment and ISR catch-up, then check again. Moving only leaders leaves assignments that block retirement.
 
 ```bash
-./kafka-rm.yml -l 10.10.10.13     # retire one member: remove voter entry, unregister broker, clean the host
+./kafka-rm.yml -l 10.10.10.13 --check
+./kafka-rm.yml -l 10.10.10.13
 ```
 
-The sequence is: use a survivor to run `remove-controller` before stopping services if the target is a KRaft Voter (strictly serial for multiple members; abort without stopping services or deleting disks if Quorum is unreadable or removal fails) → deregister monitoring targets → stop services → use a survivor to run `kafka-cluster.sh unregister` for the Broker (only an already-unregistered result is tolerated; other errors abort) → clean local configuration and data, subject to `kafka_rm_data`. If dead and live members both need retirement, retire dead members first. Remove the inventory entry from `pigsty.yml` only after checking the live Quorum, Broker registration, replica health, and target node state.
-
-Before retirement, confirm that remaining controllers form a majority and have an odd count. Remaining brokers must support the highest topic RF. If the target still holds replicas, the role warns after stopping and unregistering it. Those partitions remain under-replicated until explicit reassignment or replacement with the same `kafka_seq`. Such a replacement inherits **assignments** and resynchronizes **records only from surviving replicas**; wiping the last copy of a partition requires a backup to recover its records. **For planned shrink, drain replicas through reassignment before retirement.**
+Retire one member at a time. Check the surviving brokers, controllers and quorum against [Member Retirement](/docs/kafka/playbook#member-retirement). Storage, `/etc/kafka` and packages remain by default. After successful retirement, remove the member from inventory, run `./kafka.yml -l kf-main` against the remaining cluster and verify voters, brokers, ISR and monitoring targets. For the last member, follow [Cluster Teardown](/docs/kafka/playbook#cluster-teardown).
 
 
 --------
 
 ## Replace Failed Node
 
-For permanent node loss, such as destroyed disks or retired hardware, retain the IP and `kafka_seq`. Replace it in three steps:
+If the process stopped but storage is intact, first try a full `kafka.yml` run to recover it. For permanent host loss, **isolate the old host first**. Keep the same IP, `kafka_seq` and role in inventory. Verify that every affected partition has another live in-sync replica.
 
 ```bash
-./kafka-rm.yml -l 10.10.10.13     # 1. retire the dead member: remove voter entry & broker registration (works while unreachable)
-./node.yml     -l 10.10.10.13     # 2. provision the replacement machine (repaired or new, same IP)
-./kafka.yml    -l kf-main         # 3. rejoin: format, catch up, admit/promote; inherits assignments and resyncs from surviving replicas
+./kafka-rm.yml -l 10.10.10.13 -e kafka_replace=true --check
+./kafka-rm.yml -l 10.10.10.13 -e kafka_replace=true
 ```
 
-Step 1 delegates metadata operations to a surviving member, so it works for unreachable nodes. It also removes monitoring targets to stop `KafkaDown` alerts. In step 3, the same `kafka_seq` makes the broker inherit its previous partition assignments and resynchronize records from surviving replicas without manual reassignment (partitions whose last replica was lost on the dead disk cannot be recovered without a backup).
+Replacement keeps assignments and rejects data or package removal. For an unreachable host the playbook retires its identity through a survivor and leaves the old machine untouched. Preflight refuses to proceed if it still detects an active Kafka process on that unreachable host. Keep the old machine off the network.
 
-If you skip step 1, `kafka.yml` stops during configuration on the re-imaged node. It reports the stale voter directory ID and exact `kafka-rm.yml` command. Run that command, then retry. The join procedure can resume safely: another `kafka.yml` run continues from live state.
+After successful retirement, prepare a fresh host with empty disks at the same address. Provision the host, then reconcile the complete cluster.
+
+```bash
+./node.yml -l 10.10.10.13
+./kafka.yml -l kf-main
+```
+
+Check registration and the existing assignments. Wait for ISR and quorum recovery before working on another member.
 
 
 --------
@@ -351,7 +358,7 @@ When a disk or node fails:
 1. Inspect Kafka Overview/Instance dashboards, quorum, ISR, offline partitions, and under-min-ISR partitions.
 2. Preserve `journalctl -u kafka`, node metrics, the manifest, `server.properties`, and `meta.properties`.
 3. Confirm the node role, `node.id`, cluster ID, directory ID, and remaining replica availability.
-4. If the node is unrecoverable, follow [**Replace Failed Node**](#replace-failed-node): `kafka-rm.yml` retirement, `node.yml` provisioning, then `kafka.yml` join. If its disk survives and only the service fails, first try ordinary convergence. Do **not** immediately retire it or delete `meta.properties`.
+4. For permanent loss, isolate the predecessor and use `kafka_replace=true` as described in [Replace Failed Node](#replace-failed-node). With intact storage, first try service recovery and keep `meta.properties`.
 5. Use a separately reviewed procedure for data movement, including reassignment and RF changes.
 
 

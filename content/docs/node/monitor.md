@@ -90,67 +90,70 @@ Shows JuiceFS client cache, object storage, metadata operations, and read/write 
 
 Shows sessions, tokens, costs, and logs reported by Claude Code through OpenTelemetry.
 
-[Claude Code dashboard definition](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/grafana/node/claude-code.json)
+[Claude Code dashboard definition](https://github.com/pgsty/pigsty/blob/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/grafana/node/claude-code.json)
 
 
 ----------------
 
 ## Alert Rules
 
-Pigsty implements the following alerting rules for NODE:
+These 16 alerts come from the [NODE rule file](https://github.com/pgsty/pigsty/blob/main/files/victoria/rules/node.yml). The hold time measures how long the condition must remain true. The metric can have its own lookback window.
 
 ### Availability Alerts
 
-| Rule             | Level | Description                         |
-|------------------|:-----:|-------------------------------------|
-| `NodeDown`       | CRIT  | Node is offline                     |
-| `HaproxyDown`    | CRIT  | HAProxy service is offline          |
-| `VectorDown`     | WARN  | Log collecting agent offline (Vector) |
-| `DockerDown`     | WARN  | Container engine offline            |
-| `KeepalivedDown` | WARN  | Keepalived daemon offline           |
+| Alert | Severity | For | Condition | Description |
+|---|:---:|:---:|---|---|
+| `NodeDown` | CRIT | 1m | `node_up < 1` | Node is offline |
+| `HaproxyDown` | CRIT | 1m | `haproxy_up < 1` | HAProxy service is offline |
+| `VectorDown` | WARN | 1m | `vector_up < 1` | Log collecting agent offline (Vector) |
+| `DockerDown` | WARN | 1m | `docker_up < 1` | Container engine offline |
+| `KeepalivedDown` | WARN | 1m | `keepalived_up < 1` | Keepalived daemon offline |
 
 ### CPU Alerts
 
-| Rule          | Level | Description              |
-|---------------|:-----:|--------------------------|
-| `NodeCpuHigh` | WARN  | CPU usage exceeds 70%    |
+| Alert | Severity | For | Condition | Description |
+|---|:---:|:---:|---|---|
+| `NodeCpuHigh` | WARN | 1m | `node:ins:cpu_usage_1m > 0.70` | CPU usage exceeds 70% |
 
 ### Scheduling Alerts
 
-| Rule           | Level | Description                         |
-|----------------|:-----:|-------------------------------------|
-| `NodeLoadHigh` | WARN  | Normalized load exceeds 100%        |
+| Alert | Severity | For | Condition | Description |
+|---|:---:|:---:|---|---|
+| `NodeLoadHigh` | WARN | 1m | `node:ins:stdload1 > 1` | Normalized load exceeds 100% |
 
 ### Memory Alerts
 
-| Rule             | Level | Description                    |
-|------------------|:-----:|--------------------------------|
-| `NodeOutOfMem`   | WARN  | Available memory less than 10% |
-| `NodeMemSwapped` | WARN  | Swap usage exceeds 1%          |
+| Alert | Severity | For | Condition | Description |
+|---|:---:|:---:|---|---|
+| `NodeOutOfMem` | WARN | 1m | `node:ins:mem_avail < 0.10` | Available memory less than 10% |
+| `NodeMemSwapped` | WARN | 5m | `node:ins:swap_usage > 0.01` | Swap usage exceeds 1% |
 
 ### Filesystem Alerts
 
-| Rule              | Level | Description                        |
-|-------------------|:-----:|-----------------------------------|
-| `NodeFsSpaceFull` | WARN  | Disk usage exceeds 90%            |
-| `NodeFsFilesFull` | WARN  | Inode usage exceeds 90%           |
-| `NodeFdFull`      | WARN  | File descriptor usage exceeds 90% |
+| Alert | Severity | For | Condition | Description |
+|---|:---:|:---:|---|---|
+| `NodeFsSpaceFull` | WARN | 1m | `node:fs:space_usage > 0.90` | Disk usage exceeds 90% |
+| `NodeFsFilesFull` | WARN | 1m | `node:fs:inode_usage > 0.90` | Inode usage exceeds 90% |
+| `NodeFdFull` | WARN | 1m | `node:ins:fd_usage > 0.90` | File descriptor usage exceeds 90% |
 
 ### Disk Alerts
 
-| Rule           | Level | Description                   |
-|----------------|:-----:|-------------------------------|
-| `NodeDiskSlow` | INFO  | Read/write latency exceeds 32ms |
+| Alert | Severity | For | Condition | Description |
+|---|:---:|:---:|---|---|
+| `NodeDiskSlow` | INFO | 1m | 1-minute mean read or write latency > 32 ms for `device="dfa"` | Check the device label and I/O workload |
+
+> [!NOTE] Check disk coverage
+> `NodeDiskSlow` selects only `device="dfa"`. Run `count by (device) (node:dev:disk_read_rt_1m)` in VictoriaMetrics to check the device names. The rule cannot fire for hosts with only other devices such as `vda`, `vdb` or `nvme0n1`. Match both the read and write selectors to your data disks and review the expected alert volume.
 
 ### Network Protocol Alerts
 
-| Rule                 | Level | Description                          |
-|----------------------|:-----:|--------------------------------------|
-| `NodeTcpErrHigh`     | WARN  | TCP error rate exceeds 1/s           |
-| `NodeTcpRetransHigh` | INFO  | TCP retransmission rate exceeds 1%   |
+| Alert | Severity | For | Condition | Description |
+|---|:---:|:---:|---|---|
+| `NodeTcpErrHigh` | WARN | 1m | `rate(node:ins:tcp_error[1m]) > 1` | TCP error rate exceeds 1/s |
+| `NodeTcpRetransHigh` | INFO | 1m | `node:ins:tcp_retrans_ratio1m > 1e-2` | TCP retransmission rate exceeds 1% |
 
 ### Time Synchronization Alerts
 
-| Rule            | Level | Description                |
-|-----------------|:-----:|----------------------------|
-| `NodeTimeDrift` | WARN  | System time not synchronized |
+| Alert | Severity | For | Condition | Description |
+|---|:---:|:---:|---|---|
+| `NodeTimeDrift` | WARN | 1m | `node_timex_sync_status != 1` | System time not synchronized |

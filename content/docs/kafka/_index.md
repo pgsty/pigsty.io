@@ -25,9 +25,9 @@ The KAFKA module currently provides:
 - Random Cluster ID and Controller Directory IDs for new clusters. A minimal bootstrap manifest freezes these values and blocks conflicting operations.
 - Lifecycle selection from live health: cold start or repair, serial broker admission, dynamic controller join, or strict single-node rolling restart.
 - Checks before and after each rolling step: controller majority, voter catch-up, offline partitions, under-min-ISR, and ISR catch-up.
-- Member retirement and failed-node replacement through playbooks. `kafka-rm.yml` retires a strict subset, including dead nodes. Node replacement uses three commands.
+- Retire one drained member at a time or preserve assignments during failed-node replacement with `kafka_replace=true`
 - `plaintext` and production `scram` profiles. The latter provides TLS, SCRAM-SHA-512, controller mTLS, ACLs, and default-deny authorization.
-- Declarative topics, credentials, ACLs, and quotas without implicit deletion. Protected internal credential and certificate rotation.
+- Declarative topic creation, user credentials, ACLs and quotas, plus internal credential and certificate rotation
 - JMX and protocol exporters, 19 recording rules, 15 alert rules, four Grafana dashboards, and VictoriaLogs storage.
 
 

@@ -6,7 +6,7 @@ icon: fa-solid fa-key
 categories: [Reference]
 ---
 
-Use [`app/keycloak`](/docs/app/keycloak/) to deploy a single-node identity service on a fresh host. The template defaults to PostgreSQL 18.
+Use [`app/keycloak`](/docs/app/keycloak/) to deploy a single-node identity service on a fresh host. The template defaults to PostgreSQL 18. Standard Linux deployments support PG15–18.
 
 ```bash
 ./configure -c app/keycloak -g

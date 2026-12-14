@@ -66,11 +66,11 @@ Once networking and `mysqld` are reachable on all three hosts, run `./mysql.yml 
 
 ## Where are backups stored? Can I restore to a point in time?
 
-Backups are **daily full physical backups** on the **current primary**, under `mysql_backup_dir/<cluster>/` (default `/data/backups/mysql/<cluster>/`), retaining the latest `mysql_backup_retention: 3` copies. After failover, new backups follow the new primary, so inspect all members. There are no incrementals or binlog archives, hence **no PITR**. A standalone instance restores to its latest backup, potentially losing a day's writes. HA relies primarily on three-copy synchronous replication; backups provide fallback and full-cluster rebuilds. See [Restore Physical Backup](/docs/mysql/admin#restore-from-physical-backup). Replicate backup directories offsite separately.
+A daily full physical backup is written to `mysql_backup_dir/<cluster>/` on the current writable primary. Each node keeps three copies per source UUID by default. After failover, check all members for backups from the same replication group. The built-in workflow provides full backups only, without incremental backup, binlog archiving or PITR. See [Restore from Physical Backup](/docs/mysql/admin#restore-from-physical-backup).
 
 ## Will I be alerted if backups fail?
 
-Yes. `mysql-backup` writes the latest successful backup timestamp and size to `/var/lib/node_exporter/textfile/mysql.prom`, using `0` if the first backup fails. VictoriaMetrics derives `mysql:cls:backup_time`; no successful backup across the cluster for 30 hours triggers `MySQLBackupStale` (`WARN`). Detailed failed-run XtraBackup logs are under `/var/lib/pigsty/mysql-backup/`, and service logs are available in VictoriaLogs as `unit:mysql-backup`.
+`mysql-backup` exports the most recent success timestamp and size through the node_exporter textfile collector. A first failure writes a zero timestamp. Subsequent failures preserve the last success. `mysql:cls:backup_time` takes the cluster maximum. `MySQLBackupStale` fires when it is more than 30 hours old for 5 minutes. A missing time series does not satisfy this expression. Check the collector, scrape targets and backup timer too.
 
 ## Why are some `mysql_parameters` keys rejected?
 

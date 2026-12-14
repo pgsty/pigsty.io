@@ -65,7 +65,7 @@ The `supabase` template provides a complete self-hosted Supabase configuration. 
 
 **Key Features**:
 - Uses Pigsty-managed PostgreSQL instead of Supabase's built-in database container
-- Defaults to external PG18
+- Uses external PG18 by default and supports PG15–19 (up to PG18 on EL8)
 - Supports PostgreSQL high availability (can be expanded to three-node cluster)
 - Installs extension packages such as pg_net, pgjwt, pg_graphql, and vector. Enable `pg_graphql` on demand.
 - Stores internal analytics data in the dedicated `_supabase` database and advances processing with the scheduled `supa-kick` task
@@ -78,7 +78,8 @@ The `supabase` template provides a complete self-hosted Supabase configuration. 
 
 ```bash
 cd ~/pigsty
-./configure -c supabase -g                # Generate credentials for a fresh install
+./configure -c supabase -g         # PG18 by default
+# ./configure -c supabase -g -v 19  # Alternative for a new PG19 installation
 vi pigsty.yml                             # Review domains, public URLs, and certificates
 ./deploy.yml                              # Install Pigsty, PostgreSQL, Silo
 ./docker.yml -l supabase                  # Install Docker on the supabase group

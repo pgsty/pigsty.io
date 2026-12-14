@@ -23,6 +23,8 @@ For more questions, see [FAQ: NODE](/docs/node/faq/)
 
 ## Add Node
 
+`node_ca` distributes `files/pki/ca/ca.crt` from the admin node. Use the original PKI when adding nodes to an existing deployment. For a fresh installation, [prepare the CA](/docs/setup/config/#add-nodes) before the first standalone `node.yml` run.
+
 To add a node to Pigsty, first configure passwordless SSH and sudo access to it.
 
 You can also add an entire cluster at once, or use wildcards to match nodes in the inventory to add to Pigsty.
@@ -70,7 +72,7 @@ It preserves packages, the admin user, `node_data`, and Docker data. It does not
 If the current user doesn't have passwordless ssh/sudo access to the node, you can use another admin user to bootstrap it:
 
 ```bash
-node.yml -t node_admin -k -K -e ansible_user=<another admin>   # enter ssh/sudo password for another admin to complete this task
+./node.yml -l node-test -t node_admin -k -K -e ansible_user=existing_admin   # Supply an existing administrator login
 ```
 
 

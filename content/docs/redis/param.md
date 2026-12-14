@@ -13,7 +13,7 @@ The REDIS module has **22** parameters: 19 for Redis/Valkey deployment and confi
 
 ## Parameter Overview
 
-Use the [`REDIS`](/docs/redis/param/#parameter-overview) parameter group to deploy and configure Redis clusters. It controls identity, instance definitions, operating mode, memory, persistence, and monitoring.
+Use the [`REDIS`](#redis) parameter group to deploy and configure Redis clusters. It controls identity, instance definitions, operating mode, memory, persistence, and monitoring.
 
 | Parameter                                           |    Type    |  Level  | Description                                             |
 |:----------------------------------------------------|:----------:|:-------:|:--------------------------------------------------------|
@@ -47,7 +47,9 @@ The [`REDIS_REMOVE`](#redis_remove) parameter group controls Redis instance remo
 | [`redis_rm_pkg`](#redis_rm_pkg)           | `bool` | `G/C/A` | Uninstall the selected engine and redis-exporter? |
 
 
-The [REDIS](/docs/redis) module contains 19 deployment parameters and 3 removal parameters.
+## Default Parameters
+
+The [REDIS](/docs/redis/) module has [19 deployment parameters](https://github.com/pgsty/pigsty/blob/main/roles/redis/defaults/main.yml) and [3 removal parameters](https://github.com/pgsty/pigsty/blob/main/roles/redis_remove/defaults/main.yml).
 
 ```yaml
 #redis_cluster:             <CLUSTER> # Redis cluster name, required identity parameter
@@ -76,7 +78,7 @@ redis_rm_data: true                   # Remove Redis data directory when removin
 redis_rm_pkg: false                   # Uninstall the selected engine and redis-exporter?
 ```
 
-
+## REDIS
 
 ### `redis_cluster`
 
@@ -150,7 +152,7 @@ The data directory is owned by the `redis` OS user. See [FHS: Redis](/docs/ref/f
 
 Parameter: `redis_exporter_enabled`, Type: `bool`, Level: `C`
 
-Specifies whether to enable Redis Exporter. It is enabled by default.
+Enable Redis Exporter. The default is `true`.
 
 Pigsty deploys one exporter per Redis node. It listens on [`redis_exporter_port`](#redis_exporter_port), which defaults to `9121`. It scrapes metrics from all Redis instances on the node.
 
@@ -376,7 +378,7 @@ Since Pigsty 4.0, you can add `remove: true` to an entry. The `redis-ha` phase t
 
 ## REDIS_REMOVE
 
-The [`redis-rm.yml`](/docs/redis/playbook#redis-rmyml) playbook calls the [`redis_remove`](https://github.com/pgsty/pigsty/tree/main/roles/redis_remove) role. These parameters control how that role removes Redis instances.
+The [`redis-rm.yml`](/docs/redis/playbook#redis-rmyml) playbook calls the [`redis_remove`](https://github.com/pgsty/pigsty/blob/main/roles/redis_remove/defaults/main.yml) role. These parameters control how that role removes Redis instances.
 
 
 ### `redis_safeguard`

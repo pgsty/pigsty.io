@@ -202,7 +202,8 @@ cd /opt/maybe
 make up        # Start Maybe
 make run       # Start in the foreground and show logs
 make restart   # Restart containers
-make down      # Stop containers
+make stop      # Stop services and keep containers
+make down      # Stop services and remove containers and networks
 make status    # Show container status
 make log       # Follow logs
 make health    # Check the Rails /up health endpoint

@@ -19,6 +19,8 @@ Use `bin/node-add` and `bin/node-rm` as shortcuts to run these playbooks.
 
 ## `node.yml`
 
+`node_ca` distributes `files/pki/ca/ca.crt` from the admin node. Use the original PKI when adding nodes to an existing deployment. For a fresh installation, [prepare the CA](/docs/setup/config/#add-nodes) before the first standalone `node.yml` run.
+
 The [`node.yml`](https://github.com/pgsty/pigsty/blob/main/node.yml) playbook for adding nodes to Pigsty contains the following subtasks:
 
 ```text
@@ -47,6 +49,11 @@ node_timezone : setup timezone
 node_ntp      : setup NTP server/client
 node_crontab  : add/overwrite crontab tasks
 node_vip      : setup optional L2 VIP for node cluster
+  - vip_check   : validate the address, VRID, and role, and detect the interface as needed
+  - vip_config  : detect the interface if necessary and render Keepalived configuration
+  - vip_launch  : enable and restart Keepalived
+  - vip_reload  : reload Keepalived
+  - vip_refresh : run vip_config and vip_reload to update existing VIP peers
 haproxy       : setup haproxy on node to expose services
 monitor       : setup node monitoring: node_exporter & vector
 ```
@@ -106,7 +113,7 @@ bin/node-add 10.10.10.10               # Initialize node '10.10.10.10'
 
 # VIP management
 ./node.yml -t node_vip                 # Setup optional L2 VIP for node cluster
-./node.yml -t vip_config,vip_reload    # Refresh node L2 VIP configuration
+./node.yml -l proxy -t vip_refresh     # Refresh existing VIP peers, equivalent to vip_config,vip_reload
 
 # HAProxy management
 ./node.yml -t haproxy_config,haproxy_reload   # Refresh service definitions on node

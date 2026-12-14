@@ -13,6 +13,9 @@ For single-node demonstrations or development, use [Getting Started](/docs/setup
 
 ## Summary
 
+> [!NOTE] Choosing a v4.7 build
+> The installer and archive commands below target `{{< param version >}}`. Check the [release list](https://github.com/pgsty/pigsty/releases) first. Until the release is available, [install from source](#source-v47) in a test environment.
+
 1. [Prepare](/docs/deploy/prepare) the [nodes](/docs/deploy/prepare#node) according to your [architecture plan](/docs/deploy/planning).
 2. Install a [supported Linux operating system](/docs/ref/linux/).
 3. Configure [SSH access](/docs/deploy/admin#ssh).
@@ -82,7 +85,18 @@ curl -fsSL https://repo.pigsty.cc/get | bash -s {{< param version >}}
 
 ### Install v4.7 manually {#source-v47}
 
-For a fresh installation, download and extract the source archive in the admin user’s home directory.
+Choose one method on a fresh admin node. Check that `~/pigsty` does not already exist so you preserve any existing inventory, certificates, and keys.
+
+**Development build.** In an isolated test environment, check out `main`. Before running `bootstrap`, verify the version and record the commit. The branch changes over time.
+
+```bash
+git clone --branch main https://github.com/pgsty/pigsty.git ~/pigsty
+cd ~/pigsty
+git rev-parse HEAD
+grep '^PIGSTY_VERSION=' bootstrap
+```
+
+**Release build.** Check [GitHub Releases](https://github.com/pgsty/pigsty/releases) for the version and its source archive. [Verify the release asset digest](/docs/repo/gpg/#github-release-asset-verification) after downloading and before extracting.
 
 ```bash
 cd ~

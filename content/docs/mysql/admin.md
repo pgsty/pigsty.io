@@ -157,51 +157,42 @@ Matching alerts: `MySQLClusterDegraded` (WARN), `MySQLClusterDown` (CRIT), `MySQ
 
 ## Replace a Failed Member
 
-Replacement requires **reusing the failed machine's service address**, with the inventory unchanged. Assume `my-test-3` (`10.10.10.13`) needs replacement:
+**Permanent loss.** Isolate the old host and confirm that the other two members are healthy in the same group. Use a fresh host at the same IP, keep its original `mysql_seq` and start with an empty datadir and clean Router state. Skip `mysql-rm.yml` for a lost host. Run these commands on the control node.
 
 ```bash
-# Case A: the old host is permanently unreachable; prepare a fresh machine at the same IP
-./node.yml  -l 10.10.10.13          # 1. manage the new node: repositories, shared CA, and monitoring agents
-./mysql.yml -l my-test --check      # 2. preflight the entire cluster
-./mysql.yml -l my-test              # 3. rescan stale registration, then Clone and rejoin automatically
-
-# Case B: the old host is reachable and scheduled for rebuild; a PRIMARY target switches primary first
-./mysql-rm.yml -l 10.10.10.13 -e mysql_safeguard=false   # 1. leave gracefully and clear local data/configuration
-./mysql.yml    -l my-test                                # 2. initialize and Clone back into the cluster
+./node.yml -l 10.10.10.13
+./mysql.yml -l my-test --check
+./mysql.yml -l my-test
 ```
 
-Notes:
+The coordinator uses AdminAPI to recognize the fresh instance, remove the stale registration and clone data. Verify three `ONLINE` members, one PRIMARY, both Router ports, monitoring and backups. Clone time depends on data volume and bandwidth.
 
-- **No manual `removeInstance` is needed for replacement**: if the new host reuses the same IP and has an empty data directory, a full-cluster `mysql.yml` run detects the fresh instance, calls `cluster.rescan({removeInstances})` to remove the old UUID registration, and rebuilds it through MySQL Clone;
-- If the old host is permanently lost and will not yet be replaced, remove only its metadata from a survivor with `mysh 'dba.getCluster().removeInstance("10.10.10.13:3306", {force: true})'`;
-- The new host must be **fresh**, with empty `mysql_data` and no leftover Router state. Clone time scales with data size; the cluster remains available with one primary and one replica;
-- Changing the member IP during replacement and long-term two-node operation are unsupported.
+**Planned rebuild of an online member.** Confirm the target is `ONLINE`, the survivors are healthy and backups are recoverable. Select only the member to rebuild. A PRIMARY hands over before leaving. The second command removes that member’s data and managed configuration. The third clones it back from the cluster.
+
+```bash
+./mysql-rm.yml -l 10.10.10.13 --check -e mysql_safeguard=false
+./mysql-rm.yml -l 10.10.10.13 -e mysql_safeguard=false
+./mysql.yml -l my-test
+```
+
+Keep all three entries in the inventory. The module supports standalone and three-member deployments. A two-member inventory will fail validation.
+
 
 --------
 
 ## Stop with Data Retained or Destroy a Cluster
 
-`mysql-rm.yml` destroys data and managed configuration by default (`mysql_rm_data: true`). It also supports stopping an entire cluster while retaining data (`-e mysql_rm_data=false`):
+Choose one operation per cluster. The default `mysql_safeguard=true` blocks removal. Verify inventory, recoverable backups and scope. Append `--check` to the selected command for a preview.
 
-```bash
-# 1. Stop the entire cluster and deregister monitoring; retain /data/mysql and managed configuration
-./mysql-rm.yml -l my-test -e mysql_safeguard=false -e mysql_rm_data=false
+| Goal | Command | Local impact |
+|:---|:---|:---|
+| Stop the cluster | `./mysql-rm.yml -l my-test -e mysql_safeguard=false -e mysql_rm_data=false` | Unregister monitoring and stop services, retaining data and configuration |
+| Destroy the cluster | `./mysql-rm.yml -l my-test -e mysql_safeguard=false` | Stop services and remove data, managed configuration and runtime state |
+| Destroy and uninstall | Add `-e mysql_rm_pkg=true` to the preceding command | Also uninstall MySQL stack packages |
+{.full-width .wide .expand}
 
-# Restart and automatically recover all three nodes; no manual lock-file removal or rebootCluster required
-./mysql.yml -l my-test
+After a stop with data retained, restore the cluster with `./mysql.yml -l my-test`. Detaching one HA member requires `mysql_rm_data=true`. The playbook always preserves `mysql_backup_dir`. It no longer uses `mysql_rm_confirm` or a retirement lock file.
 
-# 2. Destroy the entire cluster: remove /data/mysql and managed configuration, retain /data/backups/mysql
-./mysql-rm.yml -l my-test -e mysql_safeguard=false
-
-# To uninstall packages as well:
-./mysql-rm.yml -l my-test -e mysql_safeguard=false -e mysql_rm_pkg=true
-```
-
-Notes:
-
-- This version no longer writes `.pigsty-mysql-retired` or requires `mysql_rm_confirm`;
-- `-e mysql_rm_data=false` is supported only when stopping the entire cluster, including a standalone cluster; single-member removal requires `mysql_rm_data=true`;
-- `mysql-rm.yml` **never deletes `mysql_backup_dir` (`/data/backups/mysql`)**. Administrators must remove old physical backups manually after confirming they are no longer needed.
 
 --------
 
@@ -231,50 +222,65 @@ Check backup freshness on **all HA members** because backups follow the primary:
 ansible my-test -b -a 'ls -l /data/backups/mysql/my-test/latest'
 ```
 
-Backup monitoring and troubleshooting:
+A member that has never been primary may have no local `latest`. Check the backup ID and `source_uuid` in `backup.ok` and `full-prepared` in `xtrabackup_checkpoints`. Standalone uses `@@server_uuid` and HA uses `@@global.group_replication_group_name`. Retention applies per host and source. Review older backups without markers or with different UUIDs separately.
 
-- After a successful backup, the script atomically updates `/var/lib/node_exporter/textfile/mysql.prom` with `mysql_backup_last_success_timestamp_seconds` and `mysql_backup_size_bytes`. VictoriaMetrics derives `mysql:ins:backup_time` and `mysql:cls:backup_time`; no successful cluster backup for 30 hours triggers `MySQLBackupStale` (`WARN`);
-- On failure, previously committed backups and the `latest` symlink remain intact. Detailed XtraBackup logs for the failed run are retained in `/var/lib/pigsty/mysql-backup/<UTC-timestamp>.log`.
+A successful backup updates `/var/lib/node_exporter/textfile/mysql.prom`. A first failure records a zero timestamp and later failures preserve the last success. Check `/var/lib/pigsty/mysql-backup/<UTC timestamp>.log` for backup or prepare failures. `mysql:cls:backup_time` takes the latest success across members. [`MySQLBackupStale`](/docs/mysql/monitor) fires when it is over 30 hours old for 5 minutes. Also check scrape targets and timers, since absent metrics cannot trigger this expression.
+
 
 --------
 
 ## Restore from Physical Backup
 
-The following runbook restores a standalone instance to its latest backup. **This is destructive**: writes after the backup are lost. Confirm that the `latest` timestamp is acceptable. If `mysql_data` is customized, replace `/data/mysql` below with the actual path. For a full HA rebuild, restore one member first and Clone the remaining empty nodes from it.
+> [!WARNING] Copy-back returns a standalone instance to the selected full backup
+> This example restores `my-meta-1` on the same host while its source is still queryable and the managed configuration, credentials and original ownership marker are intact. Stop application writes and check the recovery point, credentials, free space and rollback window. Preserve the original datadir and a backup copy. For HA, first consider [member replacement](#replace-a-failed-member) or [complete outage recovery](#recover-from-a-complete-outage). Never overwrite three members with the same standalone datadir.
+
+Run the following Bash script on the **database host**. Adjust `svc` (`mysql` on Debian / Ubuntu), datadir and backup path for the host. The example requires an ordinary datadir. Use a separate recovery plan for a mount point, symlink or missing ownership marker.
 
 ```bash
-# 0. Verify the backup is committed: backup.ok must exist
-BK=/data/backups/mysql/my-meta/latest
-sudo test -f "$BK/backup.ok" && sudo cat "$BK/backup.ok"
+(
+  set -euo pipefail
+  svc=mysqld
+  data=/data/mysql
+  base=/data/backups/mysql/my-meta
+  old="$data.pre-restore-$(date -u +%Y%m%dT%H%M%SZ)"
+  client=(sudo mysql --defaults-extra-file=/etc/mysql/pigsty/root.cnf
+          --protocol=socket --socket=/var/run/mysqld/mysqld.sock)
+  test "$(sudo realpath -e "$data")" = "$data"
+  if mountpoint -q "$data"; then exit 1; fi
+  sudo test ! -e "$old"
+  sudo test ! -L "$old"
+  sudo test -s "$data/.pigsty-mysql-initialized"
+  bk=$(sudo realpath -e "$base/latest")
+  test "$(dirname "$bk")" = "$base"
+  uuid=$("${client[@]}" -NBe 'SELECT @@server_uuid')
+  sudo grep -Fxq "source_uuid $uuid" "$bk/backup.ok"
+  sudo grep -Fxq "committed full backup $(basename "$bk")" "$bk/backup.ok"
+  sudo grep -Eq '^backup_type[[:space:]]*=[[:space:]]*full-prepared$' "$bk/xtrabackup_checkpoints"
 
-# 1. Stop the backup timer, any running backup, and MySQL; preserve existing data (use mysql on Debian/Ubuntu)
-sudo systemctl stop mysql-backup.timer mysql-backup.service mysqld
-sudo mv /data/mysql /data/mysql.destroyed
-
-# 2. Copy back the prepared backup; no --prepare is needed, but always pass --no-defaults and --datadir
-sudo install -d -m 0750 -o mysql -g mysql /data/mysql
-sudo xtrabackup --no-defaults --copy-back --target-dir="$BK" --datadir=/data/mysql
-sudo rm -f /data/mysql/backup.ok /data/mysql/backup.log   # bookkeeping files carried over by copy-back
-
-# 3. Recreate runtime subdirectories not included in the backup
-sudo install -d -m 0750 -o mysql -g mysql /data/mysql/binlog /data/mysql/tmp
-
-# 4. Recreate the Pigsty ownership marker (set cluster/instance/topology for your instance)
-echo '{"version": 1, "cluster": "my-meta", "instance": "my-meta-1", "topology": "standalone"}' | \
-  sudo tee /data/mysql/.pigsty-mysql-initialized > /dev/null
-sudo chmod 0600 /data/mysql/.pigsty-mysql-initialized
-sudo chown -R mysql:mysql /data/mysql
-
-# 5. Restore SELinux contexts on EL, then start MySQL and the backup timer
-sudo restorecon -RF /data/mysql 2>/dev/null || true
-sudo systemctl start mysqld mysql-backup.timer
-
-# 6. Verify data and GTID position; confirm the playbook still converges
-my -e 'SELECT @@gtid_executed; SHOW DATABASES;'
-./mysql.yml -l my-meta        # expect a green run (changed=0 or routine items only)
+  sudo systemctl stop mysql-backup.timer
+  test "$(systemctl is-active mysql-backup.service || true)" = inactive
+  sudo systemctl stop "$svc"
+  test "$(systemctl is-active "$svc" || true)" = inactive
+  sudo mv -T "$data" "$old"
+  sudo install -d -m 0750 -o mysql -g mysql "$data"
+  sudo xtrabackup --no-defaults --copy-back --target-dir="$bk" --datadir="$data"
+  sudo rm -f "$data/backup.ok" "$data/backup.log"
+  sudo install -d -m 0750 -o mysql -g mysql "$data/binlog" "$data/tmp"
+  sudo install -m 0600 -o mysql -g mysql "$old/.pigsty-mysql-initialized" "$data/.pigsty-mysql-initialized"
+  sudo chown -R mysql:mysql "$data"
+  if command -v restorecon >/dev/null; then sudo restorecon -RF "$data"; fi
+  sudo systemctl start "$svc"
+  "${client[@]}" -e 'SELECT @@server_uuid, @@gtid_executed; SHOW DATABASES;'
+)
 ```
 
-The step-4 marker proves datadir ownership. Missing or mismatched contents cause `mysql.yml` to reject the restored directory. For HA, use `"topology": "innodb_cluster"` and the member's own instance name.
+If a check or startup fails, stop and retain both directories for diagnosis. Never fabricate `.pigsty-mysql-initialized` to adopt unknown data. Verify application tables, key records and GTIDs. After successful validation, run the full playbook on the **control node** to restore the backup timer and check backups.
+
+```bash
+./mysql.yml -l my-meta
+```
+
+Copy-back can generate a new standalone `server_uuid`. When the UUID changes and backups are enabled, `--initial` creates a new baseline. Check the source and timestamp in `latest/backup.ok` and the status of `mysql-backup.timer` before reopening writes.
 
 
 --------

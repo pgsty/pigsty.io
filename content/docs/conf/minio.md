@@ -23,13 +23,24 @@ For more tutorials, see the **[MINIO](/docs/minio/)** module documentation.
 - OS Arch: `x86_64`, `aarch64`
 - Related: [`meta`](/docs/conf/meta/)
 
-Usage:
+Run these commands on the admin node of a fresh installation. `-s` preserves the example addresses and `-g` generates random passwords.
 
 ```bash
-./configure -c demo/minio
+./bootstrap
+./configure -s -g -c demo/minio
 ```
 
-> Note: This template has four nodes. After you generate the configuration, change the IP addresses of the other three nodes.
+Edit `pigsty.yml`. Check all four host addresses, `admin_ip`, the VIP, `vip_vrid`, the network interface, and `node_etc_hosts`. Assign an unused VIP and VRID, and [replace remaining example credentials](/docs/setup/security/). Update the HAProxy backends and console endpoints too. Verify that each host has four separate drives mounted at `/data1` through `/data4` before deploying.
+
+```bash
+bin/validate pigsty.yml
+./deploy.yml -i pigsty.yml -l 'localhost,all' --list-hosts --list-tasks
+./deploy.yml -i pigsty.yml -l 'localhost,all'
+```
+
+`deploy.yml` deploys Silo after INFRA and NODE. A successful installation needs no additional `minio.yml` run. Rerunning the entire [MINIO playbook](/docs/minio/playbook/) restarts the selected members in parallel.
+
+With `repo_enabled: false`, all four nodes install directly from the upstream repositories in `node_repo_modules: node,infra,pgsql`. The `pgsql` repository supplies dependencies for system utilities. The inventory contains no PostgreSQL cluster. For offline deployments, [prepare a local repository](/docs/infra/admin/repo/) and make sure it includes Silo.
 
 
 --------
@@ -48,23 +59,20 @@ Source: [`pigsty/conf/demo/minio.yml`](https://github.com/pgsty/pigsty/blob/main
 `demo/minio` provides a reference configuration for production object storage. It uses the Multi-Node Multi-Drive (MNMD) architecture. Its volume layout, HAProxy health checks, and clients retain MinIO-compatible interfaces.
 
 **Key Features**:
-- **Multi-Node Multi-Drive Architecture**: 4 nodes × 4 drives = 16-drive erasure coding group
+- **Multi-Node Multi-Drive Architecture**: 4 nodes × 4 drives for a total of 16 data drives
 - **L2 VIP High Availability**: Virtual IP binding via Keepalived
 - **HAProxy Load Balancing**: Unified access endpoint on port 9002
 - **Fine-grained Permissions**: Separate users and buckets for different applications
 
-**Access**:
+The playbook configures the `sss` alias for the deployment user. Check the VIP, drive count, and buckets from the admin node.
 
 ```bash
-# Configure the S3 alias with mcli (via HAProxy load balancing)
-mcli alias set sss https://sss.pigsty:9002 minioadmin S3User.MinIO
-
-# List buckets
+curl -fsS --cacert /etc/pki/ca.crt -o /dev/null -w '%{http_code}\n' https://sss.pigsty:9002/minio/health/live
+mcli admin info sss
 mcli ls sss/
-
-# Use console
-# Visit https://m.pigsty or https://m10-m13.pigsty
 ```
+
+Expect HTTP 200, 16 drives online, and three buckets named `data`, `meta`, and `pgsql`. Once DNS is configured, open the console at `https://m.pigsty`.
 
 **Use Cases**:
 - Environments requiring S3-compatible object storage
@@ -74,6 +82,6 @@ mcli ls sss/
 
 **Notes**:
 - Each node requires 4 independent disks mounted at `/data1` - `/data4`
-- The `vm_image` and `vm_disks` fields are descriptive metadata, not inputs to Vagrant or Terraform. The `vagrant/spec/minio.rb` example allocates four 32 GiB data disks per node. Configure disks in the provider specification and verify the mounts on existing hosts.
+- Barn reads `vm_image` and `vm_disks`. This template requests `u24` and four 64 GiB data drives per node. Vagrant and Terraform use their own specifications. Prepare the mounts separately on existing hosts.
 - We recommend at least 4 nodes for erasure coding redundancy in production.
 - VIP requires proper network interface configuration (`vip_interface`)

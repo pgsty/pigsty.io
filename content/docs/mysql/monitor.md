@@ -79,6 +79,8 @@ Group Replication panels apply only to `innodb_cluster`. No data is expected for
 | `MySQLBackupStale` | `WARN` | `5m` | `time() - mysql:cls:backup_time > 30 * 3600`: no successful local full backup across the cluster for 30 hours, or the first backup failed |
 {.full-width .wide .expand}
 
+On an initial backup failure, the script writes a zero timestamp if the metrics directory exists and the metrics file does not. Later failures preserve the last success time. `MySQLBackupStale` uses the most recent success across the cluster. If the entire series is missing, the expression yields no result. Check the timer, `mysql.prom`, and scrape targets separately.
+
 Observed behavior: automatic primary failover (about 20 seconds) briefly enters pending without firing a false alarm. A real complete outage or offline member triggers `MySQLClusterDown` or `MySQLClusterDegraded` after its duration window.
 
 --------

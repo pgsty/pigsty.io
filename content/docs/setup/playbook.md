@@ -19,20 +19,26 @@ Ansible knowledge helps you manage Pigsty, but the single-node procedure does no
 
 ## Deploy Playbook
 
-Pigsty's **`deploy.yml`** deploys six core-chain modules together: CA/repositories and INFRA, NODE, ETCD, plus configured VAULT, MINIO, and PGSQL. Optional Redis, Docker, Kafka, and native MySQL still require their own playbooks even when declared in inventory.
+On a fresh installation, **`deploy.yml`** initializes the CA, package repositories and five modules according to the inventory (INFRA, NODE, ETCD, MINIO and PGSQL). VAULT, Redis, Docker, Kafka and native MySQL have separate playbooks. For OpenBao, run `./vault.yml -i pigsty.yml -l vault` after node setup.
 
-| Playbook | Command | Group | `infra` | `[nodes]` | `etcd` | `vault` | `minio` | `[pgsql]` |
-|-------------|---------------|------------|:-------:|:---------:|:------:|:-------:|:-------:|:---------:|
-| `infra.yml` | `./infra.yml` | `-l infra` |    ✓    |     ✓     |        |         |         |           |
-| `node.yml`  | `./node.yml`  |            |         |     ✓     |        |         |         |           |
-| `etcd.yml`  | `./etcd.yml`  | `-l etcd`  |         |           |   ✓    |         |         |           |
-| `vault.yml` | `./vault.yml` | `-l vault` |         |           |        |    ✓    |         |           |
-| `minio.yml` | `./minio.yml` | `-l minio` |         |           |        |         |    ✓    |           |
-| `pgsql.yml` | `./pgsql.yml` |            |         |           |        |         |         |     ✓     |
+These examples use `pigsty.yml`. Append `--list-hosts --list-tasks` to review the scope first. The `-l` option can only narrow the set of hosts already selected by a play.
+
+| Task | Command | Targets and prerequisites |
+|:---|:---|:---|
+| Initial deployment | `./deploy.yml -i pigsty.yml -l 'localhost,all'` | Local CA, infrastructure, managed nodes, and any ETCD, MINIO, or PGSQL clusters defined in the inventory |
+| Initialize infrastructure separately | `./infra.yml -i pigsty.yml -l 'localhost,infra'` | `localhost` creates the CA. The `infra` nodes get the repository, NODE, and INFRA |
+| Add a node | `./node.yml -i pigsty.yml -l <ip>` | Replace `<ip>` with a new node in the inventory |
+| Install ETCD | `./etcd.yml -i pigsty.yml -l etcd` | The `etcd` group |
+| Install OpenBao | `./vault.yml -i pigsty.yml -l vault` | The `vault` group after node provisioning |
+| Install Silo | `./minio.yml -i pigsty.yml -l minio` | Example group `minio` with `minio_cluster` defined |
+| Create a PostgreSQL cluster | `./pgsql.yml -i pigsty.yml -l pg-meta` | Example group `pg-meta` with `pg_cluster` defined |
 {.full-width .wide .expand}
 
-You can apply the core configuration in one run with `deploy.yml`.
-For deployment in stages, follow the [Customization Guide](/docs/setup/config/).
+**Choose the command for your task.** Skip modules that `deploy.yml` already completed. Scope maintenance to the relevant task tags. A full rerun can restart PostgreSQL or Silo.
+Before provisioning an existing database again, review [`baseline`](/docs/pgsql/config/db/#baseline) in `pg_databases`. For example, `cmdb.sql` in `conf/meta.yml` drops and recreates the `pigsty` and `pglog` schemas.
+
+See the [Customization Guide](/docs/setup/config/) for incremental deployment and [Transparent Data Encryption](/docs/pgsql/admin/tde/) to enable table encryption after installing OpenBao on a single node.
+
 
 ## Install Ansible
 
@@ -85,7 +91,7 @@ Use these four arguments to control execution:
 ./node.yml                         # Run node playbook on all hosts
 ./pgsql.yml -l pg-test             # Run pgsql playbook on pg-test cluster
 ./infra.yml -t repo_build          # Run infra.yml subtask repo_build
-./pgsql-rm.yml -l pg-test -e pg_rm_pkg=false --check # Preflight removal while keeping packages
+./pgsql-rm.yml -l pg-test -e pg_rm_pkg=false --check  # Preview removal with packages retained
 ./infra.yml -i conf/mynginx.yml    # Use another location's config file
 ```
 
@@ -100,7 +106,7 @@ The selector can contain an IP address, group name, or pattern.
 ./pgsql.yml -l 10.10.10.10               # Run on single host 10.10.10.10
 ./pgsql.yml -l pg-*                      # Run on hosts/groups matching glob `pg-*`
 ./pgsql.yml -l '10.10.10.11,&pg-test'    # Run on 10.10.10.11 in pg-test group
-./pgsql-rm.yml -l 'pg-test,!10.10.10.11' --check # Preflight removal; verify target and backups before execution
+./pgsql-rm.yml -l 'pg-test,!10.10.10.11' --list-hosts # List the remaining targets after excluding this node
 ```
 
 See the [Ansible host and group patterns](https://docs.ansible.com/ansible/latest/inventory_guide/intro_patterns.html) for the selection rules.
@@ -126,7 +132,7 @@ To select multiple tags, separate them with commas:
 
 ```bash
 ./node.yml  -t node_repo,node_pkg   # Add repos, then install packages
-./pgsql.yml -t pg_hba,pg_reload     # Configure, then reload pg hba rules
+./pgsql.yml -l pg-test -t pg_hba,pg_reload     # Configure, then reload pg hba rules
 ```
 
 ## Extra Vars
@@ -142,8 +148,8 @@ You can supply `-e` more than once:
 # Initialize a specific Redis instance: 10.10.10.11:6379
 ./redis.yml -l 10.10.10.11 -e redis_port=6379 -t redis
 
-# Remove PostgreSQL but keep packages and data
-./pgsql-rm.yml -l pg-test -e pg_rm_pkg=false -e pg_rm_data=false --check
+# Preview removal with PostgreSQL data, pgBackRest backups and packages retained
+./pgsql-rm.yml -l pg-test -e pg_rm_data=false -e pg_rm_backup=false -e pg_rm_pkg=false --check
 ```
 
 For lists, objects, or multiple variables, supply a JSON string:
@@ -192,7 +198,7 @@ You can add your own playbooks or change their tasks for your deployment require
 
 |                  Module                  | Playbook                                                                                   | Function                            |
 |:------------------------------------:|--------------------------------------------------------------------------------------------|:-----------------------------------|
-|  [**INFRA**](/docs/infra/playbook/)  | [**`deploy.yml`**](https://github.com/pgsty/pigsty/blob/main/deploy.yml)                   | One-click deploy Pigsty on current node             |
+|  [**INFRA**](/docs/infra/playbook/)  | [**`deploy.yml`**](https://github.com/pgsty/pigsty/blob/main/deploy.yml)                   | Install core modules on the selected inventory hosts             |
 |  [**INFRA**](/docs/infra/playbook/)  | [**`infra.yml`**](https://github.com/pgsty/pigsty/blob/main/infra.yml)                     | Initialize Pigsty infrastructure on infra nodes       |
 |  [**INFRA**](/docs/infra/playbook/)  | [**`infra-rm.yml`**](https://github.com/pgsty/pigsty/blob/main/infra-rm.yml)               | Remove infrastructure components from infra nodes   |
 |  [**INFRA**](/docs/infra/playbook/)  | [**`cache.yml`**](https://github.com/pgsty/pigsty/blob/main/cache.yml)                     | Create offline packages from target node            |
@@ -204,6 +210,7 @@ You can add your own playbooks or change their tasks for your deployment require
 |  [**PGSQL**](/docs/pgsql/playbook/)  | [**`pgsql-db.yml`**](https://github.com/pgsty/pigsty/blob/main/pgsql-db.yml)               | Add new business database to existing cluster       |
 |  [**PGSQL**](/docs/pgsql/playbook/)  | [**`pgsql-user.yml`**](https://github.com/pgsty/pigsty/blob/main/pgsql-user.yml)           | Add new business user to existing cluster           |
 |  [**PGSQL**](/docs/pgsql/playbook/)  | [**`pgsql-pitr.yml`**](https://github.com/pgsty/pigsty/blob/main/pgsql-pitr.yml)           | Perform point-in-time recovery on cluster           |
+| [**PGSQL**](/docs/pgsql/playbook/#pgsql-tdeyml) | [**`pgsql-tde.yml`**](https://github.com/pgsty/pigsty/blob/main/pgsql-tde.yml) | Configure OpenBao-backed table encryption on single-node Mimus or Percona |
 |  [**PGSQL**](/docs/pgsql/playbook/)  | [**`pgsql-monitor.yml`**](https://github.com/pgsty/pigsty/blob/main/pgsql-monitor.yml)     | Monitor remote PostgreSQL with local exporter       |
 |  [**PGSQL**](/docs/pgsql/playbook/)  | [**`pgsql-migration.yml`**](https://github.com/pgsty/pigsty/blob/main/pgsql-migration.yml) | Generate migration manual and scripts               |
 |  [**PGSQL**](/docs/pgsql/playbook/)  | [**`slim.yml`**](https://github.com/pgsty/pigsty/blob/main/slim.yml)                       | Install Pigsty with minimal components              |

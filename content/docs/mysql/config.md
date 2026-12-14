@@ -16,9 +16,23 @@ Declare the cluster in inventory. `mysql.yml` adjusts live state to match. This 
 ## Before You Deploy
 
 - Manage nodes with [`NODE`](/docs/node). Install the shared CA at `/etc/pki/ca.crt` through `node_ca`. MYSQL issues leaf certificates only.
-- Include `mysql` in repositories with `node_repo_modules: node,infra,mysql`, or cache packages locally with `repo_extra_packages: [mysql]`.
+- Use the online repositories in the [demo inventory](/docs/conf/mysql84/) or prepare a local repository with MySQL on the admin node.
 - Use supported platforms: `x86_64` EL 8/9/10, Debian 12/13, Ubuntu 22/24; or `aarch64` EL 9/10.
 - Replace all three platform passwords (`mysql_root_password`, `mysql_monitor_password`, `mysql_cluster_password`) with production values. Preflight rejects `CHANGE_ME` prefixes and INI interpolation expressions of the form `%(...)s` in `mysql_monitor_password`.
+
+### Select package repositories
+
+For online installs, the demo sets `repo_enabled: false` and `node_repo_modules: node,infra,pgsql,mysql`. To use a local repository, replace those two entries under `all.vars` with the following four settings.
+
+```yaml
+repo_enabled: true
+repo_modules: node,infra,pgsql,mysql
+repo_extra_packages: [mysql]
+node_repo_modules: local
+```
+
+`repo_modules` selects upstream repositories for the build on the admin node. The default package set needs tools and dependencies from `pgsql`. Enabling that repository does not create a PostgreSQL instance. The `mysql` entry in `repo_extra_packages` expands to a package set. [Build the local repository](/docs/infra/admin/repo/) for the target OS and architecture before pointing nodes at `local`.
+
 
 --------
 
@@ -79,7 +93,7 @@ my-test:
 Deployment creates single-primary MGR: one writable PRIMARY and two read-only SECONDARY members, tolerating one failure. Each member runs Router, so any member's `6446` reaches the current primary. If the group's [`NODE`](/docs/node) module enables a Layer 2 VIP (`vip_enabled: true`, `vip_address`, `vip_vrid`), it is added to every member's TLS leaf certificate SANs. Clients can use `<vip>:6446` (RW) and `<vip>:6447` (RO).
 
 > [!WARNING] Cluster Convergence and Partial Limits
-> Full `mysql.yml` runs involving bootstrap, configuration, or topology coordination must select **all members** with `-l`, or omit `-l` to converge every MySQL cluster. Preflight rejects partial selection. Only independent phases `-t mysql_provision` (including `mysql_db` and `mysql_user`, with the current PRIMARY included), `-t mysql_backup`, and `-t mysql_monitor` permit convergence on a surviving subset of a degraded cluster.
+> Select all members for deployment, bootstrap or configuration changes. `mysql_provision` and its aliases `mysql_db`, `mysql_user` and `mysql_platform_user` accept a subset that includes the current PRIMARY on apply. `mysql_backup`, `mysql_monitor` (alias `monitor`) and `mysql_exporter` also accept partial limits. With only `mysql_register`, `register` or `add_metrics` the playbook checks inventory identity and updates targets on INFRA without contacting MySQL hosts.
 
 --------
 
@@ -183,14 +197,14 @@ Data directory conventions:
 
 The backup contract (details in [Administration](/docs/mysql/admin#manage-backups)):
 
-- Run a daily XtraBackup **full physical backup**, immediately followed by `--prepare`, yielding a directory ready for copy-back. The first `mysql_backup` phase creates an initial baseline if no backup exists;
+- Each daily XtraBackup **full physical backup** is followed by `--prepare`. The first run or a missing reusable backup from the same source triggers an initial backup attempt.
 - Standalone nodes back up locally. Every HA member has a timer, but **only the current writable PRIMARY executes the backup**; other members skip it;
-- Backups live under `<mysql_backup_dir>/<mysql_cluster>/<UTC-timestamp>/`. The `latest` symlink atomically points to the newest backup containing `backup.ok`; prune according to `mysql_backup_retention` (default `3`);
+- The path is `<mysql_backup_dir>/<mysql_cluster>/<UTC timestamp>/`. The `latest` symlink changes atomically. By default `mysql_backup_retention` retains three committed full backups per host and source UUID.
 - Each successful backup writes its timestamp and size to `/var/lib/node_exporter/textfile/mysql.prom` for `MySQLBackupStale` monitoring;
 - No incremental chains, binlog archiving, or PITR. Standalone recovery reaches the most recent backup.
 
 > [!WARNING] Backups follow the primary
-> After failover, backups use the new primary's local disk. Compare `latest` timestamps on **all members** and select the newest.
+> After a switchover, backups go to the new primary’s local disk. Check `latest`, `source_uuid` and preparation status on all members. Choose a backup from the intended replication group that meets the recovery objective.
 > For off-site protection, synchronize backups yourself, for example with scheduled rclone or rsync.
 
 
@@ -258,7 +272,8 @@ all:
   vars:
     version: v4.7.0
     admin_ip: 10.10.10.10
-    node_repo_modules: node,infra,mysql
+    repo_enabled: false
+    node_repo_modules: node,infra,pgsql,mysql
     node_tune: oltp
 
     mysql_root_password: MySQL.Root
