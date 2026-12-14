@@ -5,7 +5,7 @@ description: "PostgreSQL extensions that require dynamic loading"
 weight: 10
 ---
 
-The following **137** extensions require loading in [`shared_preload_libraries`](https://www.postgresql.org/docs/current/runtime-config-client.html#GUC-SHARED-PRELOAD-LIBRARIES) to function properly.
+The following **138** extensions require loading in [`shared_preload_libraries`](https://www.postgresql.org/docs/current/runtime-config-client.html#GUC-SHARED-PRELOAD-LIBRARIES) to function properly.
 
 You need to modify the [`shared_preload_libraries`](https://www.postgresql.org/docs/current/runtime-config-client.html#GUC-SHARED-PRELOAD-LIBRARIES) parameter in `postgresql.conf`, add the extension library, and restart the database.
 
@@ -40,6 +40,7 @@ You need to modify the [`shared_preload_libraries`](https://www.postgresql.org/d
 | [`pg_lake_engine`](/ext/e/pg_lake_engine) | `pg_extension_base` | Query engine for data lake queries |
 | [`pg_lake_table`](/ext/e/pg_lake_table) | `pg_extension_base` | Data lake tables and Iceberg tables |
 | [`pg_lake_copy`](/ext/e/pg_lake_copy) | `pg_extension_base` | Copy to/from data lake files |
+| [`pg_lake_spatial`](/ext/e/pg_lake_spatial) | `pg_extension_base` | Adds geospatial file-format and spatial-function support to pg_lake through PostGIS and GDAL-backed workflows. |
 | [`age`](/ext/e/age) | `age` | AGE graph database extension |
 | [`onesparse`](/ext/e/onesparse) | `onesparse` | Sparse linear algebra and graph extension for PostgreSQL 18 |
 | [`pgrdf`](/ext/e/pgrdf) | `pgrdf` | RDF, SPARQL, SHACL, and OWL reasoning for PostgreSQL |
