@@ -47,7 +47,7 @@ For rule syntax, see [**HBA Configuration**](/docs/pgsql/config/hba). For authen
 | Action                                      | Description                                         | Risk |
 |:--------------------------------------------|:----------------------------------------------------|:----:|
 | [**Refresh HBA Rules**](#refresh-hba-rules) | Re-render config files and reload service           | Low  |
-| [**Verify HBA Rules**](#verify-hba-rules)   | View current rules, test connection auth            | Read |
+| [**Verify HBA Rules**](#verify-hba-rules)   | Inspect file rules and test a new connection            | Read |
 | [**Common Scenarios**](#common-scenarios)   | Add rules, block IP, role-based, post-expansion     | Low  |
 | [**Troubleshooting**](#troubleshooting)     | Connection rejected, auth failed, rules not applied |  -   |
 | [**Pgbouncer HBA**](#pgbouncer-hba)         | Pgbouncer connection pool HBA management            | Low  |
@@ -105,6 +105,10 @@ It then reloads the services to apply the rules.
 | `pgbouncer_reload` | Reload Pgbouncer config                           |
 {.full-width}
 
+`pg_reload` is both a PostgreSQL reload tag and a boolean parameter. The parameter defaults to `true` and controls reloading both PostgreSQL and PgBouncer. Setting it to `false` still renders the files but defers the reload. `pgbouncer_enabled=false` skips PgBouncer tasks.
+
+Both templates include a generation timestamp with minute precision. A later run can change only that comment. Explicit reloads also count as `changed` in Ansible. Check the rules themselves and test authentication with a new connection.
+
 
 ----------------
 
@@ -112,13 +116,14 @@ It then reloads the services to apply the rules.
 
 After you refresh HBA rules, verify that the configuration applies correctly.
 
-**View current HBA rules**
+**Inspect the HBA file**
 
 ```sql {tab="SQL" group="sql-bash-test-connection" value="sql"}
 -- View PostgreSQL HBA rules (recommended)
 TABLE pg_hba_file_rules;
+SELECT line_number, error FROM pg_hba_file_rules WHERE error IS NOT NULL;
 
--- View matching rules for specific database
+-- Filter rules that explicitly list this database name
 SELECT * FROM pg_hba_file_rules WHERE database @> ARRAY['mydb']::text[];
 ```
 
@@ -141,14 +146,12 @@ psql -h <host> -p 5432 -U <user> -d <database> -c "SELECT 1"
 psql -h <host> -p 6432 -U <user> -d <database> -c "SELECT 1"
 ```
 
-**Check HBA config syntax**
+**Confirm the reload**
 
-```bash
-# Reload config (validates syntax)
-psql -c "SELECT pg_reload_conf()"
+`pg_hba_file_rules` parses the file on disk. Resolve rows with a non-null `error` before reloading. A `true` result from `pg_reload_conf()` confirms that the reload signal was sent. Check the PostgreSQL log and open a new connection from the intended client. Existing sessions do not reauthenticate. PgBouncer has its own HBA file and reload step.
 
-# If syntax errors, check logs
-tail -f /pg/log/postgres/postgresql-*.csv
+```sql
+SELECT pg_current_logfile();
 ```
 
 

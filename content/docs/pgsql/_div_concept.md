@@ -1,6 +1,6 @@
 ---
 title: Core Concepts
-weight: 1090
+weight: 1010
 sidebar_divider: true
 toc_hide: false
 module: [PGSQL]

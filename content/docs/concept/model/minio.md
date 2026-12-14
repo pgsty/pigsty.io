@@ -1,7 +1,7 @@
 ---
 title: MINIO Cluster Model
 linkTitle: Object Storage Cluster
-weight: 50
+weight: 1103
 description: The cluster, instance, and node identity model used when Pigsty's MINIO module deploys Silo.
 icon: fa-solid fa-boxes-stacked
 module: [MINIO]

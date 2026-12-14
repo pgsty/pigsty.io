@@ -31,7 +31,7 @@ all:
 > Database initialization scripts can then run `CREATE EXTENSION`.
 
 Extension availability depends on the major, distribution, and architecture. Native package aliases cover PG15–18 on EL8 and PG15–19 on the other supported platforms. With OS detection enabled on these platforms, `configure` rejects native PG14. Check the [extension matrix](https://pgext.cloud/matrix) for the target.
-If an extension is not included, add it through `repo_extra_packages`.
+When using a local repository, cache additional kernel or extension packages with [`repo_extra_packages`](/docs/infra/param#repo_extra_packages). Select packages for installation with `pg_packages` and `pg_extensions`. For direct upstream access, check that `node_repo_modules` includes the needed repositories.
 
 
 ----------------

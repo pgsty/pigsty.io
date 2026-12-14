@@ -32,7 +32,7 @@ The default Pigsty home directory is `~/pigsty`. It has this file structure:
   - demo/   {open=false}
     - Demonstration templates
   - build/   {open=false}
-    - Multi-platform build inventories
+    - Multi-platform build inventory, present only in a Git checkout
 - files/
   - victoria/   {open=false}
     - Rules and operations scripts
@@ -55,7 +55,8 @@ The default Pigsty home directory is `~/pigsty`. It has this file structure:
 - terraform/   {open=false}
   - OpenTofu cloud-resource templates (Terraform-compatible)
 - AGENTS.md · Production operations and AI agent guardrails
-- configure
+- bootstrap · Prepare control node dependencies and SSH access
+- configure · Generate the deployment inventory
 - ansible.cfg
 - pigsty.yml
 - deploy.yml / infra.yml / node.yml / etcd.yml / vault.yml / minio.yml / pgsql.yml / …
@@ -216,7 +217,7 @@ Default module data and backup directories are organized under `/data`:
 - etcd · etcd:etcd 0700, etcd_data/   {open=false}
 - infra · root:infra 0771, infrastructure data/   {open=false}
 - docker · root:root 0755, Docker data/   {open=false}
-- kafka · kafka:kafka 0700, kafka_data/   {open=false}
+- kafka · kafka:kafka 0750, kafka_data/   {open=false}
 - mysql · mysql:mysql 0750, default mysql_data for native MySQL 8.4/   {open=false}
 - juice · root:root 0755, default juice_cache/   {open=false}
 - … · Other component data directories/   {open=false}
@@ -365,6 +366,8 @@ The following parameters and internal variables are related to PostgreSQL direct
 
 Patroni keeps its connection credentials in `/pg/conf/pgpass`. The operating-system database user has a separate `~/.pgpass` for administrative commands and connections between Citus members.
 
+The `pg_key` tag also writes `/pg/conf/pg.key` (`pg_dbsu:postgres 0600`) and `/pg/bin/pg-getkey` (`root:postgres 0750`). The script reads the key file by default. If any extension uses this key, keep a separate copy of the original key and any custom retrieval script. See [server secret key](/docs/pgsql/param/#pg_secret_key) and [TDE recovery](/docs/pgsql/admin/tde/).
+
 `/etc/pgbackrest` and `/etc/pgbouncer` are owned by `{{ pg_dbsu }}:postgres` with mode `0750`; `/etc/pgbackrest/pgbackrest.conf` uses `0640`. The local exporter writes configuration directly to `/etc/pg_exporter.yml`, without creating an `/etc/pg_exporter` subdirectory on PG nodes.
 
 **Data File Structure**
@@ -373,7 +376,7 @@ Patroni keeps its connection credentials in `/pg/conf/pgpass`. The operating-sys
 # Physical directories
 {{ pg_fs_main }}     /data/postgres                    # postgres:postgres 0700, primary data directory
 {{ pg_cluster_dir }} /data/postgres/pg-test-18         # postgres:postgres 0700, cluster directory
-                     /data/postgres/pg-test-18/bin     # postgres:postgres 0700 (scripts root:postgres 0755)
+                     /data/postgres/pg-test-18/bin     # postgres:postgres 0700 (scripts root:postgres 0755, pg-getkey 0750)
                      /data/postgres/pg-test-18/log     # postgres:postgres 0750, logs
                      /data/postgres/pg-test-18/tmp     # postgres:postgres 0700, temp files
                      /data/postgres/pg-test-18/cert    # postgres:postgres 0700, certs
@@ -519,8 +522,10 @@ VAULT runs OpenBao as `openbao.service`. Its node and admin-node layout is:
       - server.key · root:openbao 0640
   - profile.d/
     - bao.sh · root:root 0644, CLI environment (BAO_ADDR / BAO_CACERT)
+  - cron.d/vault-backup · root:root 0644, staggered daily backups on each member
   - systemd/system/
     - openbao.service · root:root 0644, Pigsty-rendered unit
+- usr/local/bin/vault-backup · root:root 0755, requests a snapshot from the active member
 - data/vault · openbao:openbao 0700, default vault_data/
   - raft · openbao:openbao 0700, embedded Raft storage/   {open=false}
   - backup · root:root 0700, daily vault-*.snap snapshots (0600) and .backup.lock/   {open=false}
@@ -530,3 +535,45 @@ VAULT runs OpenBao as `openbao.service`. Its node and admin-node layout is:
 - infra/targets/vault/
   - <cluster>-<seq>.yml · victoria:infra 0640, FileSD target
 ```
+
+The admin node keeps `init.json`, `unseal.key` and `backup.token` in `files/pki/vault/`. By default, `backup/` receives the initial snapshot, the final snapshot before a cluster wipe and `vault-tde-<pg_cluster>.snap` after TDE setup. Daily snapshots stay on each member. Copy recent snapshots off site and store the matching unseal key separately. See [VAULT backup and recovery](/docs/vault/admin/).
+
+
+----------------
+
+## Kafka FHS
+
+[Kafka](/docs/kafka/config/) uses the following defaults. Both storage directories are relative to `kafka_data`.
+
+| Path | Purpose |
+|---|---|
+| `/data/kafka/` | kafka:kafka 0750. Partition logs in `data/` and KRaft metadata in `metadata/` |
+| `/etc/kafka/manifest.yml` | Cluster identity and initial controllers on each member, 0600 |
+| `/etc/kafka/secrets.yml` | Internal credentials for SCRAM clusters. Restore the matching copy |
+| `/etc/kafka/pki/` | Node TLS material in SCRAM mode |
+| `/etc/kafka/` | `server.properties` for the server, `admin.properties` and `controller.properties` for administration |
+| `/etc/default/kafka` | Service environment. Exporter hosts also have `/etc/default/kafka_exporter` |
+| `/etc/systemd/system/` | `kafka.service` and optional `kafka_exporter.service` |
+| `/usr/local/bin/pigsty-kafka-health` | Node health check |
+
+Identity in `metadata/meta.properties` must match the inventory and manifest. The admin node stores only certificate material in `files/pki/kafka/`. Never delete `meta.properties`, the manifest or secrets to bypass an identity check. Review the [retirement and cleanup policies](/docs/kafka/playbook/) before taking members offline.
+
+
+----------------
+
+## MySQL FHS
+
+Default paths for [native MySQL](/docs/mysql/config/), with local backups enabled.
+
+| Path | Purpose |
+|---|---|
+| `/data/mysql/` | mysql:mysql 0750. `mysql_data` contains the `.pigsty-mysql-initialized` identity marker |
+| `pigsty.cnf` | Under `/etc/my.cnf.d/` on RPM systems or `/etc/mysql/mysql.conf.d/` on DEB systems |
+| `/etc/mysql/pigsty/` | root:root 0700. Administrative client files, cluster scripts and backup configuration |
+| `/etc/mysql/pki/` | Server certificate and key. The CA is shared at `/etc/pki/ca.crt` |
+| `/var/log/mysql/` | MySQL logs. Runtime files live in `/var/run/mysqld/` |
+| `/usr/local/bin/mysql-backup` | Run by `mysql-backup.service` when `mysql-backup.timer` fires |
+| `/data/backups/mysql/<mysql_cluster>/<UTC>/` | Local full backup, for example `20260101T030000Z` |
+| `/var/lib/pigsty/mysql-backup/` | Backup state. Metrics go to `/var/lib/node_exporter/textfile/mysql.prom` |
+
+Before restoring, verify the backup ID and source UUID in `backup.ok` and confirm `full-prepared` in `xtrabackup_checkpoints`. Directories ending in `.partial` are uncommitted. See [MySQL backup and recovery](/docs/mysql/admin/).

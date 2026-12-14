@@ -1,6 +1,6 @@
 ---
 title: Service Access
-weight: 221
+weight: 4000
 description: Pigsty uses HAProxy to provide service access, with optional pgBouncer
   for connection pooling, and optional L2 VIP and DNS access.
 icon: fa-solid fa-arrow-down-up-across-line
@@ -48,13 +48,13 @@ Every database cluster needs this basic service:
 Production clusters should provide at least these two services:
 
 - **Read-write service (primary)**: Write data: Can only be served by the primary.
-- **Read-only service (replica)**: Read data: Can be served by replicas; falls back to primary when no replicas are available
+- **Read service (replica)** routes read traffic. The default health check also accepts the primary.
 
 Depending on the workload, add services such as:
 
 - **Default direct service (default)**: Let administrators bypass the connection pool.
-- **Offline replica service (offline)**: Use a dedicated replica for ETL and analytics, separate from online reads.
-- **Sync replica service (standby)**: Serve reads without replication delay from a [synchronous standby](/docs/pgsql/config/cluster#sync-standby) or primary.
+- **Offline service (offline)** prefers designated healthy replicas for ETL and analytics.
+- **Synchronous standby service (standby)** can be configured to prefer a [synchronous standby](/docs/pgsql/config/cluster/#sync-standby).
 - **Delayed replica service (delayed)**: Read earlier cluster data from [delayed replicas](/docs/pgsql/config/cluster/#delayed-cluster).
 
 
@@ -90,12 +90,14 @@ Different **ports** select different [PostgreSQL services](#service-overview).
 | 5432 | postgres | Database | Direct access to postgres server |
 | 6432 | pgbouncer | Middleware | Access postgres through connection pool middleware |
 | 5433 | primary | Service | Access primary pgbouncer (or postgres) |
-| 5434 | replica | Service | Access replica pgbouncer (or postgres) |
+| 5434 | replica | Service | Reads, including eligible primary connections |
 | 5436 | default | Service | Access primary postgres |
-| 5438 | offline | Service | Access offline postgres |
+| 5438 | offline | Service | Direct access to eligible replicas |
 
 **Combinations**
 
+
+The default [replica service](/docs/pgsql/service/#replica-service) checks `/read-only`, which accepts the primary. Use a read-only database role to prevent writes. The [offline service](/docs/pgsql/service/#offline-service) checks `/replica`, so a single primary has no eligible backend.
 
 ```bash
 # Access via cluster domain (this example assumes a cluster VIP; without one, DNS resolves to the primary IP by default)

@@ -1,6 +1,6 @@
 ---
 title: Authentication / HBA
-weight: 1604
+weight: 1404
 description: Detailed explanation of Host-Based Authentication (HBA) in Pigsty.
 icon: fa-solid fa-key
 module: [PGSQL]

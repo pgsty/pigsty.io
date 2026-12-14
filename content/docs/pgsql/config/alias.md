@@ -30,10 +30,14 @@ Pigsty converts it to the correct package names:
 ```yaml
 # Using aliases - simple, unified, cross-platform
 pg_extensions: [ postgis, pgvector, timescaledb ]
+```
 
+```yaml
 # Equivalent to actual package names on EL9 + PG18
 pg_extensions: [ postgis37_18, pgvector_18, timescaledb-tsl_18 ]
+```
 
+```yaml
 # Equivalent to actual package names on Ubuntu 24 + PG18
 pg_extensions: [ postgresql-18-postgis-3, postgresql-18-pgvector, postgresql-18-timescaledb-tsl ]
 ```

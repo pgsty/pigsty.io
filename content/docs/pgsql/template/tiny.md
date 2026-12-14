@@ -12,7 +12,7 @@ categories: [Reference]
 It is designed for CPUs with 1-3 cores.
 It minimizes resource use, limits memory allocation, and disables parallel queries.
 
-> Pair with [**`node_tune`**](/docs/node/param#node_tune) = `tiny` for OS-level tuning.
+> Pair with [**`node_tune`**](/docs/node/param#node_tune-1) = `tiny` for OS-level tuning.
 
 
 ----------------
@@ -352,7 +352,7 @@ pg-growing:
 ## References
 
 - [**`pg_conf`**](/docs/pgsql/param#pg_conf): PostgreSQL config template selection
-- [**`node_tune`**](/docs/node/param#node_tune): OS tuning template, should match `pg_conf`
+- [**`node_tune`**](/docs/node/param#node_tune-1): OS tuning template, should match `pg_conf`
 - [**OLTP Template**](/docs/pgsql/template/oltp/): Transaction template, upgrade for 4C8G+
 - [**OLAP Template**](/docs/pgsql/template/olap/): Analytics template
 - [**CRIT Template**](/docs/pgsql/template/crit/): Critical business template

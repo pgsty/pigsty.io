@@ -1,6 +1,6 @@
 ---
 title: Database
-weight: 1602
+weight: 1402
 description: Database refers to the logical object created using the SQL command `CREATE
   DATABASE` within a database cluster.
 icon: fa-solid fa-coins
@@ -25,6 +25,8 @@ By default, Pigsty adds each business database to the Pgbouncer connection pool 
 ----------------
 
 ## Define Database
+
+The example uses `baseline: cmdb.sql` to initialize an empty database. Rerunning it drops and recreates the `pigsty` and `pglog` schemas. See [how to skip the baseline](/docs/pgsql/config/db/#baseline) before updating an existing database.
 
 Define business databases in the cluster parameter [`pg_databases`](/docs/pgsql/param#pg_databases).
 This parameter is an array of database definition objects.
@@ -99,7 +101,7 @@ Other parameters have defaults.
 - `parameters`: KV object, each KV defines a parameter that needs to be modified for the database through `ALTER DATABASE`.
 - `pgbouncer`: Boolean option, whether to add this database to Pgbouncer. All databases will be added to Pgbouncer list unless explicitly specified as `pgbouncer: false`.
 - `comment`: Database comment information.
-- `pool_auth_user` selects the role PgBouncer uses for [`auth_query`](/docs/pgsql/param#pgbouncer_auth_query) when the login is absent from `auth_file`. Pigsty uses the `SECURITY DEFINER` function `monitor.pgbouncer_auth(text)`. The lookup role needs `CONNECT` on the lookup database, `USAGE` on the `monitor` schema, and `EXECUTE` on that function.
+- With [`pgbouncer_auth_query`](/docs/pgsql/param#pgbouncer_auth_query) enabled, `pool_auth_user` selects the role PgBouncer uses for `auth_query` when the login is absent from `auth_file`. Pigsty uses the `SECURITY DEFINER` function `monitor.pgbouncer_auth(text)`. The lookup role needs `CONNECT` on the lookup database, `USAGE` on the `monitor` schema, and `EXECUTE` on that function.
 - `pool_mode`: Database level pgbouncer pool mode, default is transaction, i.e., transaction pooling. If left empty, will use [`pgbouncer_poolmode`](/docs/pgsql/param#pgbouncer_poolmode) parameter as default value.
 - `pool_size`: Database-level Pgbouncer default pool size, default `50`.
 - `pool_reserve`: Database-level Pgbouncer reserve pool, default `30`; when the regular pool is exhausted, at most this many burst connections can be added.
@@ -125,11 +127,7 @@ Add the definition to `all.children.<cls>.vars.pg_databases`, then run:
 bin/pgsql-db <cls> <dbname>    # pgsql-db.yml -l <cls> -e dbname=<dbname>
 ```
 
-Here are some considerations when creating a new database:
-
-The database creation playbook is idempotent by default.
-However, a `baseline` script can change this behavior.
-Do not usually repeat the playbook on an existing database unless you know that its baseline SQL is also idempotent.
+When updating an existing database, check that `state` is `create` (the default) and review `baseline`. Keep only SQL scripts you can safely run again.
 
 Manual database creation is not recommended, especially with the default Pgbouncer connection pool.
 If you create databases manually, you must maintain the Pgbouncer database list and keep it consistent with PostgreSQL.

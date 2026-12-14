@@ -19,6 +19,7 @@ categories: [Task]
 | [`pgsql-monitor.yml`](#pgsql-monitoryml)     | Monitor remote PostgreSQL instances                           |
 | [`pgsql-migration.yml`](#pgsql-migrationyml) | Generate migration manual and scripts for existing PostgreSQL |
 | [`pgsql-pitr.yml`](#pgsql-pitryml)           | Perform Point-In-Time Recovery (PITR)                         |
+| [`pgsql-tde.yml`](#pgsql-tdeyml) | Configure OpenBao-backed table encryption on single-node Mimus or Percona |
 
 
 ----------------
@@ -35,13 +36,8 @@ Incorrect use of [`pgsql.yml`](#pgsqlyml) or [`pgsql-rm.yml`](#pgsql-rmyml) can 
 The PGSQL module uses [`pg_safeguard`](/docs/pgsql/param#pg_safeguard) to prevent accidental deletion.
 When `pg_safeguard` is `true`, [`pgsql-rm.yml`](#pgsql-rmyml) stops immediately to protect the cluster.
 
-```bash
-# Will abort execution, protecting data
-./pgsql-rm.yml -l pg-test -e pg_safeguard=true
-
-# Override the safeguard switch from the command line
-./pgsql-rm.yml -l pg-test -e pg_safeguard=false
-```
+> [!WARNING] Removal has no interactive confirmation
+> `pgsql-rm.yml` operates on inventory hosts with `pg_cluster` defined. Omitting `-l` includes all such hosts. By default `pg_safeguard=false` and removal of data, backups and packages is enabled. Verify the inventory, member roles and an independently restorable backup.
 
 In addition to `pg_safeguard`, [`pgsql-rm.yml`](#pgsql-rmyml) provides finer-grained control parameters:
 
@@ -49,21 +45,10 @@ In addition to `pg_safeguard`, [`pgsql-rm.yml`](#pgsql-rmyml) provides finer-gra
 |--------------------------------------------------|---------|-----------------------------------------------------------------------|
 | [`pg_safeguard`](/docs/pgsql/param#pg_safeguard) | `false` | Safeguard switch; when `true`, playbook aborts                        |
 | `pg_rm_data`                                     | `true`  | Whether to remove PostgreSQL data directory                           |
-| `pg_rm_backup`                                   | `true`  | Whether to remove pgBackRest backups (`stanza-delete` runs on primary only; local backup dir and `/etc/pgbackrest/{pgbackrest.conf,initial.done}` are removed on all removed instances) |
+| [`pg_rm_backup`](/docs/pgsql/param#pg_rm_backup) | `true` | The inventory primary attempts to stop pgBackRest and delete the stanza. Each target removes backup configuration and, for `local`, its local backup directory. |
 | `pg_rm_pkg`                                      | `true`  | Whether to uninstall PostgreSQL packages                              |
 
-These parameters allow precise control over removal behavior:
-
-```bash
-# Remove the instance services, monitoring, and DCS registration, but keep its data directory
-./pgsql-rm.yml -l pg-test -e pg_rm_data=false
-
-# Remove cluster but keep backup data
-./pgsql-rm.yml -l pg-test -e pg_rm_backup=false
-
-# Remove cluster and uninstall packages
-./pgsql-rm.yml -l pg-test -e pg_rm_pkg=true
-```
+The three removal switches are independent. Setting only `pg_rm_data=false` leaves backup and package removal enabled. Setting only `pg_rm_backup=false` leaves database removal enabled. To preserve backups, also check that the repository is outside any datadir being removed.
 
 
 ----------------
@@ -108,7 +93,7 @@ This playbook contains the following subtasks:
 #   - pg_dbsu             : setup postgres superuser
 #     - pg_dbsu_create    : create dbsu user
 #     - pg_dbsu_sudo      : configure dbsu sudo privileges
-#     - pg_ssh            : exchange dbsu SSH keys
+#     - pg_ssh            : exchange dbsu SSH public keys
 #   - pg_pkg              : install postgres packages
 #     - pg_pre            : pre-installation tasks
 #     - pg_ext            : install postgres extension packages
@@ -225,24 +210,25 @@ Here's a demo of removing a PostgreSQL cluster in the sandbox environment:
 [![asciicast](https://asciinema.org/a/566418.svg)](https://asciinema.org/a/566418)
 
 
-**Basic Usage**
+**Preview removal scope**
+
+This example targets `pg-test`. To remove one instance, replace the group name in both commands with its verified address.
 
 ```bash
-./pgsql-rm.yml -l pg-test          # Remove cluster pg-test
-./pgsql-rm.yml -l 10.10.10.13      # Remove instance 10.10.10.13
+./pgsql-rm.yml -l pg-test --list-hosts
+./pgsql-rm.yml -l pg-test --check
 ```
 
-**Command Line Arguments**
+**Choose what to retain**
 
-This playbook supports the following command line arguments:
+Preview with these switches to retain data, pgBackRest backups and packages. `--check` skips some external commands and cannot establish whether service stops, DCS cleanup or repository deletion will succeed.
 
 ```bash
-./pgsql-rm.yml -l pg-test          # Remove cluster pg-test
-    -e pg_safeguard=false          # Safeguard switch, disabled by default; override when enabled
-    -e pg_rm_data=true             # Whether to remove PostgreSQL data directory, default: remove
-    -e pg_rm_backup=true           # Whether to remove pgBackRest backups (stanza-delete on primary only; local backup dir & config on all removed instances), default: remove
-    -e pg_rm_pkg=true              # Whether to uninstall PostgreSQL packages, default: uninstall
+./pgsql-rm.yml -l pg-test --check \
+  -e pg_rm_data=false -e pg_rm_backup=false -e pg_rm_pkg=false
 ```
+
+After verifying the targets and retention policy, remove `--check` from the chosen preview command to execute it. Clusters protected by `pg_safeguard` also require an explicit override. Retaining all three items still stops services, unregisters monitoring and removes related configuration and metadata.
 
 **Wrapper Scripts**
 
@@ -362,18 +348,20 @@ For details, see: [Admin SOP: Create User](/docs/pgsql/admin/user/#create-user)
 
 ## `pgsql-db.yml`
 
+Before updating a database, check `state` and [`baseline`](/docs/pgsql/config/db/#baseline). Each run of `cmdb.sql` drops and recreates `pigsty` and `pglog`. Define `appdb` in `pg_databases`, then use either command below.
+
 Use [`pgsql-db.yml`](https://github.com/pgsty/pigsty/blob/main/pgsql-db.yml) to add business databases to an existing PostgreSQL cluster.
 
 **Basic Usage**
 
 ```bash
-./pgsql-db.yml -l pg-meta -e dbname=meta
+./pgsql-db.yml -i pigsty.yml -l pg-meta -e dbname=appdb
 ```
 
 **Wrapper Scripts**
 
 ```bash
-bin/pgsql-db pg-meta meta  # Create database meta on cluster pg-meta
+bin/pgsql-db pg-meta appdb
 ```
 
 **Workflow**
@@ -381,24 +369,24 @@ bin/pgsql-db pg-meta meta  # Create database meta on cluster pg-meta
 1. Define database in the config inventory: `all.children.<pg_cluster>.vars.pg_databases[i]`
 2. Execute playbook specifying cluster and database name: `pgsql-db.yml -l <pg_cluster> -e dbname=<name>`
 
-The playbook will:
-1. Generate database creation SQL at `/pg/tmp/pg-db-{{ database.name }}.sql`
-2. Execute database creation/update SQL on the cluster primary
-3. If `db.register_datasource` is true, register database as Grafana datasource
-4. Update `/etc/pgbouncer/database.txt` and reload pgbouncer
+When creating or updating a database, the playbook runs these steps.
+
+1. Generate `/pg/tmp/pg-db-{{ database.name }}.sql` on the primary.
+2. Apply the creation or update SQL, then run the `baseline` file if defined.
+3. Register the Grafana data source on INFRA nodes by default. Set `register_datasource: false` to skip registration.
+4. When PgBouncer is enabled and the database participates in the pool, update `/etc/pgbouncer/database.txt` and reload PgBouncer.
 
 **Database Definition Example**
 
 ```yaml
 pg_databases:
-  - name: meta                      # Required, database name is the only mandatory field
-    baseline: cmdb.sql              # Optional, database initialization SQL file path
+  - name: appdb                     # Required, database name is the only mandatory field
     pgbouncer: true                 # Optional, add to pgbouncer, default: true
-    schemas: [pigsty]               # Optional, additional schemas to create
+    schemas: [app]                  # Optional, additional schemas to create
     extensions:                     # Optional, extensions to install
       - { name: postgis, schema: public }
       - { name: timescaledb }
-    comment: pigsty meta database   # Optional, database comment
+    comment: application database   # Optional, database comment
     owner: postgres                 # Optional, database owner
     template: template1             # Optional, template database
     encoding: UTF8                  # Optional, character encoding
@@ -557,6 +545,22 @@ For details, see: [Admin SOP: Migrate Cluster](/docs/pgsql/migration/)
 
 
 ----------------
+
+## `pgsql-tde.yml`
+
+On a fresh single-node `fork/mimus` or `fork/pgtde` installation, deploy PostgreSQL with `deploy.yml`, verify the initial backup and save the pgBackRest repository passphrase separately. To use OpenBao for key management, run these commands on the admin node in order.
+
+```bash
+./vault.yml -i pigsty.yml -l vault
+./pgsql-tde.yml -i pigsty.yml -l pg-meta --check
+./pgsql-tde.yml -i pigsty.yml -l pg-meta
+```
+
+The check requires a running database, inventory and local files. After applying the playbook, reconnect application sessions and recycle pooled connections. New tables created by the configured login in the target database default to `tde_heap`. Migrate existing heap tables separately. Use a separate installation for the local file provider example.
+
+`pgbackrest_tde_wal` controls archive and restore helpers. To encrypt WAL, configure `pg_tde.wal_encrypt`, apply `pg_param`, restart, verify encryption and take a new full backup. If the first write must be protected, keep application traffic off until verification succeeds. See the [full procedure](/docs/pgsql/admin/tde/).
+
+--------
 
 ## `pgsql-pitr.yml`
 

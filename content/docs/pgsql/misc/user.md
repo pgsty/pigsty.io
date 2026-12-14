@@ -1,6 +1,6 @@
 ---
 title: User / Role
-weight: 1601
+weight: 1401
 description: Users/roles refer to logical objects within a database cluster created
   using the SQL commands `CREATE USER/ROLE`.
 icon: fa-solid fa-users

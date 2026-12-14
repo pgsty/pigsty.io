@@ -1,6 +1,6 @@
 ---
 title: Neon
-weight: 2314
+weight: 2114
 description: Use Neon's open-source Serverless PostgreSQL kernel to build flexible,
   scale-to-zero, forkable PG services.
 icon: fab fa-neos

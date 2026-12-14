@@ -125,6 +125,8 @@ SELECT pg_create_restore_point('before_migration');
 
 If monitoring or the CSVLOG `TXID` field identifies the offending transaction, use `exclusive` to stop before that transaction:
 
+`xid` must be a decimal integer from `1` to `4294967295`. Use a quoted string such as `"250000"` without leading zeros, a sign, or a decimal point.
+
 ```bash
 ./pgsql-pitr.yml -l pg-meta -e '{"pg_pitr": { "xid": "250000", "exclusive": true, "action": "promote" }}'
 ```
@@ -132,7 +134,7 @@ If monitoring or the CSVLOG `TXID` field identifies the offending transaction, u
 ### Recover by LSN
 
 An [LSN](https://www.postgresql.org/docs/current/datatype-pg-lsn.html) identifies a position in the WAL stream.
-Pigsty's PG LSN dashboard panel also shows it.
+Pigsty's PG LSN dashboard panel also shows it. Use two groups of one to eight hexadecimal digits separated by `/`. Both cases are valid. Omit spaces and other characters.
 If the required position is on a particular timeline, set `timeline`.
 The default is `latest`.
 
@@ -186,7 +188,11 @@ pg_pitr:
 ./pgsql-pitr.yml -i pigsty.yml -l pg-meta -e @pitr.yml -t pitr
 ```
 
-The `down` stage stops Patroni and PostgreSQL on all members. The `pitr` stage restores the files and verifies replay. An explicit target defaults to pause. On the primary, inspect this attempt’s log, replay state, and application rows as `postgres`.
+The `down` stage stops Patroni and PostgreSQL on all members. The `pitr` stage starts a pgBackRest restore on the primary, reads the selected backup label, determines the timeline, and uses the same backup on replicas restoring in parallel.
+
+If the primary restore exits unsuccessfully before the label is read, the playbook reports the exit code and any `ERROR:` or `PITR:` messages in the log. It also stops if it cannot establish a unique backup label. Check the source repository, backup set, and target. Correct the problem and rerun `pitr` before running `up`.
+
+An explicit target defaults to pause. On the primary, inspect this attempt’s log, replay state, and application rows as `postgres`.
 
 ```bash
 tail -n 30 /pg/tmp/recovery.log
@@ -194,7 +200,7 @@ psql -X -h /pg/tmp -p 5432 -d postgres -c \
   'SELECT pg_is_in_recovery(), pg_get_wal_replay_pause_state(), pg_last_wal_replay_lsn()'
 ```
 
-With `action: shutdown`, the instance stops at the target. Check the target and shutdown records in this attempt’s log. If you chose the wrong target, update the plan and repeat `pitr`. After verification, leave the instance in its recovered state and run the handoff on the controller.
+With `action: shutdown`, the instance stops at the target. Check the target and shutdown records in this attempt’s log. If you chose the wrong target, update the plan and repeat `pitr`. After verification, leave the primary in its recovered state and run the handoff on the controller. Let `up` finish recovery. Do not call `pg_wal_replay_resume()` or promote the primary manually.
 
 ```bash
 ./pgsql-pitr.yml -i pigsty.yml -l pg-meta -e @pitr.yml -t up
@@ -211,7 +217,32 @@ Choose the replica policy per member.
 | `basebackup` | Keep existing data | Take a streaming base backup from the recovered primary |
 {.full-width}
 
-With a compatible chain, the new primary takes **one** incremental backup for all replicas using the repository. Replicas restore in parallel. The playbook verifies streaming and replay on the new timeline. Retrying `up` reuses the backup for this recovery. With archiving disabled or no compatible destination backup chain, replicas use streaming base backups. An exploratory restore to another primary directory or port leaves replicas untouched during `pitr`.
+With a compatible chain, the new primary takes **one** incremental backup for all replicas using the repository. Replicas restore in parallel. The playbook verifies streaming and replay on the new timeline. Retrying `up` for the same recovery reuses the published backup and skips completed replica clones.
+
+With archiving disabled or no compatible destination backup chain, replicas use streaming base backups. If the repository is unavailable or a backup already published for this recovery is missing, the playbook fails. Check repository access, retention, and backup labels. An exploratory restore to another primary directory or port leaves replicas untouched during `pitr`.
+
+
+### Mix replica strategies
+
+In the `pg-test` cluster from `ha/full`, the primary and both replicas must share the same backup source and target. Save this as `pitr-hosts.yml` and replace the addresses, backup label, and restore point. The replica at `10.10.10.12` starts restoring during `pitr`. The replica at `10.10.10.13` keeps its original data until `up` takes a streaming base backup.
+
+```yaml
+all:
+  hosts:
+    10.10.10.11:
+      pg_pitr: &plan { set: "20261210-145322F", name: drill_after_200, action: pause }
+    10.10.10.12:
+      pg_pitr: { <<: *plan, replica: delta }
+    10.10.10.13:
+      pg_pitr: { <<: *plan, replica: basebackup }
+```
+
+Load this file as a second inventory. Omit `-e @pitr.yml` because a global `pg_pitr` extra variable overrides the host settings. Confirm that only these three members are selected, then follow the staged procedure above. Keep both `-i` options and the same `-l` for every stage.
+
+```bash
+./pgsql-pitr.yml -i pigsty.yml -i pitr-hosts.yml -l pg-test --list-hosts --list-tasks
+./pgsql-pitr.yml -i pigsty.yml -i pitr-hosts.yml -l pg-test --check
+```
 
 
 --------

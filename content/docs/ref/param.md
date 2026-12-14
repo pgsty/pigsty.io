@@ -1,16 +1,35 @@
 ---
 title: Parameters
 weight: 475
-description: Pigsty v4.x configuration overview and module parameter navigation
+description: Pigsty v4.7 parameters, upgrade changes, and module reference
 icon: fa-solid fa-sliders
 categories: [Reference]
 ---
 
-Use this page to find Pigsty v4.x parameters. For full explanations, read each module's `param` page.
+Pigsty v4.7 defines **406 public parameters** in `files/cmdb.sql` across 12 modules, including deployment and protected removal settings. See [Modules](/docs/ref/module/) for support levels.
 
-The `files/cmdb.sql` defaults contain **406 public parameters** across 12 modules, including deployment and protected removal settings. See [**Modules**](/docs/ref/module/) for maturity levels.
+## Upgrading from v4.6
 
-New v4.7.0 settings include [additional PostgreSQL certificate SANs](/docs/pgsql/param/#pg_sans), [dnsmasq upstream resolvers](/docs/infra/param/#dns_upstreams), [Grafana anonymous access](/docs/infra/param/#grafana_anon_enabled), [PostgreSQL TLS key exchange groups](/docs/pgsql/param/#pg_ssl_groups), [the Docker firewall backend](/docs/docker/param/#docker_firewall_backend), and [OpenBao audit log retention](/docs/vault/param/#vault_audit_retention). Nginx replaces the three Certbot settings with [`acme_sign`](/docs/infra/param/#acme_sign), [`acme_curve`](/docs/infra/param/#acme_curve), and [`acme_options`](/docs/infra/param/#acme_options). Supabase Vault and pgsodium share [`pg_secret_key`](/docs/pgsql/param/#pg_secret_key) and [`pg_getkey_script`](/docs/pgsql/param/#pg_getkey_script). [`pgbackrest_tde_wal`](/docs/pgsql/param/#pgbackrest_tde_wal) adds WAL archive and restore support for Percona TDE and Mimus.
+Comparing [`files/cmdb.sql`](https://github.com/pgsty/pigsty/blob/main/files/cmdb.sql) across the two versions gives 12 new names and five removed names. The total rises from **399** to **406**. Review old names and explicit overrides in your inventory.
+
+| Module | New parameters | Defaults and migration |
+|:-----|:------|:-----------------|
+| INFRA | [`acme_sign`](/docs/infra/param/#acme_sign), [`acme_curve`](/docs/infra/param/#acme_curve), [`acme_options`](/docs/infra/param/#acme_options) | Issuance is off by default. The key curve defaults to `ec384`. Pigsty falls back to `certbot_sign` if `acme_sign` is absent. Migrate `certbot_email` and `certbot_options` to lego syntax. |
+| INFRA | [`dns_upstreams`](/docs/infra/param/#dns_upstreams), [`grafana_anon_enabled`](/docs/infra/param/#grafana_anon_enabled) | An empty list lets dnsmasq use `/etc/resolv.conf`. Grafana allows anonymous viewing by default. The `ha/safe` template disables it. |
+| PGSQL | [`pg_sans`](/docs/pgsql/param/#pg_sans), [`pg_ssl_groups`](/docs/pgsql/param/#pg_ssl_groups) | No additional certificate SANs by default. On PG18+, TLS key exchange groups default to `auto` and can be set globally or per cluster. |
+| PGSQL | [`pg_secret_key`](/docs/pgsql/param/#pg_secret_key), [`pg_getkey_script`](/docs/pgsql/param/#pg_getkey_script) | Supabase Vault and pgsodium share these settings. `pgsodium_key` remains a fallback. Rename `pgsodium_getkey_script` and preserve your existing key. |
+| PGSQL | [`pgbackrest_tde_wal`](/docs/pgsql/param/#pgbackrest_tde_wal) | Off by default. Percona TDE and Mimus can decrypt WAL before archiving and encrypt it again during restore. Protect the backup repository separately. |
+| DOCKER | [`docker_firewall_backend`](/docs/docker/param/#docker_firewall_backend) | Defaults to `auto`, selecting a firewall backend for the platform. |
+| VAULT | [`vault_audit_retention`](/docs/vault/param/#vault_audit_retention) | OpenBao retains seven rotated audit logs by default. |
+{.wide .expand}
+
+Several existing parameters have changed.
+
+- [`pg_role`](/docs/pgsql/param/#pg_role) no longer defaults to `replica`. You can assign a shared role to a group and override it on the primary. Each physical cluster needs exactly one `primary`.
+- [`pg_parameters`](/docs/pgsql/param/#pg_parameters) now supports global, cluster, and instance scope. [`pg_default_roles`](/docs/pgsql/param/#pg_default_roles) sets `pg_stat_statements.track: none` for `dbuser_monitor`.
+- [`node_admin_ssh_exchange`](/docs/node/param/#node_admin_ssh_exchange) defaults to `false`. Nodes no longer exchange administrator SSH public keys by default.
+- [`kafka_rm_data`](/docs/kafka/param/#kafka_rm_data) defaults to `null`. Removing the entire cluster deletes data by default. Removing one member preserves its data by default.
+- [`claude_package`](/docs/vibe/param/#claude_package) defaults to `claude-code`, replacing `claude`.
 
 --------
 

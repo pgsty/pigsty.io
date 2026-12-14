@@ -11,6 +11,9 @@ aliases: [/docs/pgsql/backup/database/]
 
 ## Quick Start
 
+> [!WARNING] Check `state` and `baseline` on existing databases
+> Use `state: create` (the default) for routine updates. `state: recreate` first drops the database. `bin/pgsql-db` runs the configured [baseline SQL](/docs/pgsql/config/db/#baseline) even when the database exists. If `meta` still uses `baseline: cmdb.sql`, remove the field or skip the baseline to keep the data in `pigsty` and `pglog`.
+
 Pigsty manages databases declaratively.
 First [**define databases**](/docs/pgsql/config/db) in the [**inventory**](/docs/concept/iac/inventory).
 Then run `bin/pgsql-db <cls> <dbname>` to create or modify them.
@@ -95,13 +98,25 @@ It also adds the database to the Pgbouncer pool and registers a Grafana data sou
 > [!NOTE] Recommendation: Use playbook
 > For manual database creation, you must ensure Pgbouncer pool and Grafana datasource sync yourself.
 
+### Verify pool membership and monitoring
+
+- `pgbouncer_enabled: false` skips pool tasks. When pooling is enabled, databases join by default. Users need an explicit `pgbouncer: true`. Check `/etc/pgbouncer/database.txt` and connect through the application endpoint as the intended user.
+- By default, `pgsql-db.yml` renders `/infra/datasources/<pg_cluster>-<pg_seq>.<dbname>.json` for each instance on each INFRA node. It uses the Grafana API to delete any data source with that name and register a new one. The data source connects directly to the instance on `pg_port`. Keep the file private as it contains sensitive connection details.
+- Registration errors are tolerated. After creating the database, check the data source name in Grafana and test the connection. Once the INFRA or Grafana configuration is fixed, retry registration for a database already declared in the inventory.
+
+```bash
+./pgsql-db.yml -l pg-meta -e dbname=meta -t add_ds
+```
+
+Setting `register_datasource: false` in a database definition skips both registration and deregistration. Check Grafana separately for any existing data source that needs cleanup.
+
 
 ----------------
 
 ## Modify Database
 
 Use the same command as for creation.
-The playbook is idempotent when no `baseline` SQL is defined.
+Review changes to database attributes, extensions, schemas and pool settings before running the playbook.
 
 If the target database exists, Pigsty changes its properties to match the configuration.
 However, you can set some properties only at creation.

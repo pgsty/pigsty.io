@@ -1,7 +1,7 @@
 ---
 title: Clone and Side-Restore a PostgreSQL Instance
 linkTitle: Fork Instance
-weight: 1708
+weight: 1709
 description: Create a local physical copy with pg-fork and run low-level pgBackRest recovery against a stopped data directory with pg-pitr.
 icon: fa-solid fa-code-fork
 categories: [Task]

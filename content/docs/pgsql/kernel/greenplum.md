@@ -1,15 +1,14 @@
 ---
 title: Greenplum
-weight: 2311
-description: Deploy and monitor Greenplum clusters with Pigsty to build Massively Parallel Processing (MPP) PostgreSQL data warehouses.
+weight: 2111
+description: Historical Greenplum packages and monitoring existing MPP warehouses in Pigsty v4.7.
 icon: fas fa-leaf
 toc_hide: true
 module: [PGSQL]
 categories: [Concept]
 ---
 
-Pigsty supports deployment of Greenplum clusters and the derivative distribution YMatrixDB.
-You can also add existing Greenplum deployments to Pigsty monitoring.
+Pigsty can monitor the hosts of existing Greenplum or YMatrixDB clusters. Check the connection options and collector SQL against the specific database version.
 
 --------
 
@@ -22,78 +21,18 @@ This capability is not currently open source.
 
 ## Installation
 
-Pigsty provides installation packages for Greenplum 6 (@el7) and Greenplum 7 (@el8).
-Open-source users can install and configure them manually.
+Historical repositories provided `open-source-greenplum-db-6` on EL7 and `open-source-greenplum-db-7` on EL8. EL7 is outside the [v4.7 OS support matrix](/docs/ref/linux/). Check the installed packages, OS, and architecture before enrolling hosts. Keep managing the database with its distribution’s tools.
 
-```bash
-# EL 7 Only (Greenplum6)
-./node.yml -t node_install  -e '{"node_repo_modules":"pgsql","node_packages":["open-source-greenplum-db-6"]}'
-
-# EL 8 Only (Greenplum7)
-./node.yml -t node_install  -e '{"node_repo_modules":"pgsql","node_packages":["open-source-greenplum-db-7"]}'
-```
+For new open-source MPP installations, see [Cloudberry packages and node configuration](/docs/pgsql/kernel/cloudberry/).
 
 --------
 
 ## Configuration
 
-To define a Greenplum cluster, set `pg_mode` = `gpsql`.
-Also set the identity parameters `pg_shard` and `gp_role`.
+Older inventories described topology using `pg_mode: gpsql`, `pg_shard`, and [`gp_role`](/docs/pgsql/param/#gp_role). `master` denotes a coordinator and `segment` a data node. For the open-source v4.7 release, choose what you want to monitor.
 
-```yaml
-#================================================================#
-#                        GPSQL Clusters                          #
-#================================================================#
+- **Hosts** use [NODE](/docs/node/) with `node_cluster` and `nodename`. Host-only monitoring needs no `pg_cluster`.
+- **Coordinators** can use [remote monitoring](/docs/pgsql/monitor/#monitor-rds) through [`pg_exporters`](/docs/pgsql/param/#pg_exporters). Check system views and monitoring permissions. Select compatible queries with `pg_exporter_config` if needed.
+- **Segments** need separate exporters for each instance port. Direct connections usually require `gp_role=utility`. Verify connectivity with the appropriate authentication and TLS settings for your version.
 
-#----------------------------------#
-# cluster: mx-mdw (gp master)
-#----------------------------------#
-mx-mdw:
-  hosts:
-    10.10.10.10: { pg_seq: 1, pg_role: primary , nodename: mx-mdw-1 }
-  vars:
-    gp_role: master          # this cluster is used as greenplum master
-    pg_shard: mx             # pgsql sharding name & gpsql deployment name
-    pg_cluster: mx-mdw       # this master cluster name is mx-mdw
-    pg_databases:
-      - { name: matrixmgr , extensions: [ { name: matrixdbts } ] }
-      - { name: meta }
-    pg_users:
-      - { name: meta , password: DBUser.Meta , pgbouncer: true }
-      - { name: dbuser_monitor , password: DBUser.Monitor , roles: [ dbrole_readonly ], superuser: true }
-
-    pgbouncer_enabled: true                # enable pgbouncer for greenplum master
-    pgbouncer_exporter_enabled: false      # enable pgbouncer_exporter for greenplum master
-    pg_exporter_params: 'host=127.0.0.1&sslmode=disable'  # use 127.0.0.1 as local monitor host
-
-#----------------------------------#
-# cluster: mx-sdw (gp master)
-#----------------------------------#
-mx-sdw:
-  hosts:
-    10.10.10.11:
-      nodename: mx-sdw-1        # greenplum segment node
-      pg_instances:             # greenplum segment instances
-        6000: { pg_cluster: mx-seg1, pg_seq: 1, pg_role: primary , pg_exporter_port: 9633 }
-        6001: { pg_cluster: mx-seg2, pg_seq: 2, pg_role: replica , pg_exporter_port: 9634 }
-    10.10.10.12:
-      nodename: mx-sdw-2
-      pg_instances:
-        6000: { pg_cluster: mx-seg2, pg_seq: 1, pg_role: primary , pg_exporter_port: 9633  }
-        6001: { pg_cluster: mx-seg3, pg_seq: 2, pg_role: replica , pg_exporter_port: 9634  }
-    10.10.10.13:
-      nodename: mx-sdw-3
-      pg_instances:
-        6000: { pg_cluster: mx-seg3, pg_seq: 1, pg_role: primary , pg_exporter_port: 9633 }
-        6001: { pg_cluster: mx-seg1, pg_seq: 2, pg_role: replica , pg_exporter_port: 9634 }
-  vars:
-    gp_role: segment               # these are nodes for gp segments
-    pg_shard: mx                   # pgsql sharding name & gpsql deployment name
-    pg_cluster: mx-sdw             # these segment clusters name is mx-sdw
-    pg_preflight_skip: true        # skip preflight check (since pg_seq & pg_role & pg_cluster not exists)
-    pg_exporter_config: pg_exporter.yml                                   # use default pg_exporter config
-    pg_exporter_params: 'options=-c%20gp_role%3Dutility&sslmode=disable'  # use gp_role = utility to connect to segments
-
-```
-
-PG Exporter also requires extra connection parameters to collect metrics from Greenplum Segment instances.
+[`pg_instances`](/docs/pgsql/param/#pg_instances) remains reserved. Neither `bin/validate` nor `pg_id` uses the legacy `pg_preflight_skip` flag to skip identity checks. Listing segments in `pg_instances` cannot supply host-level `pg_seq` and `pg_role` values.

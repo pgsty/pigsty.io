@@ -1,6 +1,6 @@
 ---
 title: RPO Trade-offs
-weight: 10
+weight: 200
 description: Trade-off analysis for RPO (Recovery Point Objective), finding the optimal balance between availability and data loss.
 icon: fa-solid fa-scale-balanced
 module: [PIGSTY, PGSQL]

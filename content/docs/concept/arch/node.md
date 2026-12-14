@@ -155,28 +155,21 @@ PGSQL nodes run these additional components beyond [**regular node**](#regular-n
 
 ## Node Relationships
 
-Regular nodes normally select an [**INFRA node**](#infra-node) with [**`admin_ip`**](/docs/infra/param/#admin_ip). For example, global `admin_ip = 10.10.10.10` directs nodes to services at that address.
+The control node runs Ansible. INFRA nodes provide services such as package distribution, DNS and monitoring. A single-node installation combines these responsibilities. If they are separate, set [`admin_ip`](/docs/infra/param/#admin_ip) to the service address reachable from the managed node. The settings below can use the `${admin_ip}` placeholder.
 
-Parameters that reference `${admin_ip}`:
+| Parameter | Default behavior or use |
+|:---|:---|
+| [`repo_endpoint`](/docs/infra/param/#repo_endpoint) | Local repository endpoint at `http://${admin_ip}:80` |
+| [`repo_upstream`](/docs/infra/param/#repo_upstream) | The `local` source uses `http://${admin_ip}/pigsty` with `./` for a flat APT repository |
+| [`infra_portal`](/docs/infra/param/#infra_portal) | The default home site uses `i.pigsty`. Custom proxy endpoints can reference this address |
+| [`dns_records`](/docs/infra/param/#dns_records) | dnsmasq maps `i.pigsty` and related names to this address |
+| [`node_default_etc_hosts`](/docs/node/param/#node_default_etc_hosts) | The default static record includes `${admin_ip} i.pigsty` |
+| [`node_etc_hosts`](/docs/node/param/#node_etc_hosts) | Additional static records, empty by default |
+| [`node_dns_servers`](/docs/node/param/#node_dns_servers) | Defaults to `${admin_ip}`. Application depends on `node_dns_method` |
+| [`node_ntp_servers`](/docs/node/param/#node_ntp_servers) | Defaults to `pool pool.ntp.org iburst`. Entries using the placeholder are skipped on the node at that address |
+{.full-width .wide .expand}
 
-| Parameter                                                                |            Module            | Default Value                       | Description             |
-|:-------------------------------------------------------------------------|:----------------------------:|------------------------------------|------------------------|
-| [**`repo_endpoint`**](/docs/infra/param/#repo_endpoint)                  | [**`INFRA`**](/docs/infra)   | `http://${admin_ip}:80`            | Software repo URL      |
-| [**`repo_upstream`**](/docs/infra/param/#repo_upstream)`.baseurl`        | [**`INFRA`**](/docs/infra)   | `http://${admin_ip}/pigsty`        | Local repo baseurl     |
-| [**`infra_portal`**](/docs/infra/param/#infra_portal)`.endpoint`         | [**`INFRA`**](/docs/infra)   | `${admin_ip}:<port>`               | Nginx proxy backend    |
-| [**`dns_records`**](/docs/infra/param/#dns_records)                      | [**`INFRA`**](/docs/infra)   | `["${admin_ip} i.pigsty", ...]`    | DNS records            |
-| [**`node_default_etc_hosts`**](/docs/node/param/#node_default_etc_hosts) |  [**`NODE`**](/docs/node)    | `["${admin_ip} i.pigsty"]`         | Default static DNS     |
-| [**`node_etc_hosts`**](/docs/node/param/#node_etc_hosts)                 |  [**`NODE`**](/docs/node)    | -                                  | Custom static DNS      |
-| [**`node_dns_servers`**](/docs/node/param/#node_dns_servers)             |  [**`NODE`**](/docs/node)    | `["${admin_ip}"]`                  | Dynamic DNS servers    |
-| [**`node_ntp_servers`**](/docs/node/param/#node_ntp_servers)             |  [**`NODE`**](/docs/node)    | -                                  | NTP servers (optional) |
-
-{.full-width}
-
-The administration node usually also provides infrastructure. With multiple infrastructure nodes, the first usually administers the environment and others provide backups.
-
-Large deployments can separate administration from infrastructure. For example, use 1–2 small DBA-managed administration hosts and 2–3 high-capacity physical monitoring servers.
-
-Typical node counts by deployment scale:
+With multiple INFRA nodes, choose a reachable endpoint for each site or subnet. Check repository access, DNS and time synchronization separately. The control host can be independent. The following topologies illustrate role counts. A host can serve more than one role.
 
 | Scale       | ADMIN | INFRA | ETCD | MINIO | PGSQL |
 |:-----------:|:-----:|:-----:|:----:|:-----:|:-----:|

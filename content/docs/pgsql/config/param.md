@@ -1,6 +1,6 @@
 ---
 title: Parameters
-weight: 70
+weight: 80
 description: Configure PostgreSQL parameters at cluster, instance, database, and user levels
 icon: fa-solid fa-sliders
 module: [PGSQL]

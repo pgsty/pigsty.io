@@ -1,7 +1,7 @@
 ---
 title: PostgreSQL
 weight: 2101
-description: Vanilla PostgreSQL with access to Pigsty’s catalog of 632 packaged extensions
+description: Vanilla PostgreSQL with access to Pigsty’s catalog of 636 packaged extensions
 icon: fa-solid fa-database
 module: [PGSQL]
 categories: [Concept]
@@ -34,6 +34,8 @@ Examples include:
 ------
 
 ## Configuration
+
+This example uses `cmdb.sql` to initialize an empty `meta` database. Remove [`baseline`](/docs/pgsql/config/db/#baseline) before updating an existing database to avoid recreating the `pigsty` and `pglog` schemas.
 
 The native PostgreSQL kernel requires no special configuration changes:
 

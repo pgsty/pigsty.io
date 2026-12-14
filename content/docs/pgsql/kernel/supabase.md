@@ -34,7 +34,7 @@ For the complete procedure, see: [**Supabase Self-Hosting Guide**](/docs/app/sup
 ## Quick Start
 
 Pigsty's default [`supabase.yml`](https://github.com/pgsty/pigsty/blob/main/conf/supabase.yml) configuration template defines a single-node Supabase.
-The current application combination tracks `self-hosted/v0.8.6` (commit `d65dacd`), with Envoy and external Pigsty-managed PostgreSQL 18 as the defaults. The template still supports PostgreSQL 15–18. See the [self-hosting guide](/docs/app/supabase) for complete versions and the upgrade procedure for existing deployments.
+The current application combination tracks `self-hosted/v0.8.6` (commit `d65dacd`), with Envoy and external Pigsty-managed PostgreSQL 18 as the defaults. The template still supports PostgreSQL 15–18. See the [self-hosting guide](/docs/app/supabase) for complete versions and the upgrade procedure for existing deployments. The template supports PG15–19, up to PG18 on EL8.
 
 On a fresh host, follow the [standard installation process](/docs/setup/install/) to prepare Pigsty, generate the inventory, and review the [application settings](#configuration-details).
 

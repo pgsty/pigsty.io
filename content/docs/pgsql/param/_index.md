@@ -53,7 +53,7 @@ The CMDB registers 128 PGSQL parameters in 10 groups.
 | [`pg_cluster`](#pg_cluster)             | `string` |  `C`  | pgsql cluster name, REQUIRED identity parameter                          |
 | [`pg_seq`](#pg_seq)                     |  `int`   |  `I`  | pgsql instance seq number, REQUIRED identity parameter                   |
 | [`pg_role`](#pg_role)                   |  `enum`  |  `I`  | pgsql instance role: primary, replica, standby, offline, or delayed      |
-| [`pg_instances`](#pg_instances)         |  `dict`  |  `I`  | define multiple pg instances on node in `{port:ins_vars}` format         |
+| [`pg_instances`](#pg_instances) | `dict` | `I` | Reserved for multiple instances per node. Currently unimplemented. |
 | [`pg_upstream`](#pg_upstream)           |   `ip`   |  `I`  | replication upstream IP for a standby cluster or cascade replica         |
 | [`pg_shard`](#pg_shard)                 | `string` |  `C`  | pgsql shard name; specify explicitly for horizontal sharding             |
 | [`pg_group`](#pg_group)                 |  `int`   |  `C`  | non-negative pgsql shard index; specify explicitly for horizontal sharding |
@@ -133,7 +133,7 @@ The CMDB registers 128 PGSQL parameters in 10 groups.
 | [`pg_rto`](#pg_rto)                                 |   `enum`   | `C`   | RTO mode: `fast`, `norm`, `safe`, or `wide`; default `norm`          |
 | [`pg_rto_plan`](#pg_rto_plan) | `dict` | `G/C` | RTO presets for Patroni HA and HAProxy health-check timeouts |
 | [`pg_rpo`](#pg_rpo)                                 |   `int`    | `C`   | sampled lag threshold for Patroni failover candidates; default `1MiB` |
-| [`pg_libs`](#pg_libs)                               |  `string`  | `C`   | preloaded libraries, `pg_stat_statements,auto_explain` by default    |
+| [`pg_libs`](#pg_libs)                               |  `string`  | `C`   | preloaded libraries, `pg_stat_statements, auto_explain` by default    |
 | [`pg_delay`](#pg_delay)                             | `interval` | `I`   | WAL replay apply delay for standby cluster, for delayed replica      |
 | [`pg_checksum`](#pg_checksum)                       |   `bool`   | `C`   | enable data checksum for postgres cluster?                           |
 | [`pg_pwd_enc`](#pg_pwd_enc)                         |   `enum`   | `C`   | password encryption algorithm: fixed to scram-sha-256                |
@@ -263,7 +263,7 @@ Use these parameters to identify PGSQL [entities](/docs/concept/model/pgsql/), s
 # pg_cluster:           #CLUSTER  # pgsql cluster name, required identity parameter
 # pg_seq: 0             #INSTANCE # pgsql instance seq number, required identity parameter
 # pg_role: replica      #INSTANCE # required instance role: primary, replica, standby, offline, delayed
-# pg_instances: {}      #INSTANCE # define multiple pg instances on node in `{port:ins_vars}` format
+# pg_instances: {}      #INSTANCE # reserved for multiple instances per node
 # pg_upstream:          #INSTANCE # repl upstream ip addr for standby cluster or cascade replica
 # pg_shard:             #CLUSTER  # pgsql shard name, optional identity for sharding clusters
 # pg_group: 0           #CLUSTER  # pgsql shard index number, optional identity for sharding clusters
@@ -285,23 +285,24 @@ Every instance requires the first three identity parameters. Sharded clusters al
 - [`pg_role`](#pg_role) identifies the instance role. You can set a common role in the cluster variables and override it for individual hosts, for example by setting `primary` on the leader.
 - [`pg_seq`](#pg_seq): Used to identify instances within a cluster, typically an integer starting from 0 or 1, once assigned it doesn't change.
 - `{{ pg_cluster }}-{{ pg_seq }}` uniquely identifies an instance, i.e., `pg_instance`.
-- `{{ pg_cluster }}-{{ pg_role }}` identifies services within the cluster, i.e., `pg_service`.
+- The `pg_id` role derives `pg_service` as `{{ pg_cluster }}-{{ pg_role }}`. HAProxy names listeners from the cluster and the service’s `name`, for example `pg-test-default`.
 - [`pg_shard`](#pg_shard) and [`pg_group`](#pg_group) are used for horizontal sharding clusters, only for citus, greenplum, and matrixdb.
 
 Every PostgreSQL cluster requires these core **identity parameters**: [`pg_cluster`](#pg_cluster), [`pg_role`](#pg_role), and [`pg_seq`](#pg_seq).
-Set them explicitly, as in this example:
+Here the group sets [`pg_role`](#pg_role) for replicas. Only the primary overrides the group role.
 
 ```yaml
 pg-test:
   hosts:
-    10.10.10.11: {pg_seq: 1, pg_role: replica}
+    10.10.10.11: {pg_seq: 1}
     10.10.10.12: {pg_seq: 2, pg_role: primary}
-    10.10.10.13: {pg_seq: 3, pg_role: replica}
+    10.10.10.13: {pg_seq: 3}
   vars:
     pg_cluster: pg-test
+    pg_role: replica
 ```
 
-Other parameters can inherit global or default values.
+`bin/validate` checks the merged host variables. Each physical `pg_cluster` needs exactly one `primary` and unique `pg_seq` values.
 You must **manually assign** and **explicitly set** identity parameters.
 
 
@@ -357,9 +358,7 @@ Parameter Name: `pg_seq`, Type: `int`, Level: `I`
 
 PostgreSQL instance sequence number, required identity parameter, no default value.
 
-Assign a unique sequence number to each instance within its **cluster**.
-Usually, use natural numbers starting at 0 or 1.
-Usually, do not recycle or reuse them.
+Every instance needs a nonnegative integer sequence number unique within the cluster. Start at 0 or 1 and avoid reusing old numbers.
 
 
 
@@ -368,7 +367,7 @@ Usually, do not recycle or reuse them.
 
 Parameter Name: `pg_role`, Type: `enum`, Level: `I`
 
-PostgreSQL instance role, required identity parameter with no default. Current validation accepts `primary`, `replica`, `standby`, `offline`, and `delayed`.
+The instance role is required. Pigsty v4.7 removes the implicit `replica` default. Each host must specify or inherit one of `primary`, `replica`, `standby`, `offline`, and `delayed`.
 
 The commonly used service-membership labels are:
 
@@ -388,11 +387,7 @@ HBA role filters use the inventory labels directly.
 
 Parameter Name: `pg_instances`, Type: `dict`, Level: `I`
 
-Define multiple PostgreSQL instances on a single host using `{port:ins_vars}` format.
-
-This parameter reserves support for multiple instances on one node.
-Pigsty has not implemented this feature yet.
-A dedicated node per instance is strongly recommended.
+`pg_instances` reserves the `{port:ins_vars}` format for multiple instances on one host. This feature is unimplemented. Use one node per instance.
 
 
 
@@ -458,13 +453,9 @@ The index is usually a non-negative integer.
 
 Parameter Name: `gp_role`, Type: `enum`, Level: `C`
 
-Greenplum/Matrixdb role of the PostgreSQL cluster, can be `master` or `segment`.
+This topology label applies to `gpsql`. `master` denotes the coordinator and `segment` a data node. The registered default in `files/cmdb.sql` is `master`.
 
-- `master`: Marks the postgres cluster as a greenplum master instance (coordinator node), this is the default value.
-- `segment`: Marks the postgres cluster as a greenplum segment cluster (data node).
-
-This parameter applies only to Greenplum/MatrixDB when [`pg_mode`](#pg_mode) is `gpsql`.
-It has no effect on a regular PostgreSQL cluster.
+The open-source `pg_id` and `pgsql` roles in v4.7 do not initialize a coordinator or segments based on `gp_role`. Hosts with `pg_cluster` still require `pg_seq` and `pg_role`. See [Cloudberry](/docs/pgsql/kernel/cloudberry/#configuration) and [Greenplum](/docs/pgsql/kernel/greenplum/#configuration) for existing clusters.
 
 
 
@@ -485,7 +476,7 @@ pg_exporters: # list all remote instances here, alloc a unique unused local port
     20001: { pg_cluster: pg-foo, pg_seq: 1, pg_host: 10.10.10.10 }
     20004: { pg_cluster: pg-foo, pg_seq: 2, pg_host: 10.10.10.11 }
     20002: { pg_cluster: pg-bar, pg_seq: 1, pg_host: 10.10.10.12 }
-    20003: { pg_cluster: pg-bar, pg_seq: 1, pg_host: 10.10.10.13 }
+    20003: { pg_cluster: pg-bar, pg_seq: 2, pg_host: 10.10.10.13 }
 ```
 
 
@@ -504,9 +495,7 @@ It also enables HBA rules with `role: offline` on that instance.
 The flag alone does not grant connection access.
 Access still depends on generated HBA rules, database `CONNECT` privileges, and role attributes.
 
-This flag has an effect similar to `pg_role` = `offline`.
-However, dedicated `offline` instances do not serve `replica` requests by default.
-They serve only offline and analytical workloads.
+The [offline service](/docs/pgsql/service/#offline-service) on `5438` prefers healthy replicas with this flag or `pg_role: offline`. The [replica service](/docs/pgsql/service/#replica-service) on `5434` treats them differently. A flagged `replica` continues to take normal read traffic. An `offline` member is a backup.
 
 If no dedicated offline instance is available, enable this parameter on a regular replica.
 To restrict `dbrole_offline` to these instances, explicitly set `role: offline` on its HBA rule.
@@ -609,10 +598,12 @@ The default is the empty list `[]`.
 
 Each array element is a [business database](/docs/pgsql/config/db) definition, for example:
 
+The role runs `baseline` every time it provisions the database. `cmdb.sql` drops and recreates the `pigsty` and `pglog` schemas. See [baseline SQL](/docs/pgsql/config/db/#baseline).
+
 ```yaml
 - name: meta                      # required, `name` is the only required field for database definition
   state: create                   # optional, database state: create (default), absent (drop), recreate
-  baseline: cmdb.sql              # optional, database sql baseline file path (relative path in ansible search path, e.g., files/)
+  # baseline: cmdb.sql            # Optional. Enable only for an empty database. Runs on every provisioning pass.
   pgbouncer: true                 # optional, add this database to pgbouncer database list? default true
   schemas: [pigsty]               # optional, additional schemas to create, array of schema name strings
   extensions:                     # optional, additional extensions to install: array of extension objects
@@ -676,9 +667,9 @@ This example shows a complete definition:
   port: 5435                      # required, exposed service port (as kubernetes service node port mode)
   ip: "*"                         # optional, IP address to bind service, default is all IP addresses
   selector: "[]"                  # required, service member selector, use JMESPath to filter inventory
-  backup: "[? pg_role == `primary`]"  # optional, service member selector (backup), service is handled by these instances when default selector instances are all down
+  backup: "[? pg_role == `primary`]"  # mark the inventory primary as a backup
   dest: default                   # optional, target port, default|postgres|pgbouncer|<port_number>, default is 'default', Default means use pg_default_service_dest value to decide
-  check: /sync                    # optional, health check URL path, default is /, here uses Patroni API: /sync, only sync standby and primary return 200 health status
+  check: /read-only-sync          # synchronous standbys and primary. Use /sync for synchronous standbys alone
   maxconn: 5000                   # optional, max frontend connections allowed, default 5000
   balance: roundrobin             # optional, haproxy load balancing algorithm (default roundrobin, other option: leastconn)
   #options: 'inter 2s fastinter 1s downinter 2s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100'
@@ -1138,7 +1129,7 @@ pg_rto_plan:  # [ttl, loop, retry, start, margin, inter, fastinter, downinter, r
   safe: [ 60  ,10 ,20 ,45 ,10 ,'3s' ,'1500ms' ,'3s' ,3 ,3 ]  # rto < 90s
   wide: [ 120 ,20 ,30 ,95 ,15 ,'4s' ,'2s'     ,'4s' ,3 ,3 ]  # rto < 150s
 pg_rpo: 1048576                   # recovery point objective in bytes, `1MiB` at most by default
-pg_libs: 'pg_stat_statements, auto_explain'  # preloaded libraries, `pg_stat_statements,auto_explain` by default
+pg_libs: 'pg_stat_statements, auto_explain'  # preloaded libraries, `pg_stat_statements, auto_explain` by default
 pg_delay: 0                       # replication apply delay for standby cluster leader
 pg_checksum: true                 # enable data checksum for postgres cluster?
 pg_pwd_enc: scram-sha-256         # passwords encryption algorithm: fixed to scram-sha-256
@@ -1264,7 +1255,7 @@ Parameter Name: `pg_localhost`, Type: `path`, Level: `C`
 Unix socket directory for localhost PostgreSQL connection, default is `/var/run/postgresql`.
 
 This directory holds Unix sockets for local PostgreSQL and Pgbouncer connections.
-[`pg_exporter`](/docs/pgsql/param/#pg_monitor) and Patroni prefer Unix sockets for PostgreSQL access.
+[`pg_exporter`](#pg_exporter_url) and Patroni prefer Unix sockets for PostgreSQL access.
 
 
 
@@ -1428,6 +1419,7 @@ pg-test:
     10.10.10.11: { pg_seq: 1, pg_role: primary , pg_parameters: { shared_buffers: '5GB' } }
     10.10.10.12: { pg_seq: 2, pg_role: replica , pg_parameters: { shared_buffers: '4GB' } }
     10.10.10.13: { pg_seq: 3, pg_role: replica , pg_parameters: { shared_buffers: '3GB' } }
+  vars: { pg_cluster: pg-test }
 ```
 
 Patroni sets some [important cluster parameters](https://patroni.readthedocs.io/en/latest/patroni_configuration.html#important-rules) through command-line arguments.
@@ -1581,7 +1573,7 @@ For another timeout combination, add a key to [`pg_rto_plan`](#pg_rto_plan) and 
 
 ```yaml
 pg_rto: norm   # default, suitable for a single datacenter
-pg_rto: safe   # recommended for cross-datacenter deployments
+# pg_rto: safe   # Alternative for cross-datacenter deployments
 # pg_rto: 30   # invalid key; current templates fall back to norm
 ```
 
@@ -1656,7 +1648,7 @@ You can use the `crit.yml` [conf](#pg_conf) template to ensure no data loss duri
 Parameter Name: `pg_libs`, Type: `string`, Level: `C`
 
 This parameter lists preloaded dynamic shared libraries.
-The default is `pg_stat_statements,auto_explain`.
+The default is `pg_stat_statements, auto_explain`.
 Enabling these two built-in PostgreSQL extensions is strongly recommended.
 
 For existing clusters, you can directly [configure cluster](/docs/pgsql/admin/cluster/#config-cluster) `shared_preload_libraries` parameter and apply.
@@ -1814,9 +1806,9 @@ The default is `auto`. Set this string globally or per cluster. On a new Postgre
 
 - `default`, an empty string, or `null` uses PostgreSQL’s built-in `X25519:prime256v1`.
 - `auto` enables hybrid post-quantum key exchange with classical fallback for `pgsql` and `citus` on EL 9.7+, EL 10.1+, Debian 13+, or Ubuntu 26.04+. An explicit `ssl_groups` or `ssl_ecdh_curve` in `pg_parameters` takes precedence.
-- `pqtls` requires OpenSSL 3.5+. `nist` selects `prime256v1:secp384r1`. A case-sensitive OpenSSL group list is also accepted.
+- `pqtls` requires OpenSSL 3.5+ with `X25519MLKEM768` support. Clients can still negotiate a classical group. `nist` selects `prime256v1:secp384r1`. A case-sensitive OpenSSL group list is also accepted.
 
-`auto` selects groups from the bootstrapping node’s OS version. On mixed-OS clusters, use groups supported by every member. On existing clusters, use `patronictl edit-config` to change `ssl_groups`.
+`auto` selects groups from the bootstrapping node’s OS version. On mixed-OS clusters, use groups supported by every member. On existing clusters, use `patronictl edit-config` to change `ssl_groups`. [Check the negotiated group](/docs/concept/sec/ca/#postgresql-tls-key-exchange) after the change.
 
 
 <a id="pgsodium_key"></a>
@@ -1843,11 +1835,11 @@ openssl rand -hex 32   # Generate 64-digit hexadecimal key
 
 Parameter Name: `pg_getkey_script`, Type: `path`, Level: `C`
 
-Template path for the server root key retrieval script; defaults to `pg-getkey` from Pigsty templates. When upgrading an inventory with a custom script, rename `pgsodium_getkey_script` to `pg_getkey_script`.
+Pigsty renders the template as `/pg/bin/pg-getkey`. If `pg_libs` includes `supabase_vault` or `pgsodium`, the Patroni template points `vault.getkey_script` or `pgsodium.getkey_script` at this script. The default script reads `/pg/conf/pg.key`.
 
-The template is rendered to `/pg/bin/pg-getkey`. When `supabase_vault` or `pgsodium` is included in `pg_libs`, Patroni templates set `vault.getkey_script` / `pgsodium.getkey_script` to `/pg/bin/pg-getkey` so PostgreSQL loads `/pg/conf/pg.key` at startup.
+A custom script can retrieve the key from an external service. The `pg_key` task still writes `/pg/conf/pg.key`. The extension uses the key returned by the script. Before switching scripts or rerunning the task, check that every member and the recovery environment can retrieve the original key. Use `stat` to check permissions without printing the key to the terminal.
 
-For custom key management (such as OpenBao / HashiCorp Vault or AWS KMS), provide a custom template path.
+This extension key, the [OpenBao unseal key](/docs/vault/admin/), [pg_tde keys](/docs/pgsql/admin/tde/) and the pgBackRest repository passphrase serve different purposes. Retain the recovery material for each feature in use.
 
 
 ## `PG_PROVISION`
@@ -2260,7 +2252,7 @@ This cluster-level boolean defaults to `false`. It applies to [Percona TDE](/doc
 
 When enabled, `pg_tde_archive_decrypt` decrypts WAL before archiving and `pg_tde_restore_encrypt` re-encrypts it during recovery, including PITR. pgBackRest disables asynchronous archiving and WAL header checks. Explicit `archive_command` or `restore_command` settings in `pg_parameters` take precedence over the corresponding generated commands.
 
-Protect the backup repository separately and retain the keys needed for recovery. This setting does not enable `pg_tde.wal_encrypt`.
+Protect the backup repository separately and retain the keys needed for recovery. This setting does not enable `pg_tde.wal_encrypt`. See the [single-node encryption guide](/docs/pgsql/admin/tde/).
 
 
 ### `pgbackrest_repo`
@@ -2315,6 +2307,8 @@ Enable it for object storage repositories when possible.
 Parameter: `pg_pitr`, Type: `dict`, Level: `C/A`
 
 Configuration dict for a PITR task, undefined (`NULL`) by default. [`pgsql-pitr.yml`](/docs/pgsql/backup/restore/) reads it to render `/pg/conf/pitr.conf`.
+
+Choose at most one of `time`, `name`, `xid`, or `lsn`. Use a decimal `xid` from `1` through `4294967295` without leading zeros. An `lsn` has two groups of one to eight hexadecimal digits separated by `/`, such as `0/4001C80`. A specified `type` must match the target field. Use `type: immediate` alone.
 
 Common fields:
 
@@ -2449,7 +2443,7 @@ Parameter Name: `pgbouncer_sslmode`, Type: `enum`, Level: `C`
 
 Pgbouncer client SSL mode, default is `disable`.
 
-SSL can significantly affect Pgbouncer performance.
+This maps to `client_tls_sslmode` and controls the client-to-pool connection. Check the endpoint, client support and certificate SANs before switching. Measure handshake cost at your actual connection rate. See [Enable and verify client TLS](/docs/pgsql/admin/pgbouncer/#client-tls).
 
 - `disable`: Ignore if client requests TLS (default)
 - `allow`: Use TLS if client requests it. Use plain TCP if not. Does not verify client certificate.
@@ -2591,8 +2585,9 @@ With [`pg_vip_enabled`](#pg_vip_enabled), `/pg/cert/server.crt` includes the mas
 
 Parameter Name: `pg_vip_interface`, Type: `string`, Level: `C/I`
 
-This parameter selects the VIP network interface.
-The default, `auto`, detects the interface associated with the inventory instance IP.
+The VIP interface defaults to `auto`. With `pg_vip_enabled` set, a blank interface or `auto` makes `pg_vip_config` run `ip -o -4 addr show` on the target and look for the interface holding the inventory IPv4 address. The task fails if no address matches.
+
+This read-only check runs in `--check` mode too. The rendered `/etc/default/vip-manager.yml` no longer includes a timestamp, so unchanged settings produce no timestamp difference.
 
 For unusual networks where automatic detection is unsuitable, set the interface explicitly in instance variables.
 Examples include non-standard and policy routing:
@@ -2604,6 +2599,7 @@ pg-test:
         10.10.10.12: {pg_seq: 2, pg_role: primary ,pg_vip_interface: eth1 }
         10.10.10.13: {pg_seq: 3, pg_role: replica ,pg_vip_interface: eth2 }
     vars:
+      pg_cluster: pg-test
       pg_vip_enabled: true          # enable L2 VIP for this cluster, binds to primary by default
       pg_vip_address: 10.10.10.3/24 # L2 network CIDR: 10.10.10.0/24, vip address: 10.10.10.3
       # pg_vip_interface: eth1      # if your nodes have a unified interface, you can define it here

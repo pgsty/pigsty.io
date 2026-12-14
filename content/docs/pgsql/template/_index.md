@@ -21,7 +21,7 @@ Pigsty provides four preset Patroni/PostgreSQL config templates optimized for di
 Use [**`pg_conf`**](/docs/pgsql/param#pg_conf) to select a template.
 The default is [**`/docs/pgsql/template/oltp.yml`**](/docs/pgsql/template/oltp).
 
-> The database tuning template [**`pg_conf`**](/docs/pgsql/param#pg_conf) should be paired with the OS tuning template [**`node_tune`**](/docs/node/param#node_tune).
+> The database tuning template [**`pg_conf`**](/docs/pgsql/param#pg_conf) should be paired with the OS tuning template [**`node_tune`**](/docs/node/param#node_tune-1).
 
 All four standard templates set `wal_level` to `logical`.
 PostgreSQL 18.6 adds the `output_plugin_libraries` security allowlist.
@@ -36,7 +36,7 @@ Patroni filters the template setting on older PostgreSQL versions that do not su
 ## Usage
 
 Set [**`pg_conf`**](/docs/pgsql/param#pg_conf) in the cluster definition.
-We recommend a corresponding [**`node_tune`**](/docs/node/param#node_tune) setting for OS tuning.
+We recommend a corresponding [**`node_tune`**](/docs/node/param#node_tune-1) setting for OS tuning.
 
 ```yaml
 pg-test:
@@ -212,7 +212,7 @@ For technical details on template parameter optimization, see [**Tuning Strategy
 ## Related Parameters
 
 - [**`pg_conf`**](/docs/pgsql/param#pg_conf): PostgreSQL config template
-- [**`node_tune`**](/docs/node/param#node_tune): OS tuning template, should match `pg_conf`
+- [**`node_tune`**](/docs/node/param#node_tune-1): OS tuning template, should match `pg_conf`
 - [**`pg_rto`**](/docs/pgsql/param#pg_rto): Recovery time objective, affects failover timeout
 - [**`pg_rpo`**](/docs/pgsql/param#pg_rpo): Candidate-replica lag threshold; setting it to 0 enables synchronous replication in the general templates
 - [**`pg_max_conn`**](/docs/pgsql/param#pg_max_conn): Override template max connections

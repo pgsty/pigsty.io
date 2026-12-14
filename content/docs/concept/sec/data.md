@@ -76,6 +76,8 @@ Local backups have no encryption by default. Encryption reduces disclosure if so
 
 **Encryption at rest.** Upstream PostgreSQL currently lacks general built-in transparent data encryption (TDE). Pigsty offers two options. Use `pg_tde` with Percona Distribution for PostgreSQL ([**`pgtde`**](/docs/conf/pgtde)) or Mimus 19 ([**`mimus`**](/docs/conf/mimus)) for table-level encryption. Or use [**security extensions**](/ext/cate/sec/) such as `pgsodium`, `pgcrypto`, and `anonymizer` for column encryption and masking. The safe template installs this category. Full-disk encryption, such as LUKS or dm-crypt, adds OS-level protection against stolen media.
 
+The `fork/mimus` and `fork/pgtde` templates encrypt the local repository at deployment. Table encryption requires database keys. Enabling WAL encryption also requires a restart. See the [single-node encryption guide](/docs/pgsql/admin/tde/).
+
 
 ---------------------
 

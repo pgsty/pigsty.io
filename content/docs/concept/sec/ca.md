@@ -61,6 +61,20 @@ psql "host=pg-meta dbname=postgres user=dbuser_dba sslmode=verify-full sslrootce
 
 `verify-full` checks the certificate chain and connection hostname. The server certificate SAN must contain the client's DNS name or IP address. External clients must install `ca.crt` or specify it with `sslrootcert`.
 
+### PostgreSQL TLS key exchange
+
+On PostgreSQL 18 or later, run `SHOW ssl_groups;` to see the key exchange groups the server allows. [`pg_ssl_groups`](/docs/pgsql/param/#pg_ssl_groups) controls this setting. On supported platforms, `auto` offers both hybrid and classical groups. The client and server negotiate a group for each connection. Configure `sslmode=verify-full` separately to verify the certificate chain and the server identity.
+
+This example uses an OpenSSL client that supports `X25519MLKEM768` to connect directly to PostgreSQL. Replace `pg-meta` with a name from the certificate SANs and adjust the address, port and CA file path.
+
+```bash
+openssl s_client -starttls postgres -connect 10.10.10.10:5432 \
+  -servername pg-meta -verify_hostname pg-meta -verify_return_error \
+  -CAfile /etc/pki/ca.crt -groups X25519MLKEM768 -brief </dev/null
+```
+
+Look for `Verification: OK` and `X25519MLKEM768` in the negotiated group. Repeat without `-groups X25519MLKEM768` to see what this client negotiates by default. This checks the TLS handshake only. Test database login and HBA rules separately.
+
 
 ---------------
 

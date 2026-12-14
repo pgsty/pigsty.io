@@ -1,7 +1,7 @@
 ---
 title: Bind a L2 VIP to PostgreSQL Primary with VIP-Manager
 linkTitle: 'Bind a L2 PG VIP'
-weight: 2102
+weight: 2002
 icon: fa-solid fa-arrows-split-up-and-left
 module: [PGSQL]
 categories: [Task, Reference]

@@ -2,7 +2,7 @@
 title: 'Deploy HA Citus Cluster'
 linkTitle: 'Setup HA Citus'
 date: 2025-01-11
-weight: 2103
+weight: 2003
 description: How to deploy a Citus high-availability distributed cluster?
 icon: fa-solid fa-arrow-right-from-bracket
 module: [PGSQL]

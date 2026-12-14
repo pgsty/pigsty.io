@@ -1,7 +1,7 @@
 ---
 title: E-R Model of Etcd Cluster
 linkTitle: Etcd Cluster
-weight: 40
+weight: 1102
 description: Entity-Relationship model for ETCD clusters in Pigsty, including E-R diagram, entity definitions, and naming conventions.
 icon: fa-solid fa-gears
 module: [ETCD]

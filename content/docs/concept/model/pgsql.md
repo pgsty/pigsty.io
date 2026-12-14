@@ -1,7 +1,7 @@
 ---
 title: E-R Model of PostgreSQL Cluster
 linkTitle: PGSQL Cluster
-weight: 20
+weight: 1101
 description: Entity-Relationship model for PostgreSQL clusters in Pigsty, including E-R diagram, entity definitions, and naming conventions.
 icon: fa-solid fa-share-nodes
 module: [PGSQL]
@@ -36,7 +36,7 @@ The following two examples show the model. The four-node Pigsty [**sandbox**](/d
       hosts:
         10.10.10.11: { pg_seq: 1, pg_role: primary }
         10.10.10.12: { pg_seq: 2, pg_role: replica }
-        10.10.10.13: { pg_seq: 3, pg_role: replica }
+        10.10.10.13: { pg_seq: 3, pg_role: replica, pg_offline_query: true }
       vars: { pg_cluster: pg-test }
 ```
 
@@ -51,13 +51,13 @@ This configuration defines a [**high-availability**](/docs/concept/ha/) PostgreS
 |                      **`pg-test-3`**                        | PostgreSQL instance #3, initial replica              |
 |          <span class="text-info">**Service**</span>         | <span class="text-info">**Description**</span>      |
 | [**`pg-test-primary`**](/docs/pgsql/service/#primary-service) | Read-write service (routes to primary pgbouncer)     |
-| [**`pg-test-replica`**](/docs/pgsql/service/#replica-service) | Read-only service (routes to replica pgbouncer)      |
+| [**`pg-test-replica`**](/docs/pgsql/service/#replica-service) | Read traffic through PgBouncer. The primary can pass the check. |
 | [**`pg-test-default`**](/docs/pgsql/service/#default-service) | Direct read-write service (routes to primary postgres) |
-| [**`pg-test-offline`**](/docs/pgsql/service/#offline-service) | Offline read service (routes to dedicated postgres)  |
+| [**`pg-test-offline`**](/docs/pgsql/service/#offline-service) | Offline queries, preferably directly to `pg-test-3` |
 |         <span class="text-danger">**Node**</span>           | <span class="text-danger">**Description**</span>    |
-|                       **`node-1`**                          | `10.10.10.11` Node #1, hosts `pg-test-1` PG instance |
-|                       **`node-2`**                          | `10.10.10.12` Node #2, hosts `pg-test-2` PG instance |
-|                       **`node-3`**                          | `10.10.10.13` Node #3, hosts `pg-test-3` PG instance |
+|                       **`pg-test-1`**                          | `10.10.10.11` Node #1, hosts `pg-test-1` PG instance |
+|                       **`pg-test-2`**                          | `10.10.10.12` Node #2, hosts `pg-test-2` PG instance |
+|                       **`pg-test-3`**                          | `10.10.10.13` Node #3, hosts `pg-test-3` PG instance |
 {.full-width .wide .expand}
 
 ![ha](/img/pigsty/ha.png)
@@ -71,21 +71,27 @@ The [**`PG_ID`**](/docs/pgsql/param#pg_id) parameter group assigns deterministic
 
 | Parameter                                            |   Type   | Level | Description              | Format                                          |
 |:-----------------------------------------------------|:--------:|:-----:|:-------------------------|------------------------------------------------|
-| [**`pg_cluster`**](/docs/pgsql/param#pg_cluster)     | `string` | Cluster | PG cluster name, required | Valid DNS name, regex `[a-zA-Z0-9-]+`          |
-| [**`pg_seq`**](/docs/pgsql/param#pg_seq)             |  `int`   | Instance | PG instance number, required | Natural number, starting from 0 or 1, unique within cluster |
-| [**`pg_role`**](/docs/pgsql/param#pg_role)           |  `enum`  | Instance | PG instance role, required | Enum: `primary`, `replica`, `offline`          |
+| [`pg_cluster`](/docs/pgsql/param#pg_cluster) | `string` | Cluster | Required cluster name | Must match `^[A-Za-z0-9-]+$` and cannot be `root` |
+| [`pg_seq`](/docs/pgsql/param#pg_seq) | `int` | Instance | Required instance number | Nonnegative and unique in the physical cluster |
+| [`pg_role`](/docs/pgsql/param#pg_role) | `enum` | Instance | Required instance role | `primary`, `replica`, `standby`, `offline`, `delayed` |
 {.full-width .wide .expand}
 
-Set the cluster name at cluster level. Set each instance number and role at instance level. Pigsty generates unique identifiers with these rules:
+`bin/validate` checks the merged host variables. You can set `pg_role: replica` for the group and override it with `primary` on one host. Each physical cluster needs exactly one `primary`. Patroni elections do not change this inventory label.
+
+Pigsty derives names as follows.
 
 | Entity       | Generation Rule                          | Example                                                 |
 |--------------|------------------------------------------|---------------------------------------------------------|
 | **Instance** | `{{ pg_cluster }}-{{ pg_seq }}`          | `pg-test-1`, `pg-test-2`, `pg-test-3`                   |
-| **Service**  | `{{ pg_cluster }}-{{ pg_role }}`         | `pg-test-primary`, `pg-test-replica`, `pg-test-offline` |
-| **Node**     | Explicitly specified or borrowed from PG | `pg-test-1`, `pg-test-2`, `pg-test-3`                   |
+| **Service**  | `{{ pg_cluster }}-{{ service.name }}`         | `pg-test-primary`, `pg-test-replica`, `pg-test-offline` |
+| **Node**     | Derived from the PG instance by default | `pg-test-1`, `pg-test-2`, `pg-test-3`                   |
 {.full-width}
 
-Pigsty uses an exclusive 1:1 mapping between nodes and PostgreSQL instances. By default, the node inherits its PostgreSQL instance identifier through [**`node_id_from_pg`**](/docs/node/param#node_id_from_pg). Set [**`nodename`**](/docs/node/param#nodename) to override this name. Alternatively, disable [**`nodename_overwrite`**](/docs/node/param/#nodename_overwrite) to retain the current default.
+The `pg_id` role also derives `pg_service = {{ pg_cluster }}-{{ pg_role }}` from the inventory role. HAProxy names listeners from service definitions, so `pg-test-default` exists even though `default` is not an instance role.
+
+[`node_id_from_pg`](/docs/node/param#node_id_from_pg) defaults to true. When `pg_cluster` and `pg_seq` are set, `node_id` derives the node name from the PostgreSQL instance, overriding [`nodename`](/docs/node/param#nodename).
+
+To set a custom name, specify `node_id_from_pg: false` and `nodename` together. [`nodename_overwrite`](/docs/node/param#nodename_overwrite) controls only whether Pigsty sets the OS hostname.
 
 
 --------
@@ -94,9 +100,7 @@ Pigsty uses an exclusive 1:1 mapping between nodes and PostgreSQL instances. By 
 
 To serve one business with multiple PostgreSQL clusters (**sharding**), use two additional identity parameters: [**`pg_shard`**](/docs/pgsql/param#pg_shard) and [**`pg_group`**](/docs/pgsql/param#pg_group).
 
-These clusters share one `pg_shard` name. Each has its own `pg_group` number, as in this [**Citus cluster**](/docs/pgsql/config/cluster/#citus-cluster):
-
-A `pg_cluster` name usually combines `{{ pg_shard }}{{ pg_group }}`, for example `pg-citus0` or `pg-citus1`.
+All groups in a [Citus cluster](/docs/pgsql/config/cluster/#citus-cluster) share `pg_shard`. Each has a unique `pg_group`. Group 0 is the coordinator. This example shows only identity parameters, with physical cluster names such as `pg-citus0` and `pg-citus1`.
 
 ```yaml
 all:
@@ -113,6 +117,9 @@ all:
     pg-citus3: # citus shard 3
       hosts: { 10.10.10.13: { pg_seq: 1, pg_role: primary } }
       vars: { pg_cluster: pg-citus3 , pg_group: 3 }
+  vars:
+    pg_mode: citus
+    pg_shard: pg-citus
 ```
 
 Pigsty has dedicated dashboards for horizontally sharded clusters. Use this naming convention to compare shard performance and load in those dashboards.

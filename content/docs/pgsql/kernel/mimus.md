@@ -16,8 +16,10 @@ Mimus 19 packages are available for EL 9/10, Debian 12/13, and Ubuntu 22.04/24.0
 ```bash
 ./bootstrap
 ./configure -c fork/mimus -g
-./deploy.yml
+./deploy.yml -i pigsty.yml -l 'localhost,pg-meta'
 ```
+
+PostgreSQL now preloads `pg_tde`. New tables still default to `heap`. Follow the [single-node encryption guide](/docs/pgsql/admin/tde/) to run `vault.yml` and `pgsql-tde.yml`, then enable WAL encryption separately.
 
 ## Configuration and Operations
 

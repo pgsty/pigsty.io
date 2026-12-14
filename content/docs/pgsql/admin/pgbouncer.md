@@ -1,7 +1,7 @@
 ---
 title: Pgbouncer Connection Pooling
 linkTitle: Pgbouncer Admin
-weight: 50
+weight: 55
 description: Manage Pgbouncer connection pool, including pause, resume, disable, enable, reconnect, kill, and reload operations.
 icon: fa-solid fa-filter
 module: [PGSQL]
@@ -85,19 +85,30 @@ Pgbouncer config files are in `/etc/pgbouncer/`, generated and managed by Pigsty
 Pigsty automatically manages `database.txt` and `userlist.txt`.
 It updates them when you [**create databases**](/docs/pgsql/admin/db#create-database) or [**users**](/docs/pgsql/admin/user#create-user).
 
-You can edit configuration manually, then run `RELOAD` to apply the changes:
+For persistent changes, update the inventory and apply `pgbouncer_config,pgbouncer_reload`. The next render overwrites manual edits. To reload the existing files only, run `sudo systemctl reload pgbouncer` on the node.
 
-```bash
-# Edit config
-$ vim /etc/pgbouncer/pgbouncer.ini
+### Client TLS
 
-# Reload via systemctl
-$ sudo systemctl reload pgbouncer
+PostgreSQL and PgBouncer have separate TLS settings. By default, direct PostgreSQL connections on `5432` support TLS, while client TLS on PgBouncer port `6432` is disabled. The default primary and replica services on `5433` and `5434` route through HAProxy to the pool, so the same setting applies. Check the backend first if you use custom services.
 
-# Reload as pg_dbsu / postgres user
-$ pgb -c "RELOAD;"
+Set [`pgbouncer_sslmode`](/docs/pgsql/param/#pgbouncer_sslmode) in the target cluster’s `vars`. During a migration, start with `allow`, verify each client, then switch to `require`. Once `require` is active, clients using plaintext TCP can no longer open new connections.
+
+```yaml
+pgbouncer_sslmode: require
 ```
 
+```bash
+./pgsql.yml -l pg-meta -t pgbouncer_config,pgbouncer_reload --check
+./pgsql.yml -l pg-meta -t pgbouncer_config,pgbouncer_reload
+```
+
+These commands render the pool configuration, HBA and user files for the cluster. Ensure `pg_reload` is `true`. PgBouncer reuses `/pg/cert/server.crt` and its private key. Set `PGDATABASE` and `PGUSER` to a database and user registered with the pool. Adjust the hostname, address and CA path, then open a new connection from the client.
+
+```bash
+psql "host=pg-meta hostaddr=10.10.10.10 port=6432 sslmode=verify-full sslrootcert=/etc/pki/ca.crt" -c '\conninfo'
+```
+
+Repeat the check through the application’s actual endpoint. The `host` must match a certificate SAN. Server-side `require` enforces encryption. Client-side `verify-full` checks the certificate chain and server identity. This tests the client-to-pool connection. PostgreSQL’s `pg_stat_ssl` reports the connection from the pool to PostgreSQL.
 
 
 ----------------

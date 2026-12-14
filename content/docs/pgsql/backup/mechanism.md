@@ -205,7 +205,7 @@ For specific PostgreSQL forks, templates inject compatibility options by `pg_mod
 
 - **`ivory` (IvorySQL)**: add `archive-header-check=n` and `pg-version-force=<pg_version>` to both configurations.
 - **`agens` (AgensGraph)**: add `pg-version-force=<pg_version>` to both, and `checksum-page=n` to `pgbackrest.conf` to skip page checksums on the nonstandard `AG_VERSION` file.
-- With `pg_tde` and WAL encryption enabled, configure archiving, recovery, and pgBackRest for encrypted WAL. See the [Percona kernel backup notes](/docs/pgsql/kernel/percona/).
+- For Mimus and Percona with encrypted WAL, `pg_tde_archive_decrypt` decrypts WAL before archiving. Encrypt the repository separately. Retain both the repository passphrase and the OpenBao snapshot containing the TDE keys. See the [single-node encryption guide](/docs/pgsql/admin/tde/).
 - **`polar` (PolarDB)** uses `archive-timeout=600` for backups and `check`, allowing the WAL segment containing the backup-end record time to archive. New clusters use 16 MiB WAL segments and switch WAL during backups.
 
 Differential and incremental backups inherit `checksum-page` from their predecessor. After changing this setting, run `pg-backup full` on the primary to start a new backup chain.
@@ -216,6 +216,12 @@ Differential and incremental backups inherit `checksum-page` from their predeces
 
 Pigsty installs [**`pg_crontab`**](/docs/pgsql/param#pg_crontab) entries for the `postgres` OS user on every cluster node.
 `pg-backup` checks the current role, so only the primary makes backups.
+
+The `meta` template requests a daily full backup.
+
+```yaml
+pg_crontab: [ '00 01 * * * /pg/bin/pg-backup full' ]
+```
 After promotion, the new primary runs future scheduled backups.
 
 ```yaml
@@ -235,9 +241,17 @@ See [**Backup Policy**](/docs/pgsql/backup/policy) for frequency and retention d
 
 ## Deployment Details
 
-The `pg_backup` subtask installs and configures pgBackRest, then creates the stanza.
-If [**`pgbackrest_init_backup`**](/docs/pgsql/param#pgbackrest_init_backup) is enabled, it attempts an initial full backup.
-It writes `/etc/pgbackrest/initial.done` only after that backup succeeds.
+The default `pgsql-common` group in [`pg_packages`](/docs/pgsql/param#pg_packages) installs pgBackRest. With [`pgbackrest_enabled`](/docs/pgsql/param#pgbackrest_enabled) enabled, the `pg_backup` stage of `pgsql.yml` renders configuration and initializes the repository.
+
+- Local repositories get a stanza on each instance. For other repositories the inventory primary creates it only if `pg_upstream` is undefined.
+- [`pgbackrest_init_backup`](/docs/pgsql/param#pgbackrest_init_backup) defaults to enabled. A primary without an upstream attempts the initial backup if stanza creation did not fail and `/etc/pgbackrest/initial.done` is absent. Success creates the marker.
+- The playbook can continue after either step fails and report a warning at `pg_done`. Inspect the repository and backup chain as [`pg_dbsu`](/docs/pgsql/param#pg_dbsu). After resolving the error, retry on the control node with your inventory and affected instance.
+
+```bash
+./pgsql.yml -i pigsty.yml -l 10.10.10.10 -t pgbackrest_init,pgbackrest_backup,pg_done
+```
+
+Run `pig pb info` and `pig pb check` on the primary to verify the result. A marker records a previous success. Running `pg_done` alone cannot verify recoverability.
 
 | Path | Purpose |
 |:-----|:--------|
@@ -245,7 +259,7 @@ It writes `/etc/pgbackrest/initial.done` only after that backup succeeds.
 | `/etc/pgbackrest/pgbackrest.conf` | Main stanza and repository configuration |
 | `/pg/backup` | Local repository path |
 | `/pg/spool` | Asynchronous archive spool |
-| `/pg/log/pgbackrest/` | Backup, archive, and restore logs |
+| `/pg/log/pgbackrest/` | Backup, archive and restore logs, [`pgbackrest_log_dir`](/docs/pgsql/param#pgbackrest_log_dir) |
 | `/pg/conf/pitr.conf` | Temporary PITR configuration |
 | `/pg/tmp/recovery.log` | PostgreSQL recovery log |
 {.full-width}

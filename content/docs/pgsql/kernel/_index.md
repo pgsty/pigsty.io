@@ -1,6 +1,6 @@
 ---
 title: PG Kernels
-weight: 2200
+weight: 2150
 description: Compare PostgreSQL kernel features, manuals, and server versions on EL10 and Debian 13.
 icon: fa-solid fa-code-branch
 module: [PGSQL]
@@ -8,6 +8,8 @@ categories: [Reference, Concept]
 page_width: wide
 no_list: true
 ---
+
+Alongside native PostgreSQL, Pigsty v4.7 offers **{{< param pg_kernel_count >}} kernels and solutions**. These comprise 10 forks plus Supabase, Citus, and DocumentDB. The table also lists externally managed clusters, custom offerings, and pilots. Check the [kernel mode](/docs/pgsql/config/kernel/) and [supported majors](/docs/concept/iac/configure/) before choosing a template.
 
 | Kernel | Features | Versions · [SQL results](#versions) |
 |:---|:---|:---|
@@ -152,7 +154,7 @@ PolarDB lets multiple compute nodes access shared storage and uses standard Post
 
 ### Apache Cloudberry {#about-cloudberry}
 
-Cloudberry follows the Greenplum MPP architecture. A coordinator schedules queries and segments scan and aggregate data in parallel. Pigsty manages nodes, configuration, and monitoring with `gpsql`. Upstream tools initialize and expand the cluster. The version above was queried on the coordinator in utility mode. [Management guide](/docs/pgsql/kernel/cloudberry/) · [Cloudberry 2.2 manual](https://doc.pg.center/cloudberry/v2.2/)
+Cloudberry follows the Greenplum MPP architecture. A coordinator schedules queries and segments scan and aggregate data in parallel. Pigsty provides packages and node management. Upstream tools initialize and expand the cluster. The version above was queried on the coordinator in utility mode. [Management guide](/docs/pgsql/kernel/cloudberry/) · [Cloudberry 2.2 manual](https://doc.pg.center/cloudberry/v2.2/)
 
 ### AgensGraph {#about-agensgraph}
 
@@ -160,11 +162,11 @@ AgensGraph adds vertices, edges, and property graphs to PostgreSQL. A query can 
 
 ### pgEdge {#about-pgedge}
 
-pgEdge bundles Spock logical replication for writes at multiple sites. A multi-master deployment needs a replication scope and a conflict policy. The 5.0.15 in `version()` identifies Spock. The repository carries PG15–19 packages. The `fork/pgedge` deployment template supports PG15–18. [Deployment guide](/docs/pgsql/kernel/pgedge/) · [Spock 5.0.15 manual](https://doc.pg.center/pgedge/v5.0/)
+pgEdge bundles Spock logical replication for writes at multiple sites. A multi-master deployment needs a replication scope and a conflict policy. The 5.0.15 in `version()` identifies Spock. The `fork/pgedge` template defaults to PG18 and supports PG15–19, up to PG18 on EL8. [Deployment guide](/docs/pgsql/kernel/pgedge/) · [Spock 5.0.15 manual](https://doc.pg.center/pgedge/v5.0/)
 
 ### Greenplum {#about-greenplum}
 
-Greenplum executes parallel analytic queries across segments. Existing Greenplum and YMatrixDB clusters can use Pigsty’s `gpsql` monitoring. Historical packages cover Greenplum 6 on EL7 and Greenplum 7 on EL8. [Greenplum deployment and monitoring](/docs/pgsql/kernel/greenplum/)
+Greenplum runs analytical queries in parallel across segments. Historical packages cover Greenplum 6 on EL7 and Greenplum 7 on EL8. Pigsty can monitor the hosts of an existing cluster. Database metrics require version-specific configuration. [Manage Greenplum hosts](/docs/pgsql/kernel/greenplum/)
 
 ### PolarDB for Oracle {#about-polardb-o}
 

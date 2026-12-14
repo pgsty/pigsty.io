@@ -1,6 +1,6 @@
 ---
 title: IvorySQL
-weight: 2305
+weight: 2105
 description: Use HighGo's open-source IvorySQL kernel to achieve Oracle syntax/PLSQL
   compatibility based on PostgreSQL clusters.
 icon: fas fa-server

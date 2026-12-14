@@ -94,13 +94,42 @@ Compare the sender and receiver on **PGSQL Replication**. Each alert covers a di
 
 | Alert | Trigger |
 |:---|:---|
-| `PostgresReplicationBreak` | The sender's streaming downstream count changed within the last five minutes. Both disconnects and reconnects can trigger this alert. |
+| `PostgresReplicationBreak` | The sender's streaming downstream count changed within the last five minutes. Both disconnects and reconnects can trigger this alert. The `changes_prometheus` function ignores the first observation. |
 | `PostgresReceiverDown` | A reachable managed standby with a configured upstream has had no streaming WAL receiver for one minute. The alert stays active even if the receiver row disappears. |
 | `PostgresReplicationLag` | The sender has observed replay lag above 1 MiB or 1 second for one minute. |
 
 Pigsty's Patroni templates supply replication passwords through `/pg/conf/pgpass`, so Pigsty keeps the `primary_conninfo` label on `pg_meta_info`. A promoted standby can retain its old connection settings. Use `pg_in_recovery` to determine its role. The receiver alert checks only standbys with `job="pgsql"` and a nonempty upstream other than `N/A`. It skips archive recovery without an upstream and remote `pgrds` targets.
 
 See [**collector metrics**](/docs/pgsql/metric/#exporter-collectors) and [**upgrade steps**](/docs/pgsql/admin/component/#upgrade-pg-exporter).
+
+----------------
+
+## Look up an alert {#alert-reference}
+
+The [PGSQL rule file](https://github.com/pgsty/pigsty/blob/main/files/victoria/rules/pgsql.yml) defines 17 alerts. The duration comes from `for` and specifies how long the condition must hold. An immediate rule can fire on the first matching evaluation. Alertmanager grouping and routing still affect notification time.
+
+| Alert | Severity | Duration | Condition and first check |
+|:---|:---:|:---:|:---|
+| `PatroniFailSafeActive` | CRIT | Immediate | At least one Patroni instance is in failsafe mode. Check DCS connectivity and member status. |
+| `PostgresDown` | CRIT | 1 min | `pg_up < 1`. Check local SQL access, the monitoring role, and the server process. |
+| `PgbouncerDown` | CRIT | 1 min | `pgbouncer_up < 1`. Check the pooler and its admin database connection. |
+| `PatroniDown` | CRIT | 1 min | `patroni_up < 1`. Check the service and REST endpoint. |
+| `PgExporterDown` | WARN | 1 min | `pg_exporter_agent_up < 1`. Check the PostgreSQL exporter endpoint and scrape target. |
+| `PgbouncerExporterDown` | WARN | 1 min | `pgbouncer_exporter_agent_up < 1`. Check the pooler exporter endpoint and scrape target. |
+| `PostgresRestart` | INFO | 1 min | `pg_uptime < 300` seconds. Check planned restarts, switchovers, and startup logs. |
+| `PostgresPartition` | CRIT | 1 min | `pg:cls:partition != 1`. Confirm the primary count in Patroni. If all primary series disappear, the aggregation may be empty and miss a cluster without a primary. |
+| `PostgresPressureHigh` | WARN | 1 min | `ins:pressure1 > 0.70`. Compare CPU utilization, database load, and pool queues. |
+| `PostgresReplicationBreak` | WARN | Immediate | The sender's streaming downstream count changed in the last 5 minutes. Check [receiver state](#streaming). |
+| `PostgresReceiverDown` | WARN | 1 min | An online managed standby with an upstream has no streaming WAL receiver. Inspect replication connectivity and standby logs. |
+| `PostgresReplicationLag` | WARN | 1 min | Replay lag exceeds 1 MiB or 1 second. Compare network, flush, and replay times. |
+| `PostgresXidWarpAround` | CRIT | 1 min | `pg:db:age > 0.80`. Check freeze progress, oldest transactions, and sessions blocking cleanup. |
+| `PgbouncerClientQueue` | CRIT | 1 min | More than one client is waiting for a connection to a database. Check pool limits and long transactions. |
+| `PgbouncerQuerySlow` | WARN | 3 min | `pgbouncer:db:query_rt_1m > 0.016`. Review slow queries and lock waits. |
+| `PostgresConnUsageHigh` | WARN | 3 min | Database connection usage exceeds 70%. Check database and instance connection limits. |
+| `PostgresIdleInXact` | INFO | 3 min | More than one session in the database is idle in a transaction. Check transaction age and how the application releases connections. |
+{.full-width .wide .expand}
+
+Names match the spelling in the rule file. Check exporter reachability, SQL connectivity, and replication state separately. Each uses a different signal.
 
 ----------------
 

@@ -46,7 +46,7 @@ Use `./configure -c <conf>`, where `<conf>` is a path relative to `conf/` withou
 ./configure -c mongo            # FerretDB / MongoDB protocol stack; equivalent to fork/mongo
 ./configure -c mysql            # native MySQL 8.4 deployment; equivalent to demo/mysql
 ./configure -c ha/citus         # Distributed Citus HA cluster (PG18 by default)
-./configure -c supabase -g      # Fresh Supabase installation (PG15–18)
+./configure -c supabase -g      # Fresh Supabase installation (PG15–19, up to PG18 on EL8)
 ./configure -c app/keycloak -g  # Fresh Keycloak installation (PG18 by default)
 
 # Use multi-node HA templates
@@ -92,7 +92,7 @@ Templates for various database management systems and kernels:
 | [**`fork/pgedge.yml`**](/docs/conf/pgedge/) | pgEdge distributed database (15–19, up to 18 on EL8, default 18) |
 | [**`fork/mimus.yml`**](/docs/conf/mimus/) | Mimus 19 with all 17 extension packages and pg_tde and pg_mysql enabled in the demo database |
 | [**`fork/mongo.yml`**](/docs/conf/mongo/) | FerretDB / MongoDB compatibility example |
-| [**`supabase.yml`**](/docs/conf/supabase/) | Self-hosted Supabase (15–18) |
+| [**`supabase.yml`**](/docs/conf/supabase/) | Self-hosted Supabase (PG15–19, up to PG18 on EL8) |
 {.wide .expand}
 
 You can add more nodes later or use [HA templates](#ha-templates) to plan your cluster from the start.
@@ -155,7 +155,7 @@ Pigsty also provides these demonstration templates:
 | [**`demo/redis.yml`**](/docs/conf/redis/) | Redis cluster example |
 | [**`demo/minio.yml`**](/docs/conf/minio/) | Four-node Silo cluster with multiple drives |
 | [**`demo/kafka.yml`**](/docs/conf/kafka/) | Kafka dynamic KRaft: single-node development and three-node secured clusters |
-| [**`demo/vault.yml`**](/docs/conf/vault/) | One admin node, three OpenBao Raft members, and a VIP |
+| [**`demo/vault.yml`**](/docs/conf/vault/) | One admin node and three OpenBao Raft members, with local HAProxy on all four hosts |
 | [**`demo/mysql.yml`**](/docs/conf/mysql84/) | Native MySQL 8.4 single/three-node pilot, distinct from OpenHalo `fork/halo.yml` |
 | [**`demo/kernel.yml`**](/docs/conf/kernel/) | Ten-node kernel matrix |
 | [**`demo/saas.yml`**](/docs/conf/saas/) | Feature-rich single node with all extensions |

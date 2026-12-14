@@ -2,438 +2,242 @@
 title: Use CMDB as Config Inventory
 linkTitle: CMDB
 weight: 216
-description: Use PostgreSQL as a CMDB metabase to store Ansible inventory.
+description: Store and query the Pigsty inventory in PostgreSQL, check variable precedence, and switch between YAML and a dynamic CMDB inventory.
 icon: fa-solid fa-database
 module: [PIGSTY]
 categories: [Concept]
 ---
 
-
-Use a PostgreSQL **metabase** as a dynamic configuration source instead of static YAML files.
-
-------
-
 ## Overview
 
-The `pigsty.inventory` view emits `"hosts": []` for each declared empty group. With an empty inventory, `all.children` is an empty array and `_meta.hostvars` is an empty object. New CMDBs get the view from `files/cmdb.sql`. For an existing CMDB, save rollback SQL as the view owner, apply the view migration, and run `pig inv cmdb check`. The full initializer recreates the `pigsty` and `pglog` schemas. [CMDB view migration guide](https://github.com/pgsty/pigsty/tree/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/migration/cmdb-inventory)
+Pigsty reads its [inventory](/docs/concept/iac/inventory/) from `pigsty.yml` by default. Store it in the PostgreSQL `pigsty` schema to query configuration with SQL, grant access by role, or integrate with other systems. Ansible runs `inventory.sh` to read the dynamic inventory. A database change appears the next time Ansible reads the inventory. Run the relevant playbook to apply it to the servers.
 
-A **CMDB** (Configuration Management Database) stores configuration in database tables.
+[`conf/meta.yml`](https://github.com/pgsty/pigsty/blob/main/conf/meta.yml#L52) assigns the `cmdb.sql` baseline to the `meta` database on `pg-meta`. Check which objects already exist in the target database. For another database, configure and verify a libpq service name on the control node.
 
-By default, Pigsty uses static `pigsty.yml` as the Ansible [**inventory**](/docs/concept/iac/inventory/).
-
-A static file is simple. Larger deployments can need finer control, concurrent editing, and external integration beyond one file's practical limits.
-
-|    Feature    | Static YAML File           | CMDB Metabase                          |
-|:-------------:|:---------------------------|:---------------------------------------|
-| **Querying**  | Manual search/grep         | SQL queries with any conditions, aggregation analysis |
-| **Versioning** | Depends on Git or manual backup | Database transactions, audit logs, time-travel snapshots |
-| **Access Control** | File system permissions, coarse-grained | PostgreSQL [**fine-grained access control**](/docs/concept/sec/ac) |
-| **Concurrent Editing** | Requires file locking or merge conflicts | Database transactions naturally support concurrency |
-| **External Integration** | Requires YAML parsing | Standard SQL interface, easy integration with any language |
-| **Scalability** | Difficult to maintain when file becomes too large | Scales to physical limits |
-| **Dynamic Generation** | Static file, changes require manual application | Immediate effect, real-time configuration changes |
-
-The sample [**`pg-meta.meta`**](https://github.com/pgsty/pigsty/blob/main/conf/meta.yml#L52) database baseline defines the CMDB schema.
+> [!CAUTION] What gets replaced
+> With `baseline: cmdb.sql`, each provisioning pass for `meta` runs the file again. After initial setup, remove `baseline` from the database entry or [skip the baseline SQL](/docs/pgsql/config/db/#baseline) when updating it.
+> `files/cmdb.sql` drops and recreates the `pigsty` and `pglog` schemas. `bin/inventory_load` replaces the contents of five inventory tables. `make cmdb` imports the inventory and then switches sources. Queries, source switches, and repairs to the dynamic inventory view do not require database initialization.
 
 
-
-
------------------
+--------
 
 ## How It Works
 
-CMDB replaces the static inventory with an executable **script** that returns JSON, as Ansible supports. Enabling CMDB creates `inventory.sh`:
-
-```bash
-#!/bin/bash
-psql ${METADB_URL} -AXtwc 'SELECT text FROM pigsty.inventory;'
-```
-
-Whenever Ansible reads the inventory, this script queries `pigsty.inventory` in PostgreSQL and returns JSON.
-
-The architecture is:
+`bin/inventory_load` imports YAML declarations. `bin/inventory_cmdb` writes an executable `inventory.sh` in the Pigsty directory and sets `inventory` in `ansible.cfg` to that script. On each read, the script runs `SELECT text FROM pigsty.inventory` to return the JSON Ansible expects.
 
 ```mermaid
 flowchart LR
-    conf["bin/inventory_conf"]
-    tocmdb["bin/inventory_cmdb"]
-    load["bin/inventory_load"]
-    ansible["🚀 Ansible"]
-
-    subgraph static["📄 Static Config Mode"]
-        yml[("pigsty.yml")]
-    end
-
-    subgraph dynamic["🗄️ CMDB Dynamic Mode"]
-        sh["inventory.sh"]
-        cmdb[("PostgreSQL CMDB")]
-    end
-
-    conf -->|"switch"| yml
-    yml -->|"load config"| load
-    load -->|"write"| cmdb
-    tocmdb -->|"switch"| sh
-    sh --> cmdb
-
-    yml --> ansible
-    cmdb --> ansible
+    yaml["pigsty.yml"] --> load["bin/inventory_load"]
+    load --> db[("PostgreSQL")]
+    db --> view["pigsty.inventory"]
+    view --> script["inventory.sh"]
+    script --> ansible["Ansible"]
+    yaml --> ansible
 ```
 
+The two sources do not synchronize automatically. Use `-i pigsty.yml` or `-i ./inventory.sh` to choose one for a command. `bin/inventory_conf` restores the local file as the default.
 
------------------
+
+--------
 
 ## Data Model
 
-The CMDB database schema is defined in [`files/cmdb.sql`](https://github.com/pgsty/pigsty/blob/main/files/cmdb.sql), with all objects in the `pigsty` schema.
+[`files/cmdb.sql`](https://github.com/pgsty/pigsty/blob/main/files/cmdb.sql) defines the inventory tables, views, and [parameter catalog](/docs/ref/param/). The catalog holds 406 parameters in 54 registered sections across 12 modules.
 
 ### Core Tables
 
-| Table | Description | Primary Key |
-|:---:|:---|:---:|
-| `pigsty.group` | Cluster/group definitions, corresponds to Ansible groups | `cls` |
-| `pigsty.host` | Host definitions, belongs to a group | `(cls, ip)` |
-| `pigsty.global_var` | Global variables, corresponds to `all.vars` | `key` |
-| `pigsty.group_var` | Group variables, corresponds to `all.children.<cls>.vars` | `(cls, key)` |
-| `pigsty.host_var` | Host variables, host-level variables | `(cls, ip, key)` |
-| `pigsty.default_var` | Default variable definitions, stores parameter metadata | `key` |
-| `pigsty.job` | Job records table, records executed tasks | `id` |
+| Table | Contents | Primary key |
+|:---|:---|:---|
+| `pigsty.group` | Groups under `all.children` | `cls` |
+| `pigsty.host` | Membership by group and host IP | `(cls, ip)` |
+| `pigsty.global_var` | `all.vars` | `key` |
+| `pigsty.group_var` | Group variables | `(cls, key)` |
+| `pigsty.host_var` | Inline host variables within a group | `(cls, ip, key)` |
+| `pigsty.default_var` | Defaults, types, levels, and descriptions | `key` |
+| `pigsty.package_map` | OS package aliases | `key` |
+| `pigsty.job` | Job records | `id` |
+{.full-width}
 
 ### Table Structure Details
 
-**Cluster Table `pigsty.group`**
+`host.ip` is an `inet` column. A group may declare an IP once, and multiple groups may declare the same IP. The `value` columns in the three inventory variable tables use `jsonb`. Preserve the types of strings, booleans, and numbers when writing them. Deleting a group cascades to its memberships and associated variables.
 
-```sql
-CREATE TABLE pigsty.group (
-    cls     TEXT PRIMARY KEY,        -- Cluster name, primary key
-    ctime   TIMESTAMPTZ DEFAULT now(), -- Creation time
-    mtime   TIMESTAMPTZ DEFAULT now()  -- Modification time
-);
-```
+For each IP, the inventory merges global variables, group variables, and finally inline host variables. Later values replace earlier ones for the same key.
 
-**Host Table `pigsty.host`**
-
-```sql
-CREATE TABLE pigsty.host (
-    cls    TEXT NOT NULL REFERENCES pigsty.group(cls),  -- Parent cluster
-    ip     INET NOT NULL,                               -- Host IP address
-    ctime  TIMESTAMPTZ DEFAULT now(),
-    mtime  TIMESTAMPTZ DEFAULT now(),
-    PRIMARY KEY (cls, ip)
-);
-```
-
-**Global Variables Table `pigsty.global_var`**
-
-```sql
-CREATE TABLE pigsty.global_var (
-    key   TEXT PRIMARY KEY,           -- Variable name
-    value JSONB NULL,                 -- Variable value (JSON format)
-    mtime TIMESTAMPTZ DEFAULT now()   -- Modification time
-);
-```
-
-**Group Variables Table `pigsty.group_var`**
-
-```sql
-CREATE TABLE pigsty.group_var (
-    cls   TEXT NOT NULL REFERENCES pigsty.group(cls),
-    key   TEXT NOT NULL,
-    value JSONB NULL,
-    mtime TIMESTAMPTZ DEFAULT now(),
-    PRIMARY KEY (cls, key)
-);
-```
-
-**Host Variables Table `pigsty.host_var`**
-
-```sql
-CREATE TABLE pigsty.host_var (
-    cls   TEXT NOT NULL,
-    ip    INET NOT NULL,
-    key   TEXT NOT NULL,
-    value JSONB NULL,
-    mtime TIMESTAMPTZ DEFAULT now(),
-    PRIMARY KEY (cls, ip, key),
-    FOREIGN KEY (cls, ip) REFERENCES pigsty.host(cls, ip)
-);
-```
-
+1. Groups merge in ascending `ansible_group_priority` order, defaulting to `1`. Ties use group names in `C` collation order.
+2. Inline host variables merge by `pigsty.host.ctime` and then group name. The loader writes memberships in declaration order. Older imports can have identical timestamps. In a tie, the later group name wins.
 
 ### Core Views
 
-These views expose configuration data:
+| View | Purpose |
+|:---|:---|
+| `pigsty.inventory` | Ansible dynamic inventory in the `text` column |
+| `pigsty.raw_config` | Reconstructed declarations in the `jsonb_build_object` column |
+| `pigsty.global_config` | Explicit global variables and parameter defaults |
+| `pigsty.group_config` | Hosts and variables by group |
+| `pigsty.host_config` | Group memberships and merged group and host variables by IP |
+| `pigsty.pg_cluster` | PostgreSQL clusters with a `pg_cluster` group variable |
+| `pigsty.pg_instance` | Effective PostgreSQL instance settings by IP |
+| `pigsty.pg_database`, `pigsty.pg_users`, `pigsty.pg_service` | Database, user, and service definitions |
+| `pigsty.pg_hba`, `pigsty.pgb_hba`, `pigsty.pg_remote` | Authentication rules and remote databases |
+{.full-width}
 
-| View | Description |
-|:---:|:---|
-| `pigsty.inventory` | **Core view**: Generates Ansible dynamic inventory JSON |
-| `pigsty.raw_config` | Raw configuration in JSON format |
-| `pigsty.global_config` | Global config view, merges defaults and global vars |
-| `pigsty.group_config` | Group config view, includes host list and group vars |
-| `pigsty.host_config` | Host config view, merges group and host-level vars |
-| `pigsty.pg_cluster` | PostgreSQL cluster view |
-| `pigsty.pg_instance` | Builds the instance name from the group name and the host’s `pg_seq`. Reads `seq` and `role` from host variables and exposes those variables in `instance`. |
-| `pigsty.pg_database` | PostgreSQL database definition view |
-| `pigsty.pg_users` | PostgreSQL user definition view |
-| `pigsty.pg_service` | PostgreSQL service definition view |
-| `pigsty.pg_hba` | PostgreSQL HBA rules view |
-| `pigsty.pg_remote` | Remote PostgreSQL instance view |
-{.wide .expand}
+An empty inventory returns `[]` in `all.children` and `{}` in `_meta.hostvars`. When groups exist, `all.children` includes the legacy `meta` child. Each declared group with no hosts returns `"hosts": []`.
 
-**`pigsty.inventory`** converts database configuration to Ansible inventory JSON:
-
-```sql
-SELECT text FROM pigsty.inventory;
-```
+`pg_instance.ins` combines the effective `pg_cluster` and `pg_seq`. The merged settings also supply `role`, `offline_query`, `weight`, and `upstream`. The `instance` column contains the raw host variables for the chosen membership only. If an IP declares `pg_seq: 3` in its PostgreSQL group and later declares `pg_seq: 2` in another group, the view can return `seq = 2` alongside `instance->>'pg_seq' = '3'`.
 
 
-
------------------
+--------
 
 ## Utility Scripts
 
-Use these three scripts to manage the CMDB:
-
-| Script | Function |
-|:---:|:---|
-| [`bin/inventory_load`](https://github.com/pgsty/pigsty/blob/main/bin/inventory_load) | Load YAML configuration file into PostgreSQL database |
-| [`bin/inventory_cmdb`](https://github.com/pgsty/pigsty/blob/main/bin/inventory_cmdb) | Switch configuration source to CMDB (dynamic inventory script) |
-| [`bin/inventory_conf`](https://github.com/pgsty/pigsty/blob/main/bin/inventory_conf) | Switch configuration source to static config file `pigsty.yml` |
-
-
 ### inventory_load
 
-Parse a YAML configuration file and import it into the CMDB:
+[`bin/inventory_load`](https://github.com/pgsty/pigsty/blob/main/bin/inventory_load) uses Python 3, PyYAML, and psycopg2. It reads `all.vars` and each group’s `vars` and `hosts` under `all.children`. Use IP addresses for hosts and include `hosts: {}` even for an empty group. Test nested groups, host aliases, and other inventory plugins in a separate database before relying on the import.
 
-```bash
-bin/inventory_load                     # Load default pigsty.yml to default CMDB
-bin/inventory_load -p /path/to/conf.yml  # Specify configuration file path
-bin/inventory_load -d "postgres://..."   # Specify database connection URL
-bin/inventory_load -n myconfig           # Specify configuration name
-```
+- `-p` selects the YAML file. The default is `$PIGSTY_HOME/pigsty.yml`, with `PIGSTY_HOME` defaulting to `~/pigsty`.
+- `-d` selects a connection string. Without it the loader uses `METADB_URL`, falling back to libpq defaults when unset. The loader prints the connection string. Use a service name that contains no password.
+- The parser accepts `-n`, but it provides no inventory isolation. Repeated imports into one database overwrite each other.
 
-The script performs these operations:
-
-1. Clears existing data in the `pigsty` schema
-2. Parses the YAML configuration file
-3. Writes global variables to the `global_var` table
-4. Writes cluster definitions to the `group` table
-5. Writes cluster variables to the `group_var` table
-6. Writes host definitions to the `host` table
-7. Writes host variables to the `host_var` table
-
-**Environment Variables**
-
-- `PIGSTY_HOME`: Pigsty installation directory, defaults to `~/pigsty`
-- `METADB_URL`: Database connection URL, defaults to `service=meta`
-
+The loader parses YAML, then truncates and reloads `group`, `host`, `global_var`, `group_var`, and `host_var` in a single transaction. After commit, the loader uses a separate connection to refresh platform defaults in `default_var` and aliases in `package_map` when OS variables are available. Check skipped steps and warnings. A failure in this step leaves the committed inventory in place.
 
 ### inventory_cmdb
 
-Switch Ansible to use CMDB as the configuration source:
-
-```bash
-bin/inventory_cmdb
-```
-
-The script performs these operations:
-
-1. Creates dynamic inventory script `${PIGSTY_HOME}/inventory.sh`
-2. Modifies `ansible.cfg` to set `inventory` to `inventory.sh`
-
-The generated `inventory.sh` contains:
-
-```bash
-#!/bin/bash
-psql ${METADB_URL} -AXtwc 'SELECT text FROM pigsty.inventory;'
-```
-
+[`bin/inventory_cmdb`](https://github.com/pgsty/pigsty/blob/main/bin/inventory_cmdb) writes the current `METADB_URL` into `inventory.sh`, defaulting to `service=meta` if unset. Rerun the script to change the target after updating the environment. The generated script has mode `0755`. Use a simple `service=name` reference and keep authentication details in protected libpq files.
 
 ### inventory_conf
 
-Switch back to a static YAML configuration file:
-
-```bash
-bin/inventory_conf
-```
-
-The script modifies `ansible.cfg` to set `inventory` back to `pigsty.yml`.
+[`bin/inventory_conf`](https://github.com/pgsty/pigsty/blob/main/bin/inventory_conf) points `ansible.cfg` back to `pigsty.yml`. It leaves the database, `inventory.sh`, and the existing local YAML intact.
 
 
-
------------------
+--------
 
 ## Usage Workflow
 
 ### First-time CMDB Setup
 
-1. **Initialize the CMDB schema**. Pigsty installation usually does this automatically:
+Run these commands in the Pigsty directory on the control node. Replace `cmdb_review` with your configured libpq service name. Verify the database, user, server, and existing objects first. For Unix socket connections, `inet_server_addr()` returns null.
 
 ```bash
-psql -f ~/pigsty/files/cmdb.sql
+cd ~/pigsty
+export PIGSTY_HOME="$PWD"
+export METADB_URL='service=cmdb_review'
+psql -Xw -v ON_ERROR_STOP=1 -d "$METADB_URL" -c "
+  SELECT current_database(), current_user, inet_server_addr(), current_setting('port'),
+         to_regnamespace('pigsty'), to_regnamespace('pglog'), to_regclass('pigsty.inventory')"
 ```
 
-2. **Load configuration into the database**:
+**Only for a dedicated empty database where both schemas are absent**, initialize the baseline. Skip this step if `baseline: cmdb.sql` already initialized the database.
 
 ```bash
-bin/inventory_load
+psql -Xw -1 -v ON_ERROR_STOP=1 -d "$METADB_URL" -f files/cmdb.sql
 ```
 
-3. **Switch to CMDB mode**:
+For an older database that mishandles empty inventories or groups, follow the [CMDB view migration guide](https://github.com/pgsty/pigsty/tree/c55b8c41feb6428d8d37573f8b9a07a60fc1725e/files/migration/cmdb-inventory) on a copy first. Save the rollback SQL, review custom filters, migrate, and check the inventory. This migration replaces only `pigsty.inventory`. Other views keep their existing definitions.
+
+**Before the initial import**, back up existing data and confirm that you can replace the five tables. Skip the import if the database already holds the desired inventory. Review the import log and compare groups and host counts with the static inventory.
+
+```bash
+ansible-inventory -i pigsty.yml --graph
+bin/inventory_load -p "$PIGSTY_HOME/pigsty.yml" -d "$METADB_URL"
+psql -Xw -v ON_ERROR_STOP=1 -d "$METADB_URL" -c "
+  SELECT g.cls, count(h.ip) AS hosts
+  FROM pigsty.group g LEFT JOIN pigsty.host h USING (cls)
+  GROUP BY g.cls ORDER BY g.cls"
+```
+
+**Switch and verify**. Both switch scripts edit `ansible.cfg`. Save a copy of any customizations to it or `inventory.sh` first. Check that Ansible reads the configuration in this directory. Review group membership and the effective target scope. The example uses `pg-meta`.
 
 ```bash
 bin/inventory_cmdb
+ansible --version
+ansible-inventory -i ./inventory.sh --graph
+ansible-inventory --graph
+ansible all -l pg-meta --list-hosts
 ```
-
-4. **Verify configuration**:
-
-```bash
-ansible all --list-hosts          # List all hosts
-ansible-inventory --list          # View complete inventory
-```
-
 
 ### Query Configuration
 
-After you enable CMDB, use SQL to query the configuration:
+Select only the fields you need. The complete `pigsty.inventory`, `pg_users`, and variable values can contain credentials.
 
 ```sql
--- View all clusters
-SELECT cls FROM pigsty.group;
-
--- View all hosts in a cluster
-SELECT ip FROM pigsty.host WHERE cls = 'pg-meta';
-
--- View global variables
-SELECT key, value FROM pigsty.global_var;
-
--- View cluster variables
-SELECT key, value FROM pigsty.group_var WHERE cls = 'pg-meta';
-
--- View all PostgreSQL clusters
-SELECT cls, name, pg_databases, pg_users FROM pigsty.pg_cluster;
-
--- View all PostgreSQL instances
-SELECT cls, ins, ip, seq, role FROM pigsty.pg_instance;
-
--- View all database definitions
+SELECT cls, ins, ip, seq, role, offline_query, weight, upstream
+FROM pigsty.pg_instance ORDER BY cls, seq;
 SELECT cls, datname, owner, encoding FROM pigsty.pg_database;
-
--- View all user definitions
 SELECT cls, name, login, superuser FROM pigsty.pg_users;
+SELECT ip, groups, vars->>'pg_seq' AS pg_seq FROM pigsty.host_config;
 ```
-
 
 ### Modify Configuration
 
-Use SQL to change the configuration directly:
+The following transaction previews a group variable change and rolls it back. Check the group name, existing value, and host overrides before using it.
 
 ```sql
--- Add new cluster
-INSERT INTO pigsty.group (cls) VALUES ('pg-new');
-
--- Add cluster variable
+BEGIN;
 INSERT INTO pigsty.group_var (cls, key, value)
-VALUES ('pg-new', 'pg_cluster', '"pg-new"');
-
--- Add host
-INSERT INTO pigsty.host (cls, ip) VALUES ('pg-new', '10.10.10.20');
-
--- Add host variables
-INSERT INTO pigsty.host_var (cls, ip, key, value)
-VALUES ('pg-new', '10.10.10.20', 'pg_seq', '1'),
-       ('pg-new', '10.10.10.20', 'pg_role', '"primary"');
-
--- Modify global variable
-UPDATE pigsty.global_var SET value = '"new-value"' WHERE key = 'some_param';
-
--- Delete cluster (cascades to hosts and variables)
-DELETE FROM pigsty.group WHERE cls = 'pg-old';
+VALUES ('pg-meta', 'pg_weight', '80'::jsonb)
+ON CONFLICT (cls, key) DO UPDATE
+SET value = EXCLUDED.value, mtime = now();
+SELECT ins, weight FROM pigsty.pg_instance WHERE cls = 'pg-meta';
+ROLLBACK;
 ```
-
-Configuration changes are immediately available. You do not need to reload or restart a service.
-
 
 ### Switch Back to Static Configuration
 
-Switch back to a static configuration file:
+Make sure the local YAML contains the changes you want to keep. Then switch back and verify the inventory.
 
 ```bash
+ansible-inventory -i pigsty.yml --graph
 bin/inventory_conf
+ansible-inventory --graph
 ```
 
 
------------------
+--------
 
 ## Advanced Usage
 
 ### Export Configuration
 
-Export CMDB configuration to YAML format:
+Export declarations to a private temporary directory. The JSON reconstructed by `raw_config` omits YAML comments, anchors, and the original declaration order. Empty groups and undefined variables may appear as `null`. Keep the source YAML and database backups. Check precedence for hosts in multiple groups. The effective inventory from `ansible-inventory --list` can also contain credentials.
 
 ```bash
-psql service=meta -AXtwc "SELECT jsonb_pretty(jsonb_build_object('all', jsonb_build_object('children', children, 'vars', vars))) FROM pigsty.raw_config;"
+umask 077
+saved=$(mktemp -d)
+psql -XqAtw -v ON_ERROR_STOP=1 -d "$METADB_URL" \
+  -c 'SELECT jsonb_pretty(jsonb_build_object) FROM pigsty.raw_config' > "$saved/declarations.json"
 ```
-
-Or use the `ansible-inventory` command:
-
-```bash
-ansible-inventory --list --yaml > exported_config.yml
-```
-
 
 ### Configuration Auditing
 
-Track configuration changes using the `mtime` field:
+Use `mtime` to locate recent writes. Set it explicitly when updating variables directly. A fresh import replaces records and timestamps. Keep a separate change log to track authors and history.
 
 ```sql
--- View recently modified global variables
-SELECT key, value, mtime FROM pigsty.global_var
-ORDER BY mtime DESC LIMIT 10;
-
--- View changes after a specific time
-SELECT * FROM pigsty.group_var
-WHERE mtime > '2024-01-01'::timestamptz;
+SELECT cls, key, mtime FROM pigsty.group_var ORDER BY mtime DESC LIMIT 10;
 ```
-
 
 ### Integration with External Systems
 
-CMDB uses standard PostgreSQL. You can integrate it with these systems:
-
-- **Web Management Interface**: Expose configuration data through a REST API, such as PostgREST.
-- **CI/CD Pipelines**: Read and write database data directly from deployment scripts.
-- **Monitoring & Alerting**: Generate monitoring rules from configuration data.
-- **ITSM Systems**: Synchronize data with enterprise CMDB systems.
+Create views with just the columns needed by reports or external systems and apply [least privilege](/docs/concept/sec/ac/). Writers should verify changes inside a transaction and avoid concurrent bulk imports.
 
 
-
------------------
+--------
 
 ## Considerations
 
-1. **Data Consistency**: After you change configuration, run the corresponding Ansible playbooks again to apply it to the environment.
-
-2. **Backup**: CMDB configuration data is critical. Back it up regularly.
-
-3. **Permissions**: Set appropriate CMDB database access permissions to prevent accidental changes.
-
-4. **Transactions**: Make batch configuration changes in a transaction. This permits rollback if an error occurs.
-
-5. **Connection Pooling**: `inventory.sh` opens a new connection each time it runs. Consider connection pooling if Ansible runs frequently.
+- Keep a working static inventory independent of the database. Before maintaining or restoring the cluster hosting the CMDB, verify targets with `-i pigsty.yml` and `--list-hosts`.
+- Protect exports, connection profiles, and backups. Prefer `--graph` and `--list-hosts` when troubleshooting.
+- The dynamic inventory script requires `psql` and the matching libpq service configuration in the environment that runs Ansible.
 
 
-
------------------
+--------
 
 ## Summary
 
-Use CMDB for large cluster deployments, complex queries, external integration, or fine-grained access control. PostgreSQL stores the configuration and provides database functions to manage it.
-
-|      Feature      |           Description           |
-|:-----------------:|:-------------------------------:|
-|   **Storage**     | PostgreSQL `pigsty` schema      |
-| **Dynamic Inventory** |   `inventory.sh` script     |
-|  **Config Load**  |  `bin/inventory_load`           |
-| **Switch to CMDB** |  `bin/inventory_cmdb`          |
-| **Switch to YAML** |  `bin/inventory_conf`          |
-|   **Core View**   |   `pigsty.inventory`            |
+| Goal | Operation |
+|:---|:---|
+| Replace inventory data from YAML | `bin/inventory_load` |
+| Use the dynamic inventory by default | `bin/inventory_cmdb` |
+| Use YAML for one command | `-i pigsty.yml` |
+| Restore YAML as the default | `bin/inventory_conf` |
+{.full-width}

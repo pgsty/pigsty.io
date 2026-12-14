@@ -8,6 +8,8 @@ categories: [Reference]
 
 This page summarizes Pigsty v4.x playbook entries and usage guidance by module. For detailed task tags, open each module's `playbook` page.
 
+The repository contains 32 top-level playbooks. The table lists 28 by module, followed by four helper playbooks.
+
 ## Module Playbook Navigation
 
 | Module                                    | Count | Playbooks                                                                                                                           |
@@ -16,7 +18,7 @@ This page summarizes Pigsty v4.x playbook entries and usage guidance by module. 
 | [**`NODE`**](/docs/node/playbook)     | 2  | `node.yml` `node-rm.yml`                                                                                                        |
 | [**`ETCD`**](/docs/etcd/playbook)     | 2  | `etcd.yml` `etcd-rm.yml`                                                                                                        |
 | [**`VAULT`**](/docs/vault/playbook)   | 2  | `vault.yml` `vault-rm.yml`                                                                                                      |
-| [**`PGSQL`**](/docs/pgsql/playbook)   | 7  | `pgsql.yml` `pgsql-rm.yml` <br> `pgsql-user.yml` `pgsql-db.yml` <br> `pgsql-monitor.yml` `pgsql-migration.yml` `pgsql-pitr.yml` |
+| [**`PGSQL`**](/docs/pgsql/playbook)   | 8  | `pgsql.yml` `pgsql-rm.yml` <br> `pgsql-user.yml` `pgsql-db.yml` <br> `pgsql-monitor.yml` `pgsql-migration.yml` `pgsql-pitr.yml` `pgsql-tde.yml` |
 | [**`REDIS`**](/docs/redis/playbook)   | 2  | `redis.yml` `redis-rm.yml`                                                                                                      |
 | [**`MINIO`**](/docs/minio/playbook)   | 2  | `minio.yml` `minio-rm.yml`                                                                                                      |
 | [**`DOCKER`**](/docs/docker/playbook) | 1  | `docker.yml`                                                                                                                    |
@@ -32,7 +34,7 @@ This page summarizes Pigsty v4.x playbook entries and usage guidance by module. 
 
 | Playbook | Module | Purpose |
 |:---------------------------------------------------------------------|:--------:|:------------------------------------------------------------|
-| [**`deploy.yml`**](/docs/infra/playbook#deployyml) | `INFRA` | Deploy the core chain: infra → node → etcd → vault → minio → pgsql |
+| [**`deploy.yml`**](/docs/infra/playbook#deployyml) | `INFRA` | Interleave NODE and INFRA setup, then provision ETCD, MINIO, and PGSQL as defined |
 | [**`infra.yml`**](/docs/infra/playbook#infrayml) | `INFRA` | Initialize infrastructure nodes |
 | [**`infra-rm.yml`**](/docs/infra/playbook#infra-rmyml) | `INFRA` | Remove infrastructure components |
 | [**`node.yml`**](/docs/node/playbook#nodeyml) | `NODE` | Manage nodes and baseline configuration |
@@ -48,6 +50,7 @@ This page summarizes Pigsty v4.x playbook entries and usage guidance by module. 
 | [**`pgsql-monitor.yml`**](/docs/pgsql/playbook#pgsql-monitoryml) | `PGSQL` | Monitor remote PostgreSQL |
 | [**`pgsql-migration.yml`**](/docs/pgsql/playbook#pgsql-migrationyml) | `PGSQL` | Generate migration runbooks/scripts |
 | [**`pgsql-pitr.yml`**](/docs/pgsql/playbook#pgsql-pitryml) | `PGSQL` | Point-in-time recovery |
+| [**`pgsql-tde.yml`**](/docs/pgsql/playbook/#pgsql-tdeyml) | `PGSQL` | Configure OpenBao-backed table encryption on single-node Mimus or Percona |
 | [**`redis.yml`**](/docs/redis/playbook#redisyml) | `REDIS` | Deploy Redis |
 | [**`redis-rm.yml`**](/docs/redis/playbook#redis-rmyml) | `REDIS` | Remove Redis |
 | [**`minio.yml`**](/docs/minio/playbook#minioyml) | `MINIO` | Deploy Silo |
@@ -96,12 +99,12 @@ PGSQL, ETCD, MINIO, REDIS, and KAFKA default to `false`; explicitly enable their
 When a safeguard is `true`, its `*-rm.yml` aborts immediately. After verifying risk and backups, override it explicitly on the command line:
 
 ```bash
-./pgsql-rm.yml -l pg-test -e pg_safeguard=false
+./pgsql-rm.yml -l pg-test -e pg_safeguard=false --check
 ./etcd-rm.yml  -l etcd -e etcd_safeguard=false
 ./vault-rm.yml -l vault -e vault_safeguard=false
 ./minio-rm.yml -l minio -e minio_type=silo -e minio_safeguard=false
 ./redis-rm.yml -l redis-test -e redis_safeguard=false
-./kafka-rm.yml -l kf-main -e kafka_safeguard=false
+./kafka-rm.yml -l kf-main -e kafka_safeguard=false --check
 ./mysql-rm.yml -l my-test -e mysql_safeguard=false
 ```
 
@@ -228,11 +231,13 @@ bin/pgmon-add <cls>              # monitor remote cluster (wrapper)
 ```bash
 ./kafka.yml -l <cls>             # create / converge a complete Kafka cluster
 ./kafka.yml -l <cls> --check     # read-only precheck
-./kafka-rm.yml -l <cls>          # remove the whole cluster
-./kafka-rm.yml -l <ip>           # retire a single member from the cluster
+./kafka.yml -l <cls> -t kafka_provision            # Apply online resources
+./kafka-rm.yml -l <cls> --check                    # Preview teardown. Apply wipes storage by default.
+./kafka-rm.yml -l <ip> --check                     # Preview retirement after draining all replicas
+./kafka-rm.yml -l <ip> -e kafka_replace=true --check # Preview replacement after isolating the old host
 ```
 
-For ordinary convergence, `-l` must include every declared member of the selected Kafka cluster. Only `kafka-rm.yml` accepts a single member for retirement.
+`kafka.yml` requires every member of each selected cluster. The [removal playbook](/docs/kafka/playbook#kafka-rmyml) requires an exact group name or one member. Teardown wipes data by default. Single-member retirement keeps it by default. Replacement must retain data and packages.
 
 ### MYSQL Module
 

@@ -14,7 +14,7 @@ It also adds connection logging and adjusts selected WAL, timeout, and parallel-
 The template increases write latency and may block writes when no synchronous replica is available.
 Before use, confirm consistency objectives, failure domains, client commit settings, and availability requirements.
 
-Also evaluate [**`node_tune: crit`**](/docs/node/param#node_tune).
+Also evaluate [**`node_tune: crit`**](/docs/node/param#node_tune-1).
 You can select host tuning and database parameters independently.
 
 

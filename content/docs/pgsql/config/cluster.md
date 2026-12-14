@@ -105,8 +105,7 @@ pg-test:
     pg_cluster: pg-test
 ```
 
-Dedicated offline instances operate like ordinary replicas but act as backup servers for the `pg-test-replica` service.
-Offline and primary instances serve read-only traffic only when every `replica` instance is down.
+Here, `pg-test-3` is the preferred backend for the [offline service](/docs/pgsql/service/#offline-service). It and `pg-test-1` are backups for the [replica service](/docs/pgsql/service/#replica-service). HAProxy uses eligible backups only when `pg-test-2` is unavailable or fails its health check.
 
 A separate offline server may be too expensive when resources are limited.
 Instead, mark an existing replica with [`pg_offline_query`](/docs/pgsql/param#pg_offline_query).
@@ -421,6 +420,8 @@ all:
     pg_mode: citus                    # pgsql cluster mode must be set to: citus
     pg_shard: pg-citus                # citus horizontal shard name: pg-citus
     pg_primary_db: meta               # citus database name: meta
+    pg_extensions: [ citus, postgis, timescaledb ]
+    pg_libs: 'citus, timescaledb, pg_stat_statements, auto_explain'
     pg_dbsu_password: DBUser.Postgres # if using dbsu, need to configure a password for it
     pg_users: [ { name: dbuser_meta ,password: DBUser.Meta ,pgbouncer: true ,roles: [ dbrole_admin ] } ]
     pg_databases: [ { name: meta ,extensions: [ { name: citus }, { name: postgis }, { name: timescaledb } ] } ]

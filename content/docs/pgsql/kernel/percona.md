@@ -22,13 +22,17 @@ categories: [Concept]
 
 ```bash
 cd ~/pigsty
-./configure -c fork/pgtde # use Percona PostgreSQL
-./deploy.yml             # Deploy the Pigsty core chain with Percona PostgreSQL
+./configure -c fork/pgtde -g
+./deploy.yml -i pigsty.yml -l 'localhost,pg-meta'
 ```
+
+PostgreSQL now preloads `pg_tde`. New tables still default to `heap`. Follow the [single-node encryption guide](/docs/pgsql/admin/tde/) to run `vault.yml` and `pgsql-tde.yml`, then enable WAL encryption separately.
 
 ------
 
 ## Configuration
+
+This example uses `cmdb.sql` to initialize an empty `meta` database. Remove [`baseline`](/docs/pgsql/config/db/#baseline) before updating an existing database to avoid recreating the `pigsty` and `pglog` schemas.
 
 To deploy a Percona cluster, adjust these parameters:
 

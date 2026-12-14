@@ -14,7 +14,7 @@ Use **inventory** parameters to customize infrastructure settings and database c
 
 ## Parameter List
 
-The `files/cmdb.sql` defaults define **406 public configuration parameters** across 12 Pigsty modules. See [**Parameter Reference**](/docs/ref/param) for the complete list.
+Pigsty v4.7 defines **406 public configuration parameters** across 12 modules in `files/cmdb.sql`. See the [parameter list and upgrade notes](/docs/ref/param/).
 
 | Module                             | Groups | Params | Description                              |
 |:-----------------------------------|:------:|:------:|:-----------------------------------------|
@@ -60,7 +60,7 @@ all:                            # <------- Top-level object: all
 
 ## Parameter Priority
 
-Set parameters at these levels, listed from highest to lowest priority:
+When the same parameter appears in the inventory and on the command line, the usual precedence is as follows, highest first.
 
 | Level         | Location                       | Description                     | Priority    |
 |:--------------|:-------------------------------|:--------------------------------|:------------|
@@ -79,14 +79,16 @@ These examples show parameter priority:
 - Set global variable `node_ntp_servers` to specify NTP servers.
 - If you do not set [**`pg_version`**](/docs/pgsql/param#pg_version), Pigsty uses the [**`pgsql`**](https://github.com/pgsty/pigsty/blob/main/roles/pgsql/defaults/main.yml#L43) role default, `18`.
 
-Except for **identity parameters**, all parameters have defaults. You do not need to set them explicitly.
+For PostgreSQL identity checks, `bin/validate` first merges `all.vars` and group variables. Sibling groups sort by ascending `ansible_group_priority` and then by group name. Host variables from the groups merge last, in YAML declaration order. Later values win.
+
+`files/cmdb.sql` records public parameters, types, and defaults. Deployment also uses role defaults, platform variables, inventory overrides, and values calculated by tasks. For example, `pg_version` defaults to `18`. The platform and enabled repositories determine the actual packages.
 
 
 ------
 
 ## Identity Parameters
 
-Identity parameters identify entities. They **have no defaults** and **must be set explicitly**, with the exception below.
+Identity parameters identify clusters, instances, or nodes. Requirements vary by module. Some values come from group variables or are derived by tasks.
 
 | Module                                      | Identity Parameters                              |
 |:--------------------------------------------|:-------------------------------------------------|
@@ -100,6 +102,11 @@ Identity parameters identify entities. They **have no defaults** and **must be s
 | [**`MYSQL`**](/docs/mysql/param/)         | `mysql_cluster`, `mysql_seq`                     |
 | [**`INFRA`**](/docs/infra/param#infra_id)   | `infra_seq`                                      |
 
-Exceptions are [**`etcd_cluster`**](/docs/etcd/param#etcd_cluster) and [**`vault_cluster`**](/docs/vault/param#vault_cluster), which run on fixed groups and default to `etcd` and `vault`. Instance sequences `etcd_seq` and `vault_seq` still require explicit values.
+After merging variables, a PostgreSQL host needs `pg_cluster`, `pg_seq`, and `pg_role`. Every physical cluster must have unique nonnegative integer sequence numbers and exactly one `primary`. See [PGSQL identity](/docs/pgsql/param/#pg_id).
+
+[Node identity](/docs/node/param/#node_id) defaults to the PostgreSQL instance name. To keep a custom `nodename` from the inventory, set `node_id_from_pg: false`.
+
+[`etcd_cluster`](/docs/etcd/param#etcd_cluster) and [`vault_cluster`](/docs/vault/param#vault_cluster) default to `etcd` and `vault` for their respective inventory groups.
+
 Object storage [**`minio_cluster`**](/docs/minio/param#minio_cluster) no longer has a default; define it in each object storage cluster's variables.
 Do not set it in `all.vars`, which would mark every host as a MINIO member.

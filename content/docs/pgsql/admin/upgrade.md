@@ -1,7 +1,7 @@
 ---
 title: Upgrading PostgreSQL Major/Minor Versions
 linkTitle: Version Upgrade
-weight: 90
+weight: 95
 description: Version upgrade - minor version rolling upgrade, major version migration, extension upgrade
 icon: fa-solid fa-plane-up
 module: [PGSQL]

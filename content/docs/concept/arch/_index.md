@@ -42,7 +42,11 @@ Every module requires `NODE`. Install it first on managed nodes. By default, `NO
 
 ## Standalone Installation
 
-By default, Pigsty installs on one physical or virtual **node**. [`deploy.yml`](https://github.com/pgsty/pigsty/blob/main/deploy.yml) installs [`INFRA`](/docs/infra), [`ETCD`](/docs/etcd), [`PGSQL`](/docs/pgsql), and optional [`VAULT`](/docs/vault) and [`MINIO`](/docs/minio) on the **current** node. Monitoring includes VictoriaMetrics, VictoriaLogs, VictoriaTraces, Grafana, Alertmanager, and Blackbox Exporter. A standalone PostgreSQL instance serves as the CMDB: cluster `pg-meta`, database `meta`.
+The default single-node template installs [`NODE`](/docs/node), [`INFRA`](/docs/infra), [`ETCD`](/docs/etcd), and [`PGSQL`](/docs/pgsql) on the current host.
+[`deploy.yml`](https://github.com/pgsty/pigsty/blob/main/deploy.yml) also provisions [`MINIO`](/docs/minio) if the inventory defines that group.
+For [`VAULT`](/docs/vault), provision the nodes first, then run `./vault.yml -i pigsty.yml -l vault` separately.
+
+This gives you metrics, logs, traces, dashboards, alerts, and a standalone PostgreSQL instance for the CMDB (cluster `pg-meta`, database `meta`).
 
 This node has monitoring, visualization, and PostgreSQL with automatic PITR configuration. One node cannot provide HA. Use it for development, tests, demonstrations, and data visualization or analysis. It can also serve as an administration node for additional nodes.
 

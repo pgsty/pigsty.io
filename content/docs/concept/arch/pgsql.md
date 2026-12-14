@@ -65,9 +65,9 @@ You can select other [**database kernels**](/docs/pgsql/kernel) and [**extension
 - Cluster services are exposed by [**HAProxy**](#haproxy) on nodes, different services distinguished by node ports (543x).
     - HAProxy port 9101: Monitoring metrics & statistics & admin page
     - HAProxy port 5433: Routes to primary [pgbouncer](#pgbouncer): [read-write service](/docs/pgsql/service/#primary-service)
-    - HAProxy port 5434: Routes to replica [pgbouncer](#pgbouncer): [read-only service](/docs/pgsql/service/#replica-service)
+    - HAProxy port 5434 routes [read traffic](/docs/pgsql/service/#replica-service) to [PgBouncer](#pgbouncer) on a readable node.
     - HAProxy port 5436: Routes to primary [postgres](#postgresql): [default service](/docs/pgsql/service/#default-service)
-    - HAProxy port 5438: Routes to offline [postgres](#postgresql): [offline service](/docs/pgsql/service/#offline-service)
+    - HAProxy port 5438 routes [offline queries](/docs/pgsql/service/#offline-service) directly to [PostgreSQL](#postgresql) on an eligible replica.
     - [HAProxy](#haproxy) routes traffic based on health check info from [patroni](#patroni).
 - [**Pgbouncer**](#pgbouncer) is connection pooling middleware, listening on port 6432 by default, buffering connections, exposing additional metrics, and providing extra flexibility.
     - [Pgbouncer](#pgbouncer) is stateless and deployed 1:1 with [Postgres](#postgresql) via local Unix socket.
@@ -124,9 +124,9 @@ There are multiple access methods. A typical traffic path is: `Client → DNS/VI
 
 **Service Ports**:
 - `5433` primary: Read-write service, routes to primary [Pgbouncer](#pgbouncer)
-- `5434` replica: Read-only service, routes to replica [Pgbouncer](#pgbouncer)
+- `5434` replica routes reads through [PgBouncer](#pgbouncer). The primary can pass the health check.
 - `5436` default: Default service, direct to primary (bypasses pool)
-- `5438` offline: Offline service, direct to offline replica (ETL/analytics)
+- `5438` offline connects directly to an eligible replica. A single primary has no eligible backend.
 
 **Key Features**:
 - [HAProxy](#haproxy) uses [Patroni](#patroni) REST API to determine instance role, auto-routes traffic
@@ -258,9 +258,9 @@ For more information, see: [**Backup & Recovery**](/docs/pgsql/backup/) and [**C
 |:-------|:------------|:-------------------------------|:----------------------------------------------|
 | `9101` | Admin       | -                              | HAProxy statistics and admin page             |
 | `5433` | primary     | Primary [Pgbouncer](#pgbouncer)| Read-write service, routes to primary pool    |
-| `5434` | replica     | Replica [Pgbouncer](#pgbouncer)| Read-only service, routes to replica pool     |
+| `5434` | replica | [PgBouncer](#pgbouncer) on a readable node | Read traffic. The primary can pass the health check. |
 | `5436` | default     | Primary [Postgres](#postgresql)| Default service, direct to primary (bypasses pool)|
-| `5438` | offline     | Offline [Postgres](#postgresql)| Offline service, direct to offline replica (ETL/analytics)|
+| `5438` | offline | Replica [PostgreSQL](#postgresql) | Direct access to eligible replicas. No backend on a single primary. |
 
 **HAProxy** checks [**Patroni**](#patroni) REST endpoints to identify roles and route primary or replica traffic. [**`pg_default_services`**](/docs/pgsql/param#pg_default_services) and [**`pg_services`**](/docs/pgsql/param#pg_services) define services.
 

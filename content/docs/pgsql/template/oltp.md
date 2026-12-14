@@ -11,7 +11,7 @@ categories: [Reference]
 `oltp.yml` is Pigsty's default configuration template for **online transaction processing** (OLTP).
 It is designed for CPUs with 4-128 cores and provides high concurrency, low latency, and high throughput.
 
-> Pair with [**`node_tune`**](/docs/node/param#node_tune) = `oltp` for OS-level tuning.
+> Pair with [**`node_tune`**](/docs/node/param#node_tune-1) = `oltp` for OS-level tuning.
 
 
 ----------------
@@ -252,6 +252,7 @@ pg-oltp:
     10.10.10.11: { pg_seq: 1, pg_role: primary }
     10.10.10.12: { pg_seq: 2, pg_role: replica }
     10.10.10.13: { pg_seq: 3, pg_role: replica }
+  vars: { pg_cluster: pg-oltp }
 ```
 
 ### Monitoring Metrics
@@ -270,7 +271,7 @@ Focus on these metrics:
 ## References
 
 - [**`pg_conf`**](/docs/pgsql/param#pg_conf): PostgreSQL config template selection
-- [**`node_tune`**](/docs/node/param#node_tune): OS tuning template, should match `pg_conf`
+- [**`node_tune`**](/docs/node/param#node_tune-1): OS tuning template, should match `pg_conf`
 - [**OLAP Template**](/docs/pgsql/template/olap/): Analytics template comparison
 - [**CRIT Template**](/docs/pgsql/template/crit/): Critical business template comparison
 - [**TINY Template**](/docs/pgsql/template/tiny/): Micro instance template comparison

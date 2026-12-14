@@ -1,6 +1,6 @@
 ---
 title: PolarDB Oracle
-weight: 2307
+weight: 2107
 description: Using Alibaba Cloud's commercial PolarDB for Oracle kernel (closed source,
   PG14, only available in special enterprise edition customization)
 icon: fas fa-paw

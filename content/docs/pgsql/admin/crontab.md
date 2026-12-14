@@ -192,7 +192,7 @@ pg-vacuum mydb1 mydb2        # Process multiple databases
 ```
 
 ```bash {tab="Options" value="options"}
-pg-vacuum -n mydb            # Dry run mode, display only without executing
+pg-vacuum -n mydb1 mydb2     # Preview work for both databases without running VACUUM
 pg-vacuum -a 80000000 mydb   # Use custom age threshold (default 100M)
 pg-vacuum -r 50 mydb         # Use custom aging ratio threshold (default 40%)
 ```

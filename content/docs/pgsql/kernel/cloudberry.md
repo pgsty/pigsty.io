@@ -1,7 +1,7 @@
 ---
 title: Cloudberry
 weight: 2113
-description: Use the Cloudberry open-source MPP data warehouse kernel in Pigsty and manage nodes, monitoring, and configuration through `gpsql` mode.
+description: Install Cloudberry packages, manage hosts, and monitor an existing coordinator with Pigsty.
 icon: fas fa-leaf
 module: [PGSQL]
 categories: [Concept]
@@ -15,7 +15,7 @@ It supports large-scale parallel analytics workloads.
 
 ## Overview
 
-In Pigsty, Cloudberry uses `gpsql` mode and shares the same identity model, monitoring logic, and directory conventions as Greenplum / MatrixDB.
+Pigsty v4.7 ships Cloudberry packages. On supported platforms, `node_id` maps the `gpsql` binary directory to `/usr/cloudberry`.
 
 - Kernel package: `cloudberry`
 - Mode identifier: `pg_mode: gpsql`
@@ -24,7 +24,7 @@ In Pigsty, Cloudberry uses `gpsql` mode and shares the same identity model, moni
 - Package revisions are `2.2.0-1PGSTY.el10` on EL10 and `2.2.0-1PGSTY~trixie` on Debian 13. [Server versions](/docs/pgsql/kernel/#cloudberry) · [Cloudberry 2.2 manual](https://doc.pg.center/cloudberry/v2.2/)
 - Default binary directory: `/usr/cloudberry`
 
-Pigsty currently provides package delivery, node management, monitoring integration, access control, and configuration management for Cloudberry.
+Pigsty delivers packages and manages hosts. Validate monitoring queries against the target version.
 For MPP cluster initialization, scale-out, rebalance, and other upstream operations, you should use the official Cloudberry tools.
 
 > The current Pigsty repository provides `cloudberry`, `cloudberry-backup`, and `cloudberry-pxf` packages for both DEB and RPM platforms.
@@ -34,75 +34,40 @@ For MPP cluster initialization, scale-out, rebalance, and other upstream operati
 
 ## Installation
 
-There is no standalone `cloudberry` deployment template yet.
-The usual procedure is:
+Enroll the target hosts in [NODE](/docs/node/) and check that the enabled repositories provide `cloudberry` for the target architecture. Use a separate group to limit package installation.
 
-1. Enroll the target nodes into Pigsty.
-2. Install the `cloudberry` kernel package.
-3. Describe the coordinator / segment topology with `gpsql` mode.
-4. Use Pigsty to unify monitoring, accounts, access control, and backup integration.
-
-If you only need to install the kernel package on a node:
-
-```bash
-./node.yml -t node_repo    -e '{"node_repo_modules":"local,node,pgsql"}'
-./node.yml -t node_install -e '{"node_packages":["cloudberry"]}'
+```yaml
+# Merge into all.children
+cb-nodes:
+  hosts:
+    10.10.10.10: { nodename: cb-mdw-1 }
+    10.10.10.11: { nodename: cb-sdw-1 }
+    10.10.10.12: { nodename: cb-sdw-2 }
+  vars:
+    node_cluster: cb
+    node_packages: [ cloudberry ]
 ```
 
-For an existing Cloudberry cluster, usually keep the original initialization procedure.
-Add the Pigsty inventory and monitoring configuration incrementally.
+```bash
+./node.yml -i pigsty.yml -l cb-nodes -t node_pkg_extra --list-hosts
+./node.yml -i pigsty.yml -l cb-nodes -t node_pkg_extra
+```
 
+`node_pkg_extra` installs or updates the packages in `node_packages`. This example installs only the main package. On existing clusters, review the version and upgrade plan first and keep the original deployment and initialization procedures.
 
 --------
 
 ## Configuration
 
-Cloudberry uses `gpsql` mode.
-There is no dedicated `cloudberry` mode.
-In addition to standard PostgreSQL identity parameters, you need `pg_shard` and `gp_role`.
-To label shard groups explicitly, you can also add `pg_group`.
-
-This example shows a minimal topology:
+For an existing cluster, configure a [remote exporter](/docs/pgsql/monitor/#monitor-rds) on an INFRA host for the coordinator. This example assumes the coordinator listens on `10.10.10.10:5432` and port `20001` is free on the INFRA host.
 
 ```yaml
-all:
-  children:
-    cb-mdw:
-      hosts:
-        10.10.10.10: { pg_seq: 1, pg_role: primary }
-      vars:
-        pg_cluster: cb-mdw
-        pg_mode: gpsql
-        pg_shard: cb
-        gp_role: master
-        pg_packages: [ cloudberry, pgsql-common ]
-
-    cb-sdw:
-      hosts:
-        10.10.10.11:
-          nodename: cb-sdw-1
-          pg_instances:
-            6000: { pg_cluster: cb-seg1, pg_seq: 1, pg_role: primary, pg_exporter_port: 9633 }
-        10.10.10.12:
-          nodename: cb-sdw-2
-          pg_instances:
-            6000: { pg_cluster: cb-seg2, pg_seq: 1, pg_role: primary, pg_exporter_port: 9633 }
-      vars:
-        pg_cluster: cb-sdw
-        pg_mode: gpsql
-        pg_shard: cb
-        gp_role: segment
-        pg_preflight_skip: true
-        pg_packages: [ cloudberry, pgsql-common ]
-        pg_exporter_config: pg_exporter.yml
-        pg_exporter_params: 'options=-c%20gp_role%3Dutility&sslmode=disable'
+# Merge into all.children.infra.vars, keeping existing exporters
+pg_exporters:
+  20001: { pg_cluster: cb-mdw, pg_seq: 1, pg_host: 10.10.10.10, pg_port: 5432 }
 ```
 
-Apply these role settings:
-
-- Use `gp_role: master` for the coordinator / master node. Applications usually connect to this node.
-- `gp_role: segment` nodes usually need `pg_exporter` to connect in `utility` mode for monitoring.
-
+Check the monitoring account, connection parameters, and collector SQL against the target version. Run `./pgsql-monitor.yml -i pigsty.yml -l infra -e clsname=cb-mdw` to deploy the exporter and register monitoring targets. Direct segment monitoring also requires utility mode and appropriate permissions.
 
 --------
 
@@ -136,8 +101,8 @@ Do not copy a native PostgreSQL extension list without this check.
 
 ## Notes
 
-- Cloudberry currently has no dedicated Pigsty template. You should define its configuration manually with `gpsql` mode.
-- Pigsty currently provides packages, configuration, and monitoring. Use the official Cloudberry tools for MPP initialization and scale-out.
+- Pigsty provides packages and host management. Use Cloudberry tools for initialization, expansion, and rebalancing.
+- The open-source `pgsql.yml` playbook does not provision MPP topology. Setting `pg_cluster` still requires valid `pg_role` and `pg_seq` values. [`pg_instances`](/docs/pgsql/param/#pg_instances) is reserved. It cannot deploy multiple segments on one host. The legacy `pg_preflight_skip` flag does not bypass identity checks.
 - Cloudberry is an MPP distributed kernel. Native PostgreSQL operating assumptions may not apply to every Patroni / PgBouncer / PgBackRest node role.
 - If you need horizontal PostgreSQL scaling rather than a full MPP warehouse, [Citus](/docs/pgsql/kernel/citus/) is usually the better first choice.
 

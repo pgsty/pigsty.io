@@ -213,6 +213,8 @@ Different primary and replica configurations can cause startup failure or interr
 
 ## Enable Extensions
 
+To add extensions to an existing database with the playbook, check `state: create` and the full `pg_databases` entry. The example skips the [baseline SQL](/docs/pgsql/config/db/#baseline) to prevent another import of `cmdb.sql`. Other database settings still apply.
+
 After you install the packages, run `CREATE EXTENSION` in the database to enable extension features.
 
 **Enable during cluster init**
@@ -243,7 +245,7 @@ psql -d meta -c 'CREATE EXTENSION postgis SCHEMA public;'   # Specify schema
 
 ```bash {tab="Playbook" value="playbook"}
 # After modifying database definition, use playbook to enable extensions
-bin/pgsql-db pg-meta meta    # Creating/modifying database auto-enables defined extensions
+./pgsql-db.yml -i pigsty.yml -l pg-meta -e dbname=meta --skip-tags pg_db_baseline
 ```
 
 **Result**: Pigsty creates extension objects in the database, such as functions, types, operators, and index methods.

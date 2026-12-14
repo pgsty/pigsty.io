@@ -1,6 +1,6 @@
 ---
 title: Accidental Deletion
-weight: 2008
+weight: 1608
 description: Handling accidental data deletion, table deletion, and database deletion
 icon: fa-solid fa-trash
 module: [PGSQL]

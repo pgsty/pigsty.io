@@ -1,7 +1,7 @@
 ---
 title: PostgresML
 date: 2024-06-23
-weight: 2309
+weight: 2109
 description: >
   How to deploy PostgresML with Pigsty: ML, training, inference, Embedding, RAG inside DB.
 icon: fas fa-bolt
@@ -28,6 +28,8 @@ You need internet access on database nodes to download Python dependencies from 
 -----------------------
 
 ## Configuration
+
+This example uses `cmdb.sql` to initialize an empty `meta` database. Remove [`baseline`](/docs/pgsql/config/db/#baseline) before updating an existing database to avoid recreating the `pigsty` and `pglog` schemas.
 
 PostgresML is an extension written in Rust.
 The Pigsty repository provides [PostgresML packages](/ext/e/pgml/) for PG15–17 on EL8/9/10, Debian, and Ubuntu.

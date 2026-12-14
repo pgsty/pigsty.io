@@ -85,15 +85,21 @@ Instance roles include [**primary**](/docs/pgsql/config/cluster#primary), [**rep
 
 ## Customize Cluster Content
 
+The examples use `baseline: cmdb.sql` to initialize empty databases. Leaving that field in the inventory drops and recreates the `pigsty` and `pglog` schemas on subsequent provisioning runs. Remove [`baseline`](/docs/pgsql/config/db/#baseline) after a one-time import.
+
 Declare databases, users, services, and [**HBA rules**](/docs/concept/sec/auth) inside each cluster. This example customizes the default `pg-meta` single-node cluster:
 
-It declares six business databases and seven business users. It adds a `standby` service for reads without replication delay, additional `pg_hba` rules, a primary L2 VIP, and a custom backup strategy.
+Use `baseline: cmdb.sql` only to initialize an empty database. If you keep the setting, provisioning the database again drops and recreates both the `pigsty` and `pglog` schemas. Remove [`baseline`](/docs/pgsql/config/db/#baseline) after initialization.
+
+The example defines six application databases and seven users, HBA rules, a Layer 2 VIP, scheduled backups, and a `standby` service. The `/read-only-sync` check accepts synchronous standbys and the primary. Only the primary is available on a single node.
 
 ```yaml
 pg-meta:
   hosts: { 10.10.10.10: { pg_seq: 1, pg_role: primary , pg_offline_query: true } }
   vars:
     pg_cluster: pg-meta
+    pg_extensions: [ postgis, timescaledb ]
+    pg_libs: 'timescaledb, pg_stat_statements, auto_explain'
     pg_databases:                       # define business databases on this cluster, array of database definition
       - name: meta                      # REQUIRED, `name` is the only mandatory field of a database definition
         baseline: cmdb.sql              # optional, database sql baseline path, (relative path among ansible search path, e.g files/)
@@ -151,13 +157,13 @@ pg-meta:
       - {name: dbuser_gitea    ,password: DBUser.Gitea    ,pgbouncer: true ,roles: [dbrole_admin]    ,comment: admin user for gitea service      }
       - {name: dbuser_wiki     ,password: DBUser.Wiki     ,pgbouncer: true ,roles: [dbrole_admin]    ,comment: admin user for wiki.js service    }
     pg_services:                        # extra services in addition to pg_default_services, array of service definition
-      # standby service will route {ip|name}:5435 to sync replica's pgbouncer (5435->6432 standby)
+      # Prefer synchronous standbys and use the inventory primary as backup.
       - name: standby                   # required, service name, the actual svc name will be prefixed with `pg_cluster`, e.g: pg-meta-standby
         port: 5435                      # required, service exposed port (work as kubernetes service node port mode)
         ip: "*"                         # optional, service bind ip address, `*` for all ip by default
         selector: "[]"                  # required, service member selector, use JMESPath to filter inventory
         dest: default                   # optional, destination port, default|postgres|pgbouncer|<port_number>, 'default' by default
-        check: /sync                    # optional, health check url path, / by default
+        check: /read-only-sync          # synchronous standbys and primary
         backup: "[? pg_role == `primary`]"  # backup server selector
         maxconn: 3000                   # optional, max allowed front-end connection
         balance: roundrobin             # optional, haproxy load balance algorithm (roundrobin by default, other: leastconn)
@@ -183,7 +189,9 @@ pg-meta:
 
 Declarative configuration also controls [**access permissions**](/docs/concept/sec/ac). This example customizes security for `pg-meta`:
 
-The three-node `crit.yml` template prioritizes consistency and zero-loss failover. It enables L2 VIP and restricts database and pool listeners to loopback, internal, and VIP addresses. It enables [**TLS**](/docs/concept/sec/ca) for the Patroni API and PgBouncer. HBA rules require SSL for database access. `$libdir/passwordcheck` in `pg_libs` enforces the [**password policy**](/docs/concept/sec/auth#password-policy).
+The three-node cluster uses `crit.yml` for strict synchronous replication. Commits requiring synchronous acknowledgement wait when no synchronous standby is available.
+
+The inventory explicitly enables [TLS](/docs/concept/sec/ca) for the Patroni API and PgBouncer, and requires TLS for internal application connections. Configure a working S3 backup repository before selecting `pgbackrest_method: minio`.
 
 A separate `pg-meta-delay` cluster follows `pg-meta` with a one-hour delay for emergency recovery after data deletion.
 
@@ -196,6 +204,7 @@ pg-meta:      # 3 instance postgres cluster `pg-meta`
   vars:
     pg_cluster: pg-meta
     pg_conf: crit.yml
+    pg_extensions: [ postgis, timescaledb ]
     pg_users:
       - { name: dbuser_meta , password: DBUser.Meta   , pgbouncer: true , roles: [ dbrole_admin ] , comment: pigsty admin user }
       - { name: dbuser_view , password: DBUser.Viewer , pgbouncer: true , roles: [ dbrole_readonly ] , comment: read-only viewer for meta database }
@@ -203,7 +212,7 @@ pg-meta:      # 3 instance postgres cluster `pg-meta`
       - {name: meta ,baseline: cmdb.sql ,comment: pigsty meta database ,schemas: [pigsty] ,extensions: [{name: postgis, schema: public}, {name: timescaledb}]}
     pg_default_service_dest: postgres
     pg_services:
-      - { name: standby ,src_ip: "*" ,port: 5435 , dest: default ,selector: "[]" , backup: "[? pg_role == `primary`]" }
+      - { name: standby, ip: "*", port: 5435, dest: default, check: /read-only-sync, selector: "[]", backup: "[? pg_role == `primary`]" }
     pg_vip_enabled: true
     pg_vip_address: 10.10.10.2/24
     pg_vip_interface: eth1
@@ -254,7 +263,7 @@ pg-meta-delay:                    # delayed instance for pg-meta (1 hour ago)
 
 ## Citus Distributed Cluster
 
-This configuration declares a four-node Citus cluster:
+The following four physical clusters span five nodes. `pg-citus0` is the coordinator. Workers `pg-citus1` through `pg-citus3` each form a cluster, with an extra replica in the last one. See [`ha/citus`](/docs/conf/citus/) for a complete inventory.
 
 ```yaml
 all:
@@ -276,7 +285,9 @@ all:
   vars:                               # global parameters for all citus clusters
     pg_mode: citus                    # pgsql cluster mode: citus
     pg_shard: pg-citus                # citus shard name: pg-citus
-    patroni_citus_db: meta            # citus distributed database name
+    pg_extensions: [ citus, postgis, timescaledb ]
+    pg_libs: 'citus, timescaledb, pg_stat_statements, auto_explain'
+    pg_primary_db: meta               # Citus database managed by Patroni
     pg_dbsu_password: DBUser.Postgres # all dbsu password access for citus cluster
     pg_users: [ { name: dbuser_meta ,password: DBUser.Meta ,pgbouncer: true ,roles: [ dbrole_admin ] } ]
     pg_databases: [ { name: meta ,extensions: [ { name: citus }, { name: postgis }, { name: timescaledb } ] } ]

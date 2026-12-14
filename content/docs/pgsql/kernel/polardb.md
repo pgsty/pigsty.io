@@ -1,6 +1,6 @@
 ---
 title: PolarDB PG
-weight: 2306
+weight: 2106
 description: Using Alibaba Cloud's open-source PolarDB for PostgreSQL kernel to provide
   domestic innovation qualification support, with Oracle RAC-like user experience.
 icon: fas fa-paw

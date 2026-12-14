@@ -115,7 +115,7 @@ Expect `t | paused | 200`. If the target is unreachable, check the archive and b
 
 ## Promote and Stage Three: Rebuild HA
 
-After verifying the 200 transactions, hand the cluster back to Patroni from the controller with the same plan.
+Once you have verified that the history table contains exactly 200 transactions, leave the primary paused. On the controller, run `up` with the same plan to finish recovery and hand the cluster back to Patroni.
 
 ```bash
 ./pgsql-pitr.yml -i pigsty.yml -l pg-test -e @pitr.yml -t up
@@ -129,17 +129,33 @@ The `up` stage finishes recovery at the verified position, clears the destinatio
 
 ## Post-Recovery Acceptance
 
-Run the first query on each of the three members. Each should return **200**. On the primary, check both replication connections, WAL archiving, and a new full backup.
+Run the first query on the primary and both replicas. Each should have exactly **200** rows. On the replicas, check the WAL receiver and its timeline.
 
 ```bash
 psql -X -d pitr_drill -c 'SELECT count(*) FROM pgbench_history'
-psql -X -d postgres -c 'SELECT application_name, state, replay_lsn FROM pg_stat_replication'
+# Replicas only
+psql -X -d postgres -c 'SELECT status, received_tli, latest_end_lsn FROM pg_stat_wal_receiver'
+```
+
+On the primary, check the state of both senders and the replay lag in bytes.
+
+```bash
+psql -X -d postgres -c '
+  SELECT application_name, state, replay_lsn,
+         pg_wal_lsn_diff(pg_current_wal_flush_lsn(), replay_lsn) AS lag_bytes
+  FROM pg_stat_replication'
+```
+
+A receiver can report `streaming` while its sender on the primary still shows `catchup`. Repeat the query until both senders report `streaming` and the lag has narrowed. It should reach zero in an idle sandbox. Check that Patroni reports the same new timeline for all three members and that both `received_tli` values match it. If lag keeps growing, check the replication connections, archives, and replica logs.
+
+Finally, check WAL archiving on the primary, take a new full backup, and verify the repository.
+
+```bash
 pgbackrest --stanza=pg-test check
 pgbackrest --stanza=pg-test --type=full backup
 pgbackrest --stanza=pg-test info
+pgbackrest --stanza=pg-test verify
 ```
-
-Both connections should show `streaming`. Patroni should report the same new timeline for all three members.
 
 
 --------

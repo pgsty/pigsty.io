@@ -55,13 +55,13 @@ Typically, database clusters must provide this most basic service:
 For production database clusters, at least these two services should be provided:
 
 - **Read-write service (primary)**: Write data: Only carried by the primary.
-- **Read-only service (replica)**: Read data: Can be carried by replicas, but can also be carried by the primary if no replicas are available
+- **Read service (replica)** handles reads. The default health check also accepts the primary.
 
 Additionally, depending on specific business scenarios, there might be other services, such as:
 
 - **Default direct access service (default)**: Service that allows (admin) users to bypass the connection pool and directly access the database
-- **Offline replica service (offline)**: Dedicated replica that doesn't handle online read-only traffic, used for ETL and analytical queries
-- **Synchronous replica service (standby)**: Read-only service with no replication delay, handled by [synchronous standby](/docs/pgsql/config/cluster#sync-standby)/primary for read-only queries
+- **Offline service (offline)** prefers selected replicas for direct ETL and analytical queries.
+- **Synchronous standby service (standby)** can be configured to prefer [synchronous standbys](/docs/pgsql/config/cluster/#sync-standby).
 - **Delayed replica service (delayed)**: Access older data from the same cluster from a certain time ago, handled by [delayed replicas](/docs/pgsql/config/cluster/#delayed-cluster)
 
 
@@ -75,27 +75,26 @@ By default, Pigsty provides four services for each PostgreSQL cluster:
 | Service                           | Port | Description                                              |
 |-----------------------------------|------|----------------------------------------------------------|
 | [primary](#primary-service)       | 5433 | Production read-write, connect to primary pool (6432)    |
-| [replica](#replica-service)       | 5434 | Production read-only, connect to replica pool (6432)     |
+| [replica](#replica-service) | 5434 | Read traffic via a pool on a readable node (6432) |
 | [default](#default-service)       | 5436 | Admin, ETL writes, direct access to primary (5432)       |
-| [offline](#offline-service)       | 5438 | OLAP, ETL, personal users, interactive queries           |
+| [offline](#offline-service) | 5438 | Offline queries directly to an eligible replica (5432) |
 
-Taking the default `pg-meta` cluster as an example, it provides four default services:
+On the default single-node `pg-meta` cluster, `5433` and `5434` both reach the primary’s pool, and `5436` connects directly to the primary. **Port `5438` has no eligible backend** because there is no replica.
+
+The following examples use the three-node `pg-test` cluster in [`ha/full`](/docs/conf/full/). They assume the domain resolves and an authorized user is set through `PGUSER` or equivalent.
 
 ```bash
-psql postgres://dbuser_meta:DBUser.Meta@pg-meta:5433/meta   # pg-meta-primary : production read-write via primary pgbouncer(6432)
-psql postgres://dbuser_meta:DBUser.Meta@pg-meta:5434/meta   # pg-meta-replica : production read-only via replica pgbouncer(6432)
-psql postgres://dbuser_dba:DBUser.DBA@pg-meta:5436/meta     # pg-meta-default : direct connection via primary postgres(5432)
-psql postgres://dbuser_stats:DBUser.Stats@pg-meta:5438/meta # pg-meta-offline : direct connection via offline postgres(5432)
+psql -h pg-test -p 5433 -d test  # Read and write via the primary pool
+psql -h pg-test -p 5434 -d test  # Reads through a pool by default
+psql -h pg-test -p 5436 -d test  # Administration and bulk writes directly on the primary
+psql -h pg-test -p 5438 -d test  # Offline queries, preferably directly to pg-test-3
 ```
 
 From the sample cluster [architecture diagram](/docs/concept/arch), you can see how these four services work:
 
 [![pigsty-ha.png](/img/pigsty/ha.png)](/docs/concept/ha)
 
-[`pg_dns_target`](/docs/pgsql/param#pg_dns_target) controls the DNS target of `pg-meta`.
-The default, `auto`, selects the L2 VIP when enabled.
-Otherwise, it selects the IP address of the inventory primary.
-VIP is disabled by default.
+The default `auto` setting of [`pg_dns_target`](/docs/pgsql/param#pg_dns_target) selects the Layer 2 VIP when enabled, otherwise the inventory primary’s IP. `ha/full` assigns a VIP to `pg-test`.
 See [Accessing Services](#access-service).
 
 
@@ -150,7 +149,7 @@ Pigsty allows you to define your own services:
 
 For PostgreSQL clusters, you usually need only the first two parameters.
 Each service generates a configuration file on every related HAProxy instance: [`/etc/haproxy/conf.d/<pg_cluster>-<service>.cfg`](https://github.com/pgsty/pigsty/blob/main/roles/pgsql/templates/service.cfg).
-The following custom `standby` service provides read-only access without replication lag.
+This custom `standby` service prefers synchronous standbys and allows the primary as a backup.
 Add its definition to [`pg_services`](/docs/pgsql/param#pg_services):
 
 ```yaml
@@ -158,9 +157,9 @@ Add its definition to [`pg_services`](/docs/pgsql/param#pg_services):
   port: 5435                      # required, service exposed port (work as kubernetes service node port mode)
   ip: "*"                         # optional, service bind ip address, `*` for all ip by default
   selector: "[]"                  # required, service member selector, use JMESPath to filter inventory
-  backup: "[? pg_role == `primary`]"  # optional, backup server selector, these instances will only be used when default selector instances are all down
+  backup: "[? pg_role == `primary`]"  # mark the inventory primary as a backup
   dest: default                   # optional, destination port, default|postgres|pgbouncer|<port_number>, 'default' by default, meaning pg_default_service_dest decides
-  check: /sync                    # optional, health check url path, / by default, here using Patroni API: /sync, only sync standby and primary will return 200 healthy status
+  check: /read-only-sync          # synchronous standbys and primary
   maxconn: 5000                   # optional, max allowed front-end connection, default 5000
   balance: roundrobin             # optional, haproxy load balance algorithm (roundrobin by default, other options: leastconn)
   options: 'inter 2s fastinter 1s downinter 2s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100'
@@ -181,20 +180,18 @@ listen pg-test-standby
     balance roundrobin     # <--- Load balance algorithm is rr round-robin, can also use leastconn
     option httpchk         # <--- Enable HTTP health check
     option http-keep-alive # <--- Keep HTTP connections
-    http-check send meth OPTIONS uri /sync   # <---- Using /sync here, Patroni health check API, only sync standby and primary will return 200 healthy status
+    http-check send meth OPTIONS uri /read-only-sync
     http-check expect status 200             # <---- Health check return code 200 means healthy
     default-server inter 2s fastinter 1s downinter 2s rise 3 fall 3 on-marked-down shutdown-sessions slowstart 30s maxconn 3000 maxqueue 128 weight 100
-    # servers: selector "[]" includes all three pg-test instances as pg-test-standby backends; /sync admits only the primary and synchronous standby.
-    server pg-test-1 10.10.10.11:6432 check port 8008 weight 100 backup  # <----- Only primary satisfies condition pg_role == `primary`, selected by backup selector.
-    server pg-test-3 10.10.10.13:6432 check port 8008 weight 100         #        Therefore acts as fallback instance: normally doesn't serve requests, only serves read-only requests after all other replicas are down, maximizing avoidance of read-write service being affected by read-only service
-    server pg-test-2 10.10.10.12:6432 check port 8008 weight 100         #
+    # servers
+    server pg-test-1 10.10.10.11:6432 check port 8008 weight 100 backup
+    server pg-test-3 10.10.10.13:6432 check port 8008 weight 100
+    server pg-test-2 10.10.10.12:6432 check port 8008 weight 100
 ```
 
-The `selector: "[]"` expression includes all three `pg-test` instances in the `pg-test-standby` backend list.
-However, the Patroni `/sync` health check returns HTTP 200 only for the primary and [synchronous standby](/docs/pgsql/config/cluster#sync-standby).
-Only those instances can handle requests.
-The primary also matches `pg_role == primary`, so the backup selector marks it as a backup server.
-It handles requests only when no synchronous standby can do so.
+`selector: "[]"` includes all three instances. In the initial topology, `pg-test-1` is a `backup`, so HAProxy prefers a healthy synchronous standby. When no regular backend qualifies, a healthy primary can take requests.
+
+[Patroni’s `/sync` check](https://patroni.readthedocs.io/en/latest/rest_api.html#health-check-endpoints) accepts synchronous standbys only. `/read-only-sync` also accepts the primary. A synchronous standby may have received WAL without replaying it. Read from the primary when a query must see a just-committed change.
 
 
 ---------------
@@ -252,7 +249,7 @@ This protection is unavailable with a direct database connection.
 
 ## Replica Service
 
-The Replica service provides read-only access on port 5434.
+The Replica service routes read traffic on port 5434.
 It is the next most important production service after Primary.
 Its definition is:
 
@@ -260,10 +257,8 @@ Its definition is:
 - { name: replica ,port: 5434 ,dest: default  ,check: /read-only ,selector: "[]" , backup: "[? pg_role == `primary` || pg_role == `offline` ]" }
 ```
 
-- `selector: "[]"` includes all cluster members in the Replica service.
-- All instances can pass `check: /read-only` and receive traffic.
-- The backup selector `[? pg_role == 'primary' || pg_role == 'offline' ]` marks the primary and [offline replicas](/docs/pgsql/config/cluster/#offline) as backups.
-- The primary or offline replicas receive traffic only when all [normal replicas](/docs/pgsql/config/cluster/#replica) are down.
+- `selector: "[]"` includes all members. HAProxy marks the inventory `primary` and `offline` members as backups and uses them only when no regular backend qualifies.
+- `/read-only` accepts the primary and eligible replicas. The health check follows Patroni’s live role. The backup flag comes from the inventory.
 - `dest: default` makes [`pg_default_service_dest`](/docs/pgsql/param#pg_default_service_dest) control the destination.
 - Pigsty replaces the `dest` value `default` with `pg_default_service_dest`, whose default is `pgbouncer`, as for the [Primary service](#primary-service).
 - Thus, the default destination is the replica connection pool on [`pgbouncer_port`](/docs/pgsql/param#pgbouncer_port), normally 6432.
@@ -286,12 +281,9 @@ Its definition is:
 >     server pg-test-2 10.10.10.12:6432 check port 8008 weight 100
 > ```
 
-The Replica service first sends read-only requests to available dedicated replicas.
-It sends them to the primary only when all replicas are down.
-For a two-node primary-replica cluster, this means it uses the replica while available and the primary when the replica fails.
+**Port `5434` does not enforce read-only access.** In a two-node cluster the original primary is a backup, so reads normally go to the replica. If Patroni promotes that replica, the health check reflects the new role. The HAProxy backup flags stay in place, so reads can still go to the newly promoted primary first.
 
-The Replica service uses dedicated Offline instances only when all dedicated read-only instances are down.
-This separates fast online queries from slow offline queries to reduce interference.
+Grant read-only privileges to clients that must not write. For replica-only connections, define a separate service under [`pg_services`](/docs/pgsql/param/#pg_services) using `check: /replica`. Connections will fail if no replica qualifies.
 
 
 
@@ -344,14 +336,11 @@ Use it for slow queries, analytical queries, ETL reads, and personal interactive
 - { name: offline ,port: 5438 ,dest: postgres ,check: /replica   ,selector: "[? pg_role == `offline` || pg_offline_query ]" , backup: "[? pg_role == `replica` && !pg_offline_query]"}
 ```
 
-Offline routes traffic directly to dedicated [offline replicas](/docs/pgsql/config/cluster/#offline).
-It can also use normal [read-only instances](/docs/pgsql/config/cluster/#replica) with the [`pg_offline_query`](/docs/pgsql/param#pg_offline_query) flag.
+- **Preferred backends** have [`pg_role`](/docs/pgsql/param#pg_role) set to `offline` or [`pg_offline_query`](/docs/pgsql/param#pg_offline_query) set to `true`.
+- **Backup backends** have `pg_role: replica` without the flag. HAProxy uses them only when no preferred backend is available.
+- Both groups must pass `/replica`. The current primary fails this check, so a primary alone cannot serve offline queries.
 
-- The selector includes replicas with [`pg_role`](/docs/pgsql/param#pg_role) = `offline` and normal [read-only instances](/docs/pgsql/config/cluster/#replica) with [`pg_offline_query`](/docs/pgsql/param#pg_offline_query) = `true`.
-- Dedicated offline replicas do not handle [Replica service](#replica-service) requests by default. This separates fast and slow requests. Flagged normal replicas do handle those requests.
-- The backup selector includes normal replicas without the offline flag. They handle Offline traffic when dedicated or flagged offline instances fail.
-- `/replica` returns HTTP 200 only for replicas. It rejects the primary, even when the primary is the only remaining cluster instance.
-- Neither selector includes the primary. Thus, Offline traffic never reaches or affects the primary.
+In `ha/full`, `pg-test-3` is a regular replica with `pg_offline_query: true`. It is preferred on `5438` and receives normal traffic on `5434`. Setting `pg_role: offline` would make it a backup on `5434`.
 
 > [!DETAILS]- Example: pg-test-offline haproxy configuration
 > ```ini
@@ -432,9 +421,9 @@ Pigsty uses different **ports** to distinguish [pg services](#service-overview)
 | 5432 | postgres  | database   | Direct access to postgres server                      |
 | 6432 | pgbouncer | middleware | Go through connection pool middleware before postgres |
 | 5433 | primary   | service    | Access primary pgbouncer (or postgres)                |
-| 5434 | replica   | service    | Access replica pgbouncer (or postgres)                |
+| 5434 | replica | service | Reads, including eligible primary connections |
 | 5436 | default   | service    | Access primary postgres                               |
-| 5438 | offline   | service    | Access offline postgres                               |
+| 5438 | offline | service | Direct connections to eligible replicas only |
 
 **Combinations**
 

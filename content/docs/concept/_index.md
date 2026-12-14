@@ -42,7 +42,7 @@ Pigsty provides:
 
 - **Monitoring and Diagnostics**
 
-  VictoriaMetrics and Grafana provide [**monitoring practices**](/docs/concept/monitor) through 68 dashboards, 791 recording rules, and 80 alert rules covering databases, hosts, and infrastructure. See [Monitoring Scale and Counting Method](/docs/concept/monitor#monitoring-scale-and-counting-method) for definitions.
+  VictoriaMetrics and Grafana provide [**monitoring practices**](/docs/concept/monitor) through {{< param dashboard_count >}} dashboards, {{< param recording_rule_count >}} recording rules, and {{< param alert_rule_count >}} alert rules covering databases, hosts, and infrastructure. See [Monitoring Scale and Counting Method](/docs/concept/monitor#monitoring-scale-and-counting-method) for definitions.
 
 - **Declarative Configuration Management**
 

@@ -25,6 +25,8 @@ Pigsty also registers all databases as PostgreSQL data sources in [**Grafana**](
 
 ## Define Database
 
+The `cmdb.sql` example initializes an empty database. Before updating an existing database, check whether you can safely run its [baseline SQL](#baseline) again.
+
 Define application databases in [**`pg_databases`**](/docs/pgsql/param#pg_databases), an array of database definition objects.
 During cluster initialization, Pigsty creates databases **in definition order**.
 A later database can therefore use an earlier database as a **template**.
@@ -476,14 +478,25 @@ String. SQL baseline file path executed while provisioning the database.
 Baseline files usually contain schema definitions, initial data, and stored procedures.
 The path is relative to the Ansible search path, usually `files/`.
 
-If `baseline` is defined, the role runs that file on every provisioning pass for the database.
-It runs even if the database already exists, and after `state: recreate`.
-Make the SQL idempotent, or do not rerun it against an existing database.
+When `baseline` is set, the [provisioning tasks](https://github.com/pgsty/pigsty/blob/main/roles/pgsql/tasks/database.yml) run the file on every pass. An existing database skips creation but still runs the baseline. A database rebuilt with `state: recreate` also runs it.
 
 ```yaml
 - name: myapp
   baseline: myapp_schema.sql  # Looks for files/myapp_schema.sql
 ```
+
+> [!WARNING] `cmdb.sql` clears existing schemas
+> [`files/cmdb.sql`](https://github.com/pgsty/pigsty/blob/main/files/cmdb.sql) drops and recreates both `pigsty` and `pglog`, removing their data and dependent objects. Use it to initialize the [CMDB](/docs/concept/iac/cmdb/) in an empty database. After a one-time import, remove the `baseline` field from that database’s `pg_databases` entry. An empty value still defines the field.
+
+To skip the baseline for one update, verify that the target uses `state: create` (the default), review the other settings and check your backup. Run the playbook directly. This example updates the existing `meta` database on `pg-meta`.
+
+```bash
+./pgsql-db.yml -i pigsty.yml -l pg-meta -e dbname=meta --skip-tags pg_db_baseline
+```
+
+`bin/pgsql-db` does not forward this option. `--skip-tags pg_db_baseline` skips only the SQL import. The role still copies the file and applies other settings. It does not prevent `state: absent` from dropping the database or `state: recreate` from rebuilding it.
+
+`pgsql.yml -t pg_db` processes every database in the cluster’s `pg_databases` list. The `pg_provision` tag and a full deployment can run the same tasks. For a single database, use `pgsql-db.yml` as shown above and verify `dbname`.
 
 ### `schemas`
 

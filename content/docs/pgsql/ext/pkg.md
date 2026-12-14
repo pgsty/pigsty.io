@@ -44,7 +44,9 @@ Use category aliases to install extensions from a category together:
 ```yaml
 # Use generic category aliases (auto-adapt to current PG version)
 pg_extensions: [ pgsql-gis, pgsql-rag, pgsql-fts ]
+```
 
+```yaml
 # Or use version-specific category aliases
 pg_extensions: [ pg18-gis, pg18-rag, pg18-fts ]
 ```

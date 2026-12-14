@@ -39,6 +39,8 @@ For production deployment, change the password parameters in `pigsty.yml` before
 
 ## Configuration
 
+This example uses `cmdb.sql` to initialize an empty `meta` database. Remove [`baseline`](/docs/pgsql/config/db/#baseline) before updating an existing database to avoid recreating the `pigsty` and `pglog` schemas.
+
 ```yaml
 pg-meta:
   hosts:

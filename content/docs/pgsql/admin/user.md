@@ -385,6 +385,8 @@ ORDER BY rolvaliduntil;
 
 ## Connection Pool Management
 
+With `pgbouncer_enabled: false`, `pgsql-user.yml` manages the database role and skips the pool tasks. When pooling is enabled, `pgbouncer: true` on the user triggers a refresh of the pool user files. Verify the change with a new connection through the pool.
+
 `pgb-user` updates `userlist.txt` under a file lock and renames the completed file into place. It removes the unmodified upstream sample. `pg_dbsu:postgres` owns `/etc/pgbouncer` (mode `0750`), the user list, and the lock file (both `0600`). Ansible suppresses credential-update output.
 
 [**Connection pool params**](/docs/pgsql/config/user#pgbouncer) in user definitions are applied to Pgbouncer when creating/modifying users.

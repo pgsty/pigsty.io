@@ -55,7 +55,7 @@ Script executes the following playbook:
 
 **PostgreSQL only**: `./pgsql.yml -l <cls> -t pg_hba,pg_reload -e pg_reload=true`
 
-**PgBouncer only**: `./pgsql.yml -l <cls> -t pgbouncer_hba,pgbouncer_reload`
+**PgBouncer only**: `./pgsql.yml -l <cls> -t pgbouncer_hba,pgbouncer_reload -e pg_reload=true`
 
 > [!WARNING] Don't edit config files directly
 > Do not edit `/pg/data/pg_hba.conf` or `/etc/pgbouncer/pgb_hba.conf` directly.

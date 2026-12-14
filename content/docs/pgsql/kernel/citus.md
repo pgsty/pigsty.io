@@ -1,6 +1,6 @@
 ---
 title: Citus
-weight: 2303
+weight: 2103
 description: Deploy high-availability Citus clusters with Pigsty. Scale PostgreSQL across shards and accelerate OLTP/OLAP queries.
 icon: fas fa-lemon
 module: [PGSQL]
@@ -65,6 +65,8 @@ all:
     pg_mode: citus                    # pgsql cluster mode must be set to: citus
     pg_shard: pg-citus                # citus horizontal shard name: pg-citus
     pg_primary_db: meta               # citus database name: meta
+    pg_extensions: [ citus, postgis, timescaledb ]
+    pg_libs: 'citus, timescaledb, pg_stat_statements, auto_explain'
     pg_dbsu_password: DBUser.Postgres # If using dbsu, you need to configure a password for it
     pg_users: [ { name: dbuser_meta ,password: DBUser.Meta ,pgbouncer: true ,roles: [ dbrole_admin ] } ]
     pg_databases: [ { name: meta ,extensions: [ { name: citus }, { name: postgis }, { name: timescaledb } ] } ]

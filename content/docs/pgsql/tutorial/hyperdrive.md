@@ -1,7 +1,7 @@
 ---
 title: Connect Cloudflare Hyperdrive to a Pigsty Cluster
 linkTitle: 'Cloudflare Hyperdrive'
-weight: 2104
+weight: 2004
 icon: fa-brands fa-cloudflare
 module: [PGSQL]
 categories: [Task]

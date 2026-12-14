@@ -35,8 +35,8 @@ The **`configure`** script makes these adjustments from your environment and inp
 - Detect the current node IP address. If the node has multiple addresses, ask you to select a **primary IP address** as its identity.
 - Replace **`10.10.10.10`** in the template with this address. Set [**`admin_ip`**](/docs/infra/param#admin_ip) to the same value. If another host in the template already uses this address, the script stops. Use `-s` to keep the original addresses for a fixed topology.
 - Detect the region. Set [**`region`**](/docs/infra/param#region) to **`default`** for global software repositories or **`china`** for Chinese mirrors.
-- For instances with fewer than four vCPUs, use the **`tiny`** template for [**`node_tune`**](/docs/node/param#node_tune) and [**`pg_conf`**](/docs/pgsql/param#pg_conf). This reduces resource use.
-- With **`-v`**, change [**`pg_version`**](/docs/pgsql/param#pg_version) and `pg18-*` package-group aliases to the specified major version. Exclude the fixed-kernel templates `polar` and `pg19`.
+- For instances with fewer than four vCPUs, use the **`tiny`** template for [**`node_tune`**](/docs/node/param#node_tune-1) and [**`pg_conf`**](/docs/pgsql/param#pg_conf). This reduces resource use.
+- With **`-v`**, change [**`pg_version`**](/docs/pgsql/param#pg_version) and `pg18-*` package-group aliases to the specified major version. Exclude the fixed-kernel templates `polar` and `pg19`. For `fat`, only the instance’s `pg_extensions` aliases change. The multi-version cache list stays intact.
 - With **`-g`**, replace recognized default passwords with strong random passwords. This is **strongly recommended**. Review other values against the [**Default Credentials Checklist**](/docs/concept/sec/compliance#default-credentials-checklist).
 - For PG major versions ≥ 17, prefer the built-in **`C.UTF-8`** locale, or the OS-supported **`C.UTF-8`**.
 - Write a temporary inventory in the output directory. When PyYAML is available, `bin/validate` checks for duplicate keys and exactly one primary per managed PostgreSQL cluster. A write or validation error leaves the original inventory intact. On success, replace it atomically with file mode `0600`.
@@ -45,7 +45,23 @@ The **`configure`** script makes these adjustments from your environment and inp
 
 
 
-The `-v` range depends on the template. `fat`, `rich`, `vibe`, `docker`, `supabase`, `app/supa`, `demo/demo`, and `demo/saas` accept PG15–18. `fork/pgsql`, `fork/pgedge`, `ha/citus` and `build/oss` accept PG15–19, `fork/mongo` and `app/jumpserver` accept PG16–19, `fork/oriole` accepts PG16–18, and `fork/mssql` accepts PG17–18. `fork/polar` requires PG17 and `fork/agens` requires PG18. `fork/ivory` and `fork/pgtde` accept PG18–19, while `fork/halo`, `fork/mimus` and `pg19` require PG19. `demo/kernel` sets a major per cluster and rejects `-v`. On EL8, native PostgreSQL supports PG15–18 and `fork/ivory` also supports PG19.
+The available PostgreSQL majors depend on the template and the OS. These are the template checks for `-v`.
+
+| Major | Inventory templates |
+|:--|:--|
+| PG15–19 | `fat`, `rich`, `docker`, `supabase` (including `app/supa`), `demo/demo`, `demo/saas`, `fork/pgsql`, `fork/pgedge`, `ha/citus`, `build/oss` |
+| PG15–18 | `vibe` requires Apache AGE for its sample database |
+| PG16–19 | `fork/mongo`, `app/jumpserver` |
+| PG16–18 | `fork/oriole` |
+| PG17–18 | `fork/mssql` |
+| PG18–19 | `fork/ivory`, `fork/pgtde` |
+| PG17 only | `fork/polar` |
+| PG18 only | `fork/agens` |
+| PG19 only | `fork/halo`, `fork/mimus`, `pg19` |
+| No `-v` option | `demo/kernel` sets a separate major for each cluster |
+{.wide .expand}
+
+EL8 supports native PostgreSQL up to PG18. `fork/ivory` also supports PG19 there. Use `-v 18` explicitly with `fork/pgtde` on EL8. The `-s` option skips OS detection and still enforces template restrictions.
 
 [`app/keycloak`](/docs/conf/keycloak/) defaults to PG18. The template check accepts PG14–18, but normal Linux detection rejects retired PG14 packages. Use PG15–18 on supported Linux hosts.
 
@@ -222,7 +238,7 @@ If the script detects fewer than four CPU cores (1–3), it changes these settin
 ```
 
 - Changes [`pg_conf`](/docs/pgsql/param#pg_conf) from `oltp.yml` to `tiny.yml`
-- Changes [`node_tune`](/docs/node/param#node_tune) from `oltp` to `tiny`
+- Changes [`node_tune`](/docs/node/param#node_tune-1) from `oltp` to `tiny`
 
 These settings support operation on virtual machines with limited resources.
 
@@ -302,6 +318,8 @@ For the following templates, `-g` generates additional application credentials o
 conf/ → conf/ha/ → conf/fork/ → conf/app/ → conf/demo/ → conf/build/
 ```
 
+The search only considers files present locally. The standard archive created by `bin/release` omits `conf/build/`. To use [`build/oss`](/docs/conf/oss/), run from a Git checkout or save the build inventory separately and pass it to the playbook with `-i`.
+
 Root templates take precedence; the search does not recurse into other directories. After optional prefixes and the suffix are removed,
 a name that still contains a directory, such as `ha/full`, selects only that path. A missing explicit path fails without falling back
 to another template with the same name. Leading `./`, the `conf/` prefix, and the `.yml` suffix are optional:
@@ -318,7 +336,7 @@ Distinguish `-c halo` (OpenHalo, a MySQL-compatible PostgreSQL kernel in `conf/f
 
 `configure` checks the template’s version constraints before host probing. The `demo/kernel` inventory sets each cluster’s version separately, so a global `-v` is invalid. During host probing, EL8 accepts native PostgreSQL up to 18 and also supports IvorySQL 19. Supported RPM and DEB platforms reject an explicit PG14. The offline `-s` mode still checks the template’s version range.
 
-Run `bin/validate pigsty.yml` to check the inventory. Each PostgreSQL host must specify a nonnegative integer `pg_seq` and a `pg_role` of `primary`, `replica`, `standby`, `offline`, or `delayed`. For `pg_services[].dest`, use `default`, `postgres`, `pgbouncer`, or an integer port from 1 through 65535.
+Check the generated inventory with `bin/validate pigsty.yml`. After merging group and host variables, each PostgreSQL host needs a valid `pg_cluster`, a nonnegative integer `pg_seq`, and a `pg_role`. Each physical cluster must have unique sequence numbers and exactly one `primary`. The other roles are `replica`, `standby`, `offline`, and `delayed`. `pg_services[].dest` accepts `default`, `postgres`, `pgbouncer`, or an integer port from 1 to 65535.
 
 ### Core Templates
 
@@ -399,7 +417,7 @@ OpenHalo uses `halo` or `fork/halo`; its internal setting remains `pg_mode: mysq
 | `demo/redis`   | Redis replica, Sentinel, and native Cluster demo  |
 | `demo/minio` | Silo cluster with multiple nodes and drives |
 | `demo/kafka`   | Kafka KRaft development and secure-cluster demo    |
-| [**`demo/vault`**](/docs/conf/vault/) | One admin node, three OpenBao Raft members, and a VIP |
+| [**`demo/vault`**](/docs/conf/vault/) | One admin node and three OpenBao Raft members, with local HAProxy on all four hosts |
 | `demo/mysql`   | Native MySQL 8.4 pilot demo                        |
 | `demo/remote`  | Remote PostgreSQL/RDS monitoring example          |
 |  `demo/saas`   | Legacy single-node SaaS component bundle          |

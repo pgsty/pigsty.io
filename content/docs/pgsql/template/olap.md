@@ -11,7 +11,7 @@ categories: [Reference]
 `olap.yml` is optimized for **online analytical processing** (OLAP) on CPUs with 4-128 cores.
 It supports large queries, high parallelism, relaxed timeouts, and aggressive vacuum.
 
-> Pair with [**`node_tune`**](/docs/node/param#node_tune) = `olap` for OS-level tuning.
+> Pair with [**`node_tune`**](/docs/node/param#node_tune-1) = `olap` for OS-level tuning.
 
 
 ----------------
@@ -296,7 +296,7 @@ Focus on these metrics:
 ## References
 
 - [**`pg_conf`**](/docs/pgsql/param#pg_conf): PostgreSQL config template selection
-- [**`node_tune`**](/docs/node/param#node_tune): OS tuning template, should match `pg_conf`
+- [**`node_tune`**](/docs/node/param#node_tune-1): OS tuning template, should match `pg_conf`
 - [**OLTP Template**](/docs/pgsql/template/oltp/): Transaction template comparison
 - [**CRIT Template**](/docs/pgsql/template/crit/): Critical business template comparison
 - [**TINY Template**](/docs/pgsql/template/tiny/): Micro instance template comparison
