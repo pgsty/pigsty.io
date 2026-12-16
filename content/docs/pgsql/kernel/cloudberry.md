@@ -59,6 +59,8 @@ cb-nodes:
 
 ## Configuration
 
+Set [`gp_role`](/docs/pgsql/param/#gp_role) to `master` for a coordinator or `segment` for a data node. Pigsty v4.7 has no dedicated Cloudberry deployment template. Setting `pg_mode: gpsql` and assigning roles does not initialize an MPP cluster.
+
 For an existing cluster, configure a [remote exporter](/docs/pgsql/monitor/#monitor-rds) on an INFRA host for the coordinator. This example assumes the coordinator listens on `10.10.10.10:5432` and port `20001` is free on the INFRA host.
 
 ```yaml
@@ -80,7 +82,7 @@ Use these access guidelines:
 
 - Applications and analytics queries should connect to the master / coordinator, not directly to segment nodes.
 - Segment nodes are better treated as data/compute shards and monitoring targets.
-- If you want a unified access endpoint, you can still use Pigsty's HAProxy / PgBouncer / DNS service abstractions.
+- For a single endpoint, point DNS or [`haproxy_services`](/docs/node/param/#haproxy_services) at the coordinator. The default PGSQL services rely on Patroni health checks and cannot be used unchanged.
 
 
 --------

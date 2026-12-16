@@ -493,7 +493,7 @@ bin/vault-rm    # Type the literal vault to confirm whole-cluster removal
 # ./vault-rm.yml -l vault -e vault_safeguard=false    # Equivalent command (without interactive cluster-name prompt)
 ```
 
-By default, whole-cluster removal attempts to list `tde/*` and `kes/*` consumers and pauses for five seconds. A failed lookup only raises a warning. Check dependencies yourself. The playbook verifies that the admin node and all members have matching 32-byte regular seal key files using SHA-256. Check mode also checks the keys but takes no snapshot.
+By default, whole-cluster removal attempts to list `tde/*` and `kes/*` consumers and pauses for five seconds. A failed lookup only raises a warning. Check dependencies yourself. The playbook verifies that the admin node and all members have matching 32-byte regular seal key files using SHA-256. With `--check`, the playbook verifies the keys and skips the snapshot.
 
 Before deleting data the playbook retrieves a final snapshot to `files/pki/vault/backup/` on the admin node (mode `0600`). It stops the service and removes `raft/` and `backup/` under `vault_data` along with managed service files. It preserves the parent directory, unrelated files, audit logs and admin node key material. Whole-cluster removal skips `raft remove-peer`.
 

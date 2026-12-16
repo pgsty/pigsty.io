@@ -28,7 +28,7 @@ Pigsty monitoring covers these core targets:
 
 ## Monitoring Scale and Counting Method
 
-The Pigsty v4.7.0 development tree’s [**dashboard directory**](https://github.com/pgsty/pigsty/tree/main/files/grafana) and [**Victoria rules**](https://github.com/pgsty/pigsty/tree/main/files/victoria/rules) contain:
+Pigsty v4.7.0’s [**dashboard directory**](https://github.com/pgsty/pigsty/tree/main/files/grafana) and [**Victoria rules**](https://github.com/pgsty/pigsty/tree/main/files/victoria/rules) contain:
 
 | Source Group | Dashboards | Recording Rules | Alert Rules |
 |:-----|-------:|-----------:|---------:|

@@ -67,7 +67,7 @@ Removes members or the whole cluster. [`vault-rm.yml`](https://github.com/pgsty/
 - `vault_leave` checks every target node ID and Raft address on one survivor before removing peers sequentially. On exhausted retries it stops before the next peer or local cleanup. Earlier removals stand.
 - `vault_deregister` (aliases `deregister`, `rm_metrics`): remove members from VictoriaMetrics targets.
 - `vault_svc`: remove the backup cron job and metrics, then stop and disable `openbao`.
-- `vault_data` removes `raft/` and `backup/` under `vault_data` and managed service files. It preserves the parent and unrelated files. This tag includes consumer checks, the pause, the snapshot or peer removal, and shutdown. Skipping `vault_svc` while deleting data aborts the play.
+- `vault_data` removes `raft/` and `backup/` under `vault_data` and managed service files. It preserves the parent and unrelated files. This tag includes consumer checks, the pause, the snapshot or peer removal, and shutdown. The playbook aborts if you specify `--skip-tags vault_svc` while deleting data.
 - `vault_pkg`: uninstall `openbao`; explicitly enable with `vault_rm_pkg=true`.
 
 The playbook uses [`vault_remove`](https://github.com/pgsty/pigsty/blob/main/roles/vault_remove) and supports:

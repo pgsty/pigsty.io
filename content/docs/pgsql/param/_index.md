@@ -495,7 +495,7 @@ It also enables HBA rules with `role: offline` on that instance.
 The flag alone does not grant connection access.
 Access still depends on generated HBA rules, database `CONNECT` privileges, and role attributes.
 
-The [offline service](/docs/pgsql/service/#offline-service) on `5438` prefers healthy replicas with this flag or `pg_role: offline`. The [replica service](/docs/pgsql/service/#replica-service) on `5434` treats them differently. A flagged `replica` continues to take normal read traffic. An `offline` member is a backup.
+The [offline service](/docs/pgsql/service/#offline-service) on `5438` prefers healthy replicas with this flag or `pg_role: offline`. The [replica service](/docs/pgsql/service/#replica-service) on `5434` treats them differently. A regular `replica` with `pg_offline_query: true` continues to serve normal read traffic. A member with `pg_role: offline` serves as a backup backend.
 
 If no dedicated offline instance is available, enable this parameter on a regular replica.
 To restrict `dbrole_offline` to these instances, explicitly set `role: offline` on its HBA rule.

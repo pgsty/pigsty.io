@@ -69,7 +69,9 @@ First, save the new password in the inventory. This keeps it out of shell histor
 
 ### Change JupyterLab token
 
-First, save a high-entropy random token in the inventory so it does not enter shell history (never pass `-e jupyter_password=...` on the CLI, use an example token, or expose TCP/8888 directly; the current template allows any Origin and disables XSRF checks). `jupyter_launch` automatically restarts `jupyter` when configuration changes; add `-e jupyter_enabled=true` if the inventory does not enable it:
+Set [`jupyter_password`](/docs/vibe/param/#jupyter_password) to a high-entropy random token in the inventory. The current template allows any Origin and disables XSRF checks. Never use an example token, pass `-e jupyter_password=...` on the command line, or expose TCP/8888 directly.
+
+`jupyter_launch` automatically restarts `jupyter` when the configuration changes. If the inventory omits `jupyter_enabled: true`, add `-e jupyter_enabled=true`.
 
 ```bash
 ./vibe.yml -l <host> -e jupyter_enabled=true -t jupyter_config,jupyter_launch --check

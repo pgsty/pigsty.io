@@ -221,7 +221,7 @@ bin/pgsql-db   pg-meta meta             # Ensure database meta exists in pg-meta
 
 ## Configure PG Version and Extensions
 
-Pigsty supports [multiple PostgreSQL major versions](/docs/pgsql/config/kernel/) and [{{< param pgext_count >}} extensions](/docs/pgsql/ext/).
+Pigsty supports [multiple PostgreSQL major versions](/docs/pgsql/config/kernel/) and up to [{{< param pgext_count >}} packaged extensions](/ext/list/). See the [extension guide](/docs/pgsql/ext/) for installation options.
 The example below replaces PostgreSQL 18 with PostgreSQL 16.
 
 Use a disposable lab for this example. Replacing the cluster requires removing it and creating another one. Plan a migration separately for existing application data.

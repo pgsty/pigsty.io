@@ -100,7 +100,7 @@ To set a custom name, specify `node_id_from_pg: false` and `nodename` together. 
 
 To serve one business with multiple PostgreSQL clusters (**sharding**), use two additional identity parameters: [**`pg_shard`**](/docs/pgsql/param#pg_shard) and [**`pg_group`**](/docs/pgsql/param#pg_group).
 
-All groups in a [Citus cluster](/docs/pgsql/config/cluster/#citus-cluster) share `pg_shard`. Each has a unique `pg_group`. Group 0 is the coordinator. This example shows only identity parameters, with physical cluster names such as `pg-citus0` and `pg-citus1`.
+All groups in a [Citus cluster](/docs/pgsql/config/cluster/#citus-cluster) share `pg_shard`. Each has a unique `pg_group`. Group 0 is the coordinator. This example shows only identity parameters, with physical cluster names such as `pg-citus0` and `pg-citus1`. You can also name each physical cluster independently, as in the [`ha/citus` template](/docs/conf/citus/).
 
 ```yaml
 all:

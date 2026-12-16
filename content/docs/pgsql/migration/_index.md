@@ -112,7 +112,7 @@ Follow `README.md` and run the scripts in sequence to complete the migration.
 ./copy-progress  # Print logical replication progress
 ./copy-diff      # Quick compare src and dst differences by counting tables
 
-# These scripts run during online migration, which stops src cluster and copies sequence numbers (logical replication doesn't replicate sequences!)
+# Stop application writes, keep the source online, and wait for the subscription to catch up.
 ./copy-seq [n]   # Sync sequence numbers, if n is given, apply additional offset
 
 # You must switch application traffic to the new cluster based on your access method (dns,vip,haproxy,pgbouncer,etc.)!
@@ -127,8 +127,11 @@ Follow `README.md` and run the scripts in sequence to complete the migration.
 
 **Notes**
 
-To avoid primary key conflicts when you copy sequence values, you can advance all sequences by an offset, such as +1000.
-For this example, run `./copy-seq` with the argument `1000`.
+> [!WARNING] Verify sequences independently before cutover
+> `copy-diff` calls `currval()` on fresh connections. Both queries can fail with identical empty output. Check each SQL result for errors.
+> `copy-seq` skips null `pg_sequences.last_value` entries. Its two-argument `setval()` calls also lose `is_called = false`.
+> Compare `last_value`, `is_called`, and the signed increment for each sequence on both sides. A blanket offset of `1000` can still cause duplicate keys, particularly for descending or restarted sequences.
+> Rehearse the first application write on an isolated copy before redirecting traffic.
 
 Implement `./re-routing` to route application traffic from src to dst.
 The implementation depends on your access method, such as DNS, VIP, HAProxy, or PgBouncer.

@@ -19,7 +19,7 @@ The `mimus` template installs Mimus 19, contrib, and all 17 Mimus extension pack
 - OS Arch: `x86_64`, `aarch64`
 - Related: [`pg19`](/docs/conf/pg19/), [`meta`](/docs/conf/meta/)
 
-The Pigsty `pgsql` repository provides `mimus-19`, `mimus-19-contrib`, and all 17 `mimus-extra` packages on the 14 OS and architecture combinations above. Run these commands from a Pigsty development checkout that contains `conf/fork/mimus.yml`.
+The Pigsty `pgsql` repository provides `mimus-19`, `mimus-19-contrib`, and all 17 `mimus-extra` packages on the 14 OS and architecture combinations above. Run these commands from a Pigsty v4.7 checkout that contains `conf/fork/mimus.yml`.
 
 ```bash
 ./bootstrap

@@ -16,7 +16,7 @@ Alongside native PostgreSQL, Pigsty v4.7 offers **{{< param pg_kernel_count >}} 
 | [**PostgreSQL**](#about-postgres) | Native kernel and extensions | [19.0](#postgres-19), [18.7](#postgres-18), [17.12](#postgres-17), [16.16](#postgres-16), [15.20](#postgres-15) |
 | [**Supabase**](#about-supabase) | Backend as a service | Self-hosted v0.8.6 · [PG18 by default](#postgres-18) |
 | [**Citus**](#about-citus) | Sharding and multi-tenancy | Extension 15.0.0, 14.4.1, 13.6.0 · [PostgreSQL](#postgres-19) |
-| [**Mimus**](#about-mimus) | Multiple protocols and transparent encryption | [19.0.1](#mimus) |
+| [**Mimus**](#about-mimus) | Multiple protocols and transparent encryption | [19.0.2](/docs/pgsql/kernel/mimus/) · [19.0.1 test results](#mimus) |
 | [**Babelfish**](#about-babelfish) | SQL Server compatibility | [7.0.0-alpha1](#babelfish-19), [6.2.0](#babelfish), [5.7.0](#babelfish-17) |
 | [**IvorySQL**](#about-ivorysql) | Oracle syntax and PL/SQL | [6.0](#ivorysql), [5.6](#ivorysql-18), [4.6](#ivorysql-17), [3.4](#ivorysql-16), [2.3](#ivorysql-15) |
 | [**OpenHalo**](#about-openhalo) | MySQL protocol and dialect | [19.0.0](#openhalo), [1.0 (PG14)](#openhalo-14) |

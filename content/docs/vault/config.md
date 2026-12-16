@@ -47,7 +47,7 @@ Three members tolerate one failure.
 
 ### Local HAProxy
 
-The [four-node example](/docs/conf/vault/) configures [`haproxy_services`](/docs/node/param/#haproxy_services) on one INFRA host and three VAULT members. On each host, applications can connect to `https://127.0.0.1:18200` without DNS or a VIP.
+The [four-node example](/docs/conf/vault/) configures [`haproxy_services`](/docs/node/param/#haproxy_services) on one INFRA host and three VAULT members. On each host, applications can reach the active member at `https://127.0.0.1:18200` without DNS or a VIP. The NODE configuration creates the proxy. Running `vault.yml` alone deploys OpenBao and leaves the proxy unconfigured.
 
 HAProxy sends HTTPS checks to port `8200` and verifies the CA and `vault.pigsty`. Only a member returning `200` on `/v1/sys/health` receives traffic. HAProxy passes client TLS through. Every member certificate includes `127.0.0.1`. If you change `vault_domain`, `vault_port`, or the member addresses, update the health checks and backend list, then [refresh all proxies](/docs/vault/admin/#local-proxy).
 
