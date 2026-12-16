@@ -48,8 +48,11 @@ weight: 3263
 
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
+
+**Create Extension**:
+
 ```sql
-CREATE EXTENSION "jsonb_plperl";
+CREATE EXTENSION "jsonb_plperl" CASCADE;  -- requires: plperl
 ```
 
 

@@ -48,8 +48,11 @@ weight: 3291
 
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
+
+**Create Extension**:
+
 ```sql
-CREATE EXTENSION "jsonb_plpython3u";
+CREATE EXTENSION "jsonb_plpython3u" CASCADE;  -- requires: plpython3u
 ```
 
 

@@ -5,7 +5,7 @@ description: "PostgreSQL packages containing multiple extensions"
 weight: 40
 ---
 
-The following **29** packages contain multiple extensions, totaling **136** extensions.
+The following **29** packages contain multiple extensions, totaling **137** extensions.
 
 When installing these packages, you will get all extensions in the package. The lead extension is shown in bold.
 
@@ -126,7 +126,7 @@ Package [`citus`](/ext/e/citus) contains **2** extensions:
 
 ## pg_lake
 
-Package [`pg_lake`](/ext/e/pg_lake) contains **8** extensions:
+Package [`pg_lake`](/ext/e/pg_lake) contains **9** extensions:
 
 | **ID** | **Extension** | **Version** | **Attr** | **Schema** | **Description** |
 |:------:|:-----------|:--------:|:--------:|:---------|:---------|
@@ -138,6 +138,7 @@ Package [`pg_lake`](/ext/e/pg_lake) contains **8** extensions:
 | 2565 | [`pg_lake_iceberg`](/ext/e/pg_lake_iceberg) | `3.7` | `--s-d--` | `lake_iceberg` | Iceberg implementation in Postgres |
 | 2566 | [`pg_lake_table`](/ext/e/pg_lake_table) | `3.7` | `--sLd--` | `__pg_lake_table_writes` | Data lake tables and Iceberg tables |
 | 2567 | [`pg_lake_copy`](/ext/e/pg_lake_copy) | `3.7` | `--sLd--` | `pg_catalog` | Copy to/from data lake files |
+| 2569 | [`pg_lake_spatial`](/ext/e/pg_lake_spatial) | `3.7` | `--sLd--` | `pg_catalog` | Adds geospatial file-format and spatial-function support to pg_lake through PostGIS and GDAL-backed workflows. |
 {.ext-table .wide .expand}
 
 ## pg_statecharts

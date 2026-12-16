@@ -49,6 +49,16 @@ weight: 6990
 
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
+
+**Preload**:
+
+```ini
+shared_preload_libraries = 'pg_stat_statements'
+```
+
+
+**Create Extension**:
+
 ```sql
 CREATE EXTENSION "pg_stat_statements";
 ```

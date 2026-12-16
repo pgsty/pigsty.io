@@ -48,8 +48,11 @@ weight: 3262
 
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
+
+**Create Extension**:
+
 ```sql
-CREATE EXTENSION "hstore_plperl";
+CREATE EXTENSION "hstore_plperl" CASCADE;  -- requires: hstore, plperl
 ```
 
 

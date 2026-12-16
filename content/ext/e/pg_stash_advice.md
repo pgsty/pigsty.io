@@ -45,8 +45,14 @@ weight: 2989
 
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
+
+Follow the usage guide to load or enable this extension and check whether a restart is required.
+
+
+**Create Extension**:
+
 ```sql
-CREATE EXTENSION "pg_stash_advice";
+CREATE EXTENSION "pg_stash_advice" CASCADE;  -- requires: pg_plan_advice
 ```
 
 ## Usage

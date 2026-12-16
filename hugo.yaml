@@ -298,7 +298,7 @@ menus:
       icon: fas fa-puzzle-piece
       pigsty_group: Extensions
       pigsty_column: 1
-      description: Browse 632 packaged PostgreSQL extensions
+      description: Browse 637 packaged PostgreSQL extensions
   - identifier: ext-ext-rpm
     parent: ext
     name: RPM Packages
@@ -657,11 +657,11 @@ cascade:
 #=======================================#
 params:
   # metadata
-  description: 'Pigsty is a free and open-source PostgreSQL distribution, a local-first RDS with battery-included monitoring, HA, PITR, IaC, 632 packaged PG extensions, and 12 kernels and solutions'
+  description: 'Pigsty is a free and open-source PostgreSQL distribution, a local-first RDS with battery-included monitoring, HA, PITR, IaC, 637 packaged PG extensions, and 12 kernels and solutions'
   version: v4.7.0           # Exact release tag for install commands, downloads, and software metadata.
   docs_version: v4.7        # The manual covers the vX.Y release series.
   pg_version: '18.7'        # Latest PostgreSQL minor release, {{< param pg_version >}} in content
-  pgext_count: 632          # pgsty/pgext v1.10.0
+  pgext_count: 637          # pgsty/pgext v1.11.2
   pg_kernel_count: 12      # PostgreSQL forks and the Supabase and DocumentDB solutions shown on the homepage
   # Dashboard and rule counts follow /docs/concept/monitor/.
   dashboard_count: 68

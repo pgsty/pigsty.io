@@ -401,11 +401,7 @@ apt install -y postgresql-15-pg-failover-slots   # PG 15
 ```
 
 
-**Preload**:
-
-```ini
-shared_preload_libraries = 'pg_failover_slots'
-```
+Follow the usage guide to load or enable this extension and check whether a restart is required.
 
 
 

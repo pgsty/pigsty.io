@@ -49,6 +49,9 @@ weight: 8990
 
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
+
+**Create Extension**:
+
 ```sql
 CREATE EXTENSION "postgres_fdw";
 ```

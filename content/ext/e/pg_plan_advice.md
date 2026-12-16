@@ -47,6 +47,9 @@ weight: 2988
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
 
+Follow the usage guide to load or enable this extension and check whether a restart is required.
+
+
 ## Usage
 
 Sources:

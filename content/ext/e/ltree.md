@@ -46,6 +46,9 @@ weight: 3960
 
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
+
+**Create Extension**:
+
 ```sql
 CREATE EXTENSION "ltree";
 ```

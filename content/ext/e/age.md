@@ -359,9 +359,6 @@ shared_preload_libraries = 'age'
 CREATE EXTENSION "age";
 ```
 
-
-
-
 ## Usage
 
 Sources: [Apache AGE repository](https://github.com/apache/age), [PG17 v1.7.0 branch](https://github.com/apache/age/tree/PG17/v1.7.0-rc0), [PG18 v1.7.0 branch](https://github.com/apache/age/tree/PG18/v1.7.0-rc0)
