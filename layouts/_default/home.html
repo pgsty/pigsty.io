@@ -170,7 +170,7 @@
               <i class="fas fa-copy"></i>
             </button>
           </div>
-          <p class="anim" style="--d:4"><small>This command requires the {{ .Site.Params.version }} release. Until then, <a class="hero-sub-link" href="/docs/deploy/install/#source-v47">install from source</a>.</small></p>
+          <p class="anim" style="--d:4"><small>Installs PostgreSQL 18 by default. <a class="hero-sub-link" href="/docs/about/release/#v470">Read the {{ .Site.Params.version }} release notes</a></small></p>
         </div>
 
         <div class="hero-board anim" style="--d:2">
@@ -358,7 +358,7 @@
       <div class="section-head" data-reveal>
         <p class="section-eyebrow"><span class="silkscreen">ECOSYSTEM</span><span class="eyebrow-trace" aria-hidden="true"></span></p>
         <h2 class="section-title">Ultimate Extensibility</h2>
-        <p class="section-subtitle">PGEXT 1.11.0 lists {{ lang.FormatNumberCustom 0 (len hugo.Data.pgext.extension) }} extensions, including {{ .Site.Params.pgext_count }} packaged ones. Alongside the options below, <a href="/docs/pgsql/kernel/citus/">Citus</a> distributes PostgreSQL across nodes.</p>
+        <p class="section-subtitle">PGEXT 1.11.2 lists {{ lang.FormatNumberCustom 0 (len hugo.Data.pgext.extension) }} extensions, including {{ .Site.Params.pgext_count }} packaged ones. Alongside the options below, <a href="/docs/pgsql/kernel/citus/">Citus</a> distributes PostgreSQL across nodes.</p>
       </div>
 
       {{ partial "landing/pgext-stats.html" . }}
@@ -1066,7 +1066,7 @@
       <div class="section-head" data-reveal>
         <p class="section-eyebrow"><span class="silkscreen">GET STARTED</span><span class="eyebrow-trace" aria-hidden="true"></span></p>
         <h2 class="section-title">Up and Running in Minutes</h2>
-        <p class="section-subtitle">These commands require the {{ .Site.Params.version }} release. Until then, <a href="/docs/deploy/install/#source-v47">install the development version from source</a>.</p>
+        <p class="section-subtitle">These commands install {{ .Site.Params.version }}. For existing deployments, read the <a href="/docs/about/release/#v470-upgrade">upgrade notes</a>.</p>
       </div>
 
       <div class="steps-rail" data-reveal>

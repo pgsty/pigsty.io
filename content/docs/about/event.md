@@ -13,7 +13,9 @@ categories: [Reference]
 
 ## Recent News
 
-See the [v4.7.0 development notes](/docs/about/release/#v470) and the public prerelease tag [`v4.7.0-b1`](https://github.com/pgsty/pigsty/tree/v4.7.0-b1).
+- **2026-12-16** · **Pigsty v4.7.0 source is available**
+  - Pigsty adds Mimus 19, moves PG19 into stable repositories and brings VAULT to general availability. Of 637 packaged extensions, 563 support PG19.
+  - [**Release post**](/blog/pigsty/v4.7/) · [**Release notes**](/docs/about/release/#v470) · [**Upgrade notes**](/docs/about/release/#v470-upgrade)
 
 - **2026-11-13**: **Pigsty v4.6.0 released! 625 extensions, VAULT secrets management, and a redesigned native MySQL 8.4 HA module**
   - Release blog: [**Pigsty v4.6**](/blog/pigsty/v4.6)

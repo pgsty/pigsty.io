@@ -18,9 +18,11 @@ Clone Pigsty using the Git option in [manual installation](/docs/deploy/install/
 
 Both the [Makefile](https://github.com/pgsty/pigsty/blob/main/docker/Makefile) and [Dockerfile](https://github.com/pgsty/pigsty/blob/main/docker/Dockerfile) default `PIG_VERSION` to `1.13.0`. The build downloads the DEB release for the target architecture and `checksums.txt`, verifies the SHA-256 digest, then installs the local package.
 
+To build the image with [PIG 1.14.1](https://pig.pgsty.com/release/pig-1.14.1/), set `PIG_VERSION` as shown below.
+
 ```bash
 cd ~/pigsty/docker
-make build
+make build PIG_VERSION=1.14.1
 make launch
 ```
 

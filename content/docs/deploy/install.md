@@ -14,7 +14,7 @@ For single-node demonstrations or development, use [Getting Started](/docs/setup
 ## Summary
 
 > [!NOTE] Choosing a v4.7 build
-> The installer and archive commands below target `{{< param version >}}`. Check the [release list](https://github.com/pgsty/pigsty/releases) first. Until the release is available, [install from source](#source-v47) in a test environment.
+> These commands install `{{< param version >}}` on a fresh admin node. For a source archive or a Git checkout, see [manual installation](#source-v47). For an existing deployment, read the [upgrade notes](/docs/about/release/#v470-upgrade).
 
 1. [Prepare](/docs/deploy/prepare) the [nodes](/docs/deploy/prepare#node) according to your [architecture plan](/docs/deploy/planning).
 2. Install a [supported Linux operating system](/docs/ref/linux/).
@@ -87,16 +87,7 @@ curl -fsSL https://repo.pigsty.cc/get | bash -s {{< param version >}}
 
 Choose one method on a fresh admin node. Check that `~/pigsty` does not already exist so you preserve any existing inventory, certificates, and keys.
 
-**Development build.** In an isolated test environment, check out `main`. Before running `bootstrap`, verify the version and record the commit. The branch changes over time.
-
-```bash
-git clone --branch main https://github.com/pgsty/pigsty.git ~/pigsty
-cd ~/pigsty
-git rev-parse HEAD
-grep '^PIGSTY_VERSION=' bootstrap
-```
-
-**Release build.** Check [GitHub Releases](https://github.com/pgsty/pigsty/releases) for the version and its source archive. [Verify the release asset digest](/docs/repo/gpg/#github-release-asset-verification) after downloading and before extracting.
+**Download the source archive.** [Verify the release asset digest](/docs/repo/gpg/#github-release-asset-verification) after downloading and before extracting.
 
 ```bash
 cd ~
@@ -105,11 +96,12 @@ tar -xzf pigsty-{{< param version >}}.tgz
 cd pigsty
 ```
 
-For a Git working tree, check the version tag in [GitHub Releases](https://github.com/pgsty/pigsty/releases), then clone that tag.
+For a Git working tree, clone the repository and check out [**the v4.7.0 commit**](https://github.com/pgsty/pigsty/commit/aa5d4ca0907b5b9a3a083459e3e0f953901506f2).
 
 ```bash
-git clone --branch {{< param version >}} https://github.com/pgsty/pigsty.git ~/pigsty
+git clone https://github.com/pgsty/pigsty.git ~/pigsty
 cd ~/pigsty
+git checkout --detach aa5d4ca0907b5b9a3a083459e3e0f953901506f2
 ```
 
 After a manual download or clone, run [`bootstrap`](/docs/setup/offline#bootstrap) to install Ansible and the other dependencies.

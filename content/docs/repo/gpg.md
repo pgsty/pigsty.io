@@ -54,7 +54,7 @@ curl -fsSL https://repo.pigsty.cc/key | sudo gpg --dearmor -o /etc/apt/keyrings/
 
 ## GitHub Release Asset Verification
 
-Select v4.7.0 in [GitHub Releases](https://github.com/pgsty/pigsty/releases). Compare each downloaded file with its SHA-256 digest on the release page. Source and offline archives have separate digests. If an asset has a matching `.asc` signature, download it and verify it with the Pigsty GPG key. The example below uses the source archive.
+Find the matching version in [GitHub Releases](https://github.com/pgsty/pigsty/releases). If the checksums are unavailable, wait for the manifest before verifying the archive. Compare each downloaded file with its SHA-256 digest on the release page. Source and offline archives have separate digests. If an asset has a matching `.asc` signature, download it and verify it with the Pigsty GPG key. The example below uses the source archive.
 
 ```bash
 curl -fsSLo pigsty-release-key.asc https://repo.pigsty.io/key

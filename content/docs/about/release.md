@@ -6,11 +6,11 @@ icon: fa-solid fa-scroll
 categories: [Reference]
 ---
 
-See [**Pigsty v4.7.0**](#v470) for features, upgrade guidance, and validation results.
+This page covers features, package updates, and upgrade instructions for each Pigsty release. The [**v4.7.0 source**](#v470) is available. Check [**GitHub Releases**](https://github.com/pgsty/pigsty/releases) for offline packages.
 
 |     Version     | Release Date | Summary                                                                         |                                       Release Page                                        |
 |:---------------:|:------------:|---------------------------------------------------------------------------------|:-----------------------------------------------------------------------------------------:|
-| [v4.7.0](#v470) | In development | Mimus 19, PG19 stable repos, 636 packaged extensions, PIG 1.13.0, VAULT GA, staged PITR, lego ACME certificates, and opt-in admin SSH trust | [Release assets](https://github.com/pgsty/pigsty/releases) |
+| [v4.7.0](#v470) | 2026-12-16 | Stable PG19, the Mimus kernel, 637 extensions, the VAULT module, and security hardening | [Source](https://github.com/pgsty/pigsty/tree/aa5d4ca0907b5b9a3a083459e3e0f953901506f2) |
 | [v4.6.0](#v460) | 2026-11-13 | VAULT secrets management, redesigned MySQL 8.4, PG 18.7, 625 extensions, and infrastructure updates | [v4.6.0](https://github.com/pgsty/pigsty/releases/tag/v4.6.0) |
 | [v4.5.0](#v450) |  2026-08-15  | Silo, Kafka, MySQL, Valkey, 575 extensions, and safer orchestration |               [v4.5.0](https://github.com/pgsty/pigsty/releases/tag/v4.5.0)               |
 | [v4.4.0](#v440) |  2026-07-10  | PG 19 beta support, 531 extensions, kernel updates, pig CLI improvements        |               [v4.4.0](https://github.com/pgsty/pigsty/releases/tag/v4.4.0)               |
@@ -75,277 +75,870 @@ See [**Pigsty v4.7.0**](#v470) for features, upgrade guidance, and validation re
 
 ------
 
-## v4.7.0 (development) {#v470}
+## v4.7.0 {#v470}
 
-The **v4.7.0 development tree** uses **PostgreSQL 18.7** as its default baseline (inventories select the major version, while the package repository supplies the minor), promotes **PG19** into the stable repositories while retiring native PG14 repository definitions and package groups, adds **Mimus 19**, and expands the catalog to **636** packaged extensions. Alongside native PostgreSQL, Pigsty offers [**13 kernels and solutions**](/docs/pgsql/kernel/), comprising 10 forks plus Supabase, Citus, and DocumentDB. This release graduates the OpenBao-based **VAULT** module to general availability, finalizes **Kafka 4.4** dynamic KRaft orchestration, introduces target-verified staged PITR with parallel replica rejoin, moves public portal certificates to **lego v5+**, and makes SSH trust between node administrators opt-in by default.
+Pigsty **v4.7.0** (2026-12-16) moves **PostgreSQL 19** into the stable repositories. New clusters still default to **PostgreSQL 18**, with **18.7** as the release baseline. To deploy PG19, use the [**`pg19` template**](/docs/conf/pg19/). When upgrading Pigsty on an existing cluster, keep its original `pg_version` in the inventory.
 
-As of December 14, 2026, development commit `fa288cc07` is **195 commits** ahead of `v4.6.0` (174 non-merge commits), with **569 files** differing between the trees. The configuration, parameter, and monitoring counts below refer to this commit.
+[**Release post**](/blog/pigsty/v4.7/) · [**Installation guide**](/docs/deploy/install/) · [**Source comparison**](https://github.com/pgsty/pigsty/compare/v4.6.0...aa5d4ca0907b5b9a3a083459e3e0f953901506f2) · [**中文**](https://pigsty.cc/docs/about/release/#v470)
 
-[**Installation guide**](/docs/deploy/install/) · [**Highlights**](#v470-highlights) · [**Parameters & templates**](#v470-params) · [**Upgrade guidance**](#v470-upgrade) · [**中文**](https://pigsty.cc/docs/about/release/#v470)
+[**Highlights**](#v470-highlights) · [**Parameters and templates**](#v470-params) · [**Upgrade guide**](#v470-upgrade) · [**Known limitations**](#v470-limits) · [**Deployment validation**](#v470-validation) · [**PGSQL packages**](#v470-pgsql-packages) · [**INFRA packages**](#v470-infra-packages)
 
-### Highlights {#v470-highlights}
+**Highlights**
+{#v470-highlights}
 
-- **PG19 stable repositories and 13 kernels and solutions** Native PostgreSQL covers PG15–19 on EL9/10, Debian 12/13, and Ubuntu 22/24/26 (PG15–18 on EL8), while retiring native PG14 repositories and package groups. Adds [Mimus 19](/docs/pgsql/kernel/mimus/) (`fork/mimus`); IvorySQL 6.0, OpenHalo 19, and Percona TDE 19.0.1 default to PG19; pgEdge adds PG19 (Spock 5.0.15); PolarDB upgrades to `17.12.1.0`.
-- **636 packaged extensions and PIG 1.13.0.** The catalog grew by 11 extensions from 625 in v4.6.0 and now covers **465** independent non-contrib package families. Updates to 118 existing extensions include `pgvector 1.0.0`, `Citus 15.0.0`, `TimescaleDB 2.32.3`, `DocumentDB 1.2`, `VectorChord 1.5.0`, `pg_lake 3.7.4`, `pg_search 0.28.0`. The Pigsty container downloads and SHA-256 verifies **PIG 1.13.0** release `.deb` packages by default.
-- **Staged PITR, TLS hardening, and provisioning fixes:** `pgsql-pitr.yml` pins recovery to a selected backup set and timeline, verifies target arrival before Patroni handoff, and rejoins replicas in parallel (`preserve` / `delta` / `basebackup`). Adds PG18+ hybrid post-quantum TLS key exchange ([`pg_ssl_groups`](/docs/pgsql/param/#pg_ssl_groups)) and extra certificate SANs ([`pg_sans`](/docs/pgsql/param/#pg_sans)), expands preauthorized logical decoding plugins from 3 to 12, makes role provisioning atomic, hardens PgBouncer userlist locking/permissions, supports encrypted WAL archiving and recovery on Mimus and Percona TDE, and configures `archive-get` for replicas on shared repositories.
-- **VAULT GA and finalized Kafka 4.4:** VAULT graduates from beta, listens directly on `0.0.0.0:8200` with `Type=notify`, stages admin tokens in tmpfs, and enforces unseal-key and snapshot guards on retirement and removal. Kafka 4.4 unifies join and rolling restart into one gated per-node step with `kafka_restart=true` and Kafka 4.4 `effectiveMinIsr` preflight checks.
-- **lego ACME certificates and stricter security defaults:** Replaces Certbot with **lego v5+** HTTP-01 for public portals (`acme_sign` / `acme_curve` / `acme_options`), flips [`node_admin_ssh_exchange`](/docs/node/param/#node_admin_ssh_exchange) to `false` by default, defaults new SSH keys to ECDSA P-384, makes Grafana anonymous access configurable ([`grafana_anon_enabled`](/docs/infra/param/#grafana_anon_enabled), disabled in `ha/safe`), and defaults EL10+ Docker to `nftables`.
-- **Monitoring and PG Exporter 1.8.0.** Updates cover all 68 Grafana dashboards, 8 of the 9 Victoria rule files (**791 recording rules** and **81 alerts**) and the local PostgreSQL, remote PostgreSQL and PgBouncer collectors. A new alert detects standbys that stop streaming. CMDB fixes cover empty databases and groups in `pigsty.inventory` and inheritance in `pigsty.pg_instance`.
-- **Offline delivery and engineering calibration:** Trims default package groups and exclusive single-repo DEB dependencies to bring 14 PG18 offline archives to **1.47–1.71 GiB** each, migrates manifests to SHA-256, grows CMDB parameters to **406** with **54** standalone templates, and calibrates CLI wrappers, top-level playbooks, and all 32 role READMEs.
+- **PostgreSQL 19 and Mimus.** The new [**Mimus 19**](/docs/pgsql/kernel/mimus/) kernel supports the MySQL protocol and transparent data encryption in the same database. The IvorySQL, OpenHalo, and Percona TDE templates now default to PG19. pgEdge adds PG19 support. Pigsty retires the native PG14 repositories and package groups. [**Kernels and platforms**](#v470-kernels)
+- **563 of 637 packaged extensions support PG19.** Since v4.6.0, the catalog has added 12 extensions and updated the versions of 120 others. Highlights include pgvector 1.0.0, Citus 15.0.0, TimescaleDB 2.32.3, DocumentDB 1.2, and VectorChord 1.5.0. [**Extensions and repositories**](#v470-packages)
+- **Point-in-time recovery.** `pgsql-pitr.yml` pins the backup set and timeline and verifies that WAL replay reached the target before returning the primary to Patroni. Replicas can rejoin in parallel. Mimus and Percona TDE support archiving and restoring encrypted WAL. [**Database operations**](#v470-operations)
+- **TLS, SSH, and portal certificates.** PG18+ supports hybrid post-quantum key exchange. New SSH keys use ECDSA P-384. Mutual SSH trust between node administrators is now opt-in. Public portals use lego v5+ to issue and renew certificates. [**Portals and nodes**](#v470-infra)
+- **VAULT and Kafka.** The OpenBao-based VAULT module is now generally available. Kafka 4.4 clusters with dynamic KRaft membership check controller quorum and replica health on each node before scaling out or performing a rolling restart. [**Module changes**](#v470-modules)
+- **Monitoring and alerts.** Updates to 68 Grafana dashboards and eight Victoria rule files bring the totals to 791 recording rules and 81 alerts. PG Exporter 1.8.0 and a new standby alert help distinguish interrupted streaming from replication lag. [**Monitoring and dynamic inventory**](#v470-monitor)
+- **Installation and offline distribution.** Pigsty adds a single-node Keycloak template and trims the default package groups. The 14 PG18 offline archives range from 1.47 to 1.71 GiB each. Checksum manifests now use SHA-256. [**Applications and offline packages**](#v470-delivery)
 
-### PostgreSQL and compatible kernels {#v470-kernels}
+**PostgreSQL and compatible kernels**
+{#v470-kernels}
 
-| Inventory | Default | Selection and compatibility |
+The native PostgreSQL release baselines are **15.20, 16.16, 17.12, 18.7, and 19.0**. EL9/10, Debian 12/13, and Ubuntu 22.04/24.04/26.04 support PG15–19. EL8 supports PG15–18. All cover both x86_64 and ARM64. The inventory selects the major version. The selected repository determines the installed minor version.
+
+Alongside native PostgreSQL, Pigsty offers [**13 kernels and solutions**](/docs/pgsql/kernel/), comprising 10 forks plus Supabase, Citus, and DocumentDB.
+
+| Inventory | Default version | Options and compatibility |
 |:---|:---|:---|
-| [`meta`](/docs/conf/meta/) / [`pg19`](/docs/conf/pg19/) | PG 18.7 / PG 19.0 | `pg19` installs the kernel, PostGIS, pgvector and pg_repack from the stable `pgsql` repositories and creates `postgis` and `vector` in the `meta` database. Native PostgreSQL maintenance baselines cover PG 15.20, 16.16, 17.12, 18.7, and 19.0: PG15–18 on EL8 and PG15–19 on EL9/10, Debian 12/13, and Ubuntu 22.04/24.04/26.04, on both x86_64 and aarch64. Native PG14 repository definitions and `pg14-*` package groups have been retired. |
-| [`fork/mimus`](/docs/conf/mimus/) | Mimus 19.0.1 / PG19 | Adds `pg_mode: mimus` under `/usr/mimus-19` using `mimus` and `mimus-extra` (17 extension packages) on EL9/10, Debian 12/13, and Ubuntu 22/24/26. Uses native `REPACK` (omitting `pg_repack` by default). The example enables `pg_tde` 2.3.0 and `pg_mysql` 1.0 in one database, with MySQL listening on `127.0.0.1:3306`. |
-| [`fork/ivory`](/docs/conf/ivory/) | IvorySQL 6.0 / PG19 | Preloads `liboracle_parser` and `ivorysql_ora`, uses native `REPACK`, and adds `ivorysql18` / `ivorysql19` aliases. IvorySQL also supplies its own PG19 kernel on EL8. Select `-v 18` for IvorySQL 5.6 and `ivorysql-18-contrib` (updated with pgvector 1.0.0, PGroonga 4.1.1, and PostGIS raster security fixes). Repositories also add `ivorysql-15` (2.3), `16` (3.4), and `17` (4.6). |
-| [`fork/halo`](/docs/conf/mysql/) | OpenHalo 19.0.0 / PG19 | Moves from PG14 to `openhalodb-19` under `/usr/halo-19` and adds `openhalo19` / `openhalodb` aliases. The inventory preloads `aux_mysql` 2.0 and creates the extension in `postgres`. MySQL clients connect on port 3306. Available on EL9/10 and the DEB platforms listed above. |
-| [`fork/pgtde`](/docs/conf/pgtde/) | Percona 19.0.1 / PG19 | Supports PG18 (`18.7.1`, `pg_tde` 2.2.2) and PG19 (`19.0.1`, `pg_tde` 2.3.0). Select `-v 18` on EL8. December 11 rebuilds of `pgtde-18/19-contrib` bundle PostGIS raster fixes for `CVE-2026-144604` and `CVE-2026-144605`. |
-| [`fork/mssql`](/docs/conf/mssql/) | Babelfish 6.2.0 / PG18 | Select `-v 17` for Babelfish 5.7.0 / PG17.11. `configure` sets both the global and cluster major. The high-priority MD5 rules for TDS apply to the `mssql` database, while existing SCRAM rules retain priority for other databases. `babelfish-19` (`7.0.0-alpha1`) is available as a PG19 preview package. |
-| [`ha/citus`](/docs/conf/citus/) / [`fork/mongo`](/docs/conf/mongo/) | PG18 | The Citus inventory supports PG15–19 (`13.6.0` on PG15, `14.4.1` on PG16, `15.0.0` on PG17–19), and the DocumentDB backend upgrades to **1.2** on PG16–19; both top out at PG18 on EL8. The Citus HA template uses the local repository for the selected major, and the Citus cluster in `demo/kernel` moves to PG19. |
-| [`fork/pgedge`](/docs/conf/pgedge/) / [`fork/polar`](/docs/conf/polar/) | PG18 / PolarDB 17.12 | pgEdge upgrades across the board to **Spock 5.0.15** with LLVM JIT across **PG15–19** (adding `pgedge-19`). `polardb-17` moves to **17.12.1.0** (PG 17.12), retiring the older `polardb` 17.9.1.0 package; new PolarDB clusters align on 16 MiB WAL segments and enable WAL switching during backups. OrioleDB 1.10.3 (PG16–18), AgensGraph 2.18.6.1 / 2.17.0, and Cloudberry 2.2.0 remain available. pgEdge 19 provides native `REPACK` and omits `pg_repack` from the default extension list. |
-
-`configure` checks the template, OS, and PostgreSQL major before probing SSH and IP addresses. Normal Linux detection rejects native PG14 and native PG19 on EL8 (except `fork/ivory`). With `-s`, the template's own major-version limits still apply. `fork/pgsql` and `fork/pgedge` default to PG18 and support PG15–19. With TimescaleDB available on PG19, `fat`, `rich`, `docker`, `supabase`, `demo/demo`, and `demo/saas` accept `-v 19`. `vibe` requires Apache AGE and stays on PG15–18. `app/jumpserver` requires PG16+, `demo/kernel` guards against `-v` and EL8 defaults, and the obsolete `fork/polar` `C.UTF-8` locale exclusion is removed. The `fat` cache covers native PG15–18 package groups and lists PolarDB 17 and IvorySQL 18/19 separately. Selecting PG19 also caches the required PG19 packages. The `-v` and `-x` options are portable across BSD and GNU `sed`/`awk`, proxy detection honors upper- and lowercase variables, noninteractive SSH checks pass `-n` to preserve stdin, address detection selects IPv4 only, and bare `build/*` template names resolve before host probes. [Configuration generator](/docs/concept/iac/configure/) · [Inventory templates](/docs/conf/) · [Kernel matrix](/docs/pgsql/kernel/)
-
-`configure` rejects an admin address already assigned to another host in the template. When PyYAML is available, it runs `bin/validate` to reject duplicate keys and check that each managed PostgreSQL cluster has exactly one primary. Failed writes or validation leave the previous inventory intact.
-
-### Extensions and repositories {#v470-packages}
-
-Pigsty’s [packaged extension catalog](/ext/list/) contains **636** extensions as of PGEXT 1.11.0, up **11** from v4.6.0. The number of independent non-contrib package families grew from 457 to **465**.
-
-PIG 1.13.0 includes seven extensions added since PIG 1.11.0. `pg_plan_advice`, `pg_stash_advice`, and `pg_plan_guard` describe, store, or check query plans. `pg_promise_guard` checks constraints and indexes, `pgq_node` manages cascaded PgQ nodes, and `iban` and `postcode` provide validated data types.
-
-[PGEXT 1.11.0](https://github.com/pgsty/pgext/releases/tag/v1.11.0) adds four more extensions beyond those shipped with PIG 1.13.0 (`aiven_extras`, `bm25_native`, `pg_lake_spatial`, and `pg_lock_tree`). The [extension matrix](https://pgext.cloud/matrix) shows availability across PG15–19 and 16 Linux targets.
-
-Pigsty v4.7 Docker builds default to PIG 1.13.0, which bundles 632 extensions, 557 with PG19 support. The standalone [PIG 1.14.0 release](https://github.com/pgsty/pig/releases/tag/v1.14.0) bundles 636 extensions, 561 with PG19 support.
-
-PIG 1.13.0 adds package groups and instance tool selection for Mimus 19. The table compares the `extension.csv` catalogs shipped with each PIG version. [PIG 1.13.0 release notes](https://github.com/pgsty/pig/releases/tag/v1.13.0)
-
-<details>
-<summary>Changes from PIG 1.11.0 to 1.13.0 (7 additions and 118 updates)</summary>
-
-| Extension | PIG 1.11.0 | PIG 1.12.0 | PIG 1.12.2 | PIG 1.13.0 |
-| :--- | :--- | :--- | :--- | :--- |
-| `anon` | `3.3.2` | `3.3.2` | `3.4.0` | `3.4.0` |
-| `aux_mysql` | `1.5` | `2.0` | `2.0` | `2.0` |
-| `babelfishpg_common` | `6.2.0` | `6.2.0` | `7.0.0` | `7.0.0` |
-| `babelfishpg_tsql` | `6.2.0` | `6.2.0` | `7.0.0` | `7.0.0` |
-| `biscuit` | `3.1.0` | `3.1.1` | `3.1.1` | `3.1.1` |
-| `btree_gin` | `1.3` | `1.4` | `1.4` | `1.4` |
-| `btree_gist` | `1.8` | `1.9` | `1.9` | `1.9` |
-| `citus` | `14.3.0` | `14.3.0` | `15.0.0` | `15.0.0` |
-| `citus_columnar` | `14.3.0` | `14.3.0` | `15.0.0` | `15.0.0` |
-| `db2_fdw` | `18.2.0` | `18.2.0` | `19.0.0` | `19.0.0` |
-| `ddlx` | `0.31` | `0.32` | `0.32` | `0.32` |
-| `decoderbufs` | `3.7.0` | `3.7.1` | `3.7.1` | `3.7.1` |
-| `documentdb` | `1.0` | `1.2` | `1.2` | `1.2` |
-| `documentdb_core` | `1.0` | `1.2` | `1.2` | `1.2` |
-| `documentdb_extended_rum` | `1.0` | `1.2` | `1.2` | `1.2` |
-| `edtf_postgres` | `1.3.2` | `2.0.0` | `2.0.1` | `2.0.4` |
-| `fsm_core` | `1.1.0` | `1.2.0` | `1.4.0` | `1.4.1` |
-| `hypopg` | `1.4.5` | `1.4.5` | `1.4.5` | `1.4.6` |
-| `iban` | — | `1.2.0` | `1.2.0` | `1.2.0` |
-| `ivorysql_ora` | `1.0` | `1.0` | `1.1` | `1.1` |
-| `kafgres` | `0.3.2` | `0.3.3` | `0.3.3` | `0.3.3` |
-| `logerrors` | `2.1.5` | `2.1.6` | `2.1.6` | `2.1.6` |
-| `macavity` | `0.2.0` | `0.2.1` | `0.2.1` | `0.2.1` |
-| `mobilitydb` | `1.3.1` | `1.3.2` | `1.3.3` | `1.3.3` |
-| `mobilitydb_datagen` | `1.3.1` | `1.3.2` | `1.3.3` | `1.3.3` |
-| `mongo_fdw` | `5.5.3` | `5.6.0` | `5.6.0` | `5.6.0` |
-| `mysql_fdw` | `2.9.3` | `2.10.0` | `2.10.0` | `2.10.0` |
-| `orafce` | `4.17.1` | `4.17.3` | `4.17.3` | `4.17.3` |
-| `pg_agent_gate` | `0.4.1` | `0.4.4` | `0.4.5` | `0.4.5` |
-| `pg_background` | `2.0.4` | `2.0.5` | `2.0.5` | `2.0.5` |
-| `pg_buffercache` | `1.6` | `1.7` | `1.7` | `1.7` |
-| `pg_cardano` | `1.2.0` | `1.2.1` | `1.2.3` | `1.3.0` |
-| `pg_dbms_job` | `2.0` | `2.0` | `2.1.0` | `2.1.0` |
-| `pg_dbms_metadata` | `1.0.0` | `1.1.0` | `1.1.0` | `1.1.0` |
-| `pg_duckdb` | `1.2.0` | `1.2.2` | `1.2.2` | `1.2.2` |
-| `pg_eviltransform` | `0.0.7` | `0.0.9` | `0.0.9` | `0.0.9` |
-| `pg_extension_base` | `3.6` | `3.7` | `3.7` | `3.7` |
-| `pg_extension_updater` | `3.6` | `3.7` | `3.7` | `3.7` |
-| `pg_fts` | `1.16.0` | `1.18.1` | `1.18.6` | `1.18.6` |
-| `pg_grammar_guard` | `0.4.9` | `0.4.10` | `0.5.0` | `0.5.0` |
-| `pg_hint_plan` | `1.8.1` | `1.9.0` | `1.9.0` | `1.9.0` |
-| `pg_improv` | `0.14.0` | `0.15.0` | `0.15.0` | `0.15.0` |
-| `pg_integrity_checksums` | `2.2.0` | `2.9.2` | `2.9.2` | `2.9.2` |
-| `pg_kpart` | `1.0` | `1.0` | `2.0` | `2.0` |
-| `pg_lake` | `3.6` | `3.7` | `3.7` | `3.7` |
-| `pg_lake_copy` | `3.6` | `3.7` | `3.7` | `3.7` |
-| `pg_lake_engine` | `3.6` | `3.7` | `3.7` | `3.7` |
-| `pg_lake_iceberg` | `3.6` | `3.7` | `3.7` | `3.7` |
-| `pg_lake_table` | `3.6` | `3.7` | `3.7` | `3.7` |
-| `pg_later` | `0.4.0` | `0.5.0` | `0.5.0` | `0.5.0` |
-| `pg_living_assertions` | `0.5.10` | `0.5.11` | `0.5.12` | `0.5.12` |
-| `pg_local_cache` | `3.1.0` | `3.1.0` | `3.1.1` | `3.1.1` |
-| `pg_map` | `3.6` | `3.7` | `3.7` | `3.7` |
-| `pg_mentat` | `1.20.0` | `1.22.0` | `1.22.0` | `1.22.0` |
-| `pg_mooncake` | `0.3.0` | `0.3.4` | `0.3.4` | `0.3.4` |
-| `pg_nanotime` | `0.3.0` | `0.4.0` | `0.4.0` | `0.4.0` |
-| `pg_orca` | `1.0.0` | `1.1.0` | `1.1.0` | `1.1.0` |
-| `pg_parquet` | `0.5.1` | `0.6.2` | `0.6.2` | `0.6.2` |
-| `pg_partman` | `5.5.0` | `5.5.1` | `5.5.1` | `5.5.1` |
-| `pg_permissions` | `1.4.1` | `1.6` | `1.6` | `1.6` |
-| `pg_pinyin` | `0.0.8` | `0.0.9` | `0.0.10` | `0.0.10` |
-| `pg_plan_advice` | — | `-` | `-` | `-` |
-| `pg_plan_guard` | — | `1.1.12` | `1.2.0` | `1.2.0` |
-| `pg_promise_guard` | — | `0.2.11` | `0.2.12` | `0.2.12` |
-| `pg_regresql` | `2.1.0` | `2.2.1` | `2.2.1` | `2.2.1` |
-| `pg_render` | `0.1.3` | `0.1.4` | `0.1.4` | `0.1.4` |
-| `pg_search` | `0.26.6` | `0.27.1` | `0.28.0` | `0.28.0` |
-| `pg_squeeze` | `1.9.4` | `1.9.6` | `1.9.6` | `1.9.6` |
-| `pg_stash_advice` | — | `1.0` | `1.0` | `1.0` |
-| `pg_stat_ch` | `0.4.0` | `0.4.2` | `0.4.3` | `0.4.3` |
-| `pg_stat_monitor` | `2.4.0` | `2.4.1` | `2.4.1` | `2.4.1` |
-| `pg_stat_statements` | `1.12` | `1.13` | `1.13` | `1.13` |
-| `pg_statecharts` | `0.1.0` | `0.2.0` | `0.2.0` | `0.2.0` |
-| `pg_statecharts_dev` | `0.1.0` | `0.2.0` | `0.2.0` | `0.2.0` |
-| `pg_strict` | `1.0.5` | `1.1.0` | `1.1.0` | `1.1.0` |
-| `pg_tde` | `2.2.2` | `2.3.0` | `2.3.0` | `2.3.0` |
-| `pg_textsearch` | `1.5.1` | `1.6.0` | `1.6.1` | `1.6.1` |
-| `pg_tokenizer` | `1.1.0` | `1.3.0` | `1.3.0` | `1.3.0` |
-| `pg_tre` | `4.6.2` | `4.6.6` | `4.6.7` | `4.6.7` |
-| `pg_turbovec` | `2.15.0` | `2.16.4` | `2.17.1` | `2.17.1` |
-| `pg_uuidv7` | `1.7.0` | `1.8.0` | `1.8.0` | `1.8.0` |
-| `pg_vectorsearch` | `0.1.0` | `0.2.0` | `0.2.0` | `0.2.0` |
-| `pg_when` | `0.1.10` | `0.1.11` | `0.1.11` | `0.1.11` |
-| `pgactive` | `2.1.9` | `2.1.10` | `2.1.10` | `2.1.10` |
-| `pgaudit` | `18.0` | `19.0` | `19.0` | `19.0` |
-| `pgclone` | `4.4.2` | `4.10.0` | `4.10.0` | `4.10.0` |
-| `pglite_fusion` | `0.0.7` | `0.0.8` | `0.0.8` | `0.0.8` |
-| `pgmq` | `1.13.1` | `1.13.2` | `1.13.2` | `1.13.2` |
-| `pgpool_adm` | `4.7.3` | `4.7.3` | `4.7.3` | `4.7.4` |
-| `pgpool_recovery` | `4.7.3` | `4.7.3` | `4.7.3` | `4.7.4` |
-| `pgpool_regclass` | `4.7.3` | `4.7.3` | `4.7.3` | `4.7.4` |
-| `pgq_node` | — | `3.5` | `3.5` | `3.5` |
-| `pgrdf` | `0.6.40` | `0.6.41` | `0.6.41` | `0.6.41` |
-| `pgroonga` | `4.1.0` | `4.1.0` | `4.1.0` | `4.1.1` |
-| `pgroonga_database` | `4.1.0` | `4.1.0` | `4.1.0` | `4.1.1` |
-| `pgrouting` | `4.0.2` | `4.0.3` | `4.0.3` | `4.0.3` |
-| `pgs3` | `0.1.1` | `0.1.2` | `0.1.2` | `0.1.2` |
-| `pgx_ulid` | `0.2.3` | `0.3.0` | `0.3.1` | `0.3.1` |
-| `pldbgapi` | `1.10` | `1.11` | `1.11` | `1.11` |
-| `pljs` | `1.0.5` | `1.0.5` | `1.0.6` | `1.0.6` |
-| `plpgsql_check` | `2.10` | `2.11` | `2.12` | `2.12` |
-| `plr` | `8.4.8.10` | `8.4.8.12` | `8.4.8.12` | `8.4.8.12` |
-| `plx` | `2.0.1` | `3.1.0` | `3.1.0` | `3.1.0` |
-| `postcode` | — | `2.1.1` | `2.1.1` | `2.1.1` |
-| `postgres_fdw` | `1.2` | `1.3` | `1.3` | `1.3` |
-| `pre_prepare` | `0.9` | `0.10` | `0.10` | `0.10` |
-| `provsql` | `1.13.1` | `1.14.0` | `1.14.1` | `1.14.1` |
-| `rdkit` | `202609.2` | `202609.3` | `202609.3` | `202609.3` |
-| `redis_fdw` | `2.0` | `2.0` | `2.1` | `2.1` |
-| `repmgr` | `5.5.1` | `5.5.2` | `5.5.2` | `5.5.2` |
-| `semver` | `0.42.0` | `0.43.0` | `0.43.0` | `0.43.0` |
-| `snowflake` | `2.6.0` | `2.6.1` | `2.6.1` | `2.6.1` |
-| `spock` | `5.0.13` | `5.0.15` | `5.0.15` | `5.0.15` |
-| `sslutils` | `1.4.1` | `1.4.2` | `1.4.2` | `1.4.2` |
-| `supautils` | `4.0.0` | `4.0.1` | `4.0.1` | `4.0.1` |
-| `tds_fdw` | `2.0.5` | `2.0.5` | `2.0.6` | `2.0.6` |
-| `timescaledb` | `2.31.0` | `2.32.1` | `2.32.2` | `2.32.3` |
-| `timescaledb_toolkit` | `1.27.0` | `1.29.0` | `1.30.0` | `1.30.0` |
-| `tzf` | `0.3.1` | `0.4.0` | `0.4.0` | `0.4.0` |
-| `uint128` | `1.2.0` | `1.4.0` | `1.4.0` | `1.4.0` |
-| `ulak` | `0.2.0` | `0.3.0` | `0.3.0` | `0.3.0` |
-| `unit` | `7.10` | `7.11` | `7.11` | `7.11` |
-| `vchord` | `1.3.0` | `1.5.0` | `1.5.0` | `1.5.0` |
-| `vchord_bm25` | `1.1.0` | `1.3.0` | `1.3.0` | `1.3.0` |
-| `vector` | `0.8.7` | `0.8.7` | `1.0.0` | `1.0.0` |
-
-</details>
-
-- **Key extensions and compatibility.** Citus packages are `13.6.0` on PG15, `14.4.1` on PG16, and `15.0.0` on PG17–19; neither `citus` nor `citus_columnar` provides a direct SQL upgrade from `14.3-1` to `15.0-1`. TimescaleDB moves to `2.32.3` (from `2.32.2` onward it requires at least PG16.16, 17.12, or 18.7; PG15 uses `2.28.3`), with Toolkit `1.30.0`. Other notable updates include `pgvector 1.0.0`, `DocumentDB 1.2`, `VectorChord 1.5.0` (upgrade via `1.4.0`), `vchord_bm25 1.3.0`, `pg_tokenizer 1.3.0`, `pg_lake 3.7.4`, `pg_duckdb 1.2.2` (DuckDB 2.0.1), `pg_mooncake 0.3.4`, `pg_search 0.28.0`, `pg_fts 1.18.6`, `anon 3.4.0`, `pgaudit 19.0`, `PGroonga 4.1.1` (Groonga 16.1.8 / Arrow 26.0.1), and `MobilityDB 1.3.3` (`mobilitydb_datagen` has no `1.3.2 → 1.3.3` SQL upgrade). Babelfish `7.0.0-alpha1` for PG19 is a preview package; `fork/mssql` remains on PG17/18. [Full package history](https://github.com/pgsty/pgext/blob/v1.10.0/db/changelog.csv)
-- **Repository selection and priorities.** On EL8/9/10, NODE repository definitions align with PIG 1.12+ by setting DNF priorities to 1 for `pigsty-local`, 10 for `pigsty-pgsql`, 20 for `pigsty-infra`, and 40 for PGDG common and stable major repositories. The file-based local repository generated separately by the REPO role retains DNF's default. EPEL excludes `pgbouncer` so installations and offline caches consistently choose the PGDG package. Retired `pgdg14`, `pgdg14-nonfree`, and `pgdg-beta` repository definitions are removed, while `pgdg19` and EL9/10 x86_64 `pgdg19-nonfree` are added. The built-in `click` repository and `clickhouse` server alias are retired (inventories installing the server must supply their own repository), while the `pg_clickhouse` extension remains available. [PGSQL repositories](/docs/repo/pgsql/)
-- **Package groups and aliases.** `node-package2` adds the WireGuard userspace utility `wg`, `node-package3` drops `flamegraph`, and `pgsql-utility` trims `pgbadger`, `pgFormatter`, and `timescaledb-event-streamer` (while fixing the RPM `pgformatter: pgFormatter` alias). Default INFRA packages replace Certbot with `lego`, moving `openbao`, `kes`, `juicefs`, `duckdb`, and `vray` into optional `infra-extra`. Extensions with heavy dependencies are removed from default category bundles and remain individually installable: `pgrouting`, `mobilitydb` (GIS), `pgroonga` (FTS), `omnigres` (FEAT), `plruby`, `postgresql_faker` (LANG), `pgpdf`, `postgresbson` (TYPE), `pg_snakeoil` (SEC), `mysql_fdw`, and `firebird_fdw` (FDW). PG19 gains platform-specific aliases for Citus, PL/JS, and `tds_fdw`, adds `pg_search` to its FTS bundle, and adds Debian/Ubuntu PG19 mappings for `jsquery`, PL/Lua, PL/Profiler, `pgpool`, and `pg_failover_slots`. [Package aliases](/docs/pgsql/config/alias/)
-- **INFRA packages.** Published updates through December 9 across both public mirrors include Grafana `13.4.0`, VictoriaMetrics `1.158.0`, VictoriaLogs `1.55.0`, Vector `0.63.0`, AlertManager `0.35.1`, `node-exporter 1.13.1`, `blackbox-exporter 0.30.0`, `redis-exporter 1.99.0`, `kafka-exporter 1.12.0`, `PG Exporter 1.7.2`, etcd `3.7.4`, OpenBao `2.7.3`, Silo `20261207` (with Console `2.8.2` and `mcli 20261207`), KES `20261207`, SOW `0.9.1`, Barn `1.6.0`, OpenTofu `1.13.11`, Go `1.27.5`, Rust `1.100.1`, `cargo-pgrx` `0.19.4`–`0.20.1`, Node.js `26.15.0`, DuckDB `2.0.1`, K3s `1.37.3`, lego `5.9.0`, and `wg 1.0.20260223`. On December 11, the China and global APT and YUM indexes listed all 41 packages in that update on x86_64 and ARM64, including 18 additions as well as PIG 1.13.0, lego 5.10.0, and vip-manager 5.1.0. [Full INFRA package log](/docs/repo/infra/log/)
-
-### PostgreSQL provisioning, replication, and connections {#v470-operations}
-
-- **Users, databases, and PgBouncer.** Role creation, attribute changes, and membership grants run in one idempotent transaction on a writable instance and roll back together on error. Tablespace moves connect to a maintenance database before switching back to the target. PgBouncer retries failed pool lookups as the configured database superuser; `pgb-user` drops root invocations to `pg_dbsu`, enforces ownership (`0750` / `0600`) on `/etc/pgbouncer` and userlist/lock files, strips the untouched 56-byte upstream sample under `flock`, atomically renames the updated file, and suppresses credentials in Ansible output via `no_log`. PgBouncer startup and reload probes run `pg_isready` against `/run/postgresql`, and an explicitly empty `pg_listen` keeps PgBouncer on Unix sockets only while PostgreSQL falls back to `127.0.0.1`. Dynamic `include_tasks` pass `apply: tags`, fixing tag-scoped runs of `pgsql.yml -t pg_provision`, `pgsql-monitor.yml -t pg_exporters`, `pgsql-rm.yml -t pg_monitor`, and `pgsql-db.yml -t postgres|grafana|unregister`. [User administration](/docs/pgsql/admin/user/) · [Database configuration](/docs/pgsql/config/db/)
-- **Citus and protocol listeners.** Initialization, user, and database provisioning set session-scoped `citus.enable_ddl_propagation=off` so each shard group applies declarations independently without racing coordinator propagation. Plaintext passwords for application accounts sync to `.pgpass` across all shard members via argv-safe `pg-pass-add`, while Patroni uses an isolated `/pg/conf/pgpass`. `patronictl pause` uses the configured `pg_dbsu` and explicit Citus shard/group arguments. IvorySQL, OpenHalo, and Babelfish protocol listeners expand `${ip}`, `${lo}`, and `${vip}` from `pg_listen` (unless overridden in `pg_parameters`) with YAML-safe quoting. [Citus](/docs/pgsql/kernel/citus/) · [Listen addresses](/docs/pgsql/param/#pg_listen)
-- **Instance parameters and inventory validation.** `pg_parameters` widens to `G/C/I` scope, skips `listen_addresses` and `null` entries when rendering `postgresql.auto.conf`, escapes backslashes, single quotes, and newlines uniformly across all values, and quotes unquoted list GUCs such as `search_path` and `shared_preload_libraries` while preserving legacy single-quoted list literals (inventories that manually pre-escaped `''` or `\\` in scalar `pg_parameters` to work around earlier unescaped rendering should revert to raw values on upgrade). `bin/validate` expands coverage to split and combined Citus groups, host-level VIP overrides, numeric `pg_services.dest` ports, strict bool-vs-int checks, `pg_users.state`, `expire_at: 'infinity'`, PG16+ role membership objects, dict database `schemas`, database `state`/`is_template`/`strategy`/`locale_provider` fields, `pg_parameters` mapping/key/NUL validation, host-vars mapping checks, inherited `pg_role` and `pg_seq`, and duplicate `(pg_cluster, pg_seq)` detection. The CMDB `pigsty.pg_instance` view resolves the same inherited values. [Instance parameters](/docs/pgsql/config/param/) · [CMDB](/docs/concept/iac/cmdb/)
-- **TLS and health checks.** The new [`pg_sans`](/docs/pgsql/param/#pg_sans) setting (default `[]`) adds DNS names, IPv4, or IPv6 addresses to member certificates, and certificates also cover dedicated HAProxy hosts and their VIPs. PG18+ gains [`pg_ssl_groups`](/docs/pgsql/param/#pg_ssl_groups) via static fact heuristics (ignored on PG17 and earlier or Greenplum). Set `default` to keep the built-in PostgreSQL groups. The default value `auto` selects hybrid ML-KEM key exchange (`?X25519MLKEM768/?X25519:prime256v1:secp384r1`) for native PostgreSQL and Citus on EL 9.7+/10.1+, Debian 13+, and Ubuntu 26+ (OpenSSL 3.5+); `pqtls`, `nist`, and custom OpenSSL group lists are also supported. Both regular and backup HAProxy backends verify Patroni HTTPS checks with `/etc/pki/ca.crt` installed by `node_ca`, fixing reloads under SELinux enforcing on Rocky 9. [Member certificates](/docs/pgsql/param/#pg_sans) · [TLS key exchange](/docs/pgsql/param/#pg_ssl_groups)
-- **Logical decoding and WAL.** All four Patroni bootstrap profiles expand `output_plugin_libraries` from three to twelve entries, adding `wal2mongo`, `decoder_raw`, `decoderbufs`, `pglogical_output`, `pgactive`, `spock_output`, `pgmqtt`, `kafgres`, and `pg_squeeze` (install the matching package to use a third-party plugin). New PolarDB clusters use 16 MiB WAL segments and set `polar_enable_switch_wal_in_backup=on` and `polar_skip_padding_zero_wal_pages=off`. [PostgreSQL settings](/docs/pgsql/config/param/) · [PolarDB](/docs/pgsql/kernel/polardb/)
-- **Query statistics.** On new clusters, the [monitoring login](/docs/pgsql/monitor/#monitor-user) `dbuser_monitor` defaults to `pg_stat_statements.track = 'none'` so collector queries do not occupy any of the 128 slots in `pg_query`. Existing clusters require a role change and new connections.
-- **Backup failures and retries.** If stanza creation fails, Pigsty skips the initial backup on that host. If either step fails, `pg_done` displays `[WARN]` and a [retry command](/docs/pgsql/backup/admin/#enable-backup). With `pg_pitr.backup` enabled, the restore playbook checks `<data>-backup` on the primary before pausing Patroni and exits early if the path exists.
-- **Staged PITR and replica rejoin.** `pgsql-pitr.yml` validates decimal XIDs and their range, checks the full LSN format, and reports the original error when the primary restore exits early. It adds `pg-recovery`, `pg-pitr-backup`, and `pg-clone-replica` helpers, pins archive replay to the selected backup set and target timeline, and verifies `/pg/tmp/recovery.log` before handing the primary back to Patroni (blocking handoff if an explicit target was not reached). New options `pg_pitr.replica` (`preserve`, `delta`, or `basebackup`) and `pg_pitr.repo_shared` let the new primary take one incremental backup on the new timeline so replicas sharing that repository can restore in parallel with `--delta --type=standby`, or clone from the new primary when no compatible chain exists or `basebackup` is selected; repository verification errors stop recovery. During handoff, the playbook polls both Patroni `/primary` and SQL read-write promotion before re-confirming leadership. [Point-in-time recovery](/docs/pgsql/backup/restore/)
-- **Backups, replica creation and archive recovery.** pgBackRest sets `checksum-page=n` for `agens`, `pgtde`, and `mimus`. AgensGraph keeps kernel metadata under `base/`, and the two TDE kernels can write encrypted pages. Start a new full backup after changing this setting. For Percona TDE and Mimus replicas, Patroni calls `/pg/bin/pg-tde-basebackup` to select `fetch` or `stream` based on the source’s WAL key history. [`pgbackrest_tde_wal`](/docs/pgsql/param/#pgbackrest_tde_wal) independently controls WAL decryption before archiving and re-encryption on restore. Protect the backup repository before enabling it. New primary/replica clusters using a shared backup repository can fetch missing WAL from the archive. [Backup configuration](/docs/pgsql/backup/mechanism/)
-- **Supabase.** The `self-hosted/v0.8.6` template serves HTTPS through local Nginx, binds gateway ports to loopback, and disables public signup in the inventory. Fresh installations preload `supabase_vault` 0.3.2+ in place of deprecated `pgsodium`, and `conf/supabase.yml` adds EL10 and Debian 13 support. The generalized `/pg/bin/pg-getkey` (`0750`) and `/pg/conf/pg.key` (`0600`, `no_log`) serve both extensions via [`pg_secret_key`](/docs/pgsql/param/#pg_secret_key) (falling back to legacy `pgsodium_key`, defaulting to `sha256(pg_cluster)`) and [`pg_getkey_script`](/docs/pgsql/param/#pg_getkey_script) without touching legacy on-node pgsodium files. `files/supabase.sql` syncs upstream `17.6.1.136` Vault migrations and revokes Pigsty default role privileges on schema `vault` so `dbrole_readonly` cannot read decrypted secrets; standalone `files/supabase-0.8.2.sql` is removed. [Supabase configuration](/docs/pgsql/kernel/supabase/)
-
-### Portal, nodes, and containers {#v470-infra}
-
-- **Public certificates (lego v5+).** Nginx uses **lego v5+** with HTTP-01, replacing legacy Certbot settings with [`acme_sign`](/docs/infra/param/#acme_sign) (default `false`), [`acme_curve`](/docs/infra/param/#acme_curve) (default `ec384`), and [`acme_options`](/docs/infra/param/#acme_options) while keeping compatibility with legacy `certbot` portal fields, `certbot_sign`, and `nginx_certbot`. Public FQDNs enroll by default under their lowercased domain name (portals sharing an `acme` group share a SAN certificate; `acme: false` opts out), skipping internal `*.pigsty`, `.alt`, non-public suffixes, and portals with custom `cert`/`key`, and validating IPv4 SANs with `-checkip`. For first issuance, run `make cert` on a single node or `./infra.yml -i pigsty.yml -l <ip> -t nginx_config,nginx_reload,nginx_acme -e acme_sign=true` against the node receiving TCP port 80 challenges (`nginx_clean` and `nginx_firewall` are decoupled from `nginx_config`). `/etc/nginx/link-cert` publishes certificates under a shared lock, verifies a new Nginx worker generation on reload, and rolls back in-process on failure. `lego.timer` checks local certificates twice daily, and Pigsty attempts to retire host Certbot timers and hooks once all configured groups are issued and deployed. Arrange separate renewal for co-hosted non-Pigsty Certbot sites before migrating. [Certificate settings](/docs/infra/admin/cert/) · [INFRA role](https://github.com/pgsty/pigsty/blob/main/roles/infra/README.md)
-- **Portal and logs.** [Reverse proxy portals](/docs/infra/admin/portal/) support `overwrite_forwarded_headers` (default `false`) and `proxy_read_timeout` (default 120 seconds). Nginx writes error logs to `/var/log/nginx/error.log` for SELinux enforcing and logrotate compatibility, and Vector excludes that file from access-log globs. Reloads preserve `/run/nginx.pid`, and HTTPS redirects honor custom `nginx_port`. Both language versions of the portal feature refactored navigation with a light/dark theme switcher, and both the portal and Grafana link to versioned module docs and PITR sections. [Administration portal](/docs/infra/admin/portal/)
-- **SSH and sudo.** `bootstrap` reuses an existing passphrase-free key. New keys for the control node, node administrator, and PostgreSQL OS superuser default to **ECDSA P-384** (`~/.ssh/id_ecdsa`), leaving existing RSA keys untouched. [`node_admin_ssh_exchange`](/docs/node/param/#node_admin_ssh_exchange) changes from `true` to `false` by default to prevent lateral movement via passwordless-sudo accounts; one-way control-node access via `node_admin_pk_current` and `node_admin_pk_list` continues to work. [`pg_dbsu_ssh_exchange`](/docs/pgsql/param/#pg_dbsu_ssh_exchange) remains `true`, and `pg_ssh` replaces `delegate_to` + `throttle: 1` with local batch `authorized_key` updates scoped to `pg_cluster_members`, enforces `0700`/`0600` ownership on `.ssh` and `.ssh/config`, and surfaces scale-out `-t pg_ssh` hints in `bin/pgsql-add` and `pgsql.yml`. Redis drops its unused system-user SSH key, and NODE disables sudo FQDN lookup (`Defaults !fqdn`) to avoid DNS stalls. [Node administrator](/docs/node/param/#node_admin_ssh_exchange) · [Database OS superuser](/docs/pgsql/param/#pg_dbsu_ssh_exchange)
-- **DNS, Docker, and proxies.** [`dns_upstreams`](/docs/infra/param/#dns_upstreams) (default `[]`) sets explicit dnsmasq upstreams with pre-install validation. On systems such as Debian 13 and Ubuntu, NODE drops `resolve [!UNAVAIL=return]` from `nsswitch.conf` and uses systemd-resolved uplink servers instead of the `127.0.0.53/54` stub, fixing single-label names like `pg-meta` and stopping forwarding loops. [`docker_firewall_backend`](/docs/docker/param/#docker_firewall_backend) (default `auto`) selects `nftables` on EL10+ (where minimal/cloud images omit `xt_addrtype`), persists `net.ipv4.ip_forward=1` in `/etc/sysctl.d/99-z-pigsty-docker.conf`, and resets stale unmodified Docker iptables/ip6tables `FORWARD DROP` policies so published container ports remain reachable without a reboot. Node package cache refreshes and native MySQL RPM/DEB installs honor `proxy_env`. [DNS settings](/docs/infra/param/#dns_upstreams) · [Docker firewall](/docs/docker/param/#docker_firewall_backend)
-
-### VAULT, Kafka, and other modules {#v470-modules}
-
-- **VAULT (General Availability).** OpenBao listens directly on `0.0.0.0:8200` with systemd `Type=notify`. The role removes the v4.6.0 `vault.cfg` listener. In `demo/vault`, NODE configures HAProxy on `127.0.0.1:18200` on the admin node and each of three Raft members. Each proxy forwards to the active member. A Layer 2 VIP is optional. Admin tokens are staged in tmpfs (`/run/.pigsty-bao-token`, `0600`) with `always` cleanup to eliminate root-token exposure in Ansible `-vvv` logs. Adds the `VaultVipDown` alert (matching `ip` and `vip`), [`vault_audit_retention`](/docs/vault/param/#vault_audit_retention) (default 7 daily rotations), explicit `0644` permissions on `vault.prom`, and `/etc/pki/ca.crt` preference in `bao.sh`. Initialization detects interrupted runs, validates JSON/`root_token`, and allows offline `init.json` storage after bootstrap. Retirement runs a two-phase preflight and serialized `remove-peer`; full-cluster removal restores cluster-name confirmation in `bin/vault-rm`, verifies the 32-byte `unseal.key` across all members (including `--check`), warns about consumers, and captures a final snapshot—guards that also apply to `-t vault_data`. [VAULT](/docs/vault/) · [Example inventory](/docs/conf/vault/)
-- **Single-node transparent encryption.** After `deploy.yml` provisions the database, run `vault.yml` separately for OpenBao. On single-node Mimus and Percona templates, [`pgsql-tde.yml`](/docs/pgsql/admin/tde/) provisions keys and table encryption defaults for the selected login. Enable WAL encryption separately, restart, and verify it.
-- **Kafka 4.4 (Finalized module).** Consolidates `admit`, `join`, and `roll` into one gated per-node `node.yml` flow, replaces static fingerprint files with stateless `systemd ExecMainStartTimestamp` vs config `mtime` checks, and adds `kafka_restart=true` for gated rolling restarts. Preflight checks align with Kafka 4.4 `effectiveMinIsr` clamping and exit with code 3 on permanent blockers (such as static `min.insync.replicas >= RF` with `RF > 1` or controller majority loss). Security reuses the active broker slot for the admin channel, scopes controller mTLS per cluster (`CN=pigsty-kafka-<cluster>`), passes the exporter password via `SASL_USER_PASSWORD`, re-keys rather than deletes retired standby slots to avoid `KAFKA-20774`, fails closed on conflicting `secrets.yml`, and limits `--add-scram` to initial bootstrap controllers. Fixes cover replication defaults on dedicated controllers, topic regex escaping, `\uXXXX` encoding for non-ASCII Java properties, EL8 Python 3.6 compatibility, `kafka-rm.yml --check`, and ordered retirement before partial `kafka_data` wipes (blocking `--skip-tags kafka_retire`). Adds `roles/kafka/meta/main.yml` and switches exporter offset-rate rules to `deriv()`. [Kafka playbooks](/docs/kafka/playbook/)
-- **Kafka resources and retirement.** `-t kafka_provision` applies topics, users, ACLs and quotas without a roll. Omitting `acls` for a declared user revokes managed grants. See the [removal playbook](/docs/kafka/playbook#kafka-rmyml) for target and retention rules for teardown, shrink and replacement.
-- **JuiceFS and Silo.** Silo skips policy attachment when user creation fails and reports an error if either step fails. JuiceFS drops the `ansible-core 2.16` assertion and `expand_argument_vars` requirement to restore EL9, Debian 12, and Ansible 2.9+ controller compatibility, adds `juice_split_args` to preserve spaces and literal `$VARS` in format options, validates clean POSIX paths, hides env-file diffs, and scopes mount checks and cleanup per instance (retaining config if an unmount fails). Embedded Silo Console filters metrics by `minio_cluster`; standalone `conf/app/silo.yml` is retired in favor of `app/silo/` for single-node Compose and the MINIO module for native deployments and backup repositories. [JuiceFS](/docs/juice/admin/) · [Silo](/docs/minio/)
-
-### Monitoring and dynamic inventory {#v470-monitor}
-
-- **Grafana and Victoria.** Updated panel metadata for Grafana `13.4.0` across all 68 dashboards. The HAProxy route matrix shows `UP` status by service and backend. Alert counts reflect the end of the selected time range. The history chart includes resolved alerts. Updates also cover 8 Victoria rule files (`etcd`, `infra`, `kafka`, `mysql`, `node`, `pgsql`, `redis`, `vault`). Raw log panels include `_time` to preserve event timestamps, align on VictoriaLogs, and fix multi-select and All LogsQL filters. Fixes cover multi-instance joins, VIP and multi-mountpoint aggregation, PGCAT chained variables and drilldowns, extension catalog links, alert links (`etcd-overview`, `node-instance?var-id=`), and units. PostgreSQL panels calculate I/O from each instance's block size and fix PG16–19 `pg:ins:buf_write_rate1m`, `node:ins:sched_timeslices_rate1m`, checkpoints, lock waits, replication lag, Patroni leadership/lock state, and PgBouncer status. Adds [`grafana_anon_enabled`](/docs/infra/param/#grafana_anon_enabled) (default `true`; `false` in `ha/safe`). Ships **776 static recording rules**, **15 liveness recording rules** (791 total), and **81 alerts**. PostgreSQL dashboards recognize Mimus and Greenplum with synchronized colors via the new `bin/kernel-gfmap.py` tool, and `PgbouncerDown` / `PgbouncerExporterDown` summaries distinguish pool failures from exporter failures. [Monitoring overview](/docs/concept/monitor/)
-- **Collectors and PG Exporter 1.8.0.** `pg_lag` reports `NaN` when a standby cannot confirm streaming. `PostgresReceiverDown` fires when a reachable managed standby with a configured upstream has no streaming WAL receiver for one minute. On the sender, `PostgresReplicationBreak` uses `changes_prometheus` to avoid alerting on the first observation. This brings the PostgreSQL alert count to 17. The managed PostgreSQL template targets PG15–19 with **73** collectors; the remote PostgreSQL/RDS template retains PG10+ branches with **84** collectors; PgBouncer has **13** collectors covering 1.26 statistics. Remote PG10–13 targets require column-level read access to `pg_catalog.pg_subscription.oid` for subscription metrics. [Collector index](/docs/pgsql/metric/) · [Remote monitoring grants](/docs/pgsql/monitor/) · [PG Exporter manual](https://exp.pgsty.com/docs/)
-- **CMDB.** `pigsty.inventory` generates valid inventory for empty databases and groups without hosts. Existing CMDBs can migrate that view separately. In new databases initialized from the development `files/cmdb.sql`, `pigsty.pg_instance` resolves `pg_cluster`, `pg_seq`, `pg_role`, `pg_offline_query`, `pg_weight`, and `pg_upstream` from global, group, and host variables in that order. `bin/validate` rejects duplicate `pg_seq` values within the same effective `pg_cluster`. [CMDB migration guide](https://github.com/pgsty/pigsty/blob/3b8a69c73808f0462a4044c3d0dbb789265057b4/files/migration/cmdb-inventory/README.md)
-
-### Applications, platforms, and offline distribution {#v470-delivery}
-
-- **Application installation.** Adds a single-node [Keycloak 26.8.2](/docs/app/keycloak/) template. For new Keycloak and Supabase installations, `configure -g` generates application credentials. When a bundled template has a `.env` file and inventory overrides, `app_install` writes the merged settings in one operation. Run `app_config` alone to update only the keys specified in the inventory.
-- **Applications and VIBE.** Dify updates from `1.19.0` to **`1.20.0`** (plugin daemon `0.6.15-local`, sandbox `0.2.15`), Immich `v3` updates the Valkey 9 digest for `3.4.2`, Hindsight `1.3.0` probes its API and UI with bundled Python, startup checks are recorded for InsForge `2.3.5`. [JumpServer](/docs/app/jumpserver/) moves to `v5.2.1-ce` and [Registry](/docs/app/registry/) to `3.1.4`. The Dify plugin debugging port now binds to loopback by default. Inventory validation accepts Discourse role membership objects. VIBE defaults `claude_package` to `claude-code` and removes the legacy `claude` package, disables vendor telemetry and error reporting by default, enables Victoria OTLP only when INFRA hosts exist, and fixes native list rendering, `uv` detection, code-server/JupyterLab check mode, and credential redaction. [Applications](/docs/app/) · [VIBE configuration](/docs/vibe/config/)
-- **Linux, cloud images, and containers.** Host baselines update to Rocky Linux **9.9 / 10.3**, Debian **12.15 / 13.8**, and Ubuntu **22.04.5 / 24.04.5 / 26.04.1**. Terraform refreshes eight cloud providers, selects Debian images by instance type and architecture, selects Rocky 9.9/10.3 on Alibaba Cloud, and aligns cloud SSH examples and check fixtures on RSA-4096; Vagrant baselines are synced. The Pigsty container pins **Debian 13.8** by digest and installs SHA-256 verified **PIG 1.13.0** release packages. [Linux platforms](/docs/ref/linux/) · [Terraform](/docs/deploy/terraform/) · [Docker image](/docs/setup/docker/)
-- **Offline packages and cache.** `conf/build/oss.yml` replaces `conf/build/dev.yml` across seven targets (EL9/10, Debian 12/13, Ubuntu 22/24/26). For single-repository caches, SOW trims optional packages while building indexes. `--trim` and `--protect` preserve explicit requests. Multi-repository builds skip optional trimming. The 14 PG18 archives are now **1.47–1.71 GiB**. `cache_info` emits identical SHA-256 manifests (`SHA256SUMS` and `checksums`, replacing MD5) and supports `--skip-tags always` on the control node to refresh manifests without host fact gathering. [Offline installation](/docs/setup/offline/)
-- **Wrappers, playbooks, and documentation calibration.** Fixes `bin/node-add`, `bin/node-rm`, `bin/etcd-add`, `bin/etcd-rm`, `bin/install`, and `Makefile` (rejects empty selectors, removes leading commas, scopes whole-cluster `etcd-rm` to the etcd cluster, defines `SECONDARY_SRC_URL`, and fixes `add_ds`/`pg_rm_pkg`/`copy-src-*` targets). Calibrates all **32 role READMEs**, top-level playbook tag headers, and app/tooling READMEs against actual task code. Install, cache, container, and signing workflows bump to `4.7`, and CI updates CodeQL (`4.39.5`) and Cosign (`4.1.4`). The source archive installs `files/AGENTS.md` at `pigsty/AGENTS.md`, and `make release-dba` packages five Codex/Claude operations skills along with Claude commands.
-
-### Parameter and template changes {#v470-params}
-
-Public CMDB parameters expand from **399 to 406** (12 added, 5 replaced, net +7). Standalone configuration templates increase to **54** (+`conf/demo/vault.yml`, +`conf/fork/mimus.yml`, +`conf/app/keycloak.yml`, -`conf/app/silo.yml`, -`conf/build/dev.yml`, plus the `conf/app/supa.yml` compatibility symlink). The release archive omits the build-only `conf/build/oss.yml`, leaving 53 standalone templates and one compatibility alias.
-
-| Category | Parameters / templates | Summary |
-|:---|:---|:---|
-| **Added parameters (12)** | `acme_sign`, `acme_curve`, `acme_options` | INFRA / NGINX: lego v5+ portal ACME enrollment (`false`), key curve (`ec384`), and extra CLI arguments |
-| | `dns_upstreams`, `grafana_anon_enabled` | INFRA: explicit dnsmasq upstreams (`[]`); Grafana anonymous Viewer toggle (`true` default, `false` in `ha/safe`) |
-| | `pg_sans`, `pg_ssl_groups` | PGSQL: extra server certificate SANs (`[]`); PG18+ TLS key-exchange groups (defaults to `auto`) |
-| | [`pgbackrest_tde_wal`](/docs/pgsql/param/#pgbackrest_tde_wal) | Defaults to `false`. When enabled on Percona TDE or Mimus, decrypt WAL before archiving and encrypt it again during restore |
-| | `pg_secret_key`, `pg_getkey_script` | PGSQL: shared root secret key (default `sha256(pg_cluster)`) and `/pg/bin/pg-getkey` template path |
-| | `docker_firewall_backend`, `vault_audit_retention` | DOCKER firewall backend (`auto`, `nftables` on EL10+); VAULT keeps `7` rotated daily audit log files by default |
-| **Replaced / retired (5)** | `certbot_sign`, `certbot_email`, `certbot_options` | Replaced by `acme_*`; legacy `certbot_sign`, per-portal `certbot`, and `nginx_certbot` tag remain supported |
-| | `pgsodium_key`, `pgsodium_getkey_script` | Replaced by `pg_secret_key` / `pg_getkey_script`; legacy `pgsodium_key` still falls back |
-| **Defaults & behavior** | `node_admin_ssh_exchange`, `claude_package` | `node_admin_ssh_exchange` changes from `true` to **`false`**; `claude_package` defaults to `claude-code` |
-| | `pg_mode`, `pg_parameters`, `pg_listen`, `pg_pitr`, `pg_role` | `pg_mode` adds `mimus`; `pg_parameters` widens to `G/C/I` and auto-quotes list GUCs; empty `pg_listen` keeps PgBouncer Unix-socket-only; `pg_pitr` adds `replica` and `repo_shared`; `pg_role` drops implicit default and supports inheritance |
-| | [`kafka_rm_data`](/docs/kafka/param/#kafka_rm_data) | The default changes from `true` to `null`. Removing the cluster deletes data by default. Retiring one member preserves its data. |
-| **Templates** | `+ demo/vault`, `+ fork/mimus`, `+ app/keycloak`<br>`- app/silo`, `- build/dev` | Adds a four-node VAULT example and single-node Mimus 19 and Keycloak examples. Retires `app/silo.yml` (use `app/silo/` or MINIO) and `build/dev.yml` (replaced by `build/oss.yml`) |
-| | `demo/vault`, `demo/minio`, `demo/mysql` | All three set `repo_enabled: false` and install directly from `node,infra,pgsql` upstream repositories. MySQL also enables `mysql`. |
+| [`meta`](/docs/conf/meta/) / [`pg19`](/docs/conf/pg19/) | PG 18.7 / PG 19.0 | `pg19` installs the server, PostGIS, pgvector, and pg_repack from the stable `pgsql` repository and creates `postgis` and `vector` in the `meta` database. |
+| [`fork/mimus`](/docs/conf/mimus/) | Mimus 19.0.2 / PG19 | The new `pg_mode: mimus` installs under `/usr/mimus-19`. EL9/10 and the Debian and Ubuntu releases above provide `mimus` and the 17 extension packages in `mimus-extra`. The example enables `pg_tde` 2.3.0 and `pg_mysql` 1.0 in one database. MySQL listens on `127.0.0.1:3306`. |
+| [`fork/ivory`](/docs/conf/ivory/) | IvorySQL 6.0 / PG19 | Preloads `liboracle_parser` and `ivorysql_ora` 1.1. PG19 packages are also available on EL8. Use `-v 18` for IvorySQL 5.6 with pgvector 1.0.0 and PGroonga 4.1.1. The repository also adds versions 2.3, 3.4, and 4.6 for PG15, 16, and 17 respectively. |
+| [`fork/halo`](/docs/conf/mysql/) | OpenHalo 19.0.0 / PG19 | EL9/10 and the Debian and Ubuntu releases above move from PG14 to `openhalodb-19` under `/usr/halo-19`. The template preloads `aux_mysql` 2.0 and creates the extension in `postgres`. MySQL clients connect on port 3306. |
+| [`fork/pgtde`](/docs/conf/pgtde/) | Percona 19.0.1 / PG19 | PG19 ships with `pg_tde` 2.3.0 and PG18 with `pg_tde` 2.2.2. On EL8, explicitly select `-v 18` for the 18.6 series. Other platforms offer Percona 18.7.1. |
+| [`fork/mssql`](/docs/conf/mssql/) | Babelfish 6.2.0 / PG18 | Use `-v 17` for Babelfish 5.7.0. The TDS MD5 rule takes precedence only for the `mssql` database. Other databases still prefer SCRAM. Version 7.0.0-alpha1 for PG19 is a preview. |
+| [`ha/citus`](/docs/conf/citus/) | PG18 | PG15 uses Citus 13.6.0, PG16 uses 14.4.1, and PG17–19 use 15.0.0. The HA template installs packages for the selected major version from the local repository. The Citus example in `demo/kernel` now uses PG19. |
+| [`fork/mongo`](/docs/conf/mongo/) | PG18 | The DocumentDB backend moves to 1.2 and supports PG16–19, up to PG18 on EL8. |
+| [`fork/pgedge`](/docs/conf/pgedge/) | PG18 | Adds `pgedge-19`. PG15–19 all ship with Spock 5.0.15 and LLVM JIT enabled. |
+| [`fork/polar`](/docs/conf/polar/) | PolarDB 17.12.1.0 / PG17 | Based on PG17.12. The repository drops `polardb` 17.9.1.0. New clusters use 16 MiB WAL segments and enable WAL switching during backups. |
 {.full-width .wide .expand}
 
-### Upgrading to v4.7.0 {#v470-upgrade}
+The PG19 templates for Mimus, IvorySQL, and pgEdge use the built-in `REPACK` command and omit `pg_repack` by default. OrioleDB 1.10.3 (PG16–18), AgensGraph 2.18.6.1 / 2.17.0, and Cloudberry 2.2.0 remain available.
+
+- **Version selection.** `fork/pgsql` and `fork/pgedge` default to PG18 and support PG15–19. `fat`, `rich`, `docker`, `supabase`, `demo/demo`, and `demo/saas` now accept `-v 19`. `vibe` still requires PG15–18 because it depends on Apache AGE. `app/jumpserver` requires PG16+. `demo/kernel` rejects `-v` and the EL8 default configuration.
+- **Inventory generation.** `configure` checks which PG majors the OS and template support before probing SSH and IPv4 addresses. `-s` skips host detection and retains template checks. `fork/mssql` updates both global and cluster major versions. `fork/polar` lifts the restriction on `C.UTF-8`. `fat` caches PG15–18, PolarDB 17, and IvorySQL 18/19 by default and adds the PG19 packages when selected.
+- **Inventory validation.** `configure` rejects an admin address already assigned to another host in the template. With PyYAML installed, it runs `bin/validate` to check for duplicate keys and count primaries in managed PG clusters. Write or validation failures leave the original file intact. `-v` and `-x` work with BSD and GNU `sed` and `awk` and with uppercase and lowercase proxy variables. Noninteractive SSH checks use `-n` to preserve standard input. You can omit the directory prefix for `build/*` templates.
+
+[**Configuration generation**](/docs/concept/iac/configure/) · [**Inventory templates**](/docs/conf/) · [**Kernel matrix**](/docs/pgsql/kernel/)
+
+**Extensions and repositories**
+{#v470-packages}
+
+[**PGEXT 1.11.2**](https://github.com/pgsty/pgext/releases/tag/v1.11.2) lists 2,956 extensions, including [**637 packaged extensions**](/ext/list/). PostgreSQL contrib supplies 73. The rest come from 466 independent package families. PG18 supports 629 extensions and PG19 supports 563. Check the [**extension matrix**](https://pgext.cloud/matrix) for availability on each platform. Run `pig ext avail` on the target host to check available packages.
+
+Between the catalogs bundled with [**PIG 1.11.0**](https://github.com/pgsty/pig/blob/v1.11.0/cli/ext/assets/extension.csv) and [**PIG 1.14.1**](https://github.com/pgsty/pig/blob/v1.14.1/cli/ext/assets/extension.csv), the packaged extension count rose from 625 to 637 and independent non-contrib package families grew from 457 to 466. The **12 new extensions** fall into four groups.
+
+- **Query plans.** PG19 includes [`pg_plan_advice`](/ext/e/pg_plan_advice/) to describe and constrain query plans. [`pg_stash_advice`](/ext/e/pg_stash_advice/) stores and applies plan advice by query ID. [`pg_plan_guard`](/ext/e/pg_plan_guard/) detects plan changes.
+- **Database operations.** [`pg_promise_guard`](/ext/e/pg_promise_guard/) checks for unenforced constraints, invalid indexes, and disabled triggers. [`pg_lock_tree`](/ext/e/pg_lock_tree/) 1.5.2 displays the lock wait tree. [`aiven_extras`](/ext/e/aiven_extras/) 1.1.22 lets regular users perform selected privileged operations. [`pgq_node`](/ext/e/pgq_node/) manages cascading PgQ nodes.
+- **Search and analytics.** [`bm25_native`](/ext/e/bm25_native/) (`pgx-bm25` 1.0.1) provides BM25/BM25F indexes. [`pg_pinecone`](/ext/e/pg_pinecone/) 0.15.0 offers a Pinecone-compatible search interface. [`pg_lake_spatial`](/ext/e/pg_lake_spatial/) adds geospatial formats and functions to pg_lake.
+- **Data types.** [`iban`](/ext/e/iban/) validates international bank account numbers. [`postcode`](/ext/e/postcode/) supports validation, indexing, and prefix searches for UK postcodes.
+
+**Extension updates from PostgreSQL and PGDG**
+
+- PG19 updates the contrib extensions `btree_gin` (1.3 → 1.4), `btree_gist` (1.8 → 1.9), `pg_buffercache` (1.6 → 1.7), `pg_stat_statements` (1.12 → 1.13), and `postgres_fdw` (1.2 → 1.3). Other PG majors keep their respective extension versions.
+- The PIG 1.14.1 catalog also lists `pg_hint_plan` 1.9.0 (PG19), `hypopg` 1.4.6, `pg_squeeze` 1.9.6, `pgrouting` 4.0.3, `orafce` 4.17.3, `mysql_fdw` 2.10.0, `tds_fdw` 2.0.6, and `db2_fdw` 19.0.0 (RPM).
+
+**Extension upgrade notes**
+{#v470-extension-upgrade}
+
+- **Citus and TimescaleDB.** Neither `citus` nor `citus_columnar` ships a direct `14.3-1 → 15.0-1` upgrade script. Starting with 2.32.2, TimescaleDB requires PG16.16, 17.12, 18.7, or a later minor release in the same series. PG19 support in 2.32.3 remains experimental. PG15 uses 2.28.5. EL8 retains 2.32.2 for PG16–18 and 2.28.3 for PG15.
+- **Vector and full-text search.** After installing the pgvector 1.0.0 package, update `vector` in each database. To upgrade VectorChord from 1.3.0 to 1.5.0, first install 1.4.0. When upgrading `pg_search` from 0.26.6 to 0.28.0, upgrade replicas first, then rebuild vector indexes.
+- **Analytics and data lakes.** The `pg_lake` package moves to 3.7.5 while its SQL version stays at 3.7. Update `pgduck_server` and any installed `pg_lake_spatial` packages at the same time. `pg_mooncake` 0.3.5 requires `pg_duckdb` 1.2.3+. The `pg19-olap` group adds `pg_ducklake` 1.1.0 on 14 platforms. On PG19, run it and `pg_duckdb` in separate instances.
+- **Upgrade scripts.** Some versions of `mobilitydb_datagen`, `edtf_postgres`, `pg_strict`, and PL/JS lack direct upgrade scripts. Check the source and target versions in [**PGSQL package updates**](#v470-pgsql-packages) before upgrading.
+
+**Repositories and package groups**
+
+- **Repository priorities.** On EL8/9/10, the NODE role assigns DNF priorities of 1 to `pigsty-local`, 10 to `pigsty-pgsql`, 20 to `pigsty-infra`, and 40 to PGDG common and stable major releases. The local file repository generated separately by the REPO role retains the DNF default. EPEL excludes `pgbouncer` so installation and caching prefer PGDG packages.
+- **Repository definitions.** Pigsty removes `pgdg14`, `pgdg14-nonfree`, and `pgdg-beta` and adds `pgdg19` plus `pgdg19-nonfree` on EL9/10 x86_64. It retires the built-in ClickHouse server repository `click` and alias `clickhouse`. Supply your own repository for the server. The `pg_clickhouse` extension remains available. [**PGSQL repository**](/docs/repo/pgsql/)
+- **Default package groups.** `node-package2` adds the WireGuard utility `wg`. `node-package3` drops `flamegraph`. `pgsql-utility` drops `pgbadger`, `pgFormatter`, and `timescaledb-event-streamer` and corrects the RPM alias to `pgformatter: pgFormatter`. INFRA replaces Certbot with `lego` and moves `openbao`, `kes`, `juicefs`, `duckdb`, and `vray` to the optional `infra-extra` group.
+- **On-demand installation.** The default category groups drop `pgrouting`, `mobilitydb`, `pgroonga`, `omnigres`, `plruby`, `postgresql_faker`, `pgpdf`, `postgresbson`, `pg_snakeoil`, `mysql_fdw`, and `firebird_fdw`. You can still install each by name.
+- **Package aliases.** New aliases include `ivorysql18`, `ivorysql19`, `openhalo19`, and `openhalodb`. PG19 gains aliases for Citus, PL/JS, and tds_fdw, among others. The full-text search group adds `pg_search`. Debian and Ubuntu gain PG19 mappings for jsquery, PL/Lua, PL/Profiler, pgpool, and `pg_failover_slots`. [**Package aliases**](/docs/pgsql/config/alias/)
+
+[**PGSQL package updates (512)**](#v470-pgsql-packages) · [**INFRA package updates (102)**](#v470-infra-packages)
+
+**PostgreSQL provisioning, replication, and connections**
+{#v470-operations}
+
+- **Users and databases.** On writable instances, role creation, attribute changes, and membership grants run in one transaction. Any failure rolls back the entire transaction. To move a database to a new tablespace, Pigsty connects to a maintenance database first and reconnects to the target database afterward. [**User management**](/docs/pgsql/admin/user/) · [**Database configuration**](/docs/pgsql/config/db/)
+- **PgBouncer.** If a pool initialization query fails, Pigsty can retry as the configured database superuser. `pgb-user` runs as `pg_dbsu` and checks ownership of `/etc/pgbouncer` (`0750`), the authentication file, and the lock file (both `0600`). It holds the lock while atomically replacing the authentication file. Refresh tasks mask passwords and remove the unmodified 56-byte upstream example. Startup and reload checks run `pg_isready` over a Unix socket under `/run/postgresql`. An explicitly empty `pg_listen` restricts PgBouncer to Unix sockets and makes PostgreSQL fall back to `127.0.0.1`.
+- **Tag selection.** Dynamic `include_tasks` now propagates tags correctly for `pg_provision` in `pgsql.yml`, `pg_exporters` in `pgsql-monitor.yml`, `pg_monitor` in `pgsql-rm.yml`, and `postgres`, `grafana`, and `unregister` in `pgsql-db.yml`.
+- **Citus.** During initialization and user and database provisioning, `PGOPTIONS` disables DDL propagation for the session. Each group applies the inventory independently to prevent concurrent changes on coordinators and workers. `pg-pass-add` synchronizes application passwords to `.pgpass` on every shard member. Patroni uses its own `/pg/conf/pgpass` to preserve application settings. `patronictl pause` now selects the correct OS user and group. [**Citus**](/docs/pgsql/kernel/citus/)
+- **Listen addresses.** Compatibility protocol listeners for IvorySQL, OpenHalo, and Babelfish expand `${ip}`, `${lo}`, and `${vip}` from [`pg_listen`](/docs/pgsql/param/#pg_listen). Generated YAML quotes these addresses. Explicit settings in `pg_parameters` take precedence.
+- **Instance parameters.** [`pg_parameters`](/docs/pgsql/config/param/) accepts global, cluster, and instance settings (`G/C/I`). When generating `postgresql.auto.conf`, Pigsty skips `listen_addresses` and `null` values and escapes backslashes, single quotes, and newlines. List parameters such as `search_path` and `shared_preload_libraries` still accept single quotes in older inventories.
+- **Inventory validation.** `bin/validate` supports split and combined Citus topologies, host-level VIPs, numeric ports, PG16+ membership grant objects, object entries in `schemas`, `pg_users.state`, `expire_at: 'infinity'`, and database fields `state`, `is_template`, `strategy`, and `locale_provider`. It distinguishes booleans from integers, validates host variable mappings, and checks inherited `pg_role` and `pg_seq` values for exactly one primary and unique sequence numbers in each physical cluster.
+- **TLS and health checks.** [`pg_sans`](/docs/pgsql/param/#pg_sans) adds DNS names and IPv4 or IPv6 addresses to member certificates. Certificates automatically cover dedicated HAProxy nodes and their VIPs. HAProxy verifies every Patroni HTTPS health check against `/etc/pki/ca.crt`. This release also fixes reloads on Rocky Linux 9 with SELinux enforcing.
+- **Key exchange.** On PG18+, [`pg_ssl_groups`](/docs/pgsql/param/#pg_ssl_groups) defaults to `auto`. On systems with OpenSSL 3.5+, including EL 9.7+/10.1+, Debian 13+, and Ubuntu 26.04+, native PostgreSQL and Citus automatically enable hybrid ML-KEM key exchange with `?X25519MLKEM768/?X25519:prime256v1:secp384r1`. You can select `pqtls`, `nist`, or a custom group list. Use `default` to keep PostgreSQL's built-in groups. PG17 and earlier and Greenplum ignore this setting.
+- **Logical decoding and WAL.** All four Patroni bootstrap profiles expand `output_plugin_libraries` from 3 to 12 entries, adding `wal2mongo`, `decoder_raw`, `decoderbufs`, `pglogical_output`, `pgactive`, `spock_output`, `pgmqtt`, `kafgres`, and `pg_squeeze`. Third-party plugins still require their packages. PolarDB sets `polar_enable_switch_wal_in_backup=on` and `polar_skip_padding_zero_wal_pages=off` during backups. [**PostgreSQL parameters**](/docs/pgsql/config/param/) · [**PolarDB**](/docs/pgsql/kernel/polardb/)
+- **Query statistics.** New clusters set `pg_stat_statements.track = 'none'` for the [**monitoring user**](/docs/pgsql/monitor/#monitor-user) `dbuser_monitor` so monitoring queries do not occupy any of the 128 slots in `pg_query`. On existing clusters, apply the setting separately and reconnect.
+
+**Backups and point-in-time recovery**
+
+- **Initial backups.** If stanza creation fails, Pigsty skips the initial backup on that host. If either step fails, `pg_done` displays `[WARN]` and a [**retry command**](/docs/pgsql/backup/admin/#enable-backup). With `pg_pitr.backup` enabled, the playbook checks for `<data>-backup` on the primary before pausing Patroni and exits early if the path exists.
+- **Recovery target.** `pgsql-pitr.yml` runs recovery in stages through `pg-recovery`, `pg-pitr-backup`, and `pg-clone-replica`. It validates the format and range of decimal transaction IDs and the complete LSN format. It pins the backup set and target timeline and checks WAL replay progress in `/pg/tmp/recovery.log`. If the restore exits early, the playbook reports the original error. It stops the switchover if replay falls short of the target. At handoff, it checks Patroni's `/primary` endpoint, SQL writability, and the leader lock. [**Point-in-time recovery**](/docs/pgsql/backup/restore/)
+- **Replica rejoin.** New settings include `pg_pitr.replica` (`preserve`, `delta`, `basebackup`) and `pg_pitr.repo_shared`. With a compatible backup chain in the repository, the primary takes an incremental backup on the new timeline. Replicas can then run `--delta --type=standby` in parallel. Without a compatible chain, or when you select `basebackup`, replicas clone from the new primary over streaming replication. A repository validation failure aborts recovery.
+- **Encryption and archiving.** pgBackRest sets `checksum-page=n` for `agens`, `pgtde`, and `mimus`. AgensGraph stores kernel metadata under `base/`, while the other two can write encrypted pages. When building Percona TDE and Mimus replicas, Patroni uses `/pg/bin/pg-tde-basebackup` to select `fetch` or `stream` based on the source's WAL key history. Enabling [`pgbackrest_tde_wal`](/docs/pgsql/param/#pgbackrest_tde_wal) decrypts WAL before archiving and re-encrypts it during recovery. **Protect the backup repository first.** In a standard primary/replica cluster with a shared repository, replicas can retrieve missing WAL through `archive-get`. [**Backup mechanisms**](/docs/pgsql/backup/mechanism/)
+
+**Portals, nodes, and containers**
+{#v470-infra}
+
+- **Public certificates.** Nginx uses lego v5+ with HTTP-01. By default, each public domain gets a group named after its lowercase domain name. To request one multi-domain SAN certificate, give the portals the same `acme` group name. Set `acme: false` to skip issuance. Pigsty automatically skips internal `*.pigsty` names, `.alt` and other non-public suffixes, and portals with an existing `cert` and `key`. IPv4 SAN checks use `-checkip`. [**Certificate configuration**](/docs/infra/admin/cert/)
+- **Deployment and renewal.** `/etc/nginx/link-cert` holds a lock while deploying certificates, checks that new Nginx workers start, and rolls back on failure. `lego.timer` checks locally issued certificates twice daily. Once all groups deploy successfully, the role attempts to disable host-wide Certbot timers and hooks. `nginx_clean` and `nginx_firewall` now run separately from `nginx_config`. [**INFRA role**](https://github.com/pgsty/pigsty/blob/aa5d4ca0907b5b9a3a083459e3e0f953901506f2/roles/infra/README.md)
+- **Portals and logs.** [**Reverse proxy portals**](/docs/infra/admin/portal/) add `overwrite_forwarded_headers` and `proxy_read_timeout`, defaulting to `false` and 120 seconds respectively. Nginx error logs move to `/var/log/nginx/error.log` for SELinux and logrotate compatibility. Vector stops collecting them as access logs. Reloads preserve a valid `/run/nginx.pid`, and HTTPS redirects respect a custom `nginx_port`. Both English and Chinese portals support light and dark themes. Portal and Grafana links open the module manuals and PITR sections for the installed version.
+- **SSH and sudo.** `bootstrap` reuses an existing passphrase-free key. New keys for the control node, node administrator, and PostgreSQL OS user use ECDSA P-384 (`~/.ssh/id_ecdsa`). [`node_admin_ssh_exchange`](/docs/node/param/#node_admin_ssh_exchange) defaults to off. One-way login from the control node through `node_admin_pk_current` and `node_admin_pk_list` still works. The Redis OS user no longer generates unused keys. NODE sets `Defaults !fqdn` to prevent sudo from waiting for DNS lookups.
+- **Database OS user.** [`pg_dbsu_ssh_exchange`](/docs/pgsql/param/#pg_dbsu_ssh_exchange) still defaults to `true`. On each host, `pg_ssh` writes cluster members' keys to `authorized_keys` in a single batch and sets ownership and modes on `.ssh` and `.ssh/config` (`0700` and `0600`). `bin/pgsql-add` and `pgsql.yml` remind operators to exchange public keys during scale-out.
+- **DNS.** [`dns_upstreams`](/docs/infra/param/#dns_upstreams) lets you specify dnsmasq upstreams explicitly. The role validates the configuration before writing it. On systems such as Debian 13 and Ubuntu, it removes `resolve [!UNAVAIL=return]` from `nsswitch.conf` and replaces `127.0.0.53/54` with the actual upstreams used by systemd-resolved. This fixes single-label hostname resolution and prevents forwarding loops.
+- **Docker and proxies.** [`docker_firewall_backend`](/docs/docker/param/#docker_firewall_backend) selects `nftables` by default on EL10+ to support minimal images without `xt_addrtype`. The role writes `net.ipv4.ip_forward=1` to `/etc/sysctl.d/99-z-pigsty-docker.conf` and resets Docker's leftover iptables/ip6tables `FORWARD DROP` policies after switching. Node package cache refreshes and native MySQL installations via RPM and DEB honor `proxy_env`.
+
+**VAULT, Kafka, and other modules**
+{#v470-modules}
+
+- **VAULT general availability.** OpenBao listens directly on `0.0.0.0:8200` and uses systemd `Type=notify`. The role removes the v4.6.0 `vault.cfg` that occupied this port. [`demo/vault`](/docs/conf/vault/) sets up a `127.0.0.1:18200` proxy on the admin node and each of the three Raft members. Each proxy forwards requests only to the active member. A layer 2 VIP is optional. A new `VaultVipDown` alert monitors it. [**VAULT**](/docs/vault/)
+- **Initialization and retirement.** The role temporarily stores the admin token in `/run/.pigsty-bao-token` on tmpfs (`0600`) and removes it in an `always` block. It sets `vault.prom` to `0644`, and `bao.sh` prefers `/etc/pki/ca.crt`. Initialization detects interruptions and validates the JSON and `root_token`. You can store `init.json` offline after bootstrap. Members run `remove-peer` in sequence after preflight checks. Before removing a whole cluster, `bin/vault-rm` requires cluster name confirmation, checks each member's 32-byte `unseal.key`, warns about downstream dependencies, and retrieves a final snapshot. `--check` also validates keys. `-t vault_data` runs the same pre-removal checks.
+- **Single-node transparent encryption.** After `deploy.yml` provisions the database, run `vault.yml` separately to deploy OpenBao. For single-node Mimus and Percona templates, [`pgsql-tde.yml`](/docs/pgsql/admin/tde/) configures keys and default table encryption for selected users. Enable WAL encryption separately, restart, and verify it.
+- **Kafka 4.4.** `node.yml` unifies the checks for joining a cluster and performing a rolling restart. It compares `ExecMainStartTimestamp` with the configuration file's `mtime` to determine whether a restart is necessary. Set `kafka_restart=true` to request a rolling restart across the cluster. Before each restart, the playbook checks controller quorum and broker health against the effective `minISR`. It exits early with code 3 when conditions prevent a safe restart, for example when `RF > 1` and the static setting is `min.insync.replicas >= RF`. [**Kafka playbooks**](/docs/kafka/playbook/)
+- **Kafka authentication.** The admin channel reuses the active broker slot. Each cluster gets separate controller mTLS certificates (`CN=pigsty-kafka-<cluster>`). The exporter receives its password through `SASL_USER_PASSWORD`. Rotating credentials for retired standby slots works around `KAFKA-20774`. Conflicting `secrets.yml` files halt execution. `--add-scram` runs only during the first controller bootstrap.
+- **Kafka resources and retirement.** Use `-t kafka_provision` to apply topic, user, ACL, and quota changes independently. Omitting `acls` from a declared user revokes managed grants. Fixes cover the default replication factor with dedicated controllers, topic regex escaping, `\uXXXX` encoding in Java properties, EL8 Python 3.6 support, and `kafka-rm.yml --check`. Retire members in order before wiping a subset of disks. `--skip-tags kafka_retire` cannot bypass this step. [**Removal playbook**](/docs/kafka/playbook/#kafka-rmyml)
+- **JuiceFS.** Removing the `ansible-core 2.16` assertion and `expand_argument_vars` dependency restores support for EL9, Debian 12, and control nodes running Ansible 2.9+. `juice_split_args` preserves spaces and literal `$VARS` in format options. The role validates mount and cache paths, suppresses environment file diffs, and checks and cleans up mounts per instance. If an unmount fails, it keeps the configuration for a retry. [**JuiceFS**](/docs/juice/admin/)
+- **Silo.** If user creation fails, Silo skips policy attachment for that user. It reports errors at either step. The embedded Console filters metrics by `minio_cluster`. Use `app/silo/` for single-node Compose deployments. The MINIO module manages native deployments and backup repositories. [**Silo**](/docs/minio/)
+
+**Monitoring and dynamic inventory**
+{#v470-monitor}
+
+- **Grafana 13.4.0.** All 68 dashboards have updated panel metadata. The HAProxy routing matrix shows `UP` status by service and backend. Alert counts reflect the end of the selected time range. Historical charts show resolved alerts. PGSQL dashboards now recognize Mimus and Greenplum and assign them distinct colors. `bin/kernel-gfmap.py` synchronizes kernel and version mappings. The new [`grafana_anon_enabled`](/docs/infra/param/#grafana_anon_enabled) setting controls anonymous access.
+- **Panels and logs.** Fixes cover multi-instance table joins, VIP and mount point aggregation, PGCAT drill-downs, and links to the extension catalog and alerts. Raw log panels use `_time` to retain event timestamps and consistently use the VictoriaLogs data source. LogsQL filters now handle multiple selections and the All option correctly. PostgreSQL panels calculate I/O using each instance's block size and correct the displays for checkpoints, lock waits, replication lag, Patroni leader locks, and PgBouncer status.
+- **Victoria rules.** The updated etcd, infra, kafka, mysql, node, pgsql, redis, and vault rule files contain **776 static recording rules, 15 liveness recording rules, and 81 alerts**. Fixes cover `pg:ins:buf_write_rate1m` for PG16–19 and `node:ins:sched_timeslices_rate1m` for nodes. Kafka offset rates use `deriv()`. `PgbouncerDown` and `PgbouncerExporterDown` distinguish connection pool and exporter failures. [**Monitoring architecture**](/docs/concept/monitor/)
+- **Interrupted standby streaming.** `pg_lag` returns `NaN` when it cannot confirm streaming. `PostgresReceiverDown` fires when a reachable managed standby with a configured upstream has no WAL receiver in streaming state for one minute. On the sender, `PostgresReplicationBreak` uses `changes_prometheus` to avoid false positives on the first sample of downstream connections. PGSQL now has 17 alerts.
+- **PG Exporter 1.8.0.** The PostgreSQL template deployed on nodes targets PG15–19 and includes 73 queries. The remote PostgreSQL/RDS template retains PG10+ support and includes 84 queries. The PgBouncer template includes 13 queries covering statistics through 1.26. [**Collector index**](/docs/pgsql/metric/) · [**PG Exporter manual**](https://exp.pgsty.com/docs/)
+- **Data sources and ETCD.** INFRA and PGSQL use Ansible `uri` to call the local Grafana API on each INFRA node, remove and re-register data sources by name, and hide request contents. Deletion accepts `404` and creation accepts `200` or `201`. On hosts in both `infra` and `etcd`, `env_etcd` preserves the existing `/etc/profile.d/etcdctl.sh`. Refresh member endpoints and authentication settings with [`etcd_conf`](/docs/etcd/admin/).
+- **Dynamic inventory.** `pigsty.inventory` produces a valid inventory for empty databases and groups without hosts. Existing CMDBs can migrate this view independently. When initialized through `files/cmdb.sql`, `pigsty.pg_instance` resolves `pg_cluster`, `pg_seq`, `pg_role`, `pg_offline_query`, `pg_weight`, and `pg_upstream` in global, group, then host order. [**CMDB**](/docs/concept/iac/cmdb/)
+
+**Applications, platforms, and offline distribution**
+{#v470-delivery}
+
+- **Application installation.** Pigsty adds a single-node [**Keycloak 26.8.2**](/docs/app/keycloak/) template. For new Keycloak and Supabase installations, `configure -g` generates dedicated credentials. When a built-in template includes an `.env` file and the inventory specifies overrides, `app_install` writes the merged configuration in one pass. Run `app_config` separately to update only the keys specified in the inventory.
+- **Supabase.** The `self-hosted/v0.8.6` template serves HTTPS through local Nginx, binds gateway ports to loopback, and disables public signups by default. `conf/supabase.yml` adds EL10 and Debian 13 support. New installations preload `supabase_vault` 0.3.2+ in place of the deprecated `pgsodium`. Both use `/pg/bin/pg-getkey` (`0750`) and `/pg/conf/pg.key` (`0600`). Existing nodes keep their original key files. `files/supabase.sql` incorporates upstream Vault migrations from 17.6.1.136 and revokes default roles' privileges on the `vault` schema to prevent `dbrole_readonly` from reading decrypted secrets. This release also removes the separate `files/supabase-0.8.2.sql`. [**Supabase kernel configuration**](/docs/pgsql/kernel/supabase/)
+- **Other applications.** Dify moves from 1.19.0 to 1.20.0 with plugin daemon 0.6.15-local and sandbox 0.2.15. The plugin debug port defaults to loopback only. The Immich v3 template updates the Valkey 9 image digest for 3.4.2. Hindsight 1.3.0 uses Python inside the container to probe its API and UI. This release adds startup validation records for InsForge 2.3.5 and fixes validation of role grant objects for Discourse. [**JumpServer**](/docs/app/jumpserver/) moves to v5.2.1-ce and [**Registry**](/docs/app/registry/) to 3.1.4. [**Application catalog**](/docs/app/)
+- **VIBE.** The role removes the old `claude` package before installing `claude-code`. Vendor telemetry and error reporting default to off. VIBE configures Victoria OTLP only when the inventory includes the INFRA group. Fixes cover list merging, `uv` detection, check mode for code-server and JupyterLab, and password redaction in output. [**VIBE configuration**](/docs/vibe/config/)
+- **Linux and cloud images.** Recommended baselines are Rocky Linux 9.9 / 10.3, Debian 12.15 / 13.8, and Ubuntu 22.04.5 / 24.04.5 / 26.04.1. Terraform updates image selection for eight cloud providers and chooses Debian images by instance type and architecture. Alibaba Cloud and Vagrant update their Rocky Linux images. Cloud SSH examples and validation fixtures now use RSA-4096. [**Linux support**](/docs/ref/linux/) · [**Terraform**](/docs/deploy/terraform/)
+- **Docker image.** The Pigsty container pins its Debian 13.8 base image by digest. The default build downloads **PIG 1.13.0** and verifies its SHA-256 digest. That version bundles 632 extensions, 557 marked as supporting PG19. To use the 637-entry [**PIG 1.14.1**](https://pig.pgsty.com/release/pig-1.14.1/) catalog, build with `PIG_VERSION=1.14.1`. [**Docker builds**](/docs/setup/docker/)
+- **Offline packages and cache.** `conf/build/oss.yml` replaces `conf/build/dev.yml` for EL9/10, Debian 12/13, and Ubuntu 22.04/24.04/26.04. For a single repository, SOW uses `--trim` and `--protect` to prune optional packages and keep explicit inventory requests. Multi-repository builds skip pruning. `cache_info` generates identical `SHA256SUMS` and `checksums` manifests for `*.tgz` files in the output directory. Use `--skip-tags always` on the control node to recalculate checksums without gathering build host facts. [**Offline installation**](/docs/setup/offline/)
+- **Installation and downloads.** `bin/install` and `bin/get-pkg` replace a target archive only after a successful, nonempty download. Initial installs and reruns check that `bootstrap` is executable and the source version matches. Repository and package failures return errors. New `/data` and `/data/nginx` directories use `0755` so Nginx can access them even with `umask 077`. Existing permissions remain unchanged.
+- **Scripts and manuals.** `bin/node-add`, `bin/node-rm`, `bin/etcd-add`, and `bin/etcd-rm` reject empty selectors and strip leading commas. `bin/etcd-rm` limits whole-cluster removal to the etcd group. This release fixes the `add_ds`, `pg_rm_pkg`, and `copy-src-*` Makefile targets and updates 32 role manuals, top-level playbook tags, and toolchain documentation. Installation, cache, container, and signing workflows move to 4.7. CI updates to CodeQL 4.39.5 and cosign-installer 4.1.4 (Cosign 2.5.2).
+- **Operations guide.** Release archives include `files/AGENTS.md` as `pigsty/AGENTS.md`. `make release-dba` packages five operations skills for Codex and Claude along with Claude commands.
+
+**Parameter and template changes**
+{#v470-params}
+
+The number of public CMDB parameters rises from **399 to 406**, with 12 additions and 5 retirements. The Git repository contains **54 distinct templates**. The standard source archive excludes the build-only `conf/build/oss.yml` and ships **53 distinct templates**. The compatibility link `conf/app/supa.yml` points to `supabase.yml` and counts only once.
+
+| Change | Parameters or templates | Defaults and behavior |
+|:---|:---|:---|
+| Added · INFRA | [`acme_sign`](/docs/infra/param/#acme_sign), [`acme_curve`](/docs/infra/param/#acme_curve), [`acme_options`](/docs/infra/param/#acme_options) | Automatic issuance of public certificates defaults to off. The default key type is `ec384` and extra options default to empty. |
+| Added · INFRA | [`dns_upstreams`](/docs/infra/param/#dns_upstreams), [`grafana_anon_enabled`](/docs/infra/param/#grafana_anon_enabled) | dnsmasq upstreams default to `[]`. Anonymous Grafana access defaults to `true`. The `ha/safe` template sets it to `false`. |
+| Added · PGSQL | [`pg_sans`](/docs/pgsql/param/#pg_sans), [`pg_ssl_groups`](/docs/pgsql/param/#pg_ssl_groups) | Extra SANs for member certificates default to `[]`. The PG18+ TLS key exchange group setting defaults to `auto`. |
+| Added · PGSQL | [`pgbackrest_tde_wal`](/docs/pgsql/param/#pgbackrest_tde_wal) | Defaults to `false`. Controls WAL decryption for archiving and re-encryption during recovery on Percona TDE and Mimus. Enable WAL encryption separately. |
+| Added · PGSQL | [`pg_secret_key`](/docs/pgsql/param/#pg_secret_key), [`pg_getkey_script`](/docs/pgsql/param/#pg_getkey_script) | The cluster root key falls back to `sha256(pg_cluster)` when unset. The second parameter specifies the template path for `/pg/bin/pg-getkey`. |
+| Added · DOCKER | [`docker_firewall_backend`](/docs/docker/param/#docker_firewall_backend) | Defaults to `auto`, which selects `nftables` on EL10+. |
+| Added · VAULT | [`vault_audit_retention`](/docs/vault/param/#vault_audit_retention) | Keeps seven daily audit log rotations by default. |
+| Retired · INFRA | `certbot_sign`, `certbot_email`, `certbot_options` | The old `certbot_sign` switch, `certbot` portal field, and `nginx_certbot` tag still work. Pigsty does not forward the old email address or command-line options to lego automatically. |
+| Retired · PGSQL | `pgsodium_key`, `pgsodium_getkey_script` | Migrate to `pg_secret_key` and `pg_getkey_script`. Pigsty can still read `pgsodium_key` when the new key is unset. |
+| Defaults | [`node_admin_ssh_exchange`](/docs/node/param/#node_admin_ssh_exchange), [`claude_package`](/docs/vibe/param/#claude_package) | Mutual SSH trust between node administrators changes from `true` to `false`. The default Claude package changes from `claude` to `claude-code`. |
+| Defaults | [`kafka_rm_data`](/docs/kafka/param/#kafka_rm_data) | Changes from `true` to `null`. By default, removing a whole group deletes its data, while retiring one member preserves its data. |
+| Behavior | `pg_mode`, `pg_parameters`, `pg_role` | Adds `mimus` mode. Instance parameters accept global, cluster, and instance settings. Removing the implicit default for `pg_role` allows inheritance. |
+| Behavior | `pg_listen`, `pg_pitr` | An empty listen address restricts PgBouncer to Unix sockets. Recovery options add `replica` and `repo_shared`. |
+| New templates | [`demo/vault`](/docs/conf/vault/), [`fork/mimus`](/docs/conf/mimus/), [`app/keycloak`](/docs/conf/keycloak/) | A four-node VAULT example, Mimus 19, and a single-node Keycloak example, respectively. |
+| Retired templates | `app/silo`, `build/dev` | Use `app/silo/` for single-node Silo and the MINIO module for native deployments. Offline builds move to `build/oss`. |
+| Updated templates | `demo/vault`, `demo/minio`, `demo/mysql` | All three set `repo_enabled: false`. Nodes use the `node,infra,pgsql` upstream repositories directly. The MySQL example also uses the `mysql` repository. |
+{.full-width .wide .expand}
+
+**Upgrading to v4.7.0**
+{#v470-upgrade}
+
+Before upgrading from v4.6.0, save your inventory, keys, and backups. Review the components you use in the table below. After editing the inventory, run `bin/validate <inventory>` to check the parameters and cluster topology.
 
 | Deployment | Upgrade action |
 |:---|:---|
-| PostgreSQL, compatible kernels, and Supabase | Set `pg_version` explicitly in existing inventories (native PG14 repositories and package groups are retired) and plan a separate migration for major or kernel changes. Apply `ssl_groups` and `output_plugin_libraries` changes to existing clusters through the Patroni DCS. For mixed OpenSSL 3.0/3.5 members, choose groups all members support, such as `nist`. Reissue and reload certificates with the existing CA after changing `pg_sans`. Take a full backup after switching `agens`, `pgtde`, or `mimus` clusters to `checksum-page=n`. Preserve the Supabase root key (`pgsodium_key` is still accepted) and move custom providers to `pg_getkey_script`. [Major upgrades](/docs/pgsql/admin/upgrade/) · [Root key](/docs/pgsql/param/#pg_secret_key) |
-| Existing applications | For [Supabase upgrades](/docs/app/supabase/#upgrading-existing-deployments), keep the original keys and back up the application and analytics databases before Realtime and Logflare run one-way migrations at startup. Check gateway bindings and the separate portal configuration. Migrate isolated [JumpServer](/docs/app/jumpserver/) jobs to a separate executor first. |
-| Instance parameters (`pg_parameters`) | Pigsty now escapes ordinary scalar values. On upgrade, change manually escaped values such as `O''Brien` back to `O'Brien` and restore any backslashes you doubled by hand. Legacy list values can keep their PostgreSQL single quotes. Run `bin/validate <inventory>` to check parameter mappings, key names, non-scalar values, and NUL bytes in group and host variables at every level. [Instance parameters](/docs/pgsql/config/param/) |
-| Public portal certificates | Keep existing certificate group names. Legacy `certbot` portal fields, `certbot_sign`, and `nginx_certbot` remain available; use `acme`, `acme_sign`, and `nginx_acme` in new inventories and translate Certbot-specific options to lego's `acme_options`. Run `make cert` on a single node, or the scoped `infra.yml` command above on multi-node deployments, then verify live certificates and `lego.timer`. Distribute certificates to any other TLS endpoints and retain renewal for separately managed Certbot sites on the same host. |
-| PGSQL VIP | `pg_vip_interface: auto` detects the interface even in `--check` mode. Removing the dynamic timestamp from `vip-manager.yml` makes repeated renders identical for the same configuration. |
-| SSH trust | Set `node_admin_ssh_exchange: true` if administrators require mutual trust; existing RSA keys and authorized keys are preserved. On PG clusters with only legacy RSA keys, run `./pgsql.yml -l <cls> -t pg_dbsu_create,pg_ssh` once. When scaling out later, run `./pgsql.yml -l <cls> -t pg_ssh` against the whole cluster if members need key exchange. |
-| Existing VAULT, Kafka, DNS, Docker, or CMDB | Verify the legacy VAULT VIP from a client at `/v1/sys/health?standbyok=true` and confirm legacy `vault.cfg` removal. For Kafka shrink, drain replicas first and retire one member at a time. Data stays by default. For replacement, isolate the old machine and add `-e kafka_replace=true`. Cluster teardown requires the exact group name and wipes data by default. Retain systemd-resolved split DNS with `node_dns_method: none`. Before moving an EL10 host to `nftables`, verify Docker Engine 29+, Swarm status, and custom `DOCKER-USER` rules (keep Swarm hosts on `iptables`). Migrate existing CMDBs with the reversible view-only scripts under `files/migration/cmdb-inventory/`. |
-| PIG, remote monitoring, extensions, and offline media | Back up customized catalogs, then run `pig repo reload` and `pig ext reload` as the account using the cache. Reapply repository definitions with `pig repo add pgsql -u` (requesting overlapping APT modules in one call). Online PIG repos use publisher signing keys, automated `pig repo rm` by name requires `-y`, and multi-stanza restore/PITR/expiry/delete scripts require `-s NAME`. Before updating remote PG10–13 exporter configs, grant `GRANT SELECT (oid) ON pg_catalog.pg_subscription` to the monitoring role. Note that Citus lacks a direct `14.3-1 → 15.0-1` SQL upgrade and TimescaleDB `2.32.2+` requires PG16.16/17.12/18.7+. Match offline media to source version, OS minor, and CPU architecture, and switch MD5 scripts to `sha256sum -c SHA256SUMS`. [1.12 compatibility changes](https://pig.pgsty.com/release/pig-1.12.0/#upgrade) · [Upgrade to PIG 1.13.0](https://pig.pgsty.com/release/pig-1.13.0/#upgrade) |
+| PostgreSQL major version | Keep `pg_version` explicit. Pigsty retires the native PG14 repositories and `pg14-*` package groups. Plan a separate [**database migration**](/docs/pgsql/admin/upgrade/) when changing major versions or kernels. |
+| Compatible kernels and backups | Upgrade Mimus and its installed companion packages in the same package manager transaction. After switching `agens`, `pgtde`, or `mimus` to `checksum-page=n`, take a full backup on the primary. |
+| TLS and logical decoding on existing clusters | Change `ssl_groups` or `output_plugin_libraries` through the Patroni DCS. When mixing OpenSSL 3.0 and 3.5, choose groups all members support, such as `nist`. After changing `pg_sans`, reissue the certificates with the original CA and reload them. |
+| `pg_parameters` | Undo manual escaping in ordinary scalar values. For example, change `O''Brien` to `O'Brien` and restore manually doubled backslashes to their original form. List settings can keep their PostgreSQL single quotes. Check parameter mappings at every level, key names, non-scalar values, and NUL bytes. [**Instance parameters**](/docs/pgsql/config/param/) |
+| Extensions | Confirm the target PG major and minor versions, then check package versions, SQL upgrade scripts, and index rebuild requirements. Pay particular attention to Citus, TimescaleDB, VectorChord, and `pg_search`. [**Extension upgrade notes**](#v470-extension-upgrade) |
+| Supabase | Keep the original [**root key**](/docs/pgsql/param/#pg_secret_key) and migrate custom scripts to `pg_getkey_script`. Back up the application and logging databases first. Realtime and Logflare run one-way migrations at startup. Check gateway ports and any separate portal configuration. [**Upgrading existing deployments**](/docs/app/supabase/#upgrading-existing-deployments) |
+| JumpServer | If you use isolated jobs, migrate them to a dedicated executor first. [**JumpServer**](/docs/app/jumpserver/) |
+| Public portal certificates | Keep existing certificate group names. Use `acme`, `acme_sign`, and `nginx_acme` for new configurations. Translate Certbot options to lego syntax. Arrange separate renewals first for any other Certbot sites on the same host. |
+| Issuance and renewal | On a single node, run `make cert`. With multiple nodes, run `./infra.yml -i pigsty.yml -l <ip> -t nginx_config,nginx_reload,nginx_acme -e acme_sign=true` against the node receiving TCP port 80 validation traffic. Check the live certificates and `lego.timer`, then distribute the certificates to other TLS endpoints. |
+| SSH trust | Set `node_admin_ssh_exchange: true` if administrators need mutual trust. Keep existing RSA keys and authorized public keys. For clusters with only legacy RSA keys, first run `./pgsql.yml -l <cls> -t pg_dbsu_create,pg_ssh`. When scaling out later, run `./pgsql.yml -l <cls> -t pg_ssh` against the entire cluster to exchange public keys. |
+| PGSQL VIP | `pg_vip_interface: auto` detects the interface even in `--check` mode. Removing the dynamic timestamp from `vip-manager.yml` keeps the file unchanged when re-rendering the same configuration. |
+| VAULT | From a client, check `/v1/sys/health?standbyok=true` on the original VIP. Verify that the old `vault.cfg` is gone. |
+| Kafka | Move all replicas off each departing member before scaling in. Retire one member at a time. This preserves data by default. For failure replacement, isolate the old host before adding `-e kafka_replace=true`. Removing a whole group requires its exact name and wipes data by default. |
+| DNS and Docker | On nodes that rely on split DNS through systemd-resolved, use `node_dns_method: none` to keep the existing configuration. Before switching EL10 to nftables, check for Docker Engine 29+, Swarm mode, and custom `DOCKER-USER` rules. Keep iptables for Swarm. |
+| CMDB | Follow the [**view migration guide**](https://github.com/pgsty/pigsty/blob/aa5d4ca0907b5b9a3a083459e3e0f953901506f2/files/migration/cmdb-inventory/README.md) to save rollback SQL before migrating `pigsty.inventory`. |
+| Remote monitoring | Before upgrading the subscription collector template for remote PG10–13, grant the monitoring user column-level read access to `pg_catalog.pg_subscription.oid`. [**Remote monitoring permissions**](/docs/pgsql/monitor/) |
+| PIG repositories and catalog | Back up locally modified catalog files. Using the account that owns the cache, run `pig repo reload` and `pig ext reload`. Rewrite repository definitions with `pig repo add pgsql -u`. Add overlapping APT modules in one operation. Online PIG repositories use publisher signing keys. [**PIG 1.12 compatibility changes**](https://pig.pgsty.com/release/pig-1.12.0/#upgrade) |
+| PIG automation | Add `-y` when running `pig repo rm` by name. With multiple stanzas, pass `-s NAME` explicitly to restore, PITR, expiration, and removal scripts. The `pig do` commands `pgsql-rm`, `pgmon-rm`, `node-rm`, and `redis-rm` require confirmation. Check the scope with `--plan` before automating them. Pass `--xid` a decimal number without leading zeros. [**PIG 1.13.0**](https://pig.pgsty.com/release/pig-1.13.0/#upgrade) · [**PIG 1.14.1**](https://pig.pgsty.com/release/pig-1.14.1/) |
+| Offline installation | Match the Pigsty versions of the source and offline archives and match the OS minor release and CPU architecture to the build environment. Verify each archive's SHA-256 digest. Replace MD5 checks in scripts with `sha256sum -c SHA256SUMS`. [**Offline installation and verification**](/docs/setup/offline/) |
 {.full-width .wide .expand}
+
+**Known limitations and cutover checks**
+{#v470-limits}
+
+- **Logical migration.** Stop writes on the source and let the subscription catch up before comparing sequences. Both new sessions in `copy-diff` can fail on `currval()` and return matching empty output, masking differences. `copy-seq` may skip reset sequences. Check `last_value`, `is_called`, and the direction of each increment. Rehearse the first write to the target in isolation. [**Migration notes**](/docs/pgsql/migration/)
+- **Write routing.** After an HAProxy reload, restart, or membership change, a new write connection can reach a replica before health checks converge. Repeatedly open new connections through the application endpoint and verify that transactions commit. Record read-only errors (`25006`) and connection failures. If the primary and object storage VIP share a host, test writes and archive reads separately after a simulated power loss. Schedule cutover using the measured recovery times.
+- **Tablespaces.** Drain connections to the target database before moving it to another tablespace. Check `pg_database.dattablespace` afterward to verify the actual location.
+- **Backup and recovery.** After a major upgrade, a stale `initial.done` marker can cause the new cluster to skip its first backup. Take a full backup explicitly, verify the database system identifier, and test a restore in isolation. When migrating repositories, retain the old one and check that the target timeline has all required WAL and history files. After recovery, use the current restore logs and application records on either side of the target to verify the recovery boundary before reopening writes. [**Recovery procedure**](/docs/pgsql/backup/restore/)
 
 <a id="v470-preview"></a>
 
-### Deployment validation {#v470-validation}
+**Deployment validation**
+{#v470-validation}
 
-December 8 acceptance testing covered seven operating systems (EL9/10, Debian 12/13, Ubuntu 22/24/26) on both architectures. Each of the 14 primaries completed 512 transactions (7,168 total), and pgBackRest restored an incremental backup per primary into a separate directory at a named restore point containing only pre-point rows. On December 11, `SELECT version();` checks on Rocky Linux 10.3 and Debian 13.8 (x86_64 and ARM64) verified 25 kernel packages across 10 forks plus native PostgreSQL 15–19. [Verified kernel versions](/docs/pgsql/kernel/#versions)
+- **December 8, deployment and recovery.** Tests covered EL9/10, Debian 12/13, and Ubuntu 22.04/24.04/26.04 on x86_64 and ARM64. Each of the 14 primaries completed 512 transactions, for a total of 7,168. Testers restored a pgBackRest incremental backup of each primary to a named restore point in a separate directory. The restored instances contained only test rows written before that point.
+- **December 11, kernel versions.** Tests ran `SELECT version();` on Rocky Linux 10.3 and Debian 13.8 on both x86_64 and ARM64, checking 25 kernel packages across 10 forks and native PostgreSQL 15–19. The tests used Mimus 19.0.1. The repository subsequently moved to 19.0.2. [**Kernel version checks**](/docs/pgsql/kernel/#versions)
 
-Before moving a database between tablespaces, drain its connections and verify `pg_database.dattablespace` afterward. After point-in-time recovery, verify the recovery log and application records on both sides of the target before reopening writes. [Point-in-time recovery](/docs/pgsql/backup/restore/)
+**PGSQL package updates**
+{#v470-pgsql-packages}
 
-For an offline installation, match the source and OS archives to the same release, verify both SHA-256 digests against its manifest, and match the OS minor version and CPU architecture to the package build. [Offline installation and verification](/docs/setup/offline/)
+Between [**v4.6.0**](#v460) (2026-11-13) and **v4.7.0** (2026-12-16), the [**RPM changelog**](https://doc.pgext.cloud/release/rpm/) and [**DEB changelog**](https://doc.pgext.cloud/release/deb/) recorded 615 and 582 changes respectively across six batches. Grouping changes by package name yields **512 entries** covering compatible kernels, extensions, tools, and dependencies. The notes identify packages from the upstream Docker and Nginx repositories. [**Skip to INFRA packages**](#v470-infra-packages)
+
+- The old version precedes the first change in this period. The new version comes from the final entry. A dash (—) marks the old version of a newly added package or the new version of a retired one. When versions match, the notes explain platform coverage, rebuilds, packaging changes, or deferred support.
+- Separate lines show RPM and DEB versions when they differ. “RPM only” and “DEB only” indicate that only that format's changelog recorded a change during this period. The table includes optional packages, build recipes without published packages, and deferred releases. Check the [**extension matrix**](https://pgext.cloud/matrix) for actual availability.
+- TimescaleDB versions appear on separate lines by PG major. The [**PIG 1.14.1 package matrix**](https://github.com/pgsty/pig/blob/v1.14.1/cli/ext/assets/extension.csv) supplies additional version data for PG16–19. Mimus 19 and its companion packages are new in this release. All 17 external extensions were rebuilt with the 19.0.2 SDK.
+
+| Package | Old version | New version | Notes |
+|:---|:---:|:---:|:---|
+| [`acdat`](/ext/e/acdat/) | `0.1.1` | `0.1.1` | Adds PG19 support |
+| [`address_standardizer`](/ext/e/address_standardizer/) | `3.7.0` | `3.7.0` | Adds PG19 support via PGDG |
+| [`addressing_dictionary`](/ext/e/addressing_dictionary/) | `1.1` | `1.1` | Adds PG19 support |
+| [`age`](/ext/e/age/) | RPM `1.8.0-1`<br>DEB `1.7.0` | RPM `1.8.0-2`<br>DEB `1.8.0` | PG18 on both architectures. The RPM includes bitcode in the main package. PG17 DEBs remain at 1.7.0 |
+| [`aggs_for_arrays`](/ext/e/aggs_for_arrays/) | `1.3.3` | `1.3.3` | Adds PG19 support |
+| [`aggs_for_vecs`](/ext/e/aggs_for_vecs/) | `1.4.1` | `1.4.1` | Adapts `numeric` operations for PG19 |
+| `apache-arrow` | `25.0.1` | `26.0.1` | DEB only. Updates runtime and development packages and keeps the ABI 25 runtime. Debian 12 retains Arrow 24 |
+| [`argm`](/ext/e/argm/) | `1.1.1` | `1.1.1` | Adds PG19 support |
+| `arrow` | `25.0.1` | `26.0.1` | RPM only. Arrow and Arrow Compute move to ABI 2600 |
+| [`asn1oid`](/ext/e/asn1oid/) | `1.6-2` | `1.6-3` | RPM only. Adds PG19 support and bundles bitcode in the main package |
+| [`aws_s3`](/ext/e/aws_s3/) | `0.0.1` | `0.0.1` | Adds PG19 support |
+| `babelfish-17` | `5.7.0-1` | `5.7.0-3` | PG17.11. Requires the matching `-core` package |
+| `babelfish-18` | `6.2.0-1PGSTY` | `6.2.0-4` | PG18.6. Requires the matching `-core` package. TDS supports the default PG18 TLS groups. On EL8, remove TLS 1.2 suites from `ssl_tls13_ciphers` before restarting |
+| `babelfish-19` | — | `7.0.0~alpha1-2` | Preview port to PG19.0 with `babelfishpg_common` and `babelfishpg_tsql`. Requires the matching `-core` package. `fork/mssql` still uses PG17/18 |
+| [`block_copy_command`](/ext/e/block_copy_command/) | `0.1.5-1` | `0.1.5-4` | Rebuilt with pgrx 0.20.1 |
+| [`cat_tools`](/ext/e/cat_tools/) | `0.4.0` | `0.4.0` | Adds PG19 support |
+| `cgal54` | `5.4.2` | `5.4.2` | RPM only. Disables the EL8 build target |
+| [`chkpass`](/ext/e/chkpass/) | `1.0` | `1.0` | Adds PG19 support |
+| [`citus`](/ext/e/citus/) | `14.3.0` | `15.0.0` | PG17–19 use 15.0.0. PG15 moves from 13.5.0 to 13.6.0 and PG16 from 14.3.0 to 14.4.1. Both `citus` and `citus_columnar` lack a `14.3-1 → 15.0-1` upgrade script |
+| [`codesystem`](/ext/e/codesystem/) | `0.2.1` | `0.2.1` | RPM only. Adapts the C11 build for PG19 |
+| [`colnames`](/ext/e/colnames/) | `1.7.1` | `1.7.1` | Adds PG19 support |
+| [`column_encrypt`](/ext/e/column_encrypt/) | `4.0` | `4.0` | Adds PG19 support |
+| `containerd.io` | `2.4.2-3` | `2.4.2-4` | Separate upstream `docker` repository |
+| [`count_distinct`](/ext/e/count_distinct/) | `3.0.2` | `3.0.2` | Adds PG19 support. PGDG supplies the RPMs |
+| [`credcheck`](/ext/e/credcheck/) | `6.0` | `6.0` | RPM only. Adds PG19 support via PGDG |
+| `cri-dockerd` | RPM `0.3.14`<br>DEB `0.3.16` | `0.3.26` | RPMs update EL8 and add EL9 (x86_64). DEBs cover Debian 12 and Ubuntu 22.04/24.04 |
+| [`cron_utils`](/ext/e/cron_utils/) | `0.1.0` | `0.1.0` | Adds PG19 support |
+| [`cryptint`](/ext/e/cryptint/) | `1.0.0` | `1.0.0` | Adds PG19 support |
+| [`currency`](/ext/e/currency/) | `0.0.6` | `0.0.6-2` | `pg_currency` keeps the same Git snapshot. The DEB version sorts below the old `+git` package |
+| [`data_historization`](/ext/e/data_historization/) | `1.1.0` | `1.1.0` | Adds PG19 support |
+| [`datasketches`](/ext/e/datasketches/) | `1.7.0` | `1.7.0` | Adds PG19 support. Built with C++14 |
+| [`db2fce`](/ext/e/db2fce/) | RPM `0.0.17`<br>DEB — | `0.0.17` | Adds PG19 support and fills gaps in architecture-independent DEBs |
+| [`db_migrator`](/ext/e/db_migrator/) | `1.0.0` | `1.0.0` | Adds PG19 support |
+| [`dbt2`](/ext/e/dbt2/) | `0.62.0` | `0.62.0` | Adds PG19 support. PGDG supplies EL packages for PG17–19 |
+| [`ddl_historization`](/ext/e/ddl_historization/) | `1.0.0` | `1.0.0-2` | Adds PG19 support using the same snapshot. The DEB version sorts below the old `+git` package |
+| [`ddlx`](/ext/e/ddlx/) | `0.31` | `0.32` | Adds PG19 support. DDL excludes internal triggers |
+| [`ddsketch`](/ext/e/ddsketch/) | `1.0.1` | `1.0.1` | Adds PG19 support |
+| [`decoder_raw`](/ext/e/decoder_raw/) | `1.0` | `1.0.0-1` | Adds PG19 support using the same decoder plugin snapshot |
+| [`decoderbufs`](/ext/e/decoderbufs/) | `3.7.0` | `3.8.0.Beta1` | PGDG updates PG15–18 RPMs and PG15–19 DEBs. The PGSTY RPM for PG19 is 3.7.1 and requires logical decoding plugin registration. The DEB control file still specifies 0.1.0 |
+| `docker-buildx-plugin` | `0.38.1` | `0.39.1` | Separate upstream `docker` repository |
+| `docker-ce` | `29.9.2` | `29.9.3` | Separate upstream `docker` repository |
+| `docker-ce-cli` | `29.9.2` | `29.9.3` | Separate upstream `docker` repository |
+| `docker-ce-rootless-extras` | `29.9.2` | `29.9.3` | Separate upstream `docker` repository |
+| `docker-compose-plugin` | `5.7.0` | `5.7.2` | Separate upstream `docker` repository |
+| [`documentdb`](/ext/e/documentdb/) | `1.0` | `1.2` | Includes `documentdb_core` and `documentdb_extended_rum` for PG16–19. PG15 RPMs provide only the extension. DEBs bundle RUM on PG18+ |
+| [`duckdb_fdw`](/ext/e/duckdb_fdw/) | `2.0.2-1` | `2.0.2-2` | PG15–19. Rebuilt with DuckDB 2.0.1 |
+| `duckdb_fdw_14` | — | — | RPM only. Removed from EL9/10 due to missing dependencies |
+| [`edtf_postgres`](/ext/e/edtf_postgres/) | `1.3.2` | `2.0.4` | PG15–19. Version 2.0 changes date boundaries. No SQL upgrade script from 2.0.1 |
+| [`emaj`](/ext/e/emaj/) | `5.0.1` | `5.0.1` | Adds PG19 support. PGDG supplies the RPMs |
+| [`encsearch`](/ext/e/encsearch/) | `0.1.1-1` | `0.1.1-2` | RPM only. Rebuilt with pgrx 0.20.1 |
+| [`etcd_fdw`](/ext/e/etcd_fdw/) | `0.0.1` | `0.0.1` | Rebuilt with pgrx 0.20.1 |
+| [`external_file`](/ext/e/external_file/) | `1.2` | `1.2` | Adds PG19 support |
+| [`faker`](/ext/e/faker/) | `0.5.3` | `0.5.3` | DEB only. Adds PG19 support |
+| [`fbsql`](/ext/e/fbsql/) | `0.1.0` | `0.1.0` | PG16–19 |
+| [`firebird_fdw`](/ext/e/firebird_fdw/) | `1.4.2` | `1.4.2` | Adds PG19 support |
+| [`first_last_agg`](/ext/e/first_last_agg/) | RPM `0.1.4`<br>DEB — | RPM `0.1.4`<br>DEB `0.1.4-2` | Adds PG19 support. The additional DEB sorts below the old snapshot |
+| [`floatfile`](/ext/e/floatfile/) | `1.3.1` | `1.3.1` | Adds PG19 support |
+| [`floatvec`](/ext/e/floatvec/) | `1.1.1` | `1.1.1` | Adds PG19 support |
+| [`fsm_core`](/ext/e/fsm_core/) | `1.1.0` | `1.4.2` | PG15–19. Requires `pg_cron`. Uses AGPL-3.0-only from 1.4.0 and includes a `1.4.1 → 1.4.2` upgrade script |
+| `gdal38` | `3.8.5` | `3.8.5` | RPM only. Disables the EL8 build target |
+| [`geoip`](/ext/e/geoip/) | `0.4.0` | `0.4.0-2` | Adds PG19 support using the same snapshot. The DEB version sorts below the old `+git` package |
+| `graphblas` | `10.5.2` | `10.5.3` | Dependency for LAGraph and OneSparse |
+| `groonga` | RPM `16.1.5`<br>DEB `16.1.3` | RPM `16.1.9-1`<br>DEB `16.1.8` | Includes MeCab and Arrow 26 support. EL9/10 use 16.1.9. Debian 12 retains 16.0.5 |
+| `groonga-bin` | — | `16.0.5-1` | DEB only. Debian 12 command-line tools |
+| `groonga-token-filter-stem` | — | `16.0.5-1` | DEB only. Debian 12 stemming filter |
+| [`h3`](/ext/e/h3/) | `4.5.0` | `4.5.0` | PG17–19. Adds PG19 support |
+| `haproxy` | `3.4.7` | `3.4.9` | Fixes an HTTP/3 crash and an HTTP/2 connection leak. OpenSSL compatibility builds require `limited-quic` in `global` to enable QUIC |
+| [`hashtypes`](/ext/e/hashtypes/) | `0.1.5` | `0.1.5` | Adapts to the PG19 variable-length data interface |
+| [`hdfs_fdw`](/ext/e/hdfs_fdw/) | `2.3.3` | `2.4.0` | DEB only. PG15–19 on Debian and Ubuntu |
+| [`hdr_histogram`](/ext/e/hdr_histogram/) | `1.0.0` | `1.0.0` | Adds PG19 support |
+| `hunspell_*` | `1.0` | `1.0` | Adds PG19 support for 10 dictionaries |
+| [`hydra`](/ext/e/columnar/) | `1.1.2-1` | `1.1.2-2` | Rebuilds `columnar` for PG15–16. The RPM includes bitcode in the main package |
+| [`iban`](/ext/e/iban/) | — | `1.2.0` | PG15–18. IBAN type with checksum validation |
+| [`icu_ext`](/ext/e/icu_ext/) | `1.11.0` | `1.11.0` | RPM only. Adds PG19 support via PGDG |
+| [`imgsmlr`](/ext/e/imgsmlr/) | `1.0` | `1.0.0-1` | Adds PG19 support using the same Git snapshot |
+| [`index_advisor`](/ext/e/index_advisor/) | `0.2.1` | `0.2.1` | Adds PG19 support |
+| [`is_jsonb_valid`](/ext/e/is_jsonb_valid/) | `0.1.4` | `0.1.4` | Adds PG19 support |
+| [`istore`](/ext/e/istore/) | `0.1.12` | `0.1.12` | Adds PG19 support |
+| `ivorysql-15` | — | `2.3-1` | PG15.3 with PL/iSQL and orafce 3.18. RPMs cover EL9/10 |
+| `ivorysql-16` | — | `3.4-1` | PG16.4. RPMs cover EL9/10 |
+| `ivorysql-17` | — | `4.6-1` | PG17.6. RPMs cover EL9/10 |
+| `ivorysql-18` | `5.6-1` | `5.6-2` | PG18.6. This batch updates RPMs on EL9/10 |
+| `ivorysql-18-contrib` | RPM `5.6-1PGSTY`<br>DEB `5.6` | RPM `5.6-6`<br>DEB `5.6-4` | Bundles pgvector 1.0.0 and PGroonga 4.1.1 and fixes a PostGIS raster issue. Rebuilt with Groonga 16.1.9 on EL9/10 |
+| `ivorysql-19` | — | `6.0-2` | PG19.0. Installs the server and private libpq under `/usr/ivory-19`. PG18 stays at 5.6 |
+| [`jdbc_fdw`](/ext/e/jdbc_fdw/) | `0.5.0` | `0.5.0` | Applies a PG19 compatibility patch |
+| [`jev`](/ext/e/jev/) | `0.2.1` | `0.2.1` | Adds PG19 support and fills gaps in PG18 packages for both architectures |
+| [`jsonschema`](/ext/e/jsonschema/) | `0.1.11-1` | `0.1.11-2` | Rebuilt with pgrx 0.20.1 |
+| [`jsquery`](/ext/e/jsquery/) | — | `1.2-1` | RPM only. Adds PG19 on EL9/10 from upstream commit f43eabd |
+| [`kafgres`](/ext/e/kafgres/) | `0.3.2` | `0.3.3` | PG15–19. Adapts logical decoding for PG19 |
+| [`kafka_fdw`](/ext/e/kafka_fdw/) | `0.0.3` | RPM `0.0.3-3`<br>DEB `0.0.3-2` | Adapts to PG19 tuplestore using the same snapshot. The DEB version sorts below the old `+git` package |
+| `keepalived` | `2.4.3-1` | `2.4.3-3` | RPM only. EL9.9/10.3, PGDG revision 3 |
+| `lagraph` | `1.2.2` | `1.2.2` | Rebuilt with GraphBLAS 10.5.3 |
+| [`lead`](/ext/e/tin/) | `1.0.6-1` | `1.0.6-2` | PG17–19. Adapts to PG19 planner hooks |
+| `libduckdb` | `1.5.5` | `1.5.6` | Release of 1.5.6 deferred pending upstream debug symbols |
+| `libpgfeutils15` | `15.19` | `15.20` | RPM only. Updates the frontend static library |
+| `libpgfeutils16` | `16.15` | `16.16` | RPM only. Updates the frontend static library |
+| `libpgfeutils17` | `17.11` | `17.12` | RPM only. Updates the frontend static library |
+| `libpgfeutils18` | `18.6` | `18.7` | RPM only. Updates the frontend static library |
+| [`libx509pq`](/ext/e/libx509pq/) | `1.3` | `1.3` | Adds PG19 support |
+| [`log_fdw`](/ext/e/log_fdw/) | `1.5` | `1.5` | Adds PG19 support |
+| [`logerrors`](/ext/e/logerrors/) | `2.1.5` | `2.1.6` | DEB only. Adds PG19 support |
+| [`logical_ddl`](/ext/e/logical_ddl/) | `0.1.0` | `0.1.0` | Applies a PG19 compatibility patch |
+| [`login_hook`](/ext/e/login_hook/) | `1.9` | `1.9` | Adds PG19 support |
+| [`lolor`](/ext/e/lolor/) | `1.2.3` | `1.2.3` | Rebuilt with pgEdge 15–18 |
+| [`lower_quantile`](/ext/e/lower_quantile/) | `1.0.3` | `1.0.3` | Adds PG19 support |
+| [`macavity`](/ext/e/macavity/) | `0.2.0` | `0.2.1` | Adapts to PG19 server headers |
+| [`md5hash`](/ext/e/md5hash/) | `1.0.1` | `1.0.1` | Adds PG19 support |
+| [`mimeo`](/ext/e/mimeo/) | `1.5.1` | `1.5.1` | RPM only. Adds PG19 support |
+| `mimus-19` | — | `19.0.2-10` | PG19.0 with io_uring enabled. Fixes standalone index creation in Babelfish and selective exports in `pg_dump`. Upgrade the kernel and all installed companion packages in one transaction |
+| `mimus-19-anon` | — | `3.4.0-10` | Data masking |
+| `mimus-19-babelfish` | — | `7.0.0-10` | T-SQL and TDS support. Fixes guest membership cleanup for mapped logins |
+| `mimus-19-contrib` | — | `19.0.2-10` | PostgreSQL contrib modules for Mimus 19.0.2 |
+| `mimus-19-credcheck` | — | `6.0-10` | Credential policies |
+| `mimus-19-cron` | — | `1.6.8-10` | Scheduled jobs |
+| `mimus-19-dev` | — | `19.0.2-10` | DEB only. Headers and PGXS. The RPM is `mimus-19-devel` |
+| `mimus-19-devel` | — | `19.0.2-10` | RPM only. Headers and PGXS. The DEB is `mimus-19-dev` |
+| `mimus-19-documentdb` | — | `1.2-10` | MongoDB compatibility extension. Fixes logical backups |
+| `mimus-19-lolor` | — | `1.2.3-10` | Logical replication of large objects |
+| `mimus-19-mysql` | — | `1.0-10` | `pg_mysql` 1.0. Fixes `UPDATE` assignment order and affected row counts |
+| `mimus-19-pg-stat-monitor` | — | `2.4.1-10` | SQL statistics |
+| `mimus-19-pgaudit` | — | `19.0-10` | Audit logging |
+| `mimus-19-pgtde` | — | `2.3.0-10` | TDE backup, rewind, and upgrade tools |
+| `mimus-19-postgis` | — | `3.7.0-10` | Geometry and topology |
+| `mimus-19-set-user` | — | `4.3.0-10` | Role switching audit |
+| `mimus-19-snowflake` | — | `2.6.1-10` | Snowflake IDs |
+| `mimus-19-spock` | — | `5.0.15-10` | Multi-master replication. Expired snapshots can prevent scale-out. Node cleanup can also block on DEB systems |
+| `mimus-19-vchord` | — | `1.5.0-10` | VectorChord vector indexes |
+| `mimus-19-vector` | — | `1.0.0-10` | pgvector similarity search |
+| `mimus-19-wal2json` | — | `2.7-10` | JSON output for logical decoding |
+| [`mobilitydb`](/ext/e/mobilitydb/) | `1.3.1` | `1.3.3-2` | PG15–19. Adds a license notice. `mobilitydb_datagen` lacks a `1.3.2 → 1.3.3` upgrade script |
+| [`mongo_fdw`](/ext/e/mongo_fdw/) | `5.5.3` | RPM `5.5.3`<br>DEB `5.6.0` | Adds PG19 support. The RPM uses libmongoc 2 with legacy EJSON compatibility. DEBs now cover PG15–19. The PIG 1.14.1 catalog lists 5.6.0 for both |
+| [`multicorn`](/ext/e/multicorn/) | `3.2` | `3.2-2` | DEB only. Fixes Python initialization on PG19. Install the matching `python3-multicorn` on PG15–19 |
+| `mysqlcompat` | `0.0.7` | `0.0.7` | DEB only. SQL recipe. PG14–18 packages are available only on resolute |
+| `nginx` | `1.31.8` | `1.31.10` | Separate upstream `nginx` repository, mainline branch |
+| `nginx-module-acme` | `1.31.8+0.4.1` | `1.31.10+0.4.2` | Separate upstream `nginx` repository. Matches the Nginx build version |
+| [`nominatim_fdw`](/ext/e/nominatim_fdw/) | `2.3` | `2.3` | Adds PG19 support. PGDG supplies the RPMs |
+| [`numeral`](/ext/e/numeral/) | `1.3-6` | `1.3-7` | RPM only. Adds PG19 support and bundles bitcode in the main package |
+| [`oai_fdw`](/ext/e/oai_fdw/) | `1.16.0` | `1.16.0` | Adds PG19 support |
+| [`odbc_fdw`](/ext/e/odbc_fdw/) | `0.6.1` | `0.6.1` | DEB only. Adds PG19 support |
+| [`omni_*`](/ext/e/omni/) | RPM `20250120` / `20250507` / `20251108`<br>DEB `20250120` / `20251108` | `20260212` | Omnigres for PG15–18. PG19 awaits a deparser port |
+| [`omnisketch`](/ext/e/omnisketch/) | `1.0.2` | `1.0.2` | Adapts to PG19 server headers |
+| [`onesparse`](/ext/e/onesparse/) | `1.0.0` | `1.0.0` | GraphBLAS 10.5.3, LAGraph 1.2.2 |
+| [`online_advisor`](/ext/e/online_advisor/) | `1.0` | `1.0` | PG15–18. PG19 support deferred |
+| `openhalodb-18` | `18.6` | `18.6.1` | RPM recipe only. Includes aux_mysql 1.9 |
+| `openhalodb-19` | — | `19.0.0-2` | PG19.0 with `aux_mysql` 2.0. Covers EL9/10 and five Debian and Ubuntu releases |
+| `orioledb-16` | `1.10.3-1` | `1.10.3-3` | PG16.15. Rebuilt with the matching SDK |
+| `orioledb-17` | `1.10.3-1` | `1.10.3-3` | PG17.11. Rebuilt with the matching SDK |
+| `orioledb-18` | `1.10.3-1` | `1.10.3-3` | PG18.6. Rebuilt with the matching SDK |
+| [`pagevis`](/ext/e/pagevis/) | `0.1` | `0.1` | Adds PG19 support |
+| [`parray_gin`](/ext/e/parray_gin/) | `1.5.0` | `1.5.0` | Adds PG19 support |
+| [`passwordcheck_cracklib`](/ext/e/passwordcheck_cracklib/) | `3.2.1` | `3.2.1` | Adds PG19 support |
+| [`passwordpolicy`](/ext/e/passwordpolicy/) | `2.0.6` | `2.0.6` | Adds PG19 support. PGDG supplies the RPMs |
+| `pdu` | `3.0.25.12` | `3.0.25.12-2` | PG15–18 command-line tool using the same snapshot. The DEB version sorts below the old `+git` package |
+| `percona-telemetry-agent` | `1.0.3` | — | Package withdrawn |
+| [`periods`](/ext/e/periods/) | RPM `1.2.3`<br>DEB — | `1.2.3` | Adds PG19 support and missing DEBs |
+| [`permuteseq`](/ext/e/permuteseq/) | `1.2.2` | `1.2.2` | Adapts to PG19 tuple headers |
+| [`pg4ml`](/ext/e/pg4ml/) | `2.0` | `2.0` | Adds PG19 support |
+| [`pg_accumulator`](/ext/e/pg_accumulator/) | `1.2.0` | `1.2.0` | Adds PG19 support |
+| [`pg_acl`](/ext/e/acl/) | `1.0.4` | `1.0.4` | Adds PG19 support |
+| `pg_adhoc` | `19.0` | `19.1` | RPM only. PG18–19. Requires the same version of `pg_filedump`. PG19 uses static linking |
+| [`pg_agent_gate`](/ext/e/pg_agent_gate/) | `0.4.1` | `0.4.5` | PG18–19. Built with pgrx 0.20.1 |
+| [`pg_ai_query`](/ext/e/pg_ai_query/) | `0.1.1` | `0.1.1` | Fixes PG19 builds on EL9/10 and adds PG19 packages for Debian 13 and Ubuntu 24.04/26.04 |
+| [`pg_anon`](/ext/e/anon/) | `3.3.2-1` | `3.4.0` | PG15–19. Rebuild `anon` according to the upstream 3.4 upgrade guide |
+| [`pg_arraymath`](/ext/e/arraymath/) | `1.1` | `1.1.0-1` | Adds PG19 support using the same Git snapshot |
+| `pg_ash` | `1.2` | `2.0` | The extension name is `ash`. The old package was 1.2. Version 1.5 has only a PG19 recipe. RPMs switch to noarch. DEBs add PG19 and more distributions |
+| [`pg_auditor`](/ext/e/pg_auditor/) | `0.3` | `0.3.0-1` | Adds PG19 support using the same Git snapshot |
+| [`pg_auth_mon`](/ext/e/pg_auth_mon/) | `5.0` | `5.0` | Adds PG19 support. PGDG supplies the RPMs |
+| [`pg_background`](/ext/e/pg_background/) | `2.0.4` | `2.0.5` | Adds PG19 support and reports exits before PID registration. PGDG supplies the RPMs |
+| [`pg_base36`](/ext/e/base36/) | `1.1.1` | `1.1.1` | Adds PG19 support |
+| [`pg_base58`](/ext/e/pg_base58/) | `0.0.1-2` | RPM `0.0.1-5`<br>DEB `0.0.1-6` | Rebuilt with pgrx 0.20.1 |
+| [`pg_base62`](/ext/e/base62/) | `0.0.1` | `0.0.1` | Adds PG19 support |
+| [`pg_bestmatch`](/ext/e/pg_bestmatch/) | `0.0.2-1` | RPM `0.0.2-4`<br>DEB `0.0.2-5` | Rebuilt with pgrx 0.20.1 |
+| [`pg_bigm`](/ext/e/pg_bigm/) | `1.2` | `1.2` | PG15–19, November 18 release. PGDG supplies the RPMs |
+| [`pg_bikram_sambat`](/ext/e/pg_bikram_sambat/) | `0.1.0` | `0.1.0` | Adds PG19 support |
+| [`pg_biscuit`](/ext/e/biscuit/) | `3.1.0` | `3.1.1` | PG16–19. Installs SQL files according to the upstream manifest |
+| [`pg_bulkload`](/ext/e/pg_bulkload/) | `3.1.23` | `3.1.23` | PG15–18. PG19 support deferred |
+| [`pg_byteamagic`](/ext/e/byteamagic/) | `0.2.4` | `0.2.4` | Adds PG19 support |
+| [`pg_bzip`](/ext/e/bzip/) | `1.0.0` | `1.0.0` | Adapts to PG19 variable-length attribute headers |
+| [`pg_cardano`](/ext/e/pg_cardano/) | `1.2.0-1` | `1.3.0` | PG15–19. Supports Cardano transaction decoding |
+| [`pg_cheat_funcs`](/ext/e/pg_cheat_funcs/) | `1.0` | `1.0` | PG15–18. PG19 support deferred |
+| [`pg_checksums`](/ext/e/pg_checksums/) | `1.4` | `1.4` | Adds PG19 support via PGDG |
+| [`pg_circuit`](/ext/e/pg_circuit/) | `0.1.0` | `0.1.0` | PG16–18. The package digest changed at the same version |
+| [`pg_cjk_parser`](/ext/e/pg_cjk_parser/) | `0.1.0` | `0.1.0` | PG15–18. PG19 support deferred |
+| [`pg_clickhouse`](/ext/e/pg_clickhouse/) | `0.11.1` | `0.11.1` | Adds PG19 support |
+| [`pg_column_tetris`](/ext/e/pg_column_tetris/) | `0.1.0` | `0.1.0` | Adds PG19 support |
+| [`pg_command_fw`](/ext/e/pg_command_fw/) | `0.1.0-1` | `0.1.0-4` | Rebuilt with pgrx 0.20.1 |
+| [`pg_convert`](/ext/e/convert/) | `0.1.0-1` | `0.1.0-4` | Rebuilt with pgrx 0.20.1 |
+| [`pg_cooldown`](/ext/e/pg_cooldown/) | `0.1` | `0.1` | Adds PG19 support |
+| [`pg_country`](/ext/e/country/) | `0.0.4` | `0.0.4` | Adds PG19 support |
+| [`pg_crash`](/ext/e/pg_crash/) | `0.3` | `0.3` | Adds PG19 support |
+| [`pg_csv`](/ext/e/pg_csv/) | `1.0.2` | `1.0.2` | RPM only. Adds PG19 support via PGDG |
+| [`pg_curl`](/ext/e/pg_curl/) | `2.5.0` | `2.5.0` | Adds PG19 support |
+| [`pg_datasentinel`](/ext/e/pg_datasentinel/) | `1.0` | `1.0` | PG15–18. PG19 tests failed |
+| [`pg_dbms_errlog`](/ext/e/pg_dbms_errlog/) | `2.4` | `2.4` | DEB only. Adds PG19 support |
+| [`pg_dbms_job`](/ext/e/pg_dbms_job/) | `2.0` | `2.1` | DEB only. PG15–19. Fixes worker counts and scheduler recovery |
+| [`pg_dbms_lock`](/ext/e/pg_dbms_lock/) | `2.0` | `2.0` | DEB only. Adds PG19 support |
+| [`pg_dbms_metadata`](/ext/e/pg_dbms_metadata/) | `1.0.0` | `1.1.0` | Adds PG19 support and handles DDL for enums and overloaded objects. PGDG supplies PG15/18/19 RPMs |
+| [`pg_describe`](/ext/e/pg_describe/) | `1.0.0` | `1.0.0` | Adapts to the PG19 tuplestore API |
+| [`pg_dirtyread`](/ext/e/pg_dirtyread/) | `2.8` | `2.8` | RPM only. Adds PG19 support |
+| [`pg_disorder`](/ext/e/pg_disorder/) | `0.1.0` | `0.1.0` | Applies a PG19 compatibility patch |
+| [`pg_dispatch`](/ext/e/pg_dispatch/) | `0.1.5` | `0.1.5` | Adds PG19 support on both architectures for EL9/10 |
+| [`pg_drop_events`](/ext/e/pg_drop_events/) | `0.1.0` | `0.1.0` | Adds PG19 support |
+| [`pg_duckdb`](/ext/e/pg_duckdb/) | `1.2.0` | `1.2.3` | PG15–19. Embeds DuckDB 2.0.1. Adds the `duckdb` foreign server and renames `duckdb.json` to `duckdb.any_json` |
+| [`pg_ducklake`](/ext/e/pg_ducklake/) | `1.0.3-1` | `1.1.0` | Adds PG19 support. On PG19, run in a separate instance from `pg_duckdb` |
+| [`pg_durable`](/ext/e/pg_durable/) | `0.2.9-1` | `0.2.9-2` | Rebuilt with pgrx 0.20.1 |
+| [`pg_duration`](/ext/e/pg_duration/) | `1.0.2` | `1.0.2` | PG17–19 |
+| [`pg_ecdsa`](/ext/e/pguecc/) | `1.0` | `1.0` | Adds PG19 support |
+| [`pg_emailaddr`](/ext/e/emailaddr/) | RPM `0-3`<br>DEB `0` | RPM `0-4`<br>DEB `0` | Adds PG19 support. The RPM bundles bitcode in the main package |
+| [`pg_enigma`](/ext/e/pg_enigma/) | `0.5.0-1` | `0.5.0-4` | Rebuilt with pgrx 0.20.1 |
+| [`pg_envvar`](/ext/e/envvar/) | `1.0.1` | `1.0.1` | Adds PG19 support |
+| [`pg_eviltransform`](/ext/e/pg_eviltransform/) | `0.0.7` | `0.0.9` | PG15–19, pgrx 0.20.1 |
+| [`pg_explain_ui`](/ext/e/explain_ui/) | `0.0.2-4` | `0.0.2-5` | Rebuilt with pgrx 0.20.1 |
+| [`pg_extra_time`](/ext/e/pg_extra_time/) | `2.1.0` | `2.1.0` | Adds PG19 support. PGDG supplies the RPMs |
+| [`pg_fact_loader`](/ext/e/pg_fact_loader/) | RPM —<br>DEB `2.0.1-1` | RPM `2.0.1`<br>DEB `2.0.1-3` | PG15–19. Architecture-independent SQL package. Adds missing packages on EL9/10 |
+| [`pg_failover_slots`](/ext/e/pg_failover_slots/) | `1.2.1` | RPM `1.2.1-2`<br>DEB `1.2.1` | Adds packages for the PG19 replication slot API on EL9/10. PGDG supplies the PG19 DEBs |
+| `pg_filedump` | `19.0` | `19.1` | RPM only. Adds `-F` and `-V` options for the free space map and visibility map |
+| [`pg_financial`](/ext/e/financial/) | `1.0.1` | `1.0.1` | Adds PG19 support |
+| [`pg_fio`](/ext/e/fio/) | `1.0` | `1.0` | Adds PG19 support |
+| [`pg_fkpart`](/ext/e/pg_fkpart/) | `1.7.0` | `1.7.0` | DEB only. Adds PG19 support |
+| [`pg_flight_recorder`](/ext/e/pgfr_record/) | `2.32.1` | `2.32.1` | Adds PG19 support |
+| [`pg_fsql`](/ext/e/pg_fsql/) | `1.1.0` | `1.1.0` | Adds PG19 support |
+| [`pg_fts`](/ext/e/pg_fts/) | `1.16.0` | `1.18.7` | PG17–19. Fixes wide-range BM25 Boolean filters. Upgrades from 1.18.6 require no index rebuild |
+| [`pg_geohash`](/ext/e/pg_geohash/) | RPM `1.0-4`<br>DEB `1.0` | RPM `1.0-5`<br>DEB `1.0` | Adds PG19 support. The RPM bundles bitcode in the main package |
+| [`pg_grammar_guard`](/ext/e/pg_grammar_guard/) | `0.4.9` | `0.5.0` | PG15–19, up to PG18 on EL8 |
+| [`pg_graphql`](/ext/e/pg_graphql/) | `1.6.3-1` | `1.6.3-2` | Rebuilt with pgrx 0.20.1 |
+| [`pg_gzip`](/ext/e/gzip/) | `1.1.1` | `1.1.1` | Adds PG19 support. PGDG supplies the RPMs |
+| [`pg_hashids`](/ext/e/pg_hashids/) | `1.3` | `1.3` | Adds PG19 support |
+| [`pg_hashlib`](/ext/e/hashlib/) | `1.1` | `1.1` | Adds PG19 support |
+| [`pg_html5_email_address`](/ext/e/pg_html5_email_address/) | `1.2.3` | `1.2.3` | Adds PG19 support |
+| [`pg_http`](/ext/e/http/) | `1.7.2` | `1.7.2` | Adds PG19 support via PGDG |
+| [`pg_icu_parser`](/ext/e/pg_icu_parser/) | `1.0.0` | `1.0.0` | Adds PG19 support |
+| [`pg_idkit`](/ext/e/pg_idkit/) | `0.4.0-1` | `0.4.0-4` | Rebuilt with pgrx 0.20.1 |
+| [`pg_improv`](/ext/e/pg_improv/) | `0.14.0-1` | `0.15.0` | Upstream supports PG19 |
+| [`pg_incremental`](/ext/e/pg_incremental/) | `1.6.1` | `1.6.1` | PG16–19 |
+| [`pg_integrity_checksums`](/ext/e/pg_integrity_checksums/) | `2.2.0` | `2.9.2` | Some XML and index checksums changed |
+| [`pg_isok`](/ext/e/pg_isok/) | `1.4.1` | `1.4.1` | Adds PG19 support |
+| [`pg_ivm`](/ext/e/pg_ivm/) | `1.17` | `1.17` | Adds PG19 support via PGDG |
+| [`pg_jieba`](/ext/e/pg_jieba/) | `2.0.1` | `2.0.1` | Adds PG19 support |
+| [`pg_jobmon`](/ext/e/pg_jobmon/) | `1.4.1` | `1.4.1` | DEB only. Adds PG19 support |
+| [`pg_json_diff`](/ext/e/pg_json_diff/) | `1.0` | `1.0` | Adds PG19 support |
+| [`pg_jsonschema`](/ext/e/pg_jsonschema/) | RPM `0.3.4`<br>DEB `0.3.4-1` | RPM `0.3.4`<br>DEB `0.3.4-4` | Rebuilt with pgrx 0.20.1 |
+| [`pg_kazsearch`](/ext/e/pg_kazsearch/) | `2.3.0-1` | `2.3.0-2` | PG16–19, pgrx 0.20.1 |
+| [`pg_kpart`](/ext/e/pg_kpart/) | `1.0` | RPM `1.0`<br>DEB `2.0` | Adapts to PG19 planner hooks. DEBs move to 2.0. The PIG 1.14.1 catalog also lists RPM version 2.0 |
+| [`pg_kv`](/ext/e/pg_kv/) | `0.1.0-1` | `0.1.0-2` | Rebuilt with pgrx 0.20.1 |
+| [`pg_lake`](/ext/e/pg_lake/) | `3.6.0` | `3.7.5` | PG16–19. Updates the SQL version of eight extensions to 3.7. Update `pgduck_server` and any installed `pg_lake_spatial` subpackage together. `pg_lake_benchmark` is source-only |
+| [`pg_later`](/ext/e/pg_later/) | `0.4.0-1` | `0.5.0` | PG15–19. EL9/10 drop PG13 packages with missing dependencies |
+| [`pg_lease`](/ext/e/pg_lease/) | `0.1.0` | `0.1.0` | RPM only. Adds PG19 support |
+| [`pg_lexo`](/ext/e/pg_lexo/) | `0.6.1-1` | `0.6.1-2` | PG16–19, pgrx 0.20.1 |
+| [`pg_lion`](/ext/e/pg_lion/) | `0.3.0` | `0.3.0` | PG16–19 |
+| [`pg_liquid`](/ext/e/pg_liquid/) | `0.1.7` | `0.1.7` | Adds PG19 support |
+| [`pg_living_assertions`](/ext/e/pg_living_assertions/) | `0.5.10` | `0.5.12` | PG15–19, up to PG18 on EL8 |
+| [`pg_local_cache`](/ext/e/pg_local_cache/) | `3.1.0` | `3.1.1` | PG15–19, up to PG18 on EL8 |
+| [`pg_math`](/ext/e/pg_math/) | `1.1.0` | `1.1.0` | Adds PG19 support |
+| [`pg_mentat`](/ext/e/pg_mentat/) | `1.20.0` | `1.22.0` | Rebuilt with pgrx 0.20.1 |
+| [`pg_meta`](/ext/e/meta/) | `0.4.0` | `0.4.0` | Adds PG19 support |
+| [`pg_mockable`](/ext/e/pg_mockable/) | `1.1.0` | `1.1.0` | Adds PG19 support |
+| `pg_mon` | `1.0` | `1.0` | DEB recipe only, PG15–16 |
+| [`pg_money`](/ext/e/pg_money/) | `0.3.0-1` | `0.3.0-2` | Rebuilt with pgrx 0.20.1 |
+| [`pg_mooncake`](/ext/e/pg_mooncake/) | `0.3.0` | `0.3.5` | PG15–19. Requires `pg_duckdb` 1.2.3+ and scanner 0.0.6. Mirroring supports `COPY TO` |
+| [`pg_nanotime`](/ext/e/pg_nanotime/) | `0.3.0` | `0.4.0` | PG17–19, up to PG18 on EL8. Upgrades preserve nanosecond precision |
+| [`pg_net`](/ext/e/pg_net/) | RPM `0.20.5` / `0.9.2`<br>DEB `0.20.5` / `0.9.2-1` | RPM `0.20.5` / `0.9.2`<br>DEB `0.20.5` / `0.9.2-2` | Adds PG19 support. EL9 and Ubuntu 22.04 use the 0.9.2 series. EL10 and other DEB platforms use 0.20.5 |
+| [`pg_noset`](/ext/e/noset/) | `0.3.0` | `0.3.0` | Adds PG19 support |
+| [`pg_oidc_validator`](/ext/e/pg_oidc_validator/) | `1.1.0` | `1.1.0` | DEB only. PG18–19. Adapts to the jammy C++ toolchain |
+| [`pg_oidc_validator_rust`](/ext/e/oidc_validator/) | `0.1.0-2` | `0.1.0-3` | PG18–19, pgrx 0.20.1 |
+| [`pg_opencc`](/ext/e/opencc/) | `0.1.0` | `0.1.0` | Adds PG19 support |
+| [`pg_orca`](/ext/e/pg_orca/) | `1.0.0` | `1.1.0` | PG18–19. Fixes Xerces and optimizer issues |
+| [`pg_orphaned`](/ext/e/pg_orphaned/) | `1.0` | `1.0.0-1` | Adds PG19 support using the same Git snapshot |
+| [`pg_parquet`](/ext/e/pg_parquet/) | `0.5.1` | `0.6.2` | PG15–19. Built with pgrx 0.20.1 |
+| [`pg_partman`](/ext/e/pg_partman/) | `5.5.0` | `5.5.1` | Adds PG19 support and fixes partition lock waits |
+| [`pg_pathcheck`](/ext/e/pg_pathcheck/) | `0.9.1` | `0.9.1` | PG17–18. Switches to the PGSTY identifier |
+| [`pg_permissions`](/ext/e/pg_permissions/) | `1.4.1` | `1.6` | Adds PG19 support. Privilege views include PUBLIC |
+| [`pg_pinecone`](/ext/e/pg_pinecone/) | — | `0.15.0` | PG17–19 on both architectures for EL9/10, Debian 12/13, and Ubuntu 22.04/24.04/26.04. Enable `vector` first |
+| [`pg_pinyin`](/ext/e/pg_pinyin/) | `0.0.8` | `0.0.10` | pgrx 0.20.1. Minimum PG versions are 15.20, 16.16, 17.12, 18.7, and 19.0 |
+| [`pg_plan_filter`](/ext/e/plan_filter/) | `1.0.0` | `1.0.0` | Adapts to PG19 planner hooks |
+| [`pg_plan_guard`](/ext/e/pg_plan_guard/) | — | `1.2.0` | PG19. Detects query plan changes with `pg_plan_advice` |
+| [`pg_policy`](/ext/e/pg_policy/) | `0.1.0` | `0.1.0` | Adds PG19 support |
+| [`pg_polyline`](/ext/e/pg_polyline/) | `0.0.1-1` | RPM `0.0.1-5`<br>DEB `0.0.1-4` | Rebuilt with pgrx 0.20.1 |
+| [`pg_prefix`](/ext/e/prefix/) | `1.2.11` | `1.2.11` | RPM only. Adds PG19 support via PGDG |
+| [`pg_prioritize`](/ext/e/prioritize/) | — | `1.0.4` | DEB only. Adds missing PG19 packages and fixes a README conflict |
+| [`pg_profile`](/ext/e/pg_profile/) | `4.16` | `4.16` | Adds PG19 support. PGDG supplies the RPMs |
+| [`pg_projection`](/ext/e/pg_projection/) | `1.0.0` | `1.0.0` | Adds PG19 support |
+| [`pg_promise_guard`](/ext/e/pg_promise_guard/) | — | `0.2.12` | PG15–19. Checks for unenforced constraints, invalid indexes, and disabled triggers |
+| [`pg_protobuf`](/ext/e/pg_protobuf/) | `1.0` | `1.0` | Adds PG19 support |
+| [`pg_qos`](/ext/e/qos/) | `1.1.0` | RPM `1.1.0-2`<br>DEB `1.1.0` | Adapts to PG19. SQL version 1.1. RPMs remove a redundant PGXS RUNPATH for EL10 compatibility |
+| [`pg_query_rewrite`](/ext/e/pg_query_rewrite/) | `0.0.5` | `0.0.5` | PG15–18. PG19 support deferred |
+| [`pg_random`](/ext/e/random/) | `2.0.0` | `2.0.0` | Adds PG19 support |
+| [`pg_rational`](/ext/e/pg_rational/) | `0.0.3` | `0.0.3` | RPM only. Adds PG19 support |
+| [`pg_readme`](/ext/e/pg_readme/) | `0.7.1` | `0.7.1` | Adds PG19 support. PGDG supplies the RPMs |
+| [`pg_readonly`](/ext/e/pg_readonly/) | `1.0.6` | `1.0.6` | Adds PG19 support. PGDG supplies the RPMs |
+| [`pg_redis_pubsub`](/ext/e/redis/) | `0.0.1` | `0.0.1` | Adds PG19 support |
+| [`pg_regresql`](/ext/e/pg_regresql/) | `2.1.0` | `2.2.1` | PG15–19. Restores statistics and adds PG19 hooks |
+| [`pg_relation_sql`](/ext/e/pg_relation_sql/) | `0.2.2` | `0.2.2` | Adds PG19 support |
+| [`pg_relusage`](/ext/e/pg_relusage/) | `1.0.2` | `1.0.2` | Adds PG19 support |
+| [`pg_render`](/ext/e/pg_render/) | `0.1.3-1` | `0.1.4` | PG15–19 |
+| [`pg_retry`](/ext/e/pg_retry/) | `1.0.0` | `1.0.0` | PG17–19 |
+| [`pg_rewrite`](/ext/e/pg_rewrite/) | `2.2` | `2.2` | Adds PG19 support via PGDG |
+| [`pg_roaringbitmap`](/ext/e/roaringbitmap/) | `1.3.0` | `1.3.0` | Adds PG19 support via PGDG |
+| [`pg_roast`](/ext/e/pg_roast/) | `1.0` | `1.0` | Adds PG19 support |
+| [`pg_rrf`](/ext/e/pg_rrf/) | `0.0.3-1` | `0.0.3-4` | Rebuilt with pgrx 0.20.1 |
+| [`pg_rrule`](/ext/e/pg_rrule/) | `0.3.0` | `0.3.0` | RPM only. Adds PG19 support |
+| [`pg_rusage`](/ext/e/pg_rusage/) | `1.0` | `1.0` | Adds PG19 support |
+| [`pg_savior`](/ext/e/pg_savior/) | `0.1.0` | `0.1.0` | Applies a PG19 compatibility patch |
+| [`pg_schedoc`](/ext/e/schedoc/) | `0.0.2` | `0.0.2-2` | Adds PG19 support using the same snapshot. The DEB version sorts below the old `+git` package |
+| `pg_schedoc_13` | — | — | RPM only. Removed from EL9/10 due to missing dependencies |
+| [`pg_search`](/ext/e/pg_search/) | `0.26.6` | `0.28.0` | Adds PG19 support. When upgrading across 0.27.0, upgrade replicas first, then rebuild vector indexes. EL8 upgrades from 0.26.6 |
+| [`pg_semver`](/ext/e/semver/) | `0.42.0` | `0.43.0` | Adds PG19 support via PGDG. Validate SemVer before upgrading |
+| [`pg_session_jwt`](/ext/e/pg_session_jwt/) | `0.5.0-1` | `0.5.0-3` | Rebuilt with pgrx 0.20.1 |
+| [`pg_similarity`](/ext/e/pg_similarity/) | RPM `1.0`<br>DEB — | `1.0` | Adapts to PG19 8-bit types and adds missing DEBs |
+| [`pg_slug_gen`](/ext/e/pg_slug_gen/) | `1.0.0` | `1.0.0` | Adds PG19 support |
+| [`pg_smtp_client`](/ext/e/pg_smtp_client/) | `0.2.1-1` | `0.2.1-4` | Rebuilt with pgrx 0.20.1 |
+| [`pg_snakeoil`](/ext/e/pg_snakeoil/) | `1.4` | `1.4` | RPM only. Adds PG19 support via PGDG |
+| [`pg_sorted_heap`](/ext/e/pg_sorted_heap/) | `0.14.0` | `0.14.0` | PG16–18. PG19 support deferred. DEBs switch to the PGSTY identifier |
+| [`pg_sqlog`](/ext/e/pg_sqlog/) | `1.7` | `1.7.0-1` | Adds PG19 support using the same Git snapshot |
+| [`pg_stat_backtrace`](/ext/e/pg_stat_backtrace/) | `1.0.0` | `1.0.0` | Adds PG19 support |
+| [`pg_stat_ch`](/ext/e/pg_stat_ch/) | `0.4.0` | `0.4.3` | PG16–19. SQL version 0.4. Fixes error event collection and a queue lock crash |
+| [`pg_stat_monitor`](/ext/e/pg_stat_monitor/) | `2.4.0` | `2.4.1` | Generates plan text on demand. Adds missing PG18–19 RPMs and PG19 DEBs |
+| [`pg_stat_plans`](/ext/e/pg_stat_plans/) | `2.1.1` | `2.1.1` | PG16–19 |
+| [`pg_stat_tcpinfo`](/ext/e/pg_stat_tcpinfo/) | `1.1` | `1.1` | Adds PG19 support via PGDG |
+| [`pg_statecharts`](/ext/e/pg_statecharts/) | `0.1.0` | `0.2.0` | PG16–19. Includes pg_statecharts_dev |
+| [`pg_statement_rollback`](/ext/e/pg_statement_rollback/) | `1.6` | `1.6` | Applies a PG19 compatibility patch |
+| [`pg_statkit`](/ext/e/pg_statkit/) | `1.1.0-1` | `1.1.0-2` | Rebuilt with pgrx 0.20.1 |
+| [`pg_statvfs`](/ext/e/pg_statvfs/) | `1.0` | `1.0` | Adds PG19 support |
+| [`pg_statviz`](/ext/e/pg_statviz/) | `1.2.1` | `1.2.1` | Adds PG19 support. PGDG supplies the DEBs |
+| [`pg_stl`](/ext/e/pg_stl/) | `1.0.0` | `1.0.0` | Adapts to PG19 tuple headers |
+| [`pg_store_plans`](/ext/e/pg_store_plans/) | `1.10` | `1.10` | PG15–18. PG19 support deferred |
+| [`pg_strict`](/ext/e/pg_strict/) | `1.0.5-1` | `1.1.0` | PG15–19, up to PG18 on EL8. No SQL upgrade script from 1.0.5 |
+| [`pg_strom`](/ext/e/pg_strom/) | `3.5` | `6.1-2PGSTY` | RPM only. PG15–18 on EL9/10 x86_64. Requires CUDA 13.1 and Arrow 23. EL10 drops PG14 packages with missing dependencies |
+| [`pg_summarize`](/ext/e/pg_summarize/) | `0.0.1-6` | `0.0.1-7` | Rebuilt with pgrx 0.20.1 |
+| [`pg_synonym`](/ext/e/pg_synonym/) | `1.0.0` | `1.0.0` | Adds PG19 support |
+| [`pg_table_range`](/ext/e/pg_table_range/) | `0.1.2-1` | `0.1.2-2` | RPM only. PG16–19, pgrx 0.20.1 |
+| [`pg_task`](/ext/e/pg_task/) | `3.0.0` | `3.0.0` | Adds PG19 support |
+| [`pg_text_semver`](/ext/e/pg_text_semver/) | `1.2.1` | `1.2.1` | Adds PG19 support |
+| [`pg_textsearch`](/ext/e/pg_textsearch/) | `1.5.1` | RPM `1.5.1`<br>DEB `1.6.1` | PG17–19. The December 9 PGDG RPM was 1.6.0. The PIG 1.14.1 catalog lists 1.6.1 for both RPM and DEB |
+| [`pg_tiktoken`](/ext/e/pg_tiktoken/) | RPM `0.0.1`<br>DEB `0.0.1-1` | RPM `0.0.1-6`<br>DEB `0.0.1-5` | Built from the same snapshot with pgrx 0.20.1. The DEB version sorts below the old `+git` package |
+| [`pg_tiktoken_c`](/ext/e/pg_tiktoken_c/) | `1.1` | `1.1` | Adds PG19 support |
+| `pg_timeit` | `1.0` | `1.0` | DEB only. PG19 has a build recipe only. Packages cover PG12–17 on amd64 |
+| [`pg_timeseries`](/ext/e/timeseries/) | `0.2.1` | `0.2.1` | Adds PG19 support |
+| [`pg_tle`](/ext/e/pg_tle/) | `1.5.3` | `1.5.3` | Adds PG19 support. PGDG supplies the RPMs |
+| [`pg_tokenizer`](/ext/e/pg_tokenizer/) | `1.1.0` | `1.3.0` | Faster caching and native tsvector support |
+| [`pg_tracing`](/ext/e/pg_tracing/) | `0.1.3` | `0.1.3` | PG15–18. PG19 support deferred |
+| [`pg_track_optimizer`](/ext/e/pg_track_optimizer/) | `0.9.2` | `0.9.2` | PG17–18. PG19 support deferred. DEBs switch to the PGSTY identifier |
+| [`pg_tre`](/ext/e/pg_tre/) | `4.6.2` | `4.6.7` | PG17–19. Fixes missed results in index scans |
+| [`pg_trickle`](/ext/e/pg_trickle/) | `0.108.3-1` | `0.108.3-2` | PG18–19, pgrx 0.20.1 |
+| [`pg_try_cast`](/ext/e/pg_try_cast/) | `1.0.0` | `1.0.0` | PG16–19 |
+| [`pg_ttl_index`](/ext/e/pg_ttl_index/) | `3.0.0` | `3.0.0` | Adds PG19 support |
+| [`pg_turbovec`](/ext/e/pg_turbovec/) | `2.15.0` | `2.17.1` | PG15–19. Fixes index transactions and crash recovery. Supports index filter columns. Upgrades from 2.16.4 to 2.17.0 can retain existing indexes |
+| [`pg_typeid`](/ext/e/typeid/) | `0.4.1-1` | `0.4.1-2` | Rebuilt with pgrx 0.20.1 |
+| [`pg_tzf`](/ext/e/tzf/) | `0.3.1-1` | `0.4.0` | PG15–19 |
+| [`pg_uint128`](/ext/e/uint128/) | `1.2.0` | `1.4.0` | PG15–19. Fixes operator commutators |
+| [`pg_upless`](/ext/e/pg_upless/) | `0.0.3` | `0.0.3` | Adds PG19 support |
+| [`pg_uri`](/ext/e/uri/) | `1.20251029` | `1.20251029` | Adds PG19 support. PGDG supplies the RPMs |
+| [`pg_utl_smtp`](/ext/e/pg_utl_smtp/) | RPM `2.0`<br>DEB `2.0.0` | RPM `2.0`<br>DEB `2.0.0` | Adds PG19 support. PGDG supplies the RPMs |
+| [`pg_uuid_v8`](/ext/e/pg_uuid_v8/) | `1.1.0` | `1.1.0` | Adds PG19 support |
+| [`pg_uuidv7`](/ext/e/pg_uuidv7/) | `1.7.0` | `1.7.0` | DEB only. Adds PG19 support. The PIG 1.14.1 catalog lists 1.8.0 |
+| [`pg_variables`](/ext/e/pg_variables/) | `1.2.5-1` | RPM `1.2.5-2PGSTY`<br>DEB `1.2.5-3` | Fixes record copying and EL8 macros. PG15–18 move to 1.2.5-2. Adds missing PG19 RPMs and DEBs |
+| [`pg_vault`](/ext/e/supabase_vault/) | `0.3.2` | `0.3.2` | Adds PG19 support |
+| [`pg_vault_tde`](/ext/e/pg_vault_tde/) | `1.7.2` | `1.7.2` | Replaces EL9/10 packages at the same version. Splits DEB packaging files |
+| [`pg_vectorize`](/ext/e/vectorize/) | `0.27.1-1` | `0.27.1-2` | Rebuilt with pgrx 0.20.1 |
+| [`pg_vectorsearch`](/ext/e/pg_vectorsearch/) | `0.1.0` | `0.2.0` | PG18–19. Uses an unversioned library name |
+| [`pg_wait_sampling`](/ext/e/pg_wait_sampling/) | `1.1.11` | `1.1.11` | RPM only. Adds PG19 support via PGDG |
+| [`pg_warren`](/ext/e/pg_warren/) | `0.8.0-1` | `0.8.0-2` | Rebuilt with pgrx 0.20.1 |
+| [`pg_weighted_statistics`](/ext/e/weighted_statistics/) | `1.0.0` | `1.0.0` | Adds PG19 support |
+| [`pg_when`](/ext/e/pg_when/) | `0.1.10` | `0.1.11` | Rebuilt with pgrx 0.20.1 |
+| [`pg_xenophile`](/ext/e/pg_xenophile/) | `0.8.3` | `0.8.3` | Adds PG19 support |
+| [`pg_xxhash`](/ext/e/xxhash/) | `0.0.1` | `0.0.1` | Adds PG19 support |
+| [`pg_zstd`](/ext/e/zstd/) | `1.1.2` | `1.1.2` | Adds PG19 support |
+| [`pgactive`](/ext/e/pgactive/) | `2.1.9` | `2.1.10` | Adds PG19 support. Requires the November PostgreSQL security update |
+| [`pgaudit`](/ext/e/pgaudit/) | `1.6.3` / `1.7.1` | `1.7.2` | RPM only. Updates PG15 to 1.7.2 and drops PG14. PGDG supplies PG16–19, with 19.0 for PG19 |
+| [`pgautofailover`](/ext/e/pgautofailover/) | `2.2` | `2.2` | RPM only. PG18. PG19 support deferred |
+| [`pgbouncer_fdw`](/ext/e/pgbouncer_fdw/) | `1.4.0` | `1.4.0` | DEB only. Adds PG19 support |
+| [`pgbson`](/ext/e/pgbson/) | `2.2.0` | RPM `2.2.0-2PGSTY`<br>DEB `2.2.0` | Adds PG19 support. PG15–18 RPMs link against libbson 1 on EL9 and 2 on EL10. EL10 drops PG14 packages with missing dependencies |
+| [`pgcalendar`](/ext/e/pgcalendar/) | `1.1.0` | `1.1.0` | Adds PG19 support on both architectures for EL9/10 |
+| [`pgclone`](/ext/e/pgclone/) | `4.4.2` | RPM `4.10.0`<br>DEB `4.10.0-2` | Adds PG19 support. Restart PostgreSQL before updating the extension. EL8 updates PG15–18. DEBs add JIT package version constraints |
+| [`pgcollection`](/ext/e/collection/) | `2.1.3` | `2.1.3` | Adds PG19 support |
+| `pgcopydb` | `0.18` | `0.18` | RPMs add PG19 support and use static frontend libraries. DEBs isolate clone tests and match the PostgreSQL tools |
+| [`pgcozy`](/ext/e/pgcozy/) | `1.0` | `1.0` | Adds PG19 support |
+| [`pgcryptokey`](/ext/e/pgcryptokey/) | `0.85` | `0.85` | Adds PG19 support |
+| [`pgdd`](/ext/e/pgdd/) | `0.6.1-1` | `0.6.1-4` | PG15–19. Built with pgrx 0.20.1. DEBs exclude packages bundled with the source |
+| [`pgdisablelogerror`](/ext/e/pgdisablelogerror/) | `1.0` | `1.0` | DEB only. Adds PG19 support |
+| `pgdog` | `0.1.63` | `0.1.68` | Adds `SHOW CONNECTED_CLIENTS` to the connection pooler and fixes non-ASCII parameter handling |
+| `pgedge-15` | `15.19` | `15.20-2` | Spock 5.0.15, LLVM JIT |
+| `pgedge-16` | `16.15` | `16.16-2` | Spock 5.0.15, LLVM JIT |
+| `pgedge-17` | `17.11` | RPM `17.12-3PGSTY`<br>DEB `17.12-2` | Spock 5.0.15 with LLVM JIT. RPMs support the package names `lolor_17`, `snowflake_17`, and `spock_17` |
+| `pgedge-18` | `18.6` | `18.7-2` | Spock 5.0.15, LLVM JIT |
+| `pgedge-19` | — | `19.0-1` | Adds PG19.0 with Spock 5.0.15. RPMs cover EL9/10 |
+| [`pgelog`](/ext/e/pgelog/) | `1.0.2` | RPM `1.0.2-2PGSTY`<br>DEB `1.0.2` | Adds PG19 support. EL9/10 rebuild the noarch package with `pg_variables_19` |
+| [`pgexporter_ext`](/ext/e/pgexporter_ext/) | `0.2.5` | `0.2.5` | Adds PG19 support. PGDG supplies the RPMs |
+| [`pgextwlist`](/ext/e/pgextwlist/) | `1.20` | `1.20` | Adds PG19 support via PGDG |
+| [`pgfaceting`](/ext/e/pgfaceting/) | `0.2.0` | `0.2.0` | RPM only. Adds PG19 support via PGDG |
+| [`pgfincore`](/ext/e/pgfincore/) | `1.4.0` | `1.4.0` | Adds PG19 support via PGDG |
+| [`pggraph`](/ext/e/graph/) | `1.2.1-1` | `1.2.1-2` | Rebuilt with pgrx 0.20.1 |
+| [`pghydro`](/ext/e/pghydro/) | `6.6` | RPM `6.6-3`<br>DEB `6.6-2` | Adds PG19 support from source tag v.7.1 |
+| [`pgjq`](/ext/e/pgjq/) | `0.1.0` | `0.1.0` | RPMs cover PG15–17 and DEBs cover PG15–18. PG19 support deferred |
+| [`pgjwt`](/ext/e/pgjwt/) | `0.2.0` | `0.2.0` | Adds PG19 support |
+| [`pgl_ddl_deploy`](/ext/e/pgl_ddl_deploy/) | `2.2.1` | `2.2.1` | Adds PG19 support via PGDG |
+| [`pglinter`](/ext/e/pglinter/) | `2.0.0-1` | `2.0.0-3` | Rebuilt with pgrx 0.20.1 |
+| [`pglite_fusion`](/ext/e/pglite_fusion/) | `0.0.7` | `0.0.8` | Rebuilt with pgrx 0.20.1 |
+| [`pglock`](/ext/e/pglock/) | `1.0.0` | `1.0.0` | Adds PG19 support on both architectures for EL9/10 |
+| [`pglogical_ticker`](/ext/e/pglogical_ticker/) | `1.4.1` | `1.4.1` | Adds PG19 support. RPMs also cover PG15–17. PGDG supplies the DEBs |
+| [`pgmb`](/ext/e/pgmb/) | `1.0.0` | `1.0.0` | Adds PG19 support |
+| [`pgmemcache`](/ext/e/pgmemcache/) | `2.3.0` | `2.3.0` | RPM only. Recipes for PG15/19. PGDG supplies EL packages |
+| [`pgmemento`](/ext/e/pgmemento/) | `0.7.4` | `0.7.4` | Adds PG19 support |
+| [`pgmeminfo`](/ext/e/pgmeminfo/) | `1.0.1` | `1.0.1` | Adds PG19 support |
+| [`pgml`](/ext/e/pgml/) | `2.10.0` | `2.10.0` | RPM only. Drops PG14 and retains PG15–17 |
+| [`pgmnemo`](/ext/e/pgmnemo/) | `0.21.0` | `0.21.0` | PG17–19 |
+| [`pgmonitor`](/ext/e/pgmonitor/) | `2.2.0` | `2.2.0` | Adds PG19 support |
+| [`pgmp`](/ext/e/pgmp/) | `1.0.6` | `1.0.6` | Adds PG19 support. PGDG supplies the DEBs |
+| [`pgmq`](/ext/e/pgmq/) | `1.13.1` | `1.13.2` | Adds PG19 support. PGDG supplies the RPMs |
+| [`pgmqtt`](/ext/e/pgmqtt/) | `0.5.1-1` | `0.5.1-2` | Rebuilt with pgrx 0.20.1 |
+| [`pgnodemx`](/ext/e/pgnodemx/) | `2.0.1` | RPM `2.0.1-2`<br>DEB `2.0.1` | Adapts to the PG19 tuplestore API. PG19 packages on EL9/10 add the PostgreSQL license |
+| [`pgpcre`](/ext/e/pgpcre/) | `0.20190509` | `0.20190509` | RPM only. Adds PG19 support on EL9 with PCRE1 |
+| [`pgpdf`](/ext/e/pgpdf/) | `0.1.0` | `0.1.0` | Adapts to PG19 Datum pointers |
+| [`pgpool`](/ext/e/pgpool_adm/) | `4.7.3` | `4.7.4` | PGDG supplies PG15–19 packages. Fixes the `pgpool_regclass` build on PG19. SQL versions remain `pgpool_adm` 1.6, [`pgpool_recovery`](/ext/e/pgpool_recovery/) 1.4, and `pgpool_regclass` 1.0 |
+| [`pgproto`](/ext/e/pgproto/) | `0.5.0` | `0.5.0` | Adds PG19 support |
+| [`pgq`](/ext/e/pgq/) | `3.5.2` | `3.5.3` | PGDG supplies PG15–19 packages. Sets `search_path` for security definer functions. Update `pgq` in each database and upgrade `pgq_node` separately |
+| [`pgq_node`](/ext/e/pgq_node/) | — | `3.5.1` | RPM only. Requires `pgq` for the same PG major. EL9/10 move to 3.5.1 and set `search_path` for security definer functions. EL8 RPMs and PGDG DEBs retain 3.5 |
+| [`pgqr`](/ext/e/pgqr/) | `1.0` | `1.0` | Adds PG19 support |
+| [`pgrdf`](/ext/e/pgrdf/) | `0.6.40-1` | `0.6.41` | Deduplicates triples on repeated imports |
+| [`pgroonga`](/ext/e/pgroonga/) | `4.1.0` | RPM `4.1.1-2`<br>DEB `4.1.1` | Includes `pgroonga_database`. EL9/10 use Groonga 16.1.9. DEBs use 16.1.8 and Arrow 26, except Debian 12, which retains 16.0.5 and Arrow 24 |
+| [`pgs3`](/ext/e/pgs3/) | `0.1.1-1` | `0.1.2` | PG17–19 |
+| [`pgsentinel`](/ext/e/pgsentinel/) | `1.5.2` | `1.5.2` | Adds PG19 support via PGDG |
+| [`pgsmcrypto`](/ext/e/pgsmcrypto/) | `0.1.1-1` | `0.1.1-4` | Rebuilt with pgrx 0.20.1 |
+| [`pgsodium`](/ext/e/pgsodium/) | `3.1.11` | `3.1.11` | Adds PG19 support. PGDG supplies the RPMs |
+| [`pgsparql`](/ext/e/sparql/) | `1.0` | `1.0` | Adds PG19 support |
+| [`pgsphere`](/ext/e/pg_sphere/) | RPM `1.5.2`<br>DEB — | `1.5.2` | Adds PG19 support. Additional DEBs include HEALPix |
+| [`pgspider_ext`](/ext/e/pgspider_ext/) | `1.3.0` | `1.3.0` | Applies a PG19 compatibility patch |
+| [`pgsql_tweaks`](/ext/e/pgsql_tweaks/) | `1.1.0` | `1.1.0` | Adds PG19 support. PGDG supplies the RPMs |
+| [`pgsqlmock`](/ext/e/pgsqlmock/) | `1.0.1` | `1.0.1` | Adds PG19 support |
+| `pgtde-18` | `18.6` | `18.7-5` | Percona 18.7.1 with `pg_tde` 2.2.2. Splits out `-core` and `-core-contrib`. EL8 uses 18.6-3 |
+| `pgtde-18-contrib` | `18.6` | `18.7-5` | Includes pgvector 1.0.0 and fixes PostGIS raster issues (CVE-2026-144604, CVE-2026-144605). EL8 uses 18.6-3 |
+| `pgtde-19` | — | `19.0-5` | Percona 19.0.1 with `pg_tde` 2.3.0. Splits out `-core` and `-core-contrib` |
+| `pgtde-19-contrib` | — | `19.0-5` | Includes PostGIS 3.7.0 and pgvector 1.0.0 and fixes raster issues (CVE-2026-144604, CVE-2026-144605) |
+| [`pgtelemetry`](/ext/e/pgtelemetry/) | `1.7` | `1.7` | Adds PG19 support |
+| [`pgtt`](/ext/e/pgtt/) | `4.6` | `4.6` | Adds PG19 support via PGDG |
+| [`pguint`](/ext/e/uint/) | `1.20260630` | `1.20260630` | Adds PG19 support |
+| [`pgunit`](/ext/e/unit/) | `7.10` | `7.10` | Adds PG19 support. The PIG 1.14.1 catalog lists `unit` 7.11 |
+| [`pgvector`](/ext/e/vector/) | `0.8.7` | `1.0.0` | PGDG supplies PG15–19 packages. Update `vector` in each database. HNSW enables iterative scans by default. IVFFlat probes `sqrt(lists)` lists by default |
+| [`pgvectorscale`](/ext/e/vectorscale/) | `0.9.1` | `0.9.1` | RPM only. Drops PG14 and retains PG15–18 |
+| [`pgwasm`](/ext/e/pgwasm/) | `0.1.0-1` | `0.1.0-2` | Rebuilt with pgrx 0.20.1 |
+| [`pgx_ulid`](/ext/e/pgx_ulid/) | `0.2.3-1` | `0.3.1` | PG15–19, up to PG18 on EL8. Version 0.3.1 adds SQL upgrade scripts from 0.2.3 and 0.3.0 |
+| [`pgxicor`](/ext/e/xicor/) | `0.1.1` | `0.1.1` | Applies a PG19 compatibility patch |
+| `pgzint` | `0.2.0` | `0.2.0` | DEB recipe only. PG15–18 on trixie and resolute |
+| [`pldebugger`](/ext/e/pldbgapi/) | `1.10` | `1.11` | Adds missing PG19 packages. PGDG supplies PG15–18 |
+| [`pljs`](/ext/e/pljs/) | `1.0.5` | `1.0.7` | Adds PG19 support and fixes Unicode normalization in QuickJS. PGDG supplies the DEBs. Version 1.0.7 lacks an SQL upgrade script from 1.0.6 |
+| [`pllua`](/ext/e/pllua/) | `2.0.12` | `2.0.12-1` | RPM only. Adds PG19 packages on EL9/10 with `plluau` and two hstore transforms |
+| [`plpgsql_check`](/ext/e/plpgsql_check/) | `2.10.16` | `2.11.0` | PGDG adds PG19 support. The PIG 1.14.1 catalog lists package version 2.12.1 and SQL version 2.12 |
+| [`plpgsql_wrap`](/ext/e/plpgsql_wrap/) | `1.0` | `1.0` | DEB only. Adds PG19 support |
+| [`plphp`](/ext/e/plphp/) | `2.6` | `2.6` | Adds PG19 support. EL9/10 embed PHP 8.1+. DEBs adapt to the tuplestore API |
+| [`plprofiler`](/ext/e/plprofiler/) | — | `4.2.5-1` | RPM only. Adds PG19 on EL9/10 with the upstream shared memory fix |
+| [`plproxy`](/ext/e/plproxy/) | `2.12.0` | `2.12.0` | Adds PG19 support via PGDG |
+| [`plprql`](/ext/e/plprql/) | `18.0.2-1` | `18.0.2-2` | Rebuilt with pgrx 0.20.1 |
+| [`plr`](/ext/e/plr/) | `8.4.8.10` | `8.4.8.11` | PGDG adds PG19 support. The PIG 1.14.1 catalog lists 8.4.8.12 |
+| [`plruby`](/ext/e/plruby/) | `2.5.0` | `2.5.0` | PG15–18. PG19 support deferred |
+| [`plv8`](/ext/e/plv8/) | `3.2.5-1` | `3.2.5-2` | PG15–19. Retains V8 debug symbols |
+| [`plx`](/ext/e/plx/) | `2.0.1` | `3.1.0` | PG15–19. Adds Lua and C# dialects |
+| [`plxslt`](/ext/e/plxslt/) | `0.20140221` | `0.20140221` | DEB only. Adds PG19 support |
+| [`pointcloud`](/ext/e/pointcloud/) | RPM `1.2.5`<br>DEB — | `1.2.5` | Adapts to PG19. Additional DEBs include `pointcloud_postgis` |
+| `PolarDB` | `17.9.1.0` | — | RPM only. EL8–10 drop the old package. Use `polardb-17` for PG17 |
+| `polardb-17` | `17.11.1.0` | `17.12.1.0-2` | Based on PostgreSQL 17.12. This batch updates RPMs on EL9/10 |
+| [`postbis`](/ext/e/postbis/) | `1.0` | `1.0` | Adds PG19 support |
+| [`postcode`](/ext/e/postcode/) | — | `2.1.1` | PG15–19. UK postcode type with indexes and prefix searches |
+| [`postgis_tiger_geocoder`](/ext/e/postgis_tiger_geocoder/) | `2025.2` | `2025.2` | PG16–19 |
+| `postgresql_anonymizer` | `1.3.2` | `1.3.2` | DEB only. Legacy SQL version 1.3.2 for PG15–18 only |
+| [`powa`](/ext/e/powa/) | `5.3.0` | `5.3.0` | Adds PG19 support via PGDG |
+| [`preprepare`](/ext/e/pre_prepare/) | `0.9-2` | `0.10` | RPM only. PG15–19 on EL9/10. Bundles bitcode in the main package |
+| `proj96` | `9.6.2` | `9.6.2` | RPM only. Disables the EL8 build target |
+| [`provsql`](/ext/e/provsql/) | `1.13.1` | `1.14.1` | PG15–19, up to PG18 on EL8. Requires uuid-ossp |
+| [`psql_bm25s`](/ext/e/psql_bm25s/) | `0.4.14` | `0.4.14` | Applies a PG19 compatibility patch |
+| [`q3c`](/ext/e/q3c/) | `2.0.6` | `2.0.6` | Adds PG19 support via PGDG |
+| [`qdgc`](/ext/e/qdgc/) | `0.1.0` | `0.1.0` | PG15–19. SQL-only release from PGXN |
+| [`quantile`](/ext/e/quantile/) | `1.1.8` | `1.1.8` | Adds PG19 support |
+| [`rdf_fdw`](/ext/e/rdf_fdw/) | `3.1.0` | `3.1.0` | Adds PG19 support |
+| [`rdkit`](/ext/e/rdkit/) | `202609.2` | `202609.3` | PG15–18. DEBs cover Debian 13 and Ubuntu 24.04/26.04. EL9/10 drop PG14 packages with missing dependencies |
+| [`re2`](/ext/e/re2/) | `0.4.1` | `0.4.1` | PG16–19 |
+| `redis` | `7.2.17` | `7.2.17` | Server and development package digests changed |
+| [`redis_fdw`](/ext/e/redis_fdw/) | `2.0` | `3.0.0` | Package version 3.0.0, SQL version 2.1. EL8 upgrades from a 2.0 snapshot |
+| [`repmgr`](/ext/e/repmgr/) | `5.5.1` | `5.5.1` | Adapts the C11 build for PG19. The PIG 1.14.1 catalog lists 5.5.2 for RPM and 5.5.1 for DEB |
+| [`rum`](/ext/e/rum/) | RPM `1.3.15`<br>DEB — | `1.3.15` | Adapts to PG19. Adds missing DEBs and verifies `rum_validate` |
+| [`safeupdate`](/ext/e/safeupdate/) | `1.7` | `1.7` | Adds PG19 support. PGDG supplies the RPMs |
+| `scws` | `1.2.3` | `1.2.3` | RPM only. Switches to the PGSTY identifier |
+| [`sequential_uuids`](/ext/e/sequential_uuids/) | `1.0.3` | `1.0.3` | Adds PG19 support |
+| [`session_variable`](/ext/e/session_variable/) | `3.6` | `3.6` | Adds PG19 support |
+| [`shacrypt`](/ext/e/shacrypt/) | `1.1` | `1.1` | Adds PG19 support |
+| [`smlar`](/ext/e/smlar/) | RPM `1.0-2`<br>DEB `1.0` | RPM `1.0-3`<br>DEB `1.0` | Adds PG19 support. The RPM bundles bitcode in the main package |
+| [`snowflake`](/ext/e/snowflake/) | `2.6.0` | `2.6.1` | Ships with pgEdge 15–18 |
+| `spat` | `0.1.0a4` | `0.1.0-a5PGSTY` | PG17 only. SQL version 0.1.0a5 sorts below a4 |
+| [`spock`](/ext/e/spock/) | `5.0.13` | `5.0.15` | Ships with pgEdge 15–18, with a transitional DEB for PG18. The new pgEdge 19 also includes 5.0.15 |
+| [`sqlite_fdw`](/ext/e/sqlite_fdw/) | `2.5.0` | `2.5.0` | Applies a PG19 compatibility patch |
+| [`sslutils`](/ext/e/sslutils/) | `1.4.1` | `1.4.2` | PG15–19. Fixes SQL and permissions |
+| [`stannum`](/ext/e/stannum/) | `0.1.0-1` | `0.1.0-2` | PG17–18, pgrx 0.20.1 |
+| [`storage_engine`](/ext/e/storage_engine/) | `2.4.0` | `2.4.0` | Adds PG19 support |
+| [`supautils`](/ext/e/supautils/) | `4.0.0` | `4.0.1` | Adds PG19 support |
+| [`system_stats`](/ext/e/system_stats/) | `4.1` | `4.1` | Adds PG19 support. PGDG supplies the RPMs |
+| [`table_log`](/ext/e/table_log/) | `0.6.4` | `0.6.4` | RPM only. Adds PG19 support |
+| [`table_version`](/ext/e/table_version/) | `1.11.1` | `1.11.1` | Adds PG19 support. The RPM is a noarch script package |
+| [`temporal_tables`](/ext/e/temporal_tables/) | `1.2.2` | `1.2.2` | Adapts to the PG19 hash table allocator |
+| [`textsearch_intl`](/ext/e/textsearch_intl/) | `1.0.1` | `1.0.1` | Adds PG19 support |
+| [`timescaledb`](/ext/e/timescaledb/) | PG16–18 `2.31.0`<br>PG15 `2.28.3` | PG16–19 `2.32.3`<br>PG15 `2.28.5` | Version 2.28.5 fixes job scheduling on PG15.20. EL8 keeps 2.32.2 for PG16–18 and 2.28.3 for PG15 |
+| [`timescaledb_toolkit`](/ext/e/timescaledb_toolkit/) | `1.27.0` | `1.30.0` | PG16–19 support in-place upgrades from 1.29.0. PG15 retains 1.27.0 |
+| [`timestamp9`](/ext/e/timestamp9/) | `1.4.0` | `1.4.0` | Adds PG19 support via PGDG |
+| [`toastinfo`](/ext/e/toastinfo/) | `1.7` | `1.7` | RPM only. Adds PG19 support |
+| [`topn`](/ext/e/topn/) | `2.7.1` | `2.7.1` | Adds PG19 support. PGDG supplies the RPMs |
+| [`ulak`](/ext/e/ulak/) | `0.2.0` | `0.3.0` | Adapts to the PG19 numeric API. EL8 falls back to invoking curl |
+| [`url_encode`](/ext/e/url_encode/) | `1.2.5` | `1.2.5` | Adds PG19 support |
+| `valkey` | `9.1.3` | `9.2.2` | Can coexist with Redis 7.2. Version 9.2.2 updates ARM64 server packages and development packages for both architectures on EL9 and Ubuntu 24.04 |
+| [`vasco`](/ext/e/vasco/) | `0.1.0` | `0.1.0` | Adapts to PG19 tuple headers |
+| [`vchord`](/ext/e/vchord/) | `1.3.0` | `1.5.0` | Upgrade from 1.3.0 through 1.4.0. EL8 retains 1.3.0 |
+| [`vchord_bm25`](/ext/e/vchord_bm25/) | `1.1.0` | `1.3.0` | Preserves format 4 indexes |
+| [`vgram`](/ext/e/vgram/) | `1.0` | `1.0` | Applies a PG19 compatibility patch |
+| [`wal2mongo`](/ext/e/wal2mongo/) | `1.0.7` | `1.0.7` | Applies a PG19 compatibility patch |
+| [`wrappers`](/ext/e/wrappers/) | `0.6.4-1` | `0.6.4-2` | PG15–19. Rebuilt with pgrx 0.20.1. Fixes CityHash on x86_64 |
+| [`zhparser`](/ext/e/zhparser/) | `2.3` | `2.3` | Adapts to PG19 system cache headers |
+{.full-width .wide .expand}
+
+[**Back to v4.7.0**](#v470) · [**Extension upgrade notes**](#v470-extension-upgrade) · [**RPM changelog**](/docs/repo/pgsql/rpm/) · [**DEB changelog**](/docs/repo/pgsql/deb/)
+
+**INFRA package updates**
+{#v470-infra-packages}
+
+The [**INFRA changelog**](https://doc.pgext.cloud/release/infra/) recorded 185 changes on December 1, 9, 11, and 16, 2026. Grouping successive upgrades by package name yields **102 entries**, including **26 additions**. The old version precedes the first change in this period. The new version is the last target recorded in the changelog. Each package name links to its upstream release history.
+
+- **Public repositories.** The [**December 16 package list**](/docs/repo/infra/list/) confirms 31 of the 34 target versions in the China and global APT and YUM repositories for both architectures. The notes for PIG, PGEXT and etcd give the public versions at the time.
+- **Offline packages.** The 14 PG18 offline archives include PIG 1.12.2, PG Exporter 1.7.2, and lego 5.9.0 as of the build date. Online installations use the versions in the selected repository indexes.
+
+| Package | Old version | New version | Notes |
+|:---|:---:|:---:|:---|
+| [`agentsview`](https://github.com/kenn-io/agentsview/releases/tag/v0.52.0) | `0.47.0` | `0.52.0` |  |
+| [`alertmanager`](https://github.com/prometheus/alertmanager/releases/tag/v0.35.1) | `0.35.0` | `0.35.1` |  |
+| [`barn`](https://github.com/pgsty/barn/releases/tag/v1.7.0) | `1.2.0` | `1.7.0` | Upgrade Barn before refreshing the image catalog. `barn ps` lists VMs across working directories. Restoring a snapshot overwrites VM disks |
+| [`bifrost-http`](https://github.com/maximhq/bifrost/releases/tag/transports/v2.9.1) | — | `2.9.1` | LLM API gateway. Relay requests use the global header filtering rules |
+| [`blackbox-exporter`](https://github.com/prometheus/blackbox_exporter/releases/tag/v0.30.0) | `0.29.1` | `0.30.0` | Adds TLS key exchange metrics |
+| [`cargo-pgrx-0194`](https://github.com/pgcentralfoundation/pgrx/releases/tag/v0.19.4) | — | `0.19.4` | PG13–19. Recompile extensions to apply the fix for CVE-2026-6460 |
+| [`cargo-pgrx-0195`](https://github.com/pgcentralfoundation/pgrx/releases/tag/v0.19.5) | — | `0.19.5` | PG13–19, Rust 1.96+ |
+| [`cargo-pgrx-0200`](https://github.com/pgcentralfoundation/pgrx/releases/tag/v0.20.0) | — | `0.20.0` | PG15–19. Recompile extensions to apply the fix for CVE-2026-6460 |
+| [`cargo-pgrx-0201`](https://github.com/pgcentralfoundation/pgrx/releases/tag/v0.20.1) | — | `0.20.1` | PG15–19, Rust 1.99.1+ |
+| [`claude-code`](https://github.com/anthropics/claude-code/releases/tag/v2.1.348) | `2.1.322` | `2.1.348` | VIBE now defaults to this package, replacing the old `claude` package |
+| [`cli-proxy-api`](https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.27) | — | `8.1.27` | API proxy for AI coding tools. Migrate to `/v8/management` before 2027-01-01 |
+| [`cloudflared`](https://github.com/cloudflare/cloudflared/releases/tag/2026.12.0) | `2026.10.7` | `2026.12.0` |  |
+| [`code`](https://code.visualstudio.com/updates/v1_151) | `1.146.0` | `1.151.0` | Socket filtering on ARM64 requires `apply-seccomp` |
+| [`code-server`](https://github.com/coder/code-server/releases/tag/v4.150.0) | `4.145.2` | `4.150.0` | Supports configurable cookie lifetimes and `--app-icon`. Socket filtering on ARM64 requires `apply-seccomp` |
+| [`codex`](https://github.com/openai/codex/releases/tag/rust-v0.178.0) | `0.167.2` | `0.178.0` | Restores baseline x86-64 instruction set compatibility for Linux musl builds |
+| [`crush`](https://github.com/charmbracelet/crush/releases/tag/v1.0.0) | `0.100.0` | `1.0.0` |  |
+| [`dblab`](https://github.com/danvergara/dblab/releases/tag/v0.55.3) | `0.55.2` | `0.55.3` |  |
+| [`doggo`](https://github.com/mr-karan/doggo/releases/tag/v1.5.0) | — | `1.5.0` | DNS query tool |
+| [`duckdb`](https://github.com/duckdb/duckdb/releases/tag/v2.0.1) | `2.0.0` | `2.0.1` |  |
+| [`etcd`](https://github.com/etcd-io/etcd/releases/tag/v3.7.5) | `3.7.3` | `3.7.5` | Public version `3.7.4`. Fixes an RBAC authorization issue |
+| [`garage`](https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v2.6.0) | `2.5.0` | `2.6.0` |  |
+| [`gh`](https://github.com/cli/cli/releases/tag/v2.107.0) | — | `2.107.0` | GitHub CLI |
+| [`golang`](https://go.dev/doc/devel/release#go1.27.5) | `1.27.4` | `1.27.5` | Fixes security issues in the JSON, MIME, and HTTP standard libraries |
+| [`grafana`](https://grafana.com/api/grafana/versions/13.4.0) | `13.3.1` | `13.4.0` | OSS edition. DEBs drop the systemd dependency |
+| [`grafana-gcx`](https://github.com/grafana/gcx/releases/tag/v1.11.0) | — | `1.11.0` | Grafana CLI. Conflicts with `gcx` on Debian. OAuth requires a direct connection to the k6 API |
+| [`grafana-infinity-ds`](https://github.com/grafana/grafana-infinity-datasource/releases/tag/v4.1.9) | `4.1.6` | `4.1.9` | Checks allowed hosts and base URLs at each redirect |
+| [`grafana-plugins`](https://grafana.com/api/plugins/marcusolsson-json-datasource) | `13.3.0` | `13.3.2` | Architecture-independent package with JSON data source 1.4.6 |
+| [`grafana-victorialogs-ds`](https://github.com/VictoriaMetrics/victorialogs-datasource/releases/tag/v0.36.1) | `0.34.0` | `0.36.1` | Requires VictoriaLogs 1.54.0+. Error messages no longer expose service addresses |
+| [`grafana-victoriametrics-ds`](https://github.com/VictoriaMetrics/victoriametrics-datasource/releases/tag/v1.0.3) | `1.0.1` | `1.0.3` |  |
+| [`headscale`](https://github.com/juanfont/headscale/releases/tag/v0.29.8) | `0.29.7` | `0.29.8` | Tailscale client ≥ 1.80.0 |
+| [`herdr`](https://github.com/herdrdev/herdr/releases/tag/v0.9.5) | — | `0.9.5` | Terminal multiplexer |
+| [`hugo`](https://github.com/gohugoio/hugo/releases/tag/v0.172.3) | `0.169.0` | `0.172.3` | Extended edition. Adds built-in client-side search and fixes shared resource links |
+| [`ivorysql`](https://github.com/IvorySQL/IvorySQL/releases/tag/IvorySQL_6.0) | `5.6` | `6.0` | Based on PG19.0. Packages renamed to `ivorysql-6` (DEB) and `ivorysql6` (RPM) |
+| [`k3s`](https://github.com/k3s-io/k3s/releases/tag/v1.37.3%2Bk3s1) | `1.37.2+k3s1` | `1.37.3+k3s1` |  |
+| [`k3s-images`](https://github.com/k3s-io/k3s/releases/tag/v1.37.3%2Bk3s1) | `1.37.2+k3s1` | `1.37.3+k3s1` | Use with the matching K3s release |
+| [`kafka-exporter`](https://github.com/danielqsj/kafka_exporter/releases/tag/v1.12.0) | `1.11.0` | `1.12.0` |  |
+| [`kes`](https://github.com/pgsty/kes/releases/tag/RELEASE.2026-12-16T00-00-00Z) | `20261026000000.0.0` | `20261216000000.0.0` | Rotate Transit keys only after all nodes have upgraded and the rollback window has closed |
+| [`lego`](https://github.com/go-acme/lego/releases/tag/v5.10.3) | — | `5.10.3` | New ACME client. When [upgrading from lego v4](https://go-acme.github.io/lego/migration/cli/), run `lego migrate` first. Use `lego run` for renewals |
+| [`logcli`](https://github.com/grafana/loki/releases/tag/v3.7.11) | `3.7.9` | `3.7.11` |  |
+| [`loki`](https://github.com/grafana/loki/releases/tag/v3.7.11) | `3.7.9` | `3.7.11` |  |
+| [`loki-canary`](https://github.com/grafana/loki/releases/tag/v3.7.11) | `3.7.9` | `3.7.11` |  |
+| [`maddy`](https://github.com/foxcpp/maddy/releases/tag/v0.9.8) | `0.9.7` | `0.9.8` |  |
+| [`magpie-cli`](https://github.com/yetone/magpie-releases/releases/tag/v0.1.6157) | — | `0.1.6157` | CLI for managing model providers |
+| [`mcli`](https://github.com/pgsty/mc/releases/tag/RELEASE.2026-12-16T00-00-00Z) | `20261112000000.0.0` | `20261216000000.0.0` | Preview changes in both directions before mirroring deletions |
+| [`mcp-grafana`](https://github.com/grafana/mcp-grafana/releases/tag/v2.7.0) | — | `2.7.0` | Grafana MCP server |
+| [`mcp-toolbox`](https://github.com/googleapis/mcp-toolbox/releases/tag/v1.20.0) | `1.16.0` | `1.20.0` | Requires glibc 2.28+ |
+| [`mongodb-exporter`](https://github.com/percona/mongodb_exporter/releases/tag/v0.55.0) | `0.54.0` | `0.55.0` |  |
+| [`mtail`](https://github.com/jaqx0r/mtail/releases/tag/v3.5.1) | `3.4.20` | `3.5.1` | Adds the `ipmatch()` function |
+| [`nexttrace`](https://github.com/nxtrace/nexttrace-debs/releases/tag/v1.7.7) | — | `1.7.7` | Network path tracing |
+| [`nginx-exporter`](https://github.com/nginx/nginx-prometheus-exporter/releases/tag/v1.5.4) | `1.5.3` | `1.5.4` |  |
+| [`node-exporter`](https://github.com/prometheus/node_exporter/releases/tag/v1.13.1) | `1.12.1` | `1.13.1` |  |
+| [`nodejs`](https://nodejs.org/dist/v26.15.0/) | `26.13.1` | `26.15.0` | Lithium LTS. RPMs retain Epoch 2 |
+| [`npgsqlrest`](https://github.com/NpgsqlRest/NpgsqlRest/releases/tag/v4.2.0) | `3.21.0` | `4.2.0` | Changes login and authorization behavior. amd64 requires x86-64-v2 |
+| [`obi`](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/releases/tag/v1.0.1) | — | `1.0.1` | OpenTelemetry eBPF probe |
+| [`openbao`](https://github.com/openbao/openbao/releases/tag/v2.7.3) | `2.7.2` | `2.7.3` |  |
+| [`opencode`](https://github.com/anomalyco/opencode/releases/tag/v2.5.1) | `1.19.5-2PGSTY` | `2.5.1` | Health checks now use authenticated `GET /api/info` requests |
+| [`opentofu`](https://github.com/opentofu/opentofu/releases/tag/v1.13.11) | `1.13.9` | `1.13.11` | Package name `tofu`. Fixes GO-2026-6859 |
+| [`orca-ide`](https://github.com/stablyai/orca/releases/tag/v1.4.311) | — | `1.4.311` | Linux desktop tool with multi-repository support |
+| [`packslip`](https://github.com/jdx/packslip/releases/tag/v1.12.1) | — | `1.12.1` | Package signature verification and installation |
+| [`pg-exporter`](https://github.com/pgsty/pg_exporter/releases/tag/v1.8.0) | `1.6.1` | `1.8.0` | Fixes 503 errors during concurrent scrapes of the same target. Supports two-part PgBouncer versions. Merge the updated collector YAML when upgrading |
+| [`pg-hardstorage`](https://github.com/cybertec-postgresql/pg_hardstorage/releases/tag/v1.7.2) | `1.7.0` | `1.7.2` | Adds per-database restores. Fixes subsequent backups getting blocked after a backup process is forcibly terminated |
+| [`pgbot`](https://github.com/pgrundev/pgbot/releases/tag/v0.11.1) | `0.9.0` | `0.11.1` |  |
+| [`pgext`](https://github.com/pgsty/pgext/releases/tag/v1.11.2) | `1.7.1` | `1.11.2` | Public version `1.11.1`. Back up standalone catalogs first. Users of 1.9.0 must migrate four IDs first. Run [`pgext schema`](https://github.com/pgsty/pgext/releases/tag/v1.11.0#upgrade-the-standalone-catalog) and rebuild the matrix. The ID for `pg_pinecone` changes to 1995 |
+| [`pgfathom`](https://github.com/lvcas-dotcom/pgfathom/releases/tag/v0.2.0) | — | `0.2.0` | Detects implicit foreign keys in PostgreSQL |
+| [`pgschema`](https://github.com/pgplex/pgschema/releases/tag/v2.0.1) | `1.14.1` | `2.0.1` | Migrate ignore rules from `.pgschemaignore` to `pgschema.toml` |
+| [`pgstream`](https://github.com/xataio/pgstream/releases/tag/v1.7.0) | `1.6.0` | `1.7.0` |  |
+| [`pgvector-filterbench`](https://github.com/lame13/pgvector-filterbench/releases/tag/v0.1.2) | — | `0.1.2` | Benchmark for filtered pgvector queries |
+| [`pi-coding-agent`](https://github.com/earendil-works/pi/releases/tag/v1.10.0) | `1.5.2` | `1.10.0` | Deferred tool registration now uses `pi.registerPendingNamespace()` |
+| [`pig`](https://github.com/pgsty/pig/releases/tag/v1.14.1) | `1.11.0` | `1.14.1` | Public version `1.14.0`. Supports PG19 and Mimus 19 and bundles a 637-entry extension catalog. Removal operations in `pig do` require confirmation. `--xid` accepts only decimal numbers without leading zeros |
+| [`postgrest`](https://github.com/PostgREST/postgrest/releases/tag/v16.8) | `16.5` | `16.8` |  |
+| [`prometheus`](https://github.com/prometheus/prometheus/releases/tag/v3.17.0) | `3.16.0` | `3.17.0` | Change experimental PromQL calls from `info(v, {})` to `info(v)` |
+| [`rclone`](https://github.com/rclone/rclone/releases/tag/v1.76.1) | `1.76.0` | `1.76.1` |  |
+| [`redis-exporter`](https://github.com/oliver006/redis_exporter/releases/tag/v1.100.0) | `1.97.0` | `1.100.0` | Fixes a cluster discovery crash caused by invalid URLs |
+| [`restic`](https://github.com/restic/restic/releases/tag/v0.20.0) | `0.19.1` | `0.20.0` |  |
+| [`rust-toolchain`](https://static.rust-lang.org/dist/2026-11-27/channel-rust-stable.toml) | `1.99.1` | `1.100.1` | glibc ≥ 2.17 |
+| [`rustfs`](https://github.com/rustfs/rustfs/releases/tag/1.0.7) | `1.0.5` | `1.0.7` |  |
+| [`sabiql`](https://github.com/riii111/sabiql/releases/tag/v3.4.0) | `3.0.3` | `3.4.0` | glibc ≥ 2.39 |
+| [`sccache`](https://github.com/mozilla/sccache/releases/tag/v0.21.0) | — | `0.21.0` | Compilation cache |
+| [`sealos`](https://github.com/labring/sealos/releases/tag/v5.0.1) | `5.1.1` | `5.0.1-2PGSTY` | Pinned to the Apache-2.0 release. Requires a manual downgrade |
+| [`seaweedfs`](https://github.com/seaweedfs/seaweedfs/releases/tag/4.58) | `4.53` | `4.58` |  |
+| [`silo`](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-12-16T00-00-00Z) | `20261112000000.0.0` | `20261216000000.0.0` | Pause writes before upgrading and restart all nodes together |
+| [`silo-console`](https://github.com/pgsty/silo-console/releases/tag/v2.8.5) | `2.7.2` | `2.8.5` | Standalone S3 admin console |
+| [`sow`](https://github.com/pgsty/sow/releases/tag/v0.10.0) | `0.7.1` | `0.10.0` | Complete interrupted GC with 0.7.1 and wait for writes to finish before upgrading. Use `--strict` for strict validation. `--trim` deletes optional packages in place |
+| [`sql-studio`](https://github.com/frectonz/sql-studio/releases/tag/0.1.54) | `0.1.53` | `0.1.54` |  |
+| [`sqlcmd`](https://github.com/microsoft/go-sqlcmd/releases/tag/v1.11.0) | `1.10.0` | `1.11.0` |  |
+| [`squawk`](https://github.com/sbdchd/squawk/releases/tag/v2.75.0) | — | `2.75.0` | SQL checks for PostgreSQL migrations |
+| [`stalwart`](https://github.com/stalwartlabs/stalwart/releases/tag/v1.2.3) | `1.1.0` | `1.2.1` | Import of 1.2.2 and 1.2.3 deferred pending confirmation of SELv2 redistribution rights |
+| [`sub2api`](https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.29) | — | `0.2.29` | Multi-user model gateway. Review relay billing settings after upgrading |
+| [`syft`](https://github.com/anchore/syft/releases/tag/v1.57.2) | — | `1.57.2` | Generates a software bill of materials (SBOM) |
+| [`t3code`](https://github.com/pingdotgg/t3code/releases/tag/v0.1.16) | — | `0.1.16` | Requires glibc 2.34+. Optional components require 2.39+ |
+| [`tailcat`](https://github.com/tailscale/tailcat/releases/tag/v0.8.0) | `0.7.0` | `0.8.0` |  |
+| [`tigerbeetle`](https://github.com/tigerbeetle/tigerbeetle/releases/tag/0.18.1) | `0.17.9` | `0.18.1` | Upgrade replicas before clients. Minimum versions are 0.17.7 for replicas and 0.16.4 for clients |
+| [`timescaledb-tools`](https://github.com/timescale/timescaledb-parallel-copy/releases/tag/v0.14.1) | `0.19.1-1PGSTY` | `0.19.1-3PGSTY` | `parallel-copy` moves from 0.13.2 to 0.14.1 |
+| [`uv`](https://github.com/astral-sh/uv/releases/tag/0.13.15) | `0.13.7` | `0.13.15` |  |
+| [`vector`](https://github.com/vectordotdev/vector/releases/tag/v0.64.0) | `0.61.0` | `0.64.0` | The MongoDB source requires 4.4+. Review VRL, the Kubernetes CA, and [metric changes](https://vector.dev/releases/0.64.0/#upgrade-guide) before upgrading |
+| [`victoria-logs`](https://github.com/VictoriaMetrics/VictoriaLogs/releases/tag/v1.56.0) | `1.53.0` | `1.56.0` | Slow query logs rename `executionDuration` to `duration` and remove `waitDuration` |
+| [`victoria-metrics`](https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.158.0) | `1.156.0` | `1.158.0` | Includes `victoria-metrics-cluster` and `vmutils`. Writes require POST. `vmctl vm-native` requires `--vm-native-filter-time-end` |
+| [`vip-manager`](https://github.com/cybertec-postgresql/vip-manager/releases/tag/v5.1.0) | `5.0.0` | `5.1.0` | Releases the VIP when etcd is unavailable |
+| [`vlagent`](https://github.com/VictoriaMetrics/VictoriaLogs/releases/tag/v1.56.0) | `1.53.0` | `1.56.0` |  |
+| [`vlogscli`](https://github.com/VictoriaMetrics/VictoriaLogs/releases/tag/v1.56.0) | `1.53.0` | `1.56.0` |  |
+| [`waggle`](https://github.com/danielloader/waggle/releases/tag/v0.22.1) | — | `0.22.1` | Local OTLP viewer |
+| [`wg`](https://git.zx2c4.com/wireguard-tools/tag/?h=v1.0.20260223) | — | `1.0.20260223-1PGSTY` | WireGuard userspace tools. Conflicts with `wireguard-tools` |
+{.full-width .wide .expand}
+
+[**Back to v4.7.0**](#v470) · [**PGSQL package updates**](#v470-pgsql-packages) · [**INFRA changelog**](/docs/repo/infra/log/) · [**PIG releases**](https://pig.pgsty.com/release/)
 
 ------
 

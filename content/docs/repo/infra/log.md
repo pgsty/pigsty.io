@@ -6,32 +6,68 @@ icon: fa-solid fa-clipboard-list
 categories: [Reference]
 ---
 
-## 2026-12-14 {.update date="2026-12-14"}
+## 2026-12-16 {.update date="2026-12-16"}
+
+The China and global APT and YUM [**package indexes**](/docs/repo/infra/list/) carried 31 of the 34 target versions below on both x86_64 and ARM64 on December 16. The three exceptions were `pig` 1.14.0, `pgext` 1.11.1 and `etcd` 3.7.4.
+
+[PIG 1.14.1](https://pig.pgsty.com/release/pig-1.14.1/) is available as standalone RPMs, DEBs and binary archives. It rejects leading zeros in recovery targets passed to `--xid`, detects YAML key type changes in inventory diffs and adds `pg_pinecone`. Verify manual downloads against the [SHA-256 manifest](https://github.com/pgsty/pig/releases/download/v1.14.1/checksums.txt).
 
 | Name | Old | New | Comment |
 | :--- | :---: | :---: | :--- |
+| [agentsview](https://github.com/kenn-io/agentsview/releases/tag/v0.52.0) | 0.51.0 | 0.52.0 |  |
 | [barn](https://github.com/pgsty/barn/releases/tag/v1.7.0) | 1.6.0 | 1.7.0 | Restoring a snapshot overwrites VM disks |
-| [claude-code](https://github.com/anthropics/claude-code/releases/tag/v2.1.346) | 2.1.345 | 2.1.346 |  |
-| [cli-proxy-api](https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.25) | 8.1.20 | 8.1.25 | Switch to `/v8/management` before 2027-01-01 |
-| [codex](https://github.com/openai/codex/releases/tag/rust-v0.177.4) | 0.177.1 | 0.177.4 |  |
+| [claude-code](https://github.com/anthropics/claude-code/releases/tag/v2.1.348) | 2.1.345 | 2.1.348 |  |
+| [cli-proxy-api](https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.27) | 8.1.20 | 8.1.27 | Switch to `/v8/management` before 2027-01-01 |
+| [code](https://code.visualstudio.com/updates/v1_151) | 1.150.0 | 1.151.0 |  |
+| [codex](https://github.com/openai/codex/releases/tag/rust-v0.178.0) | 0.177.1 | 0.178.0 |  |
+| [doggo](https://github.com/mr-karan/doggo/releases/tag/v1.5.0) | 1.4.2 | 1.5.0 |  |
+| [etcd](https://github.com/etcd-io/etcd/releases/tag/v3.7.5) | 3.7.4 | 3.7.5 | Fixes an RBAC authorization issue |
+| [grafana-gcx](https://github.com/grafana/gcx/releases/tag/v1.11.0) | 1.10.0 | 1.11.0 | OAuth requires direct k6 API access |
 | [grafana-victorialogs-ds](https://github.com/VictoriaMetrics/victorialogs-datasource/releases/tag/v0.36.1) | 0.36.0 | 0.36.1 | Errors no longer expose the server URL |
-| [hugo](https://github.com/gohugoio/hugo/releases/tag/v0.172.2) | 0.172.0 | 0.172.2 |  |
-| [lego](https://github.com/go-acme/lego/releases/tag/v5.10.2) | 5.10.0 | 5.10.2 |  |
+| [hugo](https://github.com/gohugoio/hugo/releases/tag/v0.172.3) | 0.172.0 | 0.172.3 |  |
+| [kes](https://github.com/pgsty/kes/releases/tag/RELEASE.2026-12-16T00-00-00Z) | 20261207070000.0.0 | 20261216000000.0.0 | Rotate Transit keys after the full rollout and rollback window |
+| [lego](https://github.com/go-acme/lego/releases/tag/v5.10.3) | 5.10.0 | 5.10.3 |  |
 | [magpie-cli](https://github.com/yetone/magpie-releases/releases/tag/v0.1.6157) | 0.1.5560 | 0.1.6157 |  |
+| [mcli](https://github.com/pgsty/mc/releases/tag/RELEASE.2026-12-16T00-00-00Z) | 20261207070000.0.0 | 20261216000000.0.0 | Dry-run mirror deletions in both directions |
 | [mtail](https://github.com/jaqx0r/mtail/releases/tag/v3.5.1) | 3.5.0 | 3.5.1 |  |
-| [opencode](https://github.com/anomalyco/opencode/releases/tag/v2.5.1) | 1.19.6 | 2.5.1 | Health checks now require authenticated `GET /api/info` |
-| [orca-ide](https://github.com/stablyai/orca/releases/tag/v1.4.309) | 1.4.305 | 1.4.309 |  |
+| [opencode](https://github.com/anomalyco/opencode/releases/tag/v2.5.1) | 1.19.6 | 2.5.1 | Health checks require authenticated `GET /api/info` |
+| [orca-ide](https://github.com/stablyai/orca/releases/tag/v1.4.311) | 1.4.305 | 1.4.311 |  |
+| [packslip](https://github.com/jdx/packslip/releases/tag/v1.12.1) | 1.12.0 | 1.12.1 |  |
 | [pg-exporter](https://github.com/pgsty/pg_exporter/releases/tag/v1.8.0) | 1.7.2 | 1.8.0 | Merge the updated collector YAML |
-| [pgext](https://github.com/pgsty/pgext/releases/tag/v1.11.0) | 1.10.0 | 1.11.0 | Run `pgext schema` and rebuild the [matrix](https://github.com/pgsty/pgext/releases/tag/v1.11.0#upgrade-the-standalone-catalog) |
+| [pgext](https://github.com/pgsty/pgext/releases/tag/v1.11.2) | 1.10.0 | 1.11.2 | Run [`pgext schema`](https://github.com/pgsty/pgext/releases/tag/v1.11.0#upgrade-the-standalone-catalog) and rebuild the matrix. [`pg_pinecone` ID → 1995](https://github.com/pgsty/pgext/releases/tag/v1.11.2#refresh-a-standalone-catalog) |
 | [pgstream](https://github.com/xataio/pgstream/releases/tag/v1.7.0) | 1.6.0 | 1.7.0 |  |
-| [pi-coding-agent](https://github.com/earendil-works/pi/releases/tag/v1.10.0) | 1.9.1 | 1.10.0 | Defer tool registration with `pi.registerPendingNamespace()` |
-| [pig](https://github.com/pgsty/pig/releases/tag/v1.14.0) | 1.13.0 | 1.14.0 | Four `pig do` removal commands now require [confirmation](https://github.com/pgsty/pig/releases/tag/v1.14.0#upgrade-notes) |
-| [redis-exporter](https://github.com/oliver006/redis_exporter/releases/tag/v1.100.0) | 1.99.0 | 1.100.0 | Fixes a crash on invalid Redis URLs during discovery |
+| [pi-coding-agent](https://github.com/earendil-works/pi/releases/tag/v1.10.0) | 1.9.1 | 1.10.0 | Use `pi.registerPendingNamespace()` for deferred registration |
+| [pig](https://github.com/pgsty/pig/releases/tag/v1.14.1) | 1.13.0 | 1.14.1 | [Confirm `pig do` removals](https://github.com/pgsty/pig/releases/tag/v1.14.0#upgrade-notes). Use decimal `--xid` without leading zeros |
+| [redis-exporter](https://github.com/oliver006/redis_exporter/releases/tag/v1.100.0) | 1.99.0 | 1.100.0 | Fixes a cluster discovery crash on invalid URLs |
 | [sabiql](https://github.com/riii111/sabiql/releases/tag/v3.4.0) | 3.3.0 | 3.4.0 |  |
+| [seaweedfs](https://github.com/seaweedfs/seaweedfs/releases/tag/4.58) | 4.57 | 4.58 |  |
+| [silo](https://github.com/pgsty/silo/releases/tag/RELEASE.2026-12-16T00-00-00Z) | 20261207070000.0.0 | 20261216000000.0.0 | Pause writes and restart all nodes together |
+| [silo-console](https://github.com/pgsty/silo-console/releases/tag/v2.8.5) | 2.8.2 | 2.8.5 |  |
 | [sow](https://github.com/pgsty/sow/releases/tag/v0.10.0) | 0.9.1 | 0.10.0 | `--trim` deletes optional packages in place |
 | [sub2api](https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.29) | 0.2.28 | 0.2.29 | Review relay billing settings |
 | [t3code](https://github.com/pingdotgg/t3code/releases/tag/v0.1.16) | 0.1.15 | 0.1.16 |  |
 | [uv](https://github.com/astral-sh/uv/releases/tag/0.13.15) | 0.13.14 | 0.13.15 |  |
+| [vector](https://github.com/vectordotdev/vector/releases/tag/v0.64.0) | 0.63.0 | 0.64.0 | Review [configuration and metric changes](https://vector.dev/releases/0.64.0/#upgrade-guide) |
+{.wide .expand}
+
+## 2026-12-12 {.update date="2026-12-12"}
+
+On December 12, the local APT and YUM repositories received 12 upgrades for amd64 and arm64, totaling 24 DEBs and 24 RPMs. This table records those builds. See the [**December 16 update**](#2026-12-16) for subsequent releases in the public repositories.
+
+| Name | Old | New | Comment |
+| :--- | :---: | :---: | :--- |
+| [claude-code](https://github.com/anthropics/claude-code/releases/tag/v2.1.346) | 2.1.345 | 2.1.346 |  |
+| [cli-proxy-api](https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.23) | 8.1.20 | 8.1.23 |  |
+| [codex](https://github.com/openai/codex/releases/tag/rust-v0.177.3) | 0.177.1 | 0.177.3 |  |
+| [grafana-victorialogs-ds](https://github.com/VictoriaMetrics/victorialogs-datasource/releases/tag/v0.36.1) | 0.36.0 | 0.36.1 | Connection tests and the query editor no longer expose the VictoriaLogs URL in error messages |
+| [hugo](https://github.com/gohugoio/hugo/releases/tag/v0.172.1) | 0.172.0 | 0.172.1 |  |
+| [lego](https://github.com/go-acme/lego/releases/tag/v5.10.2) | 5.10.0 | 5.10.2 |  |
+| [opencode](https://github.com/anomalyco/opencode/releases/tag/v2.5.1) | 1.19.6 | 2.5.1 | `opencode serve` uses the v2 API. For health checks, replace `/global/health` with an authenticated `GET /api/info` request and check the `version` field |
+| [orca-ide](https://github.com/stablyai/orca/releases/tag/v1.4.307) | 1.4.305 | 1.4.307 |  |
+| [pg-exporter](https://github.com/pgsty/pg_exporter/releases/tag/v1.8.0) | 1.7.2 | 1.8.0 | Merge the new collector YAML on upgrade. On standbys, `pg_lag` reports `NaN` when streaming cannot be confirmed. `pg_seq_last_value` is now a gauge |
+| [pgstream](https://github.com/xataio/pgstream/releases/tag/v1.7.0) | 1.6.0 | 1.7.0 |  |
+| [pi-coding-agent](https://github.com/earendil-works/pi/releases/tag/v1.10.0) | 1.9.1 | 1.10.0 | `codemode.reachesTools` now returns an empty list. Use `pi.registerPendingNamespace()` for deferred tool registration |
+| [sow](https://github.com/pgsty/sow/releases/tag/v0.10.0) | 0.9.1 | 0.10.0 | Workspaces stay on schema v13. `sow create --pigsty --trim` deletes optional packages in place |
 {.wide .expand}
 
 ## 2026-12-11 {.update date="2026-12-11"}

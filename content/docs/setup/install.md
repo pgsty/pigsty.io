@@ -19,7 +19,7 @@ The procedure has three stages: [Install](#install), [Configure](#configure), an
 Use an [administration account](/docs/deploy/admin) with passwordless [SSH](/docs/deploy/admin#ssh) and [sudo](/docs/deploy/admin#sudo) access.
 
 > [!NOTE] Choosing a v4.7 build
-> The installer and archive commands below target `{{< param version >}}`. Check the [release list](https://github.com/pgsty/pigsty/releases) first. Until the release is available, [install from source](/docs/deploy/install/#source-v47) in a test environment.
+> These commands install `{{< param version >}}` on a fresh admin node. For a source archive or a Git checkout, see [manual installation](/docs/deploy/install/#source-v47). For an existing deployment, read the [upgrade notes](/docs/about/release/#v470-upgrade).
 
 Select a download source and run its command:
 

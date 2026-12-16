@@ -37,6 +37,8 @@ It also avoids online installation failures caused by upstream changes:
 
 The v4.7.0 offline build inventory covers seven Linux platforms on two CPU architectures. Check `uname -m` for the architecture and `/etc/os-release` for the OS minor version. Use a platform code from the table with `bin/get-pkg -o`.
 
+These archives use PostgreSQL 18.7 and include PIG 1.12.2, PG Exporter 1.7.2, and lego 5.9.0. Online installations use the selected repository versions. EL8 supports native PG15–18 online and has no offline archive in this set.
+
 | Target OS | x86_64 | aarch64 |
 |:---|:---|:---|
 | Rocky Linux 9 | `el9.x86_64` | `el9.aarch64` |
@@ -47,9 +49,9 @@ The v4.7.0 offline build inventory covers seven Linux platforms on two CPU archi
 | Ubuntu 24.04 | `u24.x86_64` | `u24.aarch64` |
 | Ubuntu 26.04 | `u26.x86_64` | `u26.aarch64` |
 
-On a connected host, open [GitHub Releases](https://github.com/pgsty/pigsty/releases), select v4.7.0, and check the available assets and their build OS minor versions. If a matching asset is unavailable, [build an offline package](#making-offline-packages) on the target OS minor version and architecture. Dependencies such as OpenSSL can differ even within the same EL major version.
+On a connected host, open [GitHub Releases](https://github.com/pgsty/pigsty/releases) and check for a v4.7.0 package for your platform. Verify the OS minor version used to build it. If a matching asset is unavailable, [build an offline package](#making-offline-packages) on the target OS minor version and architecture. Dependencies such as OpenSSL can differ even within the same EL major version.
 
-Once the asset is available, run this example from the Pigsty source directory to download the Rocky Linux 9 x86_64 package. Omit `-o` to detect the current platform.
+Once the asset is available, run this command from the Pigsty source directory on a connected host to download the Rocky Linux 9 x86_64 package. Omit `-o` to detect the current platform.
 
 ```bash
 bin/get-pkg -v {{< param version >}} -o el9.x86_64 -p /var/tmp/pkg.tgz
@@ -129,7 +131,7 @@ Override these main `cache.yml` parameters with extra variables:
 
 `cache_src` looks for a prebuilt source archive at `dist/<version>/pigsty-<version>.tgz` on the admin node. It copies the file only when present and when the main repository is included. Changing `cache_pkg_dir` affects only the output directory.
 
-When building a v4.7.0 offline repository, check the target OS, architecture, and modules. Public Nginx certificates require lego 5 or later. `demo/vault`, `demo/minio`, and `demo/mysql` install from upstream repositories by default (`repo_enabled: false`). For offline use, cache OpenBao, Silo, or MySQL as required and switch managed nodes to the local repository. Include KES or JuiceFS explicitly when needed. See [package aliases](/docs/pgsql/config/alias/) and the [VAULT inventory](/docs/conf/vault/).
+When building a v4.7.0 offline repository, check the target OS, architecture, and modules. Public Nginx certificates require lego 5 or later. `demo/vault`, `demo/minio`, and `demo/mysql` install from upstream repositories by default (`repo_enabled: false`). For offline use, cache the required packages before switching managed nodes to the local repository. For example, set `repo_extra_packages: [openbao]` for VAULT. MySQL also requires [the appropriate upstream repositories and package group](/docs/mysql/config/#select-package-repositories). Include Silo, KES, or JuiceFS explicitly when needed. See [package aliases](/docs/pgsql/config/alias/) and the [VAULT inventory](/docs/conf/vault/).
 
 **Verify custom archives.** In v4.7.0, `cache_info` calculates a SHA-256 digest for each `*.tgz` in the admin node’s output directory and writes two identical regular files, `SHA256SUMS` and `checksums`. Run `sha256sum -c SHA256SUMS` in that directory, or `shasum -a 256 -c SHA256SUMS` on macOS. If you transfer a single archive and rename it to `/var/tmp/pkg.tgz`, run `sha256sum /var/tmp/pkg.tgz` on the target and compare the digest with the entry for its original filename.
 
