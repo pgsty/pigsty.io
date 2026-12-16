@@ -7,8 +7,9 @@ module: [PGSQL]
 categories: [Reference]
 ---
 
-Pigsty provides [**{{< param pgext_count >}} packaged extensions**](/ext/list) that are ready to use.
-The extensions cover 16 major categories, including time-series, geospatial, vector, full-text search, analytics, and feature enhancements.
+The catalog bundled with [PIG 1.14.1](https://pig.pgsty.com/release/pig-1.14.1/) contains **637** entries. Of these, **629** list PG18 support and **563** list PG19 support. The new `pg_pinecone` 0.15.0 entry requires `vector` and supports PG17–19. Use `pig ext avail` to check availability for your OS and architecture.
+
+Browse the [extension directory](/ext/list/) by category. One package can provide several extensions.
 
 To use extensions in Pigsty, complete four steps: [**Download**](/docs/pgsql/ext/download), [**Install**](/docs/pgsql/ext/install), [**Config/Load**](/docs/pgsql/ext/config), and [**Create**](/docs/pgsql/ext/create).
 

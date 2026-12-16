@@ -6,6 +6,12 @@ icon: fa-solid fa-clipboard-list
 categories: [Reference]
 ---
 
+## 2026-12-16 {.update date="2026-12-16"}
+
+[PIG 1.14.1](https://pig.pgsty.com/release/pig-1.14.1/) is available as standalone RPMs, DEBs and binary archives. It rejects leading zeros in recovery targets passed to `--xid`, detects YAML key type changes in inventory diffs and adds `pg_pinecone`. Verify manual downloads against the [SHA-256 manifest](https://github.com/pgsty/pig/releases/download/v1.14.1/checksums.txt).
+
+The APT and YUM [package list](/docs/repo/infra/list/) still showed `1.14.0-1PGSTY` on December 16.
+
 ## 2026-12-12 {.update date="2026-12-12"}
 
 The local APT and YUM repositories now carry all 12 upgrades for amd64 and arm64. The 24 DEBs and 24 RPMs await CDN publication.
