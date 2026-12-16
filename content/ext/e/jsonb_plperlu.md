@@ -48,8 +48,11 @@ weight: 3272
 
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
+
+**Create Extension**:
+
 ```sql
-CREATE EXTENSION "jsonb_plperlu";
+CREATE EXTENSION "jsonb_plperlu" CASCADE;  -- requires: plperlu
 ```
 
 

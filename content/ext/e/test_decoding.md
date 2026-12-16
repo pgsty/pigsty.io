@@ -45,6 +45,7 @@ weight: 9970
 
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
+> This extension does not require `CREATE EXTENSION`
 
 
 

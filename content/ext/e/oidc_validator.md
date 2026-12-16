@@ -140,11 +140,7 @@ apt install -y postgresql-18-pg-oidc-validator-rust   # PG 18
 ```
 
 
-**Preload**:
-
-```ini
-shared_preload_libraries = 'oidc_validator'
-```
+Follow the usage guide to load or enable this extension and check whether a restart is required.
 
 
 ## Usage

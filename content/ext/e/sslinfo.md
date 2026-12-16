@@ -45,6 +45,9 @@ weight: 6920
 
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
+
+**Create Extension**:
+
 ```sql
 CREATE EXTENSION "sslinfo";
 ```

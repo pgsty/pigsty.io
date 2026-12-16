@@ -6,6 +6,22 @@ icon: fa-brands fa-ubuntu
 categories: [Reference]
 ---
 
+## 2026-12-16
+
+Added [**`pg_pinecone` 0.15.0**](/ext/e/pg_pinecone/) for PostgreSQL 17–19. Enable the `vector` extension first.
+
+## 2026-12-15
+
+- `pg_ducklake` 1.1.0 adds PG19 support. Run it in a separate instance from `pg_duckdb`.
+- The `pg_lake` package moves to 3.7.5. The SQL version remains 3.7. Update `pgduck_server` and the separate `pg_lake_spatial` package together.
+- `fsm_core` 1.4.2 includes the SQL upgrade from 1.4.1. Multicorn 3.2-2 fixes Python initialization on PG19. Install the matching `python3-multicorn` package.
+
+## 2026-12-14
+
+Mimus 19.0.2-10 fixes Babelfish index creation and selective `pg_dump` exports. Companion packages were rebuilt with the matching SDK. Other updates include `pg_duckdb` 1.2.3, `pg_fts` 1.18.7, and `pg_mooncake` 0.3.5.
+
+[Full package history](https://github.com/pgsty/pgext/blob/v1.11.2/db/changelog.csv)
+
 ## 2026-12-09
 
 | Name                 |     Old     |      New       | Comment                                                      |

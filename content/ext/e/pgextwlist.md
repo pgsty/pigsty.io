@@ -430,11 +430,7 @@ apt install -y postgresql-15-pgextwlist   # PG 15
 ```
 
 
-**Preload**:
-
-```ini
-shared_preload_libraries = 'pgextwlist'
-```
+Follow the usage guide to load or enable this extension and check whether a restart is required.
 
 
 ## Usage

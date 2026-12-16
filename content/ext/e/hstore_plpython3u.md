@@ -48,8 +48,11 @@ weight: 3293
 
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
+
+**Create Extension**:
+
 ```sql
-CREATE EXTENSION "hstore_plpython3u";
+CREATE EXTENSION "hstore_plpython3u" CASCADE;  -- requires: hstore, plpython3u
 ```
 
 

@@ -11,10 +11,10 @@ weight: 2230
     <div class="ext-card__title">https://codeberg.org/gregburd/pg_fts</div>
     <div class="ext-card__desc">https://codeberg.org/gregburd/pg_fts</div>
   </a>
-  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pg_fts-1.18.6.tar.gz">
+  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pg_fts-1.18.7.tar.gz">
     <div class="ext-card__kicker">Source</div>
-    <div class="ext-card__title">pg_fts-1.18.6.tar.gz</div>
-    <div class="ext-card__desc">pg_fts-1.18.6.tar.gz</div>
+    <div class="ext-card__title">pg_fts-1.18.7.tar.gz</div>
+    <div class="ext-card__desc">pg_fts-1.18.7.tar.gz</div>
   </a>
 </div>
 
@@ -25,7 +25,7 @@ weight: 2230
 
 | **Package** | **Version** | **Category** | **License** | **Language** |
 |:---------------------------------------------------:|:-------:|:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| [**`pg_fts`**](/ext/e/pg_fts) | `1.18.6` | <a class="ext-badge ext-badge--cate fts" href="/ext/cate/fts">FTS</a> | <a class="ext-badge ext-badge--license postgresql" href="/ext/license#postgresql">PostgreSQL</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
+| [**`pg_fts`**](/ext/e/pg_fts) | `1.18.7` | <a class="ext-badge ext-badge--cate fts" href="/ext/cate/fts">FTS</a> | <a class="ext-badge ext-badge--license postgresql" href="/ext/license#postgresql">PostgreSQL</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
 {.ext-table .wide .expand}
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
@@ -45,9 +45,9 @@ weight: 2230
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#fts) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.18.6` | {{< pgvers "19,18,17" >}} | `pg_fts` | - |
-| [**RPM**](/ext/rpm#fts) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.18.6` | {{< pgvers "19,18,17" >}} | `pg_fts_$v` | - |
-| [**DEB**](/ext/deb#fts) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.18.6` | {{< pgvers "19,18,17" >}} | `postgresql-$v-pg-fts` | - |
+| [**EXT**](/ext/list#fts) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.18.7` | {{< pgvers "19,18,17" >}} | `pg_fts` | - |
+| [**RPM**](/ext/rpm#fts) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.18.7` | {{< pgvers "19,18,17" >}} | `pg_fts_$v` | - |
+| [**DEB**](/ext/deb#fts) | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `1.18.7` | {{< pgvers "19,18,17" >}} | `postgresql-$v-pg-fts` | - |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
@@ -55,66 +55,66 @@ weight: 2230
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | el8.x86_64 | N/A PIGSTY - 0 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
 | el8.aarch64 | N/A PIGSTY - 0 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el9.x86_64 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el9.aarch64 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el10.x86_64 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| el10.aarch64 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d12.x86_64 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d12.aarch64 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d13.x86_64 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| d13.aarch64 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u22.x86_64 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u22.aarch64 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u24.x86_64 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u24.aarch64 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u26.x86_64 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-| u26.aarch64 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | AVAIL PIGSTY 1.18.6 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
-@ el9.x86_64 19 pg_fts_19 pg_fts_19-1.18.6-1PGSTY.el9.x86_64.rpm pigsty 1.18.6 628.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_fts_19-1.18.6-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 19 pg_fts_19 pg_fts_19-1.18.6-1PGSTY.el9.aarch64.rpm pigsty 1.18.6 621.4KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_fts_19-1.18.6-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 19 pg_fts_19 pg_fts_19-1.18.6-1PGSTY.el10.x86_64.rpm pigsty 1.18.6 635.1KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_fts_19-1.18.6-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 19 pg_fts_19 pg_fts_19-1.18.6-1PGSTY.el10.aarch64.rpm pigsty 1.18.6 625.7KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_fts_19-1.18.6-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.6-1PGSTY~bookworm_amd64.deb pigsty 1.18.6 659.4KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.6-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.6-1PGSTY~bookworm_arm64.deb pigsty 1.18.6 639.0KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.6-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.6-1PGSTY~trixie_amd64.deb pigsty 1.18.6 662.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.6-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.6-1PGSTY~trixie_arm64.deb pigsty 1.18.6 642.5KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.6-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.6-1PGSTY~jammy_amd64.deb pigsty 1.18.6 662.9KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.6-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.6-1PGSTY~jammy_arm64.deb pigsty 1.18.6 651.9KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.6-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.6-1PGSTY~noble_amd64.deb pigsty 1.18.6 650.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.6-1PGSTY~noble_amd64.deb
-@ u24.aarch64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.6-1PGSTY~noble_arm64.deb pigsty 1.18.6 640.8KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.6-1PGSTY~noble_arm64.deb
-@ u26.x86_64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.6-1PGSTY~resolute_amd64.deb pigsty 1.18.6 643.6KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.6-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.6-1PGSTY~resolute_arm64.deb pigsty 1.18.6 635.3KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.6-1PGSTY~resolute_arm64.deb
+| el9.x86_64 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| el9.aarch64 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| el10.x86_64 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| el10.aarch64 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| d12.x86_64 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| d12.aarch64 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| d13.x86_64 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| d13.aarch64 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u22.x86_64 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u22.aarch64 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u24.x86_64 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u24.aarch64 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u26.x86_64 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+| u26.aarch64 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | AVAIL PIGSTY 1.18.7 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
+@ el9.x86_64 19 pg_fts_19 pg_fts_19-1.18.7-1PGSTY.el9.x86_64.rpm pigsty 1.18.7 631.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_fts_19-1.18.7-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 19 pg_fts_19 pg_fts_19-1.18.7-1PGSTY.el9.aarch64.rpm pigsty 1.18.7 624.4KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_fts_19-1.18.7-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 19 pg_fts_19 pg_fts_19-1.18.7-1PGSTY.el10.x86_64.rpm pigsty 1.18.7 638.7KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_fts_19-1.18.7-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 19 pg_fts_19 pg_fts_19-1.18.7-1PGSTY.el10.aarch64.rpm pigsty 1.18.7 628.8KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_fts_19-1.18.7-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.7-1PGSTY~bookworm_amd64.deb pigsty 1.18.7 663.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.7-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.7-1PGSTY~bookworm_arm64.deb pigsty 1.18.7 642.9KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.7-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.7-1PGSTY~trixie_amd64.deb pigsty 1.18.7 666.8KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.7-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.7-1PGSTY~trixie_arm64.deb pigsty 1.18.7 646.3KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.7-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.7-1PGSTY~jammy_amd64.deb pigsty 1.18.7 666.5KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.7-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.7-1PGSTY~jammy_arm64.deb pigsty 1.18.7 655.5KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.7-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.7-1PGSTY~noble_amd64.deb pigsty 1.18.7 654.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.7-1PGSTY~noble_amd64.deb
+@ u24.aarch64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.7-1PGSTY~noble_arm64.deb pigsty 1.18.7 644.8KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.7-1PGSTY~noble_arm64.deb
+@ u26.x86_64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.7-1PGSTY~resolute_amd64.deb pigsty 1.18.7 647.5KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.7-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 19 postgresql-19-pg-fts postgresql-19-pg-fts_1.18.7-1PGSTY~resolute_arm64.deb pigsty 1.18.7 638.8KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-fts/postgresql-19-pg-fts_1.18.7-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 18 pg_fts_18 pg_fts_18-1.18.6-1PGSTY.el8.x86_64.rpm pigsty 1.18.6 670.7KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_fts_18-1.18.6-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 18 pg_fts_18 pg_fts_18-1.18.6-1PGSTY.el8.aarch64.rpm pigsty 1.18.6 652.9KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_fts_18-1.18.6-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 18 pg_fts_18 pg_fts_18-1.18.6-1PGSTY.el9.x86_64.rpm pigsty 1.18.6 627.5KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_fts_18-1.18.6-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 18 pg_fts_18 pg_fts_18-1.18.6-1PGSTY.el9.aarch64.rpm pigsty 1.18.6 621.1KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_fts_18-1.18.6-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 18 pg_fts_18 pg_fts_18-1.18.6-1PGSTY.el10.x86_64.rpm pigsty 1.18.6 634.9KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_fts_18-1.18.6-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 18 pg_fts_18 pg_fts_18-1.18.6-1PGSTY.el10.aarch64.rpm pigsty 1.18.6 625.5KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_fts_18-1.18.6-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.6-1PGSTY~bookworm_amd64.deb pigsty 1.18.6 659.2KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.6-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.6-1PGSTY~bookworm_arm64.deb pigsty 1.18.6 639.2KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.6-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.6-1PGSTY~trixie_amd64.deb pigsty 1.18.6 662.7KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.6-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.6-1PGSTY~trixie_arm64.deb pigsty 1.18.6 642.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.6-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.6-1PGSTY~jammy_amd64.deb pigsty 1.18.6 662.8KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.6-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.6-1PGSTY~jammy_arm64.deb pigsty 1.18.6 652.0KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.6-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.6-1PGSTY~noble_amd64.deb pigsty 1.18.6 649.7KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.6-1PGSTY~noble_amd64.deb
-@ u24.aarch64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.6-1PGSTY~noble_arm64.deb pigsty 1.18.6 641.0KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.6-1PGSTY~noble_arm64.deb
-@ u26.x86_64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.6-1PGSTY~resolute_amd64.deb pigsty 1.18.6 643.4KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.6-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.6-1PGSTY~resolute_arm64.deb pigsty 1.18.6 635.4KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.6-1PGSTY~resolute_arm64.deb
+@ el9.x86_64 18 pg_fts_18 pg_fts_18-1.18.7-1PGSTY.el9.x86_64.rpm pigsty 1.18.7 630.8KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_fts_18-1.18.7-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 18 pg_fts_18 pg_fts_18-1.18.7-1PGSTY.el9.aarch64.rpm pigsty 1.18.7 624.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_fts_18-1.18.7-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 18 pg_fts_18 pg_fts_18-1.18.7-1PGSTY.el10.x86_64.rpm pigsty 1.18.7 638.0KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_fts_18-1.18.7-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 18 pg_fts_18 pg_fts_18-1.18.7-1PGSTY.el10.aarch64.rpm pigsty 1.18.7 628.6KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_fts_18-1.18.7-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.7-1PGSTY~bookworm_amd64.deb pigsty 1.18.7 663.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.7-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.7-1PGSTY~bookworm_arm64.deb pigsty 1.18.7 643.0KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.7-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.7-1PGSTY~trixie_amd64.deb pigsty 1.18.7 666.8KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.7-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.7-1PGSTY~trixie_arm64.deb pigsty 1.18.7 646.4KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.7-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.7-1PGSTY~jammy_amd64.deb pigsty 1.18.7 666.7KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.7-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.7-1PGSTY~jammy_arm64.deb pigsty 1.18.7 655.5KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.7-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.7-1PGSTY~noble_amd64.deb pigsty 1.18.7 653.2KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.7-1PGSTY~noble_amd64.deb
+@ u24.aarch64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.7-1PGSTY~noble_arm64.deb pigsty 1.18.7 644.9KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.7-1PGSTY~noble_arm64.deb
+@ u26.x86_64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.7-1PGSTY~resolute_amd64.deb pigsty 1.18.7 647.2KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.7-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 18 postgresql-18-pg-fts postgresql-18-pg-fts_1.18.7-1PGSTY~resolute_arm64.deb pigsty 1.18.7 639.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-fts/postgresql-18-pg-fts_1.18.7-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 17 pg_fts_17 pg_fts_17-1.18.6-1PGSTY.el8.x86_64.rpm pigsty 1.18.6 670.6KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_fts_17-1.18.6-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 17 pg_fts_17 pg_fts_17-1.18.6-1PGSTY.el8.aarch64.rpm pigsty 1.18.6 652.8KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_fts_17-1.18.6-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 17 pg_fts_17 pg_fts_17-1.18.6-1PGSTY.el9.x86_64.rpm pigsty 1.18.6 627.4KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_fts_17-1.18.6-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 17 pg_fts_17 pg_fts_17-1.18.6-1PGSTY.el9.aarch64.rpm pigsty 1.18.6 621.1KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_fts_17-1.18.6-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 17 pg_fts_17 pg_fts_17-1.18.6-1PGSTY.el10.x86_64.rpm pigsty 1.18.6 634.9KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_fts_17-1.18.6-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 17 pg_fts_17 pg_fts_17-1.18.6-1PGSTY.el10.aarch64.rpm pigsty 1.18.6 625.5KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_fts_17-1.18.6-1PGSTY.el10.aarch64.rpm
-@ d12.x86_64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.6-1PGSTY~bookworm_amd64.deb pigsty 1.18.6 659.3KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.6-1PGSTY~bookworm_amd64.deb
-@ d12.aarch64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.6-1PGSTY~bookworm_arm64.deb pigsty 1.18.6 639.3KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.6-1PGSTY~bookworm_arm64.deb
-@ d13.x86_64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.6-1PGSTY~trixie_amd64.deb pigsty 1.18.6 662.6KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.6-1PGSTY~trixie_amd64.deb
-@ d13.aarch64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.6-1PGSTY~trixie_arm64.deb pigsty 1.18.6 642.7KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.6-1PGSTY~trixie_arm64.deb
-@ u22.x86_64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.6-1PGSTY~jammy_amd64.deb pigsty 1.18.6 696.6KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.6-1PGSTY~jammy_amd64.deb
-@ u22.aarch64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.6-1PGSTY~jammy_arm64.deb pigsty 1.18.6 682.9KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.6-1PGSTY~jammy_arm64.deb
-@ u24.x86_64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.6-1PGSTY~noble_amd64.deb pigsty 1.18.6 649.6KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.6-1PGSTY~noble_amd64.deb
-@ u24.aarch64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.6-1PGSTY~noble_arm64.deb pigsty 1.18.6 640.9KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.6-1PGSTY~noble_arm64.deb
-@ u26.x86_64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.6-1PGSTY~resolute_amd64.deb pigsty 1.18.6 643.5KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.6-1PGSTY~resolute_amd64.deb
-@ u26.aarch64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.6-1PGSTY~resolute_arm64.deb pigsty 1.18.6 635.4KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.6-1PGSTY~resolute_arm64.deb
+@ el9.x86_64 17 pg_fts_17 pg_fts_17-1.18.7-1PGSTY.el9.x86_64.rpm pigsty 1.18.7 630.8KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_fts_17-1.18.7-1PGSTY.el9.x86_64.rpm
+@ el9.aarch64 17 pg_fts_17 pg_fts_17-1.18.7-1PGSTY.el9.aarch64.rpm pigsty 1.18.7 624.2KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_fts_17-1.18.7-1PGSTY.el9.aarch64.rpm
+@ el10.x86_64 17 pg_fts_17 pg_fts_17-1.18.7-1PGSTY.el10.x86_64.rpm pigsty 1.18.7 638.0KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_fts_17-1.18.7-1PGSTY.el10.x86_64.rpm
+@ el10.aarch64 17 pg_fts_17 pg_fts_17-1.18.7-1PGSTY.el10.aarch64.rpm pigsty 1.18.7 628.5KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_fts_17-1.18.7-1PGSTY.el10.aarch64.rpm
+@ d12.x86_64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.7-1PGSTY~bookworm_amd64.deb pigsty 1.18.7 663.4KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.7-1PGSTY~bookworm_amd64.deb
+@ d12.aarch64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.7-1PGSTY~bookworm_arm64.deb pigsty 1.18.7 643.3KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.7-1PGSTY~bookworm_arm64.deb
+@ d13.x86_64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.7-1PGSTY~trixie_amd64.deb pigsty 1.18.7 666.8KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.7-1PGSTY~trixie_amd64.deb
+@ d13.aarch64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.7-1PGSTY~trixie_arm64.deb pigsty 1.18.7 646.7KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.7-1PGSTY~trixie_arm64.deb
+@ u22.x86_64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.7-1PGSTY~jammy_amd64.deb pigsty 1.18.7 700.6KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.7-1PGSTY~jammy_amd64.deb
+@ u22.aarch64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.7-1PGSTY~jammy_arm64.deb pigsty 1.18.7 686.9KiB https://repo.pigsty.io/apt/pgsql/jammy/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.7-1PGSTY~jammy_arm64.deb
+@ u24.x86_64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.7-1PGSTY~noble_amd64.deb pigsty 1.18.7 653.1KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.7-1PGSTY~noble_amd64.deb
+@ u24.aarch64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.7-1PGSTY~noble_arm64.deb pigsty 1.18.7 644.8KiB https://repo.pigsty.io/apt/pgsql/noble/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.7-1PGSTY~noble_arm64.deb
+@ u26.x86_64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.7-1PGSTY~resolute_amd64.deb pigsty 1.18.7 647.3KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.7-1PGSTY~resolute_amd64.deb
+@ u26.aarch64 17 postgresql-17-pg-fts postgresql-17-pg-fts_1.18.7-1PGSTY~resolute_arm64.deb pigsty 1.18.7 639.1KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/p/pg-fts/postgresql-17-pg-fts_1.18.7-1PGSTY~resolute_arm64.deb
 {{< /pgext_matrix >}}
 
 ## Build
@@ -169,17 +169,13 @@ CREATE EXTENSION "pg_fts";
 
 Sources:
 
-- [CHANGELOG.md](https://api.pgxn.org/src/pg_fts/pg_fts-1.18.6/CHANGELOG.md)
-- [pg_fts.control](https://api.pgxn.org/src/pg_fts/pg_fts-1.18.6/pg_fts.control)
-- [pg_fts--1.18.5--1.18.6.sql](https://api.pgxn.org/src/pg_fts/pg_fts-1.18.6/pg_fts--1.18.5--1.18.6.sql)
-- [README.md](https://api.pgxn.org/src/pg_fts/pg_fts-1.18.5/README.md)
-- [pg_fts.control](https://api.pgxn.org/src/pg_fts/pg_fts-1.18.5/pg_fts.control)
-- [CHANGELOG.md](https://api.pgxn.org/src/pg_fts/pg_fts-1.18.5/CHANGELOG.md)
-- [pg_fts--1.18.4--1.18.5.sql](https://api.pgxn.org/src/pg_fts/pg_fts-1.18.5/pg_fts--1.18.4--1.18.5.sql)
-- [pg_fts--1.18.5.sql](https://api.pgxn.org/src/pg_fts/pg_fts-1.18.5/pg_fts--1.18.5.sql)
-- [pg_fts--1.16.0--1.17.0.sql](https://api.pgxn.org/src/pg_fts/pg_fts-1.18.5/pg_fts--1.16.0--1.17.0.sql)
+- [README.md](https://api.pgxn.org/src/pg_fts/pg_fts-1.18.7/README.md)
+- [pg_fts.control](https://api.pgxn.org/src/pg_fts/pg_fts-1.18.7/pg_fts.control)
+- [CHANGELOG.md](https://api.pgxn.org/src/pg_fts/pg_fts-1.18.7/CHANGELOG.md)
+- [pg_fts--1.18.7.sql](https://api.pgxn.org/src/pg_fts/pg_fts-1.18.7/pg_fts--1.18.7.sql)
+- [pg_fts--1.18.6--1.18.7.sql](https://api.pgxn.org/src/pg_fts/pg_fts-1.18.7/pg_fts--1.18.6--1.18.7.sql)
 
-`pg_fts` 1.18.6 provides full-text search with BM25/BM25F ranking and the dedicated fts inverted index. PostgreSQL 17, 18 and 19 are supported; 19 is tested against the 19.0 release. The control is trusted and relocatable, and basic use needs no shared preload. Correct first-query ranked planning has the preload requirement below.
+`pg_fts` 1.18.7 provides full-text search with BM25/BM25F ranking and the dedicated fts inverted index. PostgreSQL 17, 18 and 19 are supported; 19 is tested against the 19.0 release. The control is trusted and relocatable, and basic use needs no shared preload. Correct first-query ranked planning has the preload requirement below.
 
 ### Search and Rank
 
@@ -278,3 +274,8 @@ Version 1.18.5 stops `to_ftsquery()` and the `ftsquery` input function from embe
 ### Upgrade to 1.18.6
 
 The vendored sparsemap fixes in 1.18.6 preserve SQL objects, the disk format and scoring. Install the matching files, replace sessions holding the old library and apply `ALTER EXTENSION pg_fts UPDATE TO '1.18.6'`. The patch adds no REINDEX requirement.
+
+
+### Upgrade to 1.18.7
+
+Version 1.18.7 updates the vendored sparsemap to 5.10.0. From 1.18.6 there are no SQL-object, index-format or scoring changes and no new REINDEX requirement. Install matching files, replace sessions holding the old library and run `ALTER EXTENSION pg_fts UPDATE TO '1.18.7'`. Historical data repairs described above still apply.

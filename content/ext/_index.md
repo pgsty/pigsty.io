@@ -3,7 +3,7 @@ title: PG Extension Catalog
 linkTitle: PG Extension Catalog
 icon: fas fa-puzzle-piece
 description: >
-  Extensions are the soul of PostgreSQL. Pigsty builds, packages, collects, and integrates 636 PG ecosystem extensions for out-of-the-box use.
+  Extensions are the soul of PostgreSQL. Pigsty builds, packages, collects, and integrates 637 PG ecosystem extensions for out-of-the-box use.
 weight: 100
 outputs:
   - HTML
@@ -15,8 +15,8 @@ cascade:
 
 Pigsty provides the following three pieces of infrastructure to help users harness the collaborative superpowers of the PostgreSQL extension ecosystem:
 
-- [**Packaged Extension Catalog**](/ext/list): Browse detailed information, usage, metadata, download links and docs for [**636 packaged extensions**](/ext/list)
-- [**Extension Repository**](/docs/repo/pgsql): Get pre-built RPM/DEB binary packages, available on [**16 Linux OS and architecture combinations**](/ext/os)
+- [**Packaged Extension Catalog**](/ext/list): Browse detailed information, usage, metadata, download links and docs for [**637 packaged extensions**](/ext/list)
+- [**Extension Repository**](/docs/repo/pgsql): Get pre-built RPM/DEB binary packages, available on [**16 Linux systems**](/ext/os)
 - [**Package Manager**](https://pig.pgsty.com): Use the [`pig`](https://pig.pgsty.com) CLI tool to abstract away OS and architecture differences
 
 ```bash
@@ -34,7 +34,7 @@ Everything can be solved with PostgreSQL! Check out our blog post: [**PostgreSQL
 
 ## Key Features
 
-- **Packaging**: **636 packaged extensions** include 73 contrib extensions. The rest fall into 465 independent package families, grouped by lead extension.
+- **Quantity**: Unparalleled extension count: **637 packaged extensions**, the most in the PG extension ecosystem
 - **Quality**: Native Linux RPM/DEB packages, fully compatible with PGDG packaging standards
 - **Ease of Use**: Provides the [**`pig`**](https://pig.pgsty.com) package manager, abstracting away OS and architecture differences for out-of-the-box use
 - **Compatibility**: Extensions are fully compatible with PGDG packaging standards, seamlessly usable with PGDG repositories
@@ -46,18 +46,14 @@ Everything can be solved with PostgreSQL! Check out our blog post: [**PostgreSQL
 
 ## Extension Statistics
 
-The [PGEXT 1.11.0 catalog](https://github.com/pgsty/pgext/tree/v1.11.0/db) lists 2,954 extensions. Of the 636 packaged extensions, 561 list PG19 support. Check [platform availability](/ext/os/) for your OS and architecture.
-
 | **Type** | **All** | **PGDG** | **PIGSTY** | **CONTRIB** | | **PG19** | **PG18** | **PG17** | **PG16** | **PG15** |
 |:------:|:------:|:------:|:------:|:------:|:---:|:------:|:------:|:------:|:------:|:------:|
-| **ALL** | 636 | 171 | 471 | 73 | | 561 | 628 | 617 | 596 | 561 |
-| **EL** | 635 | 145 | 417 | 73 | | 560 | 627 | 616 | 598 | 565 |
-| **Debian** | 629 | 114 | 442 | 73 | | 556 | 621 | 610 | 592 | 560 |
+| **ALL** | 637 | 172 | 472 | 73 | | 563 | 629 | 618 | 596 | 561 |
+| **EL** | 636 | 145 | 418 | 73 | | 562 | 628 | 617 | 598 | 565 |
+| **Debian** | 630 | 115 | 442 | 73 | | 558 | 622 | 611 | 592 | 560 |
 {.ext-table .wide .expand}
 
-> The **ALL** row uses `pg_ver` for each major. The **EL** and **Debian** rows use `rpm_pg` and `deb_pg` respectively. Debian includes Ubuntu. These fields are maintained independently, so some RPM counts exceed the ALL count for that major. Check the package matrix for actual availability.
->
-> The ALL row counts an extension under PGDG or PIGSTY if that repository is the primary provider for at least one package format. An extension can appear in both columns when its RPM and DEB come from different sources.
+> **637** is the packaged catalog total. The platform rows and PostgreSQL columns show catalogued support. The PGDG and PIGSTY columns in the ALL row count each supplier across both package formats and can overlap.
 >
 > See: [Extension List](/ext/list), [RPM List](/ext/rpm), [DEB List](/ext/deb), [Repository](/ext/repo)
 
@@ -70,7 +66,7 @@ The [PGEXT 1.11.0 catalog](https://github.com/pgsty/pgext/tree/v1.11.0/db) lists
 |:--|:--|
 | <a class="ext-badge ext-badge--cate time" href="/ext/cate/time">TIME</a> | [`timescaledb`](/ext/e/timescaledb)  [`timescaledb_toolkit`](/ext/e/timescaledb_toolkit)  [`pg_timeseries`](/ext/e/timeseries)  [`periods`](/ext/e/periods)  [`temporal_tables`](/ext/e/temporal_tables)  [`emaj`](/ext/e/emaj)  [`table_version`](/ext/e/table_version)  [`pg_cron`](/ext/e/pg_cron)  [`pg_task`](/ext/e/pg_task)  [`pg_later`](/ext/e/pg_later)  [`pg_dispatch`](/ext/e/pg_dispatch)  [`pg_background`](/ext/e/pg_background)  [`pg_when`](/ext/e/pg_when)  [`edtf_postgres`](/ext/e/edtf_postgres)  [`pg_stl`](/ext/e/pg_stl)  [`cron_utils`](/ext/e/cron_utils) |
 | <a class="ext-badge ext-badge--cate gis" href="/ext/cate/gis">GIS</a> | [`postgis`](/ext/e/postgis)  [`postgis_tiger_geocoder`](/ext/e/postgis_tiger_geocoder)  [`address_standardizer`](/ext/e/address_standardizer)  [`pgrouting`](/ext/e/pgrouting)  [`pointcloud`](/ext/e/pointcloud)  [`pg_h3`](/ext/e/h3)  [`q3c`](/ext/e/q3c)  [`ogr_fdw`](/ext/e/ogr_fdw)  [`geoip`](/ext/e/geoip)  [`pg_polyline`](/ext/e/pg_polyline)  [`pg_eviltransform`](/ext/e/pg_eviltransform)  [`pg_geohash`](/ext/e/pg_geohash)  [`pghydro`](/ext/e/pghydro)  [`mobilitydb`](/ext/e/mobilitydb)  [`pg_tzf`](/ext/e/tzf)  [`qdgc`](/ext/e/qdgc) |
-| <a class="ext-badge ext-badge--cate rag" href="/ext/cate/rag">RAG</a> | [`pgvector`](/ext/e/vector)  [`vchord`](/ext/e/vchord)  [`pgvectorscale`](/ext/e/vectorscale)  [`pg_vectorize`](/ext/e/vectorize)  [`pg_similarity`](/ext/e/pg_similarity)  [`pg_rrf`](/ext/e/pg_rrf)  [`smlar`](/ext/e/smlar)  [`pg_summarize`](/ext/e/pg_summarize)  [`pg_tiktoken`](/ext/e/pg_tiktoken)  [`pg_tiktoken_c`](/ext/e/pg_tiktoken_c)  [`pg_grammar_guard`](/ext/e/pg_grammar_guard)  [`jev`](/ext/e/jev)  [`pg4ml`](/ext/e/pg4ml)  [`pgml`](/ext/e/pgml)  [`pgmnemo`](/ext/e/pgmnemo)  [`pgcontext`](/ext/e/pgcontext)  [`pg_turbovec`](/ext/e/pg_turbovec)  [`pg_vectorsearch`](/ext/e/pg_vectorsearch) |
+| <a class="ext-badge ext-badge--cate rag" href="/ext/cate/rag">RAG</a> | [`pgvector`](/ext/e/vector)  [`vchord`](/ext/e/vchord)  [`pgvectorscale`](/ext/e/vectorscale)  [`pg_vectorize`](/ext/e/vectorize)  [`pg_similarity`](/ext/e/pg_similarity)  [`pg_rrf`](/ext/e/pg_rrf)  [`smlar`](/ext/e/smlar)  [`pg_summarize`](/ext/e/pg_summarize)  [`pg_tiktoken`](/ext/e/pg_tiktoken)  [`pg_tiktoken_c`](/ext/e/pg_tiktoken_c)  [`pg_grammar_guard`](/ext/e/pg_grammar_guard)  [`jev`](/ext/e/jev)  [`pg4ml`](/ext/e/pg4ml)  [`pgml`](/ext/e/pgml)  [`pgmnemo`](/ext/e/pgmnemo)  [`pgcontext`](/ext/e/pgcontext)  [`pg_turbovec`](/ext/e/pg_turbovec)  [`pg_vectorsearch`](/ext/e/pg_vectorsearch)  [`pg_pinecone`](/ext/e/pg_pinecone) |
 | <a class="ext-badge ext-badge--cate fts" href="/ext/cate/fts">FTS</a> | [`pg_search`](/ext/e/pg_search)  [`pgroonga`](/ext/e/pgroonga)  [`pg_bigm`](/ext/e/pg_bigm)  [`vgram`](/ext/e/vgram)  [`zhparser`](/ext/e/zhparser)  [`pg_bestmatch`](/ext/e/pg_bestmatch)  [`vchord_bm25`](/ext/e/vchord_bm25)  [`pg_tokenizer`](/ext/e/pg_tokenizer)  [`pg_biscuit`](/ext/e/biscuit)  [`pg_textsearch`](/ext/e/pg_textsearch)  [`pgx-bm25`](/ext/e/bm25_native)  [`pg_pinyin`](/ext/e/pg_pinyin)  [`pg_kazsearch`](/ext/e/pg_kazsearch)  [`psql_bm25s`](/ext/e/psql_bm25s)  [`pg_fts`](/ext/e/pg_fts)  [`pg_cjk_parser`](/ext/e/pg_cjk_parser)  [`pg_jieba`](/ext/e/pg_jieba)  [`acdat`](/ext/e/acdat)  [`addressing_dictionary`](/ext/e/addressing_dictionary)  [`hunspell`](/ext/e/hunspell_cs_cz)  [`textsearch_intl`](/ext/e/textsearch_intl)  [`pg_icu_parser`](/ext/e/pg_icu_parser)  [`lead`](/ext/e/tin)  [`stannum`](/ext/e/stannum)  [`pg_tre`](/ext/e/pg_tre) |
 | <a class="ext-badge ext-badge--cate olap" href="/ext/cate/olap">OLAP</a> | [`citus`](/ext/e/citus)  [`hydra`](/ext/e/columnar)  [`pg_duckdb`](/ext/e/pg_duckdb)  [`pg_mooncake`](/ext/e/pg_mooncake)  [`storage_engine`](/ext/e/storage_engine)  [`pg_clickhouse`](/ext/e/pg_clickhouse)  [`duckdb_fdw`](/ext/e/duckdb_fdw)  [`pg_parquet`](/ext/e/pg_parquet)  [`pg_ducklake`](/ext/e/pg_ducklake)  [`pg_fkpart`](/ext/e/pg_fkpart)  [`pg_partman`](/ext/e/pg_partman)  [`plproxy`](/ext/e/plproxy)  [`pg_strom`](/ext/e/pg_strom)  [`pg_orca`](/ext/e/pg_orca)  [`pg_sorted_heap`](/ext/e/pg_sorted_heap)  [`pg_lake`](/ext/e/pg_lake)  [`pg_table_range`](/ext/e/pg_table_range)  [`pg_improv`](/ext/e/pg_improv) |
 | <a class="ext-badge ext-badge--cate feat" href="/ext/cate/feat">FEAT</a> | [`age`](/ext/e/age)  [`pg_liquid`](/ext/e/pg_liquid)  [`one_sparse`](/ext/e/onesparse)  [`pggraph`](/ext/e/graph)  [`pgrdf`](/ext/e/pgrdf)  [`pg_warren`](/ext/e/pg_warren)  [`pgq`](/ext/e/pgq)  [`pgq_node`](/ext/e/pgq_node)  [`pgmq`](/ext/e/pgmq)  [`pgmb`](/ext/e/pgmb)  [`ulak`](/ext/e/ulak)  [`fsm_core`](/ext/e/fsm_core)  [`pg_statecharts`](/ext/e/pg_statecharts)  [`hll`](/ext/e/hll)  [`rum`](/ext/e/rum)  [`pg_lion`](/ext/e/pg_lion)  [`pg_ai_query`](/ext/e/pg_ai_query)  [`pg_ttl_index`](/ext/e/pg_ttl_index)  [`pg_graphql`](/ext/e/pg_graphql)  [`pg_jsonschema`](/ext/e/pg_jsonschema)  [`jsonschema`](/ext/e/jsonschema)  [`is_jsonb_valid`](/ext/e/is_jsonb_valid)  [`jsquery`](/ext/e/jsquery)  [`pg_hint_plan`](/ext/e/pg_hint_plan)  [`hypopg`](/ext/e/hypopg)  [`index_advisor`](/ext/e/index_advisor)  [`pg_plan_filter`](/ext/e/plan_filter)  [`pg_variables`](/ext/e/pg_variables)  [`imgsmlr`](/ext/e/imgsmlr)  [`pg_ivm`](/ext/e/pg_ivm)  [`pg_incremental`](/ext/e/pg_incremental)  [`pg_trickle`](/ext/e/pg_trickle)  [`pg_durable`](/ext/e/pg_durable)  [`pg_disorder`](/ext/e/pg_disorder)  [`pg_local_cache`](/ext/e/pg_local_cache)  [`pg_kv`](/ext/e/pg_kv)  [`provsql`](/ext/e/provsql)  [`orioledb`](/ext/e/orioledb)  [`pg_cardano`](/ext/e/pg_cardano)  [`rdkit`](/ext/e/rdkit)  [`omnigres`](/ext/e/omni)  [`pg_mentat`](/ext/e/pg_mentat) |
@@ -102,11 +98,9 @@ The [PGEXT 1.11.0 catalog](https://github.com/pgsty/pgext/tree/v1.11.0/db) lists
 
 ## Compatible Systems
 
-Eight Linux releases on x86_64 and aarch64 give 16 platform combinations. EL8 supports native PG15–18. The other 14 combinations support PG15–19. The [build matrix](https://pgext.cloud/matrix) has **37,200 slots** across 465 package families, 16 platforms, and five PostgreSQL majors. This includes missing packages and combinations that do not apply.
-
 | **System** | **Version** | **x86_64** | **aarch64** | **PG Ver** |
 |:------:|:------:|:----------:|:-----------:|:--------:|
-| `RockyLinux 8` | `8` | [`el8.x86_64`](/ext/os/el8.x86_64) | [`el8.aarch64`](/ext/os/el8.aarch64) | {{< pgvers "18,17,16,15" >}} |
+| `RockyLinux 8` | `8` | [`el8.x86_64`](/ext/os/el8.x86_64) | [`el8.aarch64`](/ext/os/el8.aarch64) | {{< pgvers "19,18,17,16,15" >}} |
 | `RockyLinux 9` | `9` | [`el9.x86_64`](/ext/os/el9.x86_64) | [`el9.aarch64`](/ext/os/el9.aarch64) | {{< pgvers "19,18,17,16,15" >}} |
 | `RockyLinux 10` | `10` | [`el10.x86_64`](/ext/os/el10.x86_64) | [`el10.aarch64`](/ext/os/el10.aarch64) | {{< pgvers "19,18,17,16,15" >}} |
 | `Debian 12` | `12` | [`d12.x86_64`](/ext/os/d12.x86_64) | [`d12.aarch64`](/ext/os/d12.aarch64) | {{< pgvers "19,18,17,16,15" >}} |

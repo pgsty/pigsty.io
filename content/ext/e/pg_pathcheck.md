@@ -142,11 +142,7 @@ apt install -y postgresql-17-pg-pathcheck   # PG 17
 ```
 
 
-**Preload**:
-
-```ini
-shared_preload_libraries = 'pg_pathcheck'
-```
+Follow the usage guide to load or enable this extension and check whether a restart is required.
 
 
 

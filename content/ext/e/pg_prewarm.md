@@ -46,6 +46,16 @@ weight: 5890
 
 > **Note**: This is a built-in contrib extension of PostgreSQL
 
+
+**Preload**:
+
+```ini
+shared_preload_libraries = 'pg_prewarm'
+```
+
+
+**Create Extension**:
+
 ```sql
 CREATE EXTENSION "pg_prewarm";
 ```

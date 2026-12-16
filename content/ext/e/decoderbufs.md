@@ -38,7 +38,7 @@ weight: 9650
 {.ext-table .ext-table--rel}
 
 
-> Output plugin; no CREATE EXTENSION.
+> PGDG Beta 1. PG19 RPM 3.7.1. No CREATE EXTENSION.
 
 
 ## Version
@@ -46,8 +46,8 @@ weight: 9650
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
 | [**EXT**](/ext/list#etl) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `3.7.1` | {{< pgvers "19,18,17,16,15" >}} | `decoderbufs` | - |
-| [**RPM**](/ext/rpm#etl) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `3.7.1` | {{< pgvers "19,18,17,16,15" >}} | `postgres-decoderbufs_$v` | - |
-| [**DEB**](/ext/deb#etl) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `3.7.1` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-decoderbufs` | - |
+| [**RPM**](/ext/rpm#etl) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `3.8.0` | {{< pgvers "19,18,17,16,15" >}} | `postgres-decoderbufs_$v` | - |
+| [**DEB**](/ext/deb#etl) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `3.8.0` | {{< pgvers "19,18,17,16,15" >}} | `postgresql-$v-decoderbufs` | - |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
@@ -555,20 +555,19 @@ apt install -y postgresql-15-decoderbufs   # PG 15
 ```
 
 
-**Preload**:
-
-```ini
-shared_preload_libraries = 'decoderbufs'
-```
+Follow the usage guide to load or enable this extension and check whether a restart is required.
 
 
 ## Usage
 
 Sources:
 
-- [Debezium decoderbufs 3.6.0.Final README](https://github.com/debezium/postgres-decoderbufs/blob/v3.6.0.Final/README.md)
-- [Output-plugin control file](https://github.com/debezium/postgres-decoderbufs/blob/v3.6.0.Final/decoderbufs.control)
-- [Protocol Buffers schema](https://github.com/debezium/postgres-decoderbufs/blob/v3.6.0.Final/proto/pg_logicaldec.proto)
+- [Debezium decoderbufs 3.7.1.Final README](https://github.com/debezium/postgres-decoderbufs/blob/v3.7.1.Final/README.md)
+- [Output-plugin control file](https://github.com/debezium/postgres-decoderbufs/blob/v3.7.1.Final/decoderbufs.control)
+- [3.8.0.Beta1 README](https://github.com/debezium/postgres-decoderbufs/blob/v3.8.0.Beta1/README.md)
+- [3.8.0.Beta1 control](https://github.com/debezium/postgres-decoderbufs/blob/v3.8.0.Beta1/decoderbufs.control)
+- [PGDG packages](https://apt.postgresql.org/pub/repos/apt/pool/main/p/postgres-decoderbufs/)
+- [Protocol Buffers schema](https://github.com/debezium/postgres-decoderbufs/blob/v3.7.1.Final/proto/pg_logicaldec.proto)
 
 `decoderbufs` is a headless PostgreSQL logical-decoding output plugin used by the Debezium PostgreSQL connector. It turns WAL changes into Protocol Buffers messages; it does not create a user SQL schema and does not require `CREATE EXTENSION`.
 
@@ -576,7 +575,7 @@ Sources:
 
 Enable the plugin and logical replication in `postgresql.conf`, size the sender and slot limits for the expected consumers, then restart PostgreSQL:
 
-```conf
+```ini
 shared_preload_libraries = 'decoderbufs'
 wal_level = logical
 max_wal_senders = 8
@@ -619,4 +618,4 @@ FROM pg_logical_slot_get_changes(
 
 Logical slots retain WAL until a consumer confirms progress. Monitor `pg_replication_slots` and remove abandoned slots deliberately to prevent disk exhaustion. Schema changes, replica identity, unsupported data-type mappings, and large transactions should be tested with the matching Debezium connector version.
 
-The upstream build requires PostgreSQL 9.6 or newer and protobuf-c; PostGIS support is compiled when available. The package release moves with Debezium to 3.6.0.Final, while the plugin control metadata remains SQL version 0.1.0 because this is an output plugin rather than a migration-based SQL extension.
+Upstream lists PostgreSQL 9.6 or later and protobuf-c as build requirements. The control file specifies 0.1.0 in both 3.7.1.Final and 3.8.0.Beta1. PGDG’s 3.8.0.Beta1 packages are prereleases. Check the full package version and compatibility with your Debezium connector before deployment.

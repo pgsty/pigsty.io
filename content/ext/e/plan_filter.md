@@ -289,11 +289,7 @@ apt install -y postgresql-15-pg-plan-filter   # PG 15
 ```
 
 
-**Preload**:
-
-```ini
-shared_preload_libraries = 'plan_filter'
-```
+Follow the usage guide to load or enable this extension and check whether a restart is required.
 
 
 ## Usage

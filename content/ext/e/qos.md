@@ -6,10 +6,10 @@ weight: 5240
 ---
 
 <div class="ext-cards">
-  <a class="ext-card ext-card--repo" href="https://github.com/appstonia/pg_qos">
+  <a class="ext-card ext-card--repo" href="https://github.com/procyberian/pg_qos/tree/fd3462b7fa81f8bb8aed2113a1f75bcf0e5dfe00">
     <div class="ext-card__kicker">Repository</div>
-    <div class="ext-card__title">appstonia/pg_qos</div>
-    <div class="ext-card__desc">https://github.com/appstonia/pg_qos</div>
+    <div class="ext-card__title">tree/fd3462b7fa81f8bb8aed2113a1f75bcf0e5dfe00</div>
+    <div class="ext-card__desc">https://github.com/procyberian/pg_qos/tree/fd3462b7fa81f8bb8aed2113a1f75bcf0e5dfe00</div>
   </a>
   <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pg_qos-1.1.0.tar.gz">
     <div class="ext-card__kicker">Source</div>
@@ -69,10 +69,10 @@ weight: 5240
 | u24.aarch64 | AVAIL PIGSTY 1.1.0 1 | AVAIL PIGSTY 1.1.0 1 | AVAIL PIGSTY 1.1.0 1 | AVAIL PIGSTY 1.1.0 1 | AVAIL PIGSTY 1.1.0 1 |
 | u26.x86_64 | AVAIL PIGSTY 1.1.0 1 | AVAIL PIGSTY 1.1.0 1 | AVAIL PIGSTY 1.1.0 1 | AVAIL PIGSTY 1.1.0 1 | AVAIL PIGSTY 1.1.0 1 |
 | u26.aarch64 | AVAIL PIGSTY 1.1.0 1 | AVAIL PIGSTY 1.1.0 1 | AVAIL PIGSTY 1.1.0 1 | AVAIL PIGSTY 1.1.0 1 | AVAIL PIGSTY 1.1.0 1 |
-@ el9.x86_64 19 pg_qos_19 pg_qos_19-1.1.0-1PGSTY.el9.x86_64.rpm pigsty 1.1.0 101.8KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_qos_19-1.1.0-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 19 pg_qos_19 pg_qos_19-1.1.0-1PGSTY.el9.aarch64.rpm pigsty 1.1.0 100.5KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_qos_19-1.1.0-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 19 pg_qos_19 pg_qos_19-1.1.0-1PGSTY.el10.x86_64.rpm pigsty 1.1.0 102.7KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_qos_19-1.1.0-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 19 pg_qos_19 pg_qos_19-1.1.0-1PGSTY.el10.aarch64.rpm pigsty 1.1.0 101.2KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_qos_19-1.1.0-1PGSTY.el10.aarch64.rpm
+@ el9.x86_64 19 pg_qos_19 pg_qos_19-1.1.0-2PGSTY.el9.x86_64.rpm pigsty 1.1.0 102.0KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_qos_19-1.1.0-2PGSTY.el9.x86_64.rpm
+@ el9.aarch64 19 pg_qos_19 pg_qos_19-1.1.0-2PGSTY.el9.aarch64.rpm pigsty 1.1.0 100.6KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_qos_19-1.1.0-2PGSTY.el9.aarch64.rpm
+@ el10.x86_64 19 pg_qos_19 pg_qos_19-1.1.0-2PGSTY.el10.x86_64.rpm pigsty 1.1.0 102.5KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_qos_19-1.1.0-2PGSTY.el10.x86_64.rpm
+@ el10.aarch64 19 pg_qos_19 pg_qos_19-1.1.0-2PGSTY.el10.aarch64.rpm pigsty 1.1.0 101.3KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_qos_19-1.1.0-2PGSTY.el10.aarch64.rpm
 @ d12.x86_64 19 postgresql-19-qos postgresql-19-qos_1.1.0-1PGSTY~bookworm_amd64.deb pigsty 1.1.0 101.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/q/qos/postgresql-19-qos_1.1.0-1PGSTY~bookworm_amd64.deb
 @ d12.aarch64 19 postgresql-19-qos postgresql-19-qos_1.1.0-1PGSTY~bookworm_arm64.deb pigsty 1.1.0 99.2KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/q/qos/postgresql-19-qos_1.1.0-1PGSTY~bookworm_arm64.deb
 @ d13.x86_64 19 postgresql-19-qos postgresql-19-qos_1.1.0-1PGSTY~trixie_amd64.deb pigsty 1.1.0 101.9KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/q/qos/postgresql-19-qos_1.1.0-1PGSTY~trixie_amd64.deb
@@ -85,10 +85,10 @@ weight: 5240
 @ u26.aarch64 19 postgresql-19-qos postgresql-19-qos_1.1.0-1PGSTY~resolute_arm64.deb pigsty 1.1.0 103.4KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/q/qos/postgresql-19-qos_1.1.0-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 18 pg_qos_18 pg_qos_18-1.1.0-1PGSTY.el8.x86_64.rpm pigsty 1.1.0 100.1KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_qos_18-1.1.0-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 18 pg_qos_18 pg_qos_18-1.1.0-1PGSTY.el8.aarch64.rpm pigsty 1.1.0 98.8KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_qos_18-1.1.0-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 18 pg_qos_18 pg_qos_18-1.1.0-1PGSTY.el9.x86_64.rpm pigsty 1.1.0 101.0KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_qos_18-1.1.0-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 18 pg_qos_18 pg_qos_18-1.1.0-1PGSTY.el9.aarch64.rpm pigsty 1.1.0 100.5KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_qos_18-1.1.0-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 18 pg_qos_18 pg_qos_18-1.1.0-1PGSTY.el10.x86_64.rpm pigsty 1.1.0 101.9KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_qos_18-1.1.0-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 18 pg_qos_18 pg_qos_18-1.1.0-1PGSTY.el10.aarch64.rpm pigsty 1.1.0 101.2KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_qos_18-1.1.0-1PGSTY.el10.aarch64.rpm
+@ el9.x86_64 18 pg_qos_18 pg_qos_18-1.1.0-2PGSTY.el9.x86_64.rpm pigsty 1.1.0 101.2KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_qos_18-1.1.0-2PGSTY.el9.x86_64.rpm
+@ el9.aarch64 18 pg_qos_18 pg_qos_18-1.1.0-2PGSTY.el9.aarch64.rpm pigsty 1.1.0 100.6KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_qos_18-1.1.0-2PGSTY.el9.aarch64.rpm
+@ el10.x86_64 18 pg_qos_18 pg_qos_18-1.1.0-2PGSTY.el10.x86_64.rpm pigsty 1.1.0 101.7KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_qos_18-1.1.0-2PGSTY.el10.x86_64.rpm
+@ el10.aarch64 18 pg_qos_18 pg_qos_18-1.1.0-2PGSTY.el10.aarch64.rpm pigsty 1.1.0 101.3KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_qos_18-1.1.0-2PGSTY.el10.aarch64.rpm
 @ d12.x86_64 18 postgresql-18-qos postgresql-18-qos_1.1.0-1PGSTY~bookworm_amd64.deb pigsty 1.1.0 100.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/q/qos/postgresql-18-qos_1.1.0-1PGSTY~bookworm_amd64.deb
 @ d12.aarch64 18 postgresql-18-qos postgresql-18-qos_1.1.0-1PGSTY~bookworm_arm64.deb pigsty 1.1.0 99.1KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/q/qos/postgresql-18-qos_1.1.0-1PGSTY~bookworm_arm64.deb
 @ d13.x86_64 18 postgresql-18-qos postgresql-18-qos_1.1.0-1PGSTY~trixie_amd64.deb pigsty 1.1.0 100.8KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/q/qos/postgresql-18-qos_1.1.0-1PGSTY~trixie_amd64.deb
@@ -101,10 +101,10 @@ weight: 5240
 @ u26.aarch64 18 postgresql-18-qos postgresql-18-qos_1.1.0-1PGSTY~resolute_arm64.deb pigsty 1.1.0 103.3KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/q/qos/postgresql-18-qos_1.1.0-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 17 pg_qos_17 pg_qos_17-1.1.0-1PGSTY.el8.x86_64.rpm pigsty 1.1.0 100.1KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_qos_17-1.1.0-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 17 pg_qos_17 pg_qos_17-1.1.0-1PGSTY.el8.aarch64.rpm pigsty 1.1.0 98.8KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_qos_17-1.1.0-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 17 pg_qos_17 pg_qos_17-1.1.0-1PGSTY.el9.x86_64.rpm pigsty 1.1.0 101.1KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_qos_17-1.1.0-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 17 pg_qos_17 pg_qos_17-1.1.0-1PGSTY.el9.aarch64.rpm pigsty 1.1.0 100.6KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_qos_17-1.1.0-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 17 pg_qos_17 pg_qos_17-1.1.0-1PGSTY.el10.x86_64.rpm pigsty 1.1.0 102.0KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_qos_17-1.1.0-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 17 pg_qos_17 pg_qos_17-1.1.0-1PGSTY.el10.aarch64.rpm pigsty 1.1.0 101.3KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_qos_17-1.1.0-1PGSTY.el10.aarch64.rpm
+@ el9.x86_64 17 pg_qos_17 pg_qos_17-1.1.0-2PGSTY.el9.x86_64.rpm pigsty 1.1.0 101.3KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_qos_17-1.1.0-2PGSTY.el9.x86_64.rpm
+@ el9.aarch64 17 pg_qos_17 pg_qos_17-1.1.0-2PGSTY.el9.aarch64.rpm pigsty 1.1.0 100.8KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_qos_17-1.1.0-2PGSTY.el9.aarch64.rpm
+@ el10.x86_64 17 pg_qos_17 pg_qos_17-1.1.0-2PGSTY.el10.x86_64.rpm pigsty 1.1.0 102.0KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_qos_17-1.1.0-2PGSTY.el10.x86_64.rpm
+@ el10.aarch64 17 pg_qos_17 pg_qos_17-1.1.0-2PGSTY.el10.aarch64.rpm pigsty 1.1.0 101.4KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_qos_17-1.1.0-2PGSTY.el10.aarch64.rpm
 @ d12.x86_64 17 postgresql-17-qos postgresql-17-qos_1.1.0-1PGSTY~bookworm_amd64.deb pigsty 1.1.0 100.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/q/qos/postgresql-17-qos_1.1.0-1PGSTY~bookworm_amd64.deb
 @ d12.aarch64 17 postgresql-17-qos postgresql-17-qos_1.1.0-1PGSTY~bookworm_arm64.deb pigsty 1.1.0 99.1KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/q/qos/postgresql-17-qos_1.1.0-1PGSTY~bookworm_arm64.deb
 @ d13.x86_64 17 postgresql-17-qos postgresql-17-qos_1.1.0-1PGSTY~trixie_amd64.deb pigsty 1.1.0 100.8KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/q/qos/postgresql-17-qos_1.1.0-1PGSTY~trixie_amd64.deb
@@ -117,10 +117,10 @@ weight: 5240
 @ u26.aarch64 17 postgresql-17-qos postgresql-17-qos_1.1.0-1PGSTY~resolute_arm64.deb pigsty 1.1.0 103.5KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/q/qos/postgresql-17-qos_1.1.0-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 16 pg_qos_16 pg_qos_16-1.1.0-1PGSTY.el8.x86_64.rpm pigsty 1.1.0 100.0KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_qos_16-1.1.0-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 16 pg_qos_16 pg_qos_16-1.1.0-1PGSTY.el8.aarch64.rpm pigsty 1.1.0 98.6KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_qos_16-1.1.0-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 16 pg_qos_16 pg_qos_16-1.1.0-1PGSTY.el9.x86_64.rpm pigsty 1.1.0 100.9KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_qos_16-1.1.0-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 16 pg_qos_16 pg_qos_16-1.1.0-1PGSTY.el9.aarch64.rpm pigsty 1.1.0 100.4KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_qos_16-1.1.0-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 16 pg_qos_16 pg_qos_16-1.1.0-1PGSTY.el10.x86_64.rpm pigsty 1.1.0 101.8KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_qos_16-1.1.0-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 16 pg_qos_16 pg_qos_16-1.1.0-1PGSTY.el10.aarch64.rpm pigsty 1.1.0 101.2KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_qos_16-1.1.0-1PGSTY.el10.aarch64.rpm
+@ el9.x86_64 16 pg_qos_16 pg_qos_16-1.1.0-2PGSTY.el9.x86_64.rpm pigsty 1.1.0 101.1KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_qos_16-1.1.0-2PGSTY.el9.x86_64.rpm
+@ el9.aarch64 16 pg_qos_16 pg_qos_16-1.1.0-2PGSTY.el9.aarch64.rpm pigsty 1.1.0 100.6KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_qos_16-1.1.0-2PGSTY.el9.aarch64.rpm
+@ el10.x86_64 16 pg_qos_16 pg_qos_16-1.1.0-2PGSTY.el10.x86_64.rpm pigsty 1.1.0 101.8KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_qos_16-1.1.0-2PGSTY.el10.x86_64.rpm
+@ el10.aarch64 16 pg_qos_16 pg_qos_16-1.1.0-2PGSTY.el10.aarch64.rpm pigsty 1.1.0 101.3KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_qos_16-1.1.0-2PGSTY.el10.aarch64.rpm
 @ d12.x86_64 16 postgresql-16-qos postgresql-16-qos_1.1.0-1PGSTY~bookworm_amd64.deb pigsty 1.1.0 100.5KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/q/qos/postgresql-16-qos_1.1.0-1PGSTY~bookworm_amd64.deb
 @ d12.aarch64 16 postgresql-16-qos postgresql-16-qos_1.1.0-1PGSTY~bookworm_arm64.deb pigsty 1.1.0 99.0KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/q/qos/postgresql-16-qos_1.1.0-1PGSTY~bookworm_arm64.deb
 @ d13.x86_64 16 postgresql-16-qos postgresql-16-qos_1.1.0-1PGSTY~trixie_amd64.deb pigsty 1.1.0 100.7KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/q/qos/postgresql-16-qos_1.1.0-1PGSTY~trixie_amd64.deb
@@ -133,10 +133,10 @@ weight: 5240
 @ u26.aarch64 16 postgresql-16-qos postgresql-16-qos_1.1.0-1PGSTY~resolute_arm64.deb pigsty 1.1.0 103.4KiB https://repo.pigsty.io/apt/pgsql/resolute/pool/main/q/qos/postgresql-16-qos_1.1.0-1PGSTY~resolute_arm64.deb
 @ el8.x86_64 15 pg_qos_15 pg_qos_15-1.1.0-1PGSTY.el8.x86_64.rpm pigsty 1.1.0 99.9KiB https://repo.pigsty.io/yum/pgsql/el8.x86_64/pg_qos_15-1.1.0-1PGSTY.el8.x86_64.rpm
 @ el8.aarch64 15 pg_qos_15 pg_qos_15-1.1.0-1PGSTY.el8.aarch64.rpm pigsty 1.1.0 98.4KiB https://repo.pigsty.io/yum/pgsql/el8.aarch64/pg_qos_15-1.1.0-1PGSTY.el8.aarch64.rpm
-@ el9.x86_64 15 pg_qos_15 pg_qos_15-1.1.0-1PGSTY.el9.x86_64.rpm pigsty 1.1.0 101.5KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_qos_15-1.1.0-1PGSTY.el9.x86_64.rpm
-@ el9.aarch64 15 pg_qos_15 pg_qos_15-1.1.0-1PGSTY.el9.aarch64.rpm pigsty 1.1.0 101.1KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_qos_15-1.1.0-1PGSTY.el9.aarch64.rpm
-@ el10.x86_64 15 pg_qos_15 pg_qos_15-1.1.0-1PGSTY.el10.x86_64.rpm pigsty 1.1.0 102.0KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_qos_15-1.1.0-1PGSTY.el10.x86_64.rpm
-@ el10.aarch64 15 pg_qos_15 pg_qos_15-1.1.0-1PGSTY.el10.aarch64.rpm pigsty 1.1.0 101.6KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_qos_15-1.1.0-1PGSTY.el10.aarch64.rpm
+@ el9.x86_64 15 pg_qos_15 pg_qos_15-1.1.0-2PGSTY.el9.x86_64.rpm pigsty 1.1.0 101.6KiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_qos_15-1.1.0-2PGSTY.el9.x86_64.rpm
+@ el9.aarch64 15 pg_qos_15 pg_qos_15-1.1.0-2PGSTY.el9.aarch64.rpm pigsty 1.1.0 101.3KiB https://repo.pigsty.io/yum/pgsql/el9.aarch64/pg_qos_15-1.1.0-2PGSTY.el9.aarch64.rpm
+@ el10.x86_64 15 pg_qos_15 pg_qos_15-1.1.0-2PGSTY.el10.x86_64.rpm pigsty 1.1.0 101.9KiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_qos_15-1.1.0-2PGSTY.el10.x86_64.rpm
+@ el10.aarch64 15 pg_qos_15 pg_qos_15-1.1.0-2PGSTY.el10.aarch64.rpm pigsty 1.1.0 101.6KiB https://repo.pigsty.io/yum/pgsql/el10.aarch64/pg_qos_15-1.1.0-2PGSTY.el10.aarch64.rpm
 @ d12.x86_64 15 postgresql-15-qos postgresql-15-qos_1.1.0-1PGSTY~bookworm_amd64.deb pigsty 1.1.0 100.6KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/q/qos/postgresql-15-qos_1.1.0-1PGSTY~bookworm_amd64.deb
 @ d12.aarch64 15 postgresql-15-qos postgresql-15-qos_1.1.0-1PGSTY~bookworm_arm64.deb pigsty 1.1.0 99.3KiB https://repo.pigsty.io/apt/pgsql/bookworm/pool/main/q/qos/postgresql-15-qos_1.1.0-1PGSTY~bookworm_arm64.deb
 @ d13.x86_64 15 postgresql-15-qos postgresql-15-qos_1.1.0-1PGSTY~trixie_amd64.deb pigsty 1.1.0 100.8KiB https://repo.pigsty.io/apt/pgsql/trixie/pool/main/q/qos/postgresql-15-qos_1.1.0-1PGSTY~trixie_amd64.deb
@@ -214,10 +214,10 @@ CREATE EXTENSION "qos";
 
 Sources:
 
-- [README.md](https://github.com/appstonia/pg_qos/blob/fd3462b7fa81f8bb8aed2113a1f75bcf0e5dfe00/README.md)
-- [qos.control](https://github.com/appstonia/pg_qos/blob/fd3462b7fa81f8bb8aed2113a1f75bcf0e5dfe00/qos.control)
-- [qos--1.0--1.1.sql](https://github.com/appstonia/pg_qos/blob/fd3462b7fa81f8bb8aed2113a1f75bcf0e5dfe00/qos--1.0--1.1.sql)
-- [qos--1.1.sql](https://github.com/appstonia/pg_qos/blob/fd3462b7fa81f8bb8aed2113a1f75bcf0e5dfe00/qos--1.1.sql)
+- [README.md](https://github.com/procyberian/pg_qos/blob/fd3462b7fa81f8bb8aed2113a1f75bcf0e5dfe00/README.md)
+- [qos.control](https://github.com/procyberian/pg_qos/blob/fd3462b7fa81f8bb8aed2113a1f75bcf0e5dfe00/qos.control)
+- [qos--1.0--1.1.sql](https://github.com/procyberian/pg_qos/blob/fd3462b7fa81f8bb8aed2113a1f75bcf0e5dfe00/qos--1.0--1.1.sql)
+- [qos--1.1.sql](https://github.com/procyberian/pg_qos/blob/fd3462b7fa81f8bb8aed2113a1f75bcf0e5dfe00/qos--1.1.sql)
 
 `qos` 1.1 (distribution 1.1.0) applies per-role and per-database resource limits on PostgreSQL 15+. Merge `qos` into `shared_preload_libraries` and restart before creating its SQL objects as an administrator. CPU affinity limits require Linux.
 
@@ -242,3 +242,7 @@ SELECT * FROM qos_stat_rate;
 `qos_stat_rate` exposes live windows; the other `qos_stat` views expose activity and counters. `qos_prometheus_metrics()` renders Prometheus exposition text. Counters reset at server restart. Version 1.1 replaces the old nonfunctional `qos_get_stats()` with these views.
 
 Upgrading requires replacing the library and restarting PostgreSQL because the shared-memory layout changes, followed by `ALTER EXTENSION qos UPDATE TO '1.1'` in each database. New rate limits stay disabled until configured. These controls do not replace application admission limits or operating-system isolation.
+
+### Source and package versions
+
+The linked fork preserves the exact `pg_qos` 1.1.0 sources at `fd3462b7`. An official move has not been confirmed. The second PGSTY RPM revision removes a redundant library search path for EL10. The SQL version remains `1.1`.
