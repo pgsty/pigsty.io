@@ -104,7 +104,7 @@ To build the image locally, use these commands:
 
 ```bash
 cd ~/pigsty/docker
-make build           # Build image locally
+make build PIG_VERSION=1.14.1  # Build image locally
 make launch          # Start container + generate config + deploy
 ```
 
@@ -177,9 +177,9 @@ Use these commands to build images:
 
 ```bash
 make source       # archive the current Git checkout as pigsty.tgz
-make build        # build locally; depends on make source
-make buildnc      # build without cache; depends on make source
-make push         # build and push multi-architecture images; depends on make source
+make build PIG_VERSION=1.14.1  # build locally; depends on make source
+make buildnc PIG_VERSION=1.14.1  # build without cache; depends on make source
+make push PIG_VERSION=1.14.1   # build and push multi-architecture images; depends on make source
 ```
 
 Before invoking `docker build` directly, run `make source` to create the required `pigsty.tgz` source archive under `docker/`.
