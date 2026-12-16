@@ -43,7 +43,7 @@ Choose the installation method that meets your requirements:
 ## Quick Start
 
 > [!NOTE] Choosing a v4.7 build
-> These commands install `{{< param version >}}` on a fresh admin node. For a source archive or a Git checkout, see [manual installation](/docs/deploy/install/#source-v47). For an existing deployment, read the [upgrade notes](/docs/about/release/#v470-upgrade).
+> `/get` defaults to the latest stable release, [v4.7.0](https://github.com/pgsty/pigsty/releases/tag/v4.7.0). The commands below pin it with `-s {{< param version >}}`. Run them on a fresh admin node. For a source archive or a Git checkout, see [manual installation](/docs/deploy/install/#source-v47). For an existing deployment, read the [upgrade notes](/docs/about/release/#v470-upgrade).
 
 1. [Prepare a node](/docs/deploy/prepare#node) with a [supported Linux operating system](/docs/ref/linux/).
 2. Use an [administration account](/docs/deploy/admin) with passwordless [SSH](/docs/deploy/admin#ssh) and [sudo](/docs/deploy/admin#sudo) access.

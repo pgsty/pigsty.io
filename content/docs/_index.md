@@ -38,7 +38,7 @@ Press {{< kbd "⌘" "K" >}} on macOS, or {{< kbd "Ctrl" "K" >}}, to open local s
 
 This manual covers the **Pigsty {{< param docs_version >}}**. The default is PostgreSQL 18 with {{< param pg_version >}} as the baseline. The selected repository supplies the minor version. Native PostgreSQL supports PG15–19, up to PG18 on EL8.
 
-The installation commands pin {{< param version >}}. For a Git checkout, see [manual installation](/docs/deploy/install/#source-v47). For existing deployments, read the [upgrade notes](/docs/about/release/#v470-upgrade).
+`/get` defaults to the latest stable release, [v4.7.0](https://github.com/pgsty/pigsty/releases/tag/v4.7.0). The commands below pin it with `-s {{< param version >}}`. For a Git checkout, see [manual installation](/docs/deploy/install/#source-v47). For existing deployments, read the [upgrade notes](/docs/about/release/#v470-upgrade).
 
 - [{{< param module_count >}} modules](/docs/ref/module/) expose [{{< param parameter_count >}} public parameters](/docs/ref/param/). [{{< param playbook_count >}} top-level playbooks](/docs/ref/playbook/) cover deployment, operations, and utilities.
 - Git contains [{{< param template_count >}} independent inventory templates](/docs/conf/). The standard source archive has 53 because it excludes `build/oss`. `app/supa` is an alias for `supabase`.

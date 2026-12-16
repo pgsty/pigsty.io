@@ -35,30 +35,39 @@ It also avoids online installation failures caused by upstream changes:
 
 ## Offline Packages
 
-The v4.7.0 offline build inventory covers seven Linux platforms on two CPU architectures. Check `uname -m` for the architecture and `/etc/os-release` for the OS minor version. Use a platform code from the table with `bin/get-pkg -o`.
+[Pigsty v4.7.0](https://github.com/pgsty/pigsty/releases/tag/v4.7.0) ships 14 offline packages for seven Linux platforms on two CPU architectures. Each archive is 1.48–1.72 GiB. Check `uname -m` for the architecture and `/etc/os-release` for the OS minor version. Click a platform code to download the archive from GitHub or pass it to `bin/get-pkg -o`.
 
-These archives use PostgreSQL 18.7 and include PIG 1.12.2, PG Exporter 1.7.2, and lego 5.9.0. Online installations use the selected repository versions. EL8 supports native PG15–18 online and has no offline archive in this set.
+These archives use PostgreSQL 18.7 and include PIG 1.14.0, PG Exporter 1.8.0, and lego 5.10.3. Online installations use the selected repository versions. EL8 supports native PG15–18 online and has no offline archive in this set.
 
 | Target OS | x86_64 | aarch64 |
 |:---|:---|:---|
-| Rocky Linux 9 | `el9.x86_64` | `el9.aarch64` |
-| Rocky Linux 10 | `el10.x86_64` | `el10.aarch64` |
-| Debian 12 | `d12.x86_64` | `d12.aarch64` |
-| Debian 13 | `d13.x86_64` | `d13.aarch64` |
-| Ubuntu 22.04 | `u22.x86_64` | `u22.aarch64` |
-| Ubuntu 24.04 | `u24.x86_64` | `u24.aarch64` |
-| Ubuntu 26.04 | `u26.x86_64` | `u26.aarch64` |
+| Rocky Linux 9.9 | [`el9.x86_64`](https://github.com/pgsty/pigsty/releases/download/v4.7.0/pigsty-pkg-v4.7.0.el9.x86_64.tgz) | [`el9.aarch64`](https://github.com/pgsty/pigsty/releases/download/v4.7.0/pigsty-pkg-v4.7.0.el9.aarch64.tgz) |
+| Rocky Linux 10.3 | [`el10.x86_64`](https://github.com/pgsty/pigsty/releases/download/v4.7.0/pigsty-pkg-v4.7.0.el10.x86_64.tgz) | [`el10.aarch64`](https://github.com/pgsty/pigsty/releases/download/v4.7.0/pigsty-pkg-v4.7.0.el10.aarch64.tgz) |
+| Debian 12.15 | [`d12.x86_64`](https://github.com/pgsty/pigsty/releases/download/v4.7.0/pigsty-pkg-v4.7.0.d12.x86_64.tgz) | [`d12.aarch64`](https://github.com/pgsty/pigsty/releases/download/v4.7.0/pigsty-pkg-v4.7.0.d12.aarch64.tgz) |
+| Debian 13.8 | [`d13.x86_64`](https://github.com/pgsty/pigsty/releases/download/v4.7.0/pigsty-pkg-v4.7.0.d13.x86_64.tgz) | [`d13.aarch64`](https://github.com/pgsty/pigsty/releases/download/v4.7.0/pigsty-pkg-v4.7.0.d13.aarch64.tgz) |
+| Ubuntu 22.04.5 | [`u22.x86_64`](https://github.com/pgsty/pigsty/releases/download/v4.7.0/pigsty-pkg-v4.7.0.u22.x86_64.tgz) | [`u22.aarch64`](https://github.com/pgsty/pigsty/releases/download/v4.7.0/pigsty-pkg-v4.7.0.u22.aarch64.tgz) |
+| Ubuntu 24.04.5 | [`u24.x86_64`](https://github.com/pgsty/pigsty/releases/download/v4.7.0/pigsty-pkg-v4.7.0.u24.x86_64.tgz) | [`u24.aarch64`](https://github.com/pgsty/pigsty/releases/download/v4.7.0/pigsty-pkg-v4.7.0.u24.aarch64.tgz) |
+| Ubuntu 26.04.1 | [`u26.x86_64`](https://github.com/pgsty/pigsty/releases/download/v4.7.0/pigsty-pkg-v4.7.0.u26.x86_64.tgz) | [`u26.aarch64`](https://github.com/pgsty/pigsty/releases/download/v4.7.0/pigsty-pkg-v4.7.0.u26.aarch64.tgz) |
 
-On a connected host, open [GitHub Releases](https://github.com/pgsty/pigsty/releases) and check for a v4.7.0 package for your platform. Verify the OS minor version used to build it. If a matching asset is unavailable, [build an offline package](#making-offline-packages) on the target OS minor version and architecture. Dependencies such as OpenSSL can differ even within the same EL major version.
+Dependencies such as OpenSSL can vary within an EL major release. If your OS does not match, [build a package](#making-offline-packages) on the same minor release and architecture as the target.
 
-Once the asset is available, run this command from the Pigsty source directory on a connected host to download the Rocky Linux 9 x86_64 package. Omit `-o` to detect the current platform.
+In an empty directory on a connected Linux host, download the [source archive](https://github.com/pgsty/pigsty/releases/download/v4.7.0/pigsty-v4.7.0.tgz), your platform package and [SHA256SUMS](https://github.com/pgsty/pigsty/releases/download/v4.7.0/SHA256SUMS). Keep the original filenames for verification. This example uses Rocky Linux 9 on x86_64.
 
 ```bash
-bin/get-pkg -v {{< param version >}} -o el9.x86_64 -p /var/tmp/pkg.tgz
-sha256sum /var/tmp/pkg.tgz
+base=https://github.com/pgsty/pigsty/releases/download/v4.7.0
+curl -fSLO "$base/SHA256SUMS" &&
+  curl -fSLO "$base/pigsty-v4.7.0.tgz" &&
+  curl -fSLO "$base/pigsty-pkg-v4.7.0.el9.x86_64.tgz" &&
+  sha256sum --check --ignore-missing SHA256SUMS
 ```
 
-Compare the digest with the release entry for `pigsty-pkg-v4.7.0.el9.x86_64.tgz`. Download the matching `pigsty-v4.7.0.tgz` source archive and verify its digest separately. Transfer both files to the isolated environment after both digests match. [Release asset verification](/docs/repo/gpg/#github-release-asset-verification)
+Check that **both** archives report `OK` before transferring them. Place the offline package at `/var/tmp/pkg.tgz` on the isolated node and extract the source archive separately. [Release asset verification](/docs/repo/gpg/#github-release-asset-verification)
+
+From an existing Pigsty source directory on a connected host, you can also run `bin/get-pkg -v v4.7.0 -o el9.x86_64`. Omit `-o` to detect the local platform. On a fresh admin node with internet access, the following command downloads the source and matching offline package and runs `bootstrap`.
+
+```bash
+curl -fsSL https://repo.pigsty.io/pkg | bash -s {{< param version >}}
+```
 
 ## Using Offline Packages
 

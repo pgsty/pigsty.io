@@ -14,7 +14,7 @@ For single-node demonstrations or development, use [Getting Started](/docs/setup
 ## Summary
 
 > [!NOTE] Choosing a v4.7 build
-> These commands install `{{< param version >}}` on a fresh admin node. For a source archive or a Git checkout, see [manual installation](#source-v47). For an existing deployment, read the [upgrade notes](/docs/about/release/#v470-upgrade).
+> `/get` defaults to the latest stable release, [v4.7.0](https://github.com/pgsty/pigsty/releases/tag/v4.7.0). The commands below pin it with `-s {{< param version >}}`. Run them on a fresh admin node. For a source archive or a Git checkout, see [manual installation](#source-v47). For an existing deployment, read the [upgrade notes](/docs/about/release/#v470-upgrade).
 
 1. [Prepare](/docs/deploy/prepare) the [nodes](/docs/deploy/prepare#node) according to your [architecture plan](/docs/deploy/planning).
 2. Install a [supported Linux operating system](/docs/ref/linux/).
@@ -87,21 +87,21 @@ curl -fsSL https://repo.pigsty.cc/get | bash -s {{< param version >}}
 
 Choose one method on a fresh admin node. Check that `~/pigsty` does not already exist so you preserve any existing inventory, certificates, and keys.
 
-**Download the source archive.** [Verify the release asset digest](/docs/repo/gpg/#github-release-asset-verification) after downloading and before extracting.
+**Download the source archive.** Check it against the [published SHA-256 manifest](https://github.com/pgsty/pigsty/releases/download/v4.7.0/SHA256SUMS) before extraction. See [release asset verification](/docs/repo/gpg/#github-release-asset-verification).
 
 ```bash
 cd ~
-curl -fSLO https://repo.pigsty.io/src/pigsty-{{< param version >}}.tgz
-tar -xzf pigsty-{{< param version >}}.tgz
-cd pigsty
+archive=pigsty-{{< param version >}}.tgz
+curl -fSLO "https://repo.pigsty.io/src/$archive" &&
+  curl -fsSL "https://github.com/pgsty/pigsty/releases/download/v4.7.0/SHA256SUMS" | grep -F "  $archive" | sha256sum -c - &&
+  tar -xzf "$archive" && cd pigsty
 ```
 
-For a Git working tree, clone the repository and check out [**the v4.7.0 commit**](https://github.com/pgsty/pigsty/commit/aa5d4ca0907b5b9a3a083459e3e0f953901506f2).
+**Use Git.** Clone the [v4.7.0 release tag](https://github.com/pgsty/pigsty/tree/v4.7.0).
 
 ```bash
-git clone https://github.com/pgsty/pigsty.git ~/pigsty
+git clone --branch {{< param version >}} --depth 1 https://github.com/pgsty/pigsty.git ~/pigsty
 cd ~/pigsty
-git checkout --detach aa5d4ca0907b5b9a3a083459e3e0f953901506f2
 ```
 
 After a manual download or clone, run [`bootstrap`](/docs/setup/offline#bootstrap) to install Ansible and the other dependencies.

@@ -6,11 +6,11 @@ icon: fa-solid fa-scroll
 categories: [Reference]
 ---
 
-This page covers features, package updates, and upgrade instructions for each Pigsty release. The [**v4.7.0 source**](#v470) is available. Check [**GitHub Releases**](https://github.com/pgsty/pigsty/releases) for offline packages.
+[**Pigsty v4.7.0**](#v470) is the latest stable release, published on December 16, 2026. Download the source archive, 14 offline packages and SHA-256 manifests from [GitHub](https://github.com/pgsty/pigsty/releases/tag/v4.7.0) or [choose a package by platform](/docs/setup/offline/).
 
 |     Version     | Release Date | Summary                                                                         |                                       Release Page                                        |
 |:---------------:|:------------:|---------------------------------------------------------------------------------|:-----------------------------------------------------------------------------------------:|
-| [v4.7.0](#v470) | 2026-12-16 | Stable PG19, the Mimus kernel, 637 extensions, the VAULT module, and security hardening | [Source](https://github.com/pgsty/pigsty/tree/aa5d4ca0907b5b9a3a083459e3e0f953901506f2) |
+| [v4.7.0](#v470) | 2026-12-16 | Stable PG19, the Mimus kernel, 637 extensions, the VAULT module, and security hardening | [v4.7.0](https://github.com/pgsty/pigsty/releases/tag/v4.7.0) |
 | [v4.6.0](#v460) | 2026-11-13 | VAULT secrets management, redesigned MySQL 8.4, PG 18.7, 625 extensions, and infrastructure updates | [v4.6.0](https://github.com/pgsty/pigsty/releases/tag/v4.6.0) |
 | [v4.5.0](#v450) |  2026-08-15  | Silo, Kafka, MySQL, Valkey, 575 extensions, and safer orchestration |               [v4.5.0](https://github.com/pgsty/pigsty/releases/tag/v4.5.0)               |
 | [v4.4.0](#v440) |  2026-07-10  | PG 19 beta support, 531 extensions, kernel updates, pig CLI improvements        |               [v4.4.0](https://github.com/pgsty/pigsty/releases/tag/v4.4.0)               |
@@ -79,7 +79,7 @@ This page covers features, package updates, and upgrade instructions for each Pi
 
 Pigsty **v4.7.0** (2026-12-16) moves **PostgreSQL 19** into the stable repositories. New clusters still default to **PostgreSQL 18**, with **18.7** as the release baseline. To deploy PG19, use the [**`pg19` template**](/docs/conf/pg19/). When upgrading Pigsty on an existing cluster, keep its original `pg_version` in the inventory.
 
-[**Release post**](/blog/pigsty/v4.7/) · [**Installation guide**](/docs/deploy/install/) · [**Source comparison**](https://github.com/pgsty/pigsty/compare/v4.6.0...aa5d4ca0907b5b9a3a083459e3e0f953901506f2) · [**中文**](https://pigsty.cc/docs/about/release/#v470)
+[**Downloads**](https://github.com/pgsty/pigsty/releases/tag/v4.7.0) · [**Release post**](/blog/pigsty/v4.7/) · [**Installation guide**](/docs/deploy/install/) · [**Source comparison**](https://github.com/pgsty/pigsty/compare/v4.6.0...v4.7.0) · [**中文**](https://pigsty.cc/docs/about/release/#v470)
 
 [**Highlights**](#v470-highlights) · [**Parameters and templates**](#v470-params) · [**Upgrade guide**](#v470-upgrade) · [**Known limitations**](#v470-limits) · [**Deployment validation**](#v470-validation) · [**PGSQL packages**](#v470-pgsql-packages) · [**INFRA packages**](#v470-infra-packages)
 
@@ -92,7 +92,7 @@ Pigsty **v4.7.0** (2026-12-16) moves **PostgreSQL 19** into the stable repositor
 - **TLS, SSH, and portal certificates.** PG18+ supports hybrid post-quantum key exchange. New SSH keys use ECDSA P-384. Mutual SSH trust between node administrators is now opt-in. Public portals use lego v5+ to issue and renew certificates. [**Portals and nodes**](#v470-infra)
 - **VAULT and Kafka.** The OpenBao-based VAULT module is now generally available. Kafka 4.4 clusters with dynamic KRaft membership check controller quorum and replica health on each node before scaling out or performing a rolling restart. [**Module changes**](#v470-modules)
 - **Monitoring and alerts.** Updates to 68 Grafana dashboards and eight Victoria rule files bring the totals to 791 recording rules and 81 alerts. PG Exporter 1.8.0 and a new standby alert help distinguish interrupted streaming from replication lag. [**Monitoring and dynamic inventory**](#v470-monitor)
-- **Installation and offline distribution.** Pigsty adds a single-node Keycloak template and trims the default package groups. The 14 PG18 offline archives range from 1.47 to 1.71 GiB each. Checksum manifests now use SHA-256. [**Applications and offline packages**](#v470-delivery)
+- **Installation and offline distribution.** Pigsty adds a single-node Keycloak template and trims the default package groups. The 14 PG18 offline archives range from 1.48 to 1.72 GiB each. Checksum manifests now use SHA-256. [**Applications and offline packages**](#v470-delivery)
 
 **PostgreSQL and compatible kernels**
 {#v470-kernels}
@@ -184,7 +184,7 @@ Between the catalogs bundled with [**PIG 1.11.0**](https://github.com/pgsty/pig/
 {#v470-infra}
 
 - **Public certificates.** Nginx uses lego v5+ with HTTP-01. By default, each public domain gets a group named after its lowercase domain name. To request one multi-domain SAN certificate, give the portals the same `acme` group name. Set `acme: false` to skip issuance. Pigsty automatically skips internal `*.pigsty` names, `.alt` and other non-public suffixes, and portals with an existing `cert` and `key`. IPv4 SAN checks use `-checkip`. [**Certificate configuration**](/docs/infra/admin/cert/)
-- **Deployment and renewal.** `/etc/nginx/link-cert` holds a lock while deploying certificates, checks that new Nginx workers start, and rolls back on failure. `lego.timer` checks locally issued certificates twice daily. Once all groups deploy successfully, the role attempts to disable host-wide Certbot timers and hooks. `nginx_clean` and `nginx_firewall` now run separately from `nginx_config`. [**INFRA role**](https://github.com/pgsty/pigsty/blob/aa5d4ca0907b5b9a3a083459e3e0f953901506f2/roles/infra/README.md)
+- **Deployment and renewal.** `/etc/nginx/link-cert` holds a lock while deploying certificates, checks that new Nginx workers start, and rolls back on failure. `lego.timer` checks locally issued certificates twice daily. Once all groups deploy successfully, the role attempts to disable host-wide Certbot timers and hooks. `nginx_clean` and `nginx_firewall` now run separately from `nginx_config`. [**INFRA role**](https://github.com/pgsty/pigsty/blob/v4.7.0/roles/infra/README.md)
 - **Portals and logs.** [**Reverse proxy portals**](/docs/infra/admin/portal/) add `overwrite_forwarded_headers` and `proxy_read_timeout`, defaulting to `false` and 120 seconds respectively. Nginx error logs move to `/var/log/nginx/error.log` for SELinux and logrotate compatibility. Vector stops collecting them as access logs. Reloads preserve a valid `/run/nginx.pid`, and HTTPS redirects respect a custom `nginx_port`. Both English and Chinese portals support light and dark themes. Portal and Grafana links open the module manuals and PITR sections for the installed version.
 - **SSH and sudo.** `bootstrap` reuses an existing passphrase-free key. New keys for the control node, node administrator, and PostgreSQL OS user use ECDSA P-384 (`~/.ssh/id_ecdsa`). [`node_admin_ssh_exchange`](/docs/node/param/#node_admin_ssh_exchange) defaults to off. One-way login from the control node through `node_admin_pk_current` and `node_admin_pk_list` still works. The Redis OS user no longer generates unused keys. NODE sets `Defaults !fqdn` to prevent sudo from waiting for DNS lookups.
 - **Database OS user.** [`pg_dbsu_ssh_exchange`](/docs/pgsql/param/#pg_dbsu_ssh_exchange) still defaults to `true`. On each host, `pg_ssh` writes cluster members' keys to `authorized_keys` in a single batch and sets ownership and modes on `.ssh` and `.ssh/config` (`0700` and `0600`). `bin/pgsql-add` and `pgsql.yml` remind operators to exchange public keys during scale-out.
@@ -274,11 +274,11 @@ Before upgrading from v4.6.0, save your inventory, keys, and backups. Review the
 | VAULT | From a client, check `/v1/sys/health?standbyok=true` on the original VIP. Verify that the old `vault.cfg` is gone. |
 | Kafka | Move all replicas off each departing member before scaling in. Retire one member at a time. This preserves data by default. For failure replacement, isolate the old host before adding `-e kafka_replace=true`. Removing a whole group requires its exact name and wipes data by default. |
 | DNS and Docker | On nodes that rely on split DNS through systemd-resolved, use `node_dns_method: none` to keep the existing configuration. Before switching EL10 to nftables, check for Docker Engine 29+, Swarm mode, and custom `DOCKER-USER` rules. Keep iptables for Swarm. |
-| CMDB | Follow the [**view migration guide**](https://github.com/pgsty/pigsty/blob/aa5d4ca0907b5b9a3a083459e3e0f953901506f2/files/migration/cmdb-inventory/README.md) to save rollback SQL before migrating `pigsty.inventory`. |
+| CMDB | Follow the [**view migration guide**](https://github.com/pgsty/pigsty/blob/v4.7.0/files/migration/cmdb-inventory/README.md) to save rollback SQL before migrating `pigsty.inventory`. |
 | Remote monitoring | Before upgrading the subscription collector template for remote PG10–13, grant the monitoring user column-level read access to `pg_catalog.pg_subscription.oid`. [**Remote monitoring permissions**](/docs/pgsql/monitor/) |
 | PIG repositories and catalog | Back up locally modified catalog files. Using the account that owns the cache, run `pig repo reload` and `pig ext reload`. Rewrite repository definitions with `pig repo add pgsql -u`. Add overlapping APT modules in one operation. Online PIG repositories use publisher signing keys. [**PIG 1.12 compatibility changes**](https://pig.pgsty.com/release/pig-1.12.0/#upgrade) |
 | PIG automation | Add `-y` when running `pig repo rm` by name. With multiple stanzas, pass `-s NAME` explicitly to restore, PITR, expiration, and removal scripts. The `pig do` commands `pgsql-rm`, `pgmon-rm`, `node-rm`, and `redis-rm` require confirmation. Check the scope with `--plan` before automating them. Pass `--xid` a decimal number without leading zeros. [**PIG 1.13.0**](https://pig.pgsty.com/release/pig-1.13.0/#upgrade) · [**PIG 1.14.1**](https://pig.pgsty.com/release/pig-1.14.1/) |
-| Offline installation | Match the Pigsty versions of the source and offline archives and match the OS minor release and CPU architecture to the build environment. Verify each archive's SHA-256 digest. Replace MD5 checks in scripts with `sha256sum -c SHA256SUMS`. [**Offline installation and verification**](/docs/setup/offline/) |
+| Offline installation | Match the Pigsty versions of the source and offline archives and match the OS minor release and CPU architecture to the build environment. Verify each archive's SHA-256 digest. When downloading only the source and one platform archive, run `sha256sum --check --ignore-missing SHA256SUMS` and confirm both files pass. [**Offline installation and verification**](/docs/setup/offline/) |
 {.full-width .wide .expand}
 
 **Known limitations and cutover checks**
@@ -830,7 +830,7 @@ Between [**v4.6.0**](#v460) (2026-11-13) and **v4.7.0** (2026-12-16), the [**RPM
 The [**INFRA changelog**](https://doc.pgext.cloud/release/infra/) recorded 185 changes on December 1, 9, 11, and 16, 2026. Grouping successive upgrades by package name yields **102 entries**, including **26 additions**. The old version precedes the first change in this period. The new version is the last target recorded in the changelog. Each package name links to its upstream release history.
 
 - **Public repositories.** The [**December 16 package list**](/docs/repo/infra/list/) confirms 31 of the 34 target versions in the China and global APT and YUM repositories for both architectures. The notes for PIG, PGEXT and etcd give the public versions at the time.
-- **Offline packages.** The 14 PG18 offline archives include PIG 1.12.2, PG Exporter 1.7.2, and lego 5.9.0 as of the build date. Online installations use the versions in the selected repository indexes.
+- **Offline packages.** The 14 PG18 offline archives include PIG 1.14.0, PG Exporter 1.8.0, and lego 5.10.3 as of the build date. Online installations use the versions in the selected repository indexes.
 
 | Package | Old version | New version | Notes |
 |:---|:---:|:---:|:---|

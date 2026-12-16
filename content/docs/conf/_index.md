@@ -9,7 +9,7 @@ categories: [Reference]
 main_menu: True
 ---
 
-The templates below come from the [Pigsty v4.7.0 source tree](/docs/deploy/install/#source-v47).
+The templates below come from the [Pigsty v4.7.0 source tree](https://github.com/pgsty/pigsty/tree/v4.7.0/conf).
 
 The `conf/` directory has 55 YAML paths for 54 distinct templates. `app/supa` is a symlink to [`supabase`](/docs/conf/supabase/). The standard archive built by `bin/release` omits [`build/oss`](/docs/conf/oss/), leaving 54 paths for 53 distinct templates.
 

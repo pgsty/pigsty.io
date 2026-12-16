@@ -54,7 +54,13 @@ curl -fsSL https://repo.pigsty.cc/key | sudo gpg --dearmor -o /etc/apt/keyrings/
 
 ## GitHub Release Asset Verification
 
-Find the matching version in [GitHub Releases](https://github.com/pgsty/pigsty/releases). If the checksums are unavailable, wait for the manifest before verifying the archive. Compare each downloaded file with its SHA-256 digest on the release page. Source and offline archives have separate digests. If an asset has a matching `.asc` signature, download it and verify it with the Pigsty GPG key. The example below uses the source archive.
+[Pigsty v4.7.0](https://github.com/pgsty/pigsty/releases/tag/v4.7.0) provides identical [SHA256SUMS](https://github.com/pgsty/pigsty/releases/download/v4.7.0/SHA256SUMS) and [checksums](https://github.com/pgsty/pigsty/releases/download/v4.7.0/checksums) manifests with separate digests for the source archive and 14 offline packages. Place the manifest and the archives in the same directory, keep their original names and check that each downloaded file reports `OK`.
+
+```bash
+sha256sum --check --ignore-missing SHA256SUMS
+```
+
+The v4.7.0 assets do not include detached signatures. The examples below apply to releases that provide signature files. Set `asset` to the filename for the signed version. For an `.asc` signature, use the Pigsty GPG public key.
 
 ```bash
 curl -fsSLo pigsty-release-key.asc https://repo.pigsty.io/key
@@ -65,13 +71,12 @@ Confirm the full fingerprint is `9592A7BC7A682E7333376E09E7935D8DB9BD8B20` befor
 
 ```bash
 gpg --import pigsty-release-key.asc
-gpg --verify pigsty-{{< param version >}}.tgz.asc pigsty-{{< param version >}}.tgz
+gpg --verify "$asset.asc" "$asset"
 ```
 
 When the source archive has a `.sig` and `.pem` pair, use Cosign to verify the signing workflow and issuer.
 
 ```bash
-asset=pigsty-{{< param version >}}.tgz
 cosign verify-blob --certificate "$asset.pem" --signature "$asset.sig" \
   --certificate-identity 'https://github.com/pgsty/pigsty/.github/workflows/release-sign.yml@refs/heads/main' \
   --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$asset"
