@@ -1,0 +1,13 @@
+# build/dev
+
+> The seven-node development inventory is now part of build/oss
+
+---
+
+LLMS index: [llms.txt](/llms.txt)
+
+---
+
+In v4.7.0, `conf/build/dev.yml` was merged into [`build/oss`](/docs/conf/oss/). Its [seven-node inventory](https://github.com/pgsty/pigsty/blob/main/conf/build/oss.yml) covers repository builds and offline package checks on EL 9/10, Debian 12/13, and Ubuntu 22.04/24.04/26.04.
+
+For older build environments, see the [archived inventory](https://github.com/pgsty/pigsty/blob/d71d9de86bf63aa4aa2886baeb542af66dbdfba6/conf/build/dev.yml).
