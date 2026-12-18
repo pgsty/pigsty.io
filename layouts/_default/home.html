@@ -145,7 +145,7 @@
           <p class="hero-eyebrow anim" style="--d:0">
             <span class="eyebrow-mark"></span>
             <span class="eyebrow-en">OPEN-SOURCE POSTGRESQL DISTRIBUTION</span>
-            <span class="eyebrow-zh">Open-Source · Local-First · Battery-Included</span>
+            <span class="eyebrow-zh">Open Source · Local First · Batteries Included</span>
           </p>
 
           <h1 class="hero-title anim" style="--d:1">
@@ -154,8 +154,8 @@
           </h1>
 
           <p class="hero-sub anim" style="--d:2">
-            <span>Enterprise-Grade Open-Source PG Distribution</span>
-            <span>HA, PITR, IaC, Monitor, and <a href="/ext/" class="hero-sub-link">{{ .Site.Params.pgext_count }} PG extensions</a></span>
+            <span>Production-ready, open-source PostgreSQL</span>
+            <span>HA, PITR, IaC, monitoring &amp; <a href="/ext/" class="hero-sub-link">{{ .Site.Params.pgext_count }} extensions</a></span>
           </p>
 
           <div class="hero-ctas anim" style="--d:3">
@@ -165,12 +165,12 @@
 
           <div class="command-box anim" style="--d:4">
             <span class="command-prompt">$</span>
-            <code class="command-text">{{ $installCommand }}</code>
-            <button class="command-copy" data-copy-text="{{ $installCommand }}" title="Copy install command" aria-label="Copy install command">
+            <code class="command-text">{{ $installCommandBase }}</code>
+            <button class="command-copy" data-copy-text="{{ $installCommandBase }}" title="Copy install command" aria-label="Copy install command">
               <i class="fas fa-copy"></i>
             </button>
           </div>
-          <p class="anim" style="--d:4"><small>Installs PostgreSQL 18 by default. <a class="hero-sub-link" href="/docs/about/release/#v470">Read the {{ .Site.Params.version }} release notes</a></small></p>
+          <p class="anim" style="--d:4"><small>PostgreSQL 18 by default. <a class="hero-sub-link" href="/docs/about/release/#v470">{{ .Site.Params.version }} release notes</a></small></p>
         </div>
 
         <div class="hero-board anim" style="--d:2">
@@ -259,9 +259,9 @@
           <h3 class="module-title"><a href="/docs/concept/ha/">Reliable Architecture</a></h3>
           <p class="module-motto"><i class="fas fa-shield-halved"></i> Self-healing. Sleep tight</p>
           <ul class="module-list">
-            <li>Auto-failover with <strong>Patroni + etcd</strong>. Traffic routed via HAProxy + PgBouncer</li>
-            <li>Point-in-time recovery with <strong>pgBackRest</strong>. Undo any mistake in minutes</li>
-            <li>Secure by default: local CA, TLS, ACL, SELinux/Firewall — all auto-configured</li>
+            <li><strong>Patroni + etcd</strong> failover, HAProxy load balancing</li>
+            <li>Point-in-time recovery with <strong>pgBackRest</strong></li>
+            <li>Local CA, TLS, ACLs, SELinux and firewall rules</li>
           </ul>
           <p class="module-value">No more 3 AM pages. Wake up rested, fix things over coffee</p>
         </div>
@@ -279,9 +279,9 @@
           <h3 class="module-title"><a href="/docs/concept/iac/">Infrastructure as Code</a></h3>
           <p class="module-motto"><i class="fas fa-code-branch"></i> Declare. Deploy. Done</p>
           <ul class="module-list">
-            <li>Define your desired state. Pigsty makes it real — no fuss</li>
-            <li>Idempotent playbooks. Linux-native, no K8s or Docker required</li>
-            <li>{{ .Site.Params.module_count }} modules and {{ .Site.Params.parameter_count }} public parameters share one configuration format across environments</li>
+            <li>One config format for test and production</li>
+            <li>{{ .Site.Params.module_count }} modules with {{ .Site.Params.parameter_count }} public parameters</li>
+            <li>Idempotent playbooks without K8s or Docker</li>
           </ul>
           <p class="module-value">Provision in one pass. Scale without sweat</p>
         </div>
@@ -313,9 +313,9 @@
           <h3 class="module-title"><a href="https://demo.pigsty.io" target="_blank" rel="noopener">Stunning Observability</a></h3>
           <p class="module-motto"><i class="fas fa-chart-line"></i> Full visibility. No blind spots</p>
           <ul class="module-list">
-            <li>Best-of-breed observability stack: <strong>Grafana + Victoria</strong></li>
-            <li><strong>{{ .Site.Params.dashboard_count }}</strong> dashboards, <strong>{{ .Site.Params.recording_rule_count }}</strong> recording rules, and <strong>{{ .Site.Params.alert_rule_count }}</strong> alert rules. Ready out of the box</li>
-            <li>Works standalone — monitor your existing RDS or Postgres as-is</li>
+            <li>Built-in monitoring with <strong>Grafana + Victoria</strong></li>
+            <li><strong>{{ .Site.Params.dashboard_count }}</strong> dashboards, <strong>{{ .Site.Params.recording_rule_count }}</strong> recording rules, <strong>{{ .Site.Params.alert_rule_count }}</strong> alert rules</li>
+            <li>Standalone monitoring for Postgres and RDS</li>
           </ul>
           <p class="module-value">Instant diagnosis. No more guesswork</p>
         </div>
@@ -333,9 +333,9 @@
           <h3 class="module-title"><a href="/ext/">Batteries Included</a></h3>
           <p class="module-motto"><i class="fas fa-cubes"></i> Fully packed. Plug and play</p>
           <ul class="module-list">
-            <li><strong>{{ .Site.Params.pgext_count }}</strong> packaged extensions across <strong>16</strong> Linux OS and CPU architecture combinations</li>
-            <li><strong>{{ .Site.Params.pg_kernel_count }} kernels and solutions</strong>, including options for Oracle, SQL Server, MySQL, and MongoDB compatibility</li>
-            <li>Modules: MinIO, Redis, Docker, Vault, Kafka, MySQL</li>
+            <li><strong>{{ .Site.Params.pgext_count }}</strong> packaged extensions for <strong>16</strong> Linux platforms</li>
+            <li>Oracle, SQL&nbsp;Server, MySQL &amp; MongoDB compatibility</li>
+            <li>Add MinIO, Redis, Docker, Vault, Kafka or MySQL</li>
           </ul>
           <p class="module-value">Install what you want. Full freedom, full control</p>
         </div>
@@ -357,8 +357,8 @@
     <div class="landing-container">
       <div class="section-head" data-reveal>
         <p class="section-eyebrow"><span class="silkscreen">ECOSYSTEM</span><span class="eyebrow-trace" aria-hidden="true"></span></p>
-        <h2 class="section-title">Ultimate Extensibility</h2>
-        <p class="section-subtitle">PGEXT 1.11.2 lists {{ lang.FormatNumberCustom 0 (len hugo.Data.pgext.extension) }} extensions, including {{ .Site.Params.pgext_count }} packaged ones. Alongside the options below, <a href="/docs/pgsql/kernel/citus/">Citus</a> distributes PostgreSQL across nodes.</p>
+        <h2 class="section-title"><span>{{ .Site.Params.pg_kernel_count }} Kernels &amp; Solutions,</span> <span>{{ .Site.Params.pgext_count }} Extensions</span></h2>
+        <p class="section-subtitle">PGEXT 1.11.2 lists {{ lang.FormatNumberCustom 0 (len hugo.Data.pgext.extension) }} extensions. <span>{{ .Site.Params.pgext_count }} are packaged, including <a href="/docs/pgsql/kernel/citus/">Citus</a> for sharding.</span></p>
       </div>
 
       {{ partial "landing/pgext-stats.html" . }}

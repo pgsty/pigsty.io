@@ -186,6 +186,13 @@ main { display: block; }
 
 .section-head { margin-bottom: clamp(40px, 5vw, 64px); }
 
+.hero-copy,
+.module-content,
+.section-title,
+.section-subtitle {
+  text-wrap: balance;
+}
+
 .section-eyebrow {
   display: flex;
   align-items: center;
@@ -236,10 +243,11 @@ main { display: block; }
 
 .section-subtitle {
   margin: 14px 0 0;
-  max-width: 720px;
   color: var(--ink-soft);
   font-size: clamp(1rem, 1.25vw, 1.15rem);
 }
+.ecosystem .section-title span,
+.ecosystem .section-subtitle span { display: inline-block; }
 
 /* ------------------------------------------------------------
    3. Buttons
@@ -360,7 +368,7 @@ main { display: block; }
   margin: 0 0 20px;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.5rem, 5vw, 4.15rem);
+  font-size: clamp(2.5rem, min(5vw, 11.7cqi), 4.15rem);
   line-height: 1.06;
   letter-spacing: 0.005em;
   color: var(--ink);
@@ -378,12 +386,15 @@ html[data-theme="dark"] .ini-s { color: #8b93a0; }
 
 .hero-sub {
   margin: 0 0 30px;
-  font-size: clamp(1.02rem, 1.5vw, 1.22rem);
+  font-size: clamp(0.875rem, 3.9cqi, 1.22rem);
+  letter-spacing: normal;
   color: var(--ink-soft);
 }
 .hero-sub span { display: block; }
+.hero-copy small { display: flex; flex-wrap: wrap; column-gap: 0.25em; }
 .hero-sub strong { color: var(--ink); }
 .landing-page .hero-sub-link {
+  display: inline-block;
   color: var(--copper);
   border-bottom: 1px dashed var(--copper-dim);
 }
@@ -412,7 +423,8 @@ html[data-theme="dark"] .ini-s { color: #8b93a0; }
   color: #dbe7f5;
   letter-spacing: 0.01em;
   white-space: pre;
-  overflow-x: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .command-copy {
   flex: none;
@@ -686,14 +698,12 @@ html.js .anim {
   padding: 0;
   list-style: none;
 }
-/* 特性行一律单行呈现：字号随栏宽流式缩放，任何视口都不自然折行 */
 .module-list li {
   position: relative;
   padding: 5px 0 5px 20px;
   color: var(--ink-soft);
-  font-size: 0.9rem;
-  font-size: min(0.95rem, 2.4cqw);
-  white-space: nowrap;
+  letter-spacing: normal;
+  font-size: clamp(0.875rem, 3cqi, 0.95rem);
 }
 .module-list li::before {
   content: '';
@@ -1428,13 +1438,13 @@ html.js [data-reveal].revealed { opacity: 1; transform: none; }
 @media (max-width: 768px) {
   .landing-container { padding: 0 18px; }
   .hero { padding-top: 30px; }
-  .hero-title { font-size: clamp(2.1rem, 9vw, 2.7rem); }
+  .hero-title { font-size: clamp(2rem, 9vw, 2.7rem); }
+  .ecosystem .section-title { font-size: min(1.9rem, 6.3vw); }
   .section-eyebrow { gap: 10px; }
   .section-eyebrow .silkscreen { font-size: 0.62rem; letter-spacing: 0.1em; }
   .section-eyebrow .silkscreen::before { width: 7px; height: 7px; margin-right: 8px; }
   .eyebrow-trace { min-width: 14px; }
   .eyebrow-en { font-size: 0.62rem; letter-spacing: 0.1em; white-space: nowrap; }
-  .hero-sub span { display: inline; }
   .eyebrow-zh { border-left: none; padding-left: 0; }
   .command-box { font-size: 0.8rem; }
   .kernel-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
