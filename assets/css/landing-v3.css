@@ -1447,6 +1447,7 @@ html.js [data-reveal].revealed { opacity: 1; transform: none; }
   .eyebrow-en { font-size: 0.62rem; letter-spacing: 0.1em; white-space: nowrap; }
   .eyebrow-zh { border-left: none; padding-left: 0; }
   .command-box { font-size: 0.8rem; }
+  .step-cmd-text { white-space: pre-wrap; overflow-wrap: anywhere; }
   .kernel-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .stats-grid,
   .stats-grid.stats-grid--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

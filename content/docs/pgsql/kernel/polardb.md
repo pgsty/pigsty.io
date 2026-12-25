@@ -17,7 +17,7 @@ categories: [Concept]
 Use Pigsty and PolarDB to create PostgreSQL clusters with "domestic innovation qualification" credentials.
 
 PolarDB for PostgreSQL now uses PostgreSQL 17 as its base.
-On EL10 and Debian 13, `polardb-17` is PolarDB 17.12.1.0, based on PostgreSQL 17.12 (build `479fdbb0`). The `fork/polar` template selects PG17. [Server versions](/docs/pgsql/kernel/#polardb) · [PolarDB PG17 manual](https://doc.pg.center/polardb/v17/)
+On EL10 and Debian 13, `polardb-17` is PolarDB 17.12.1.0, based on PostgreSQL 17.12 (build `479fdbb0`). The `fork/polar` template selects PG17. [Server versions](/docs/pgsql/kernel/#polardb) · [PolarDB 17.12.1.0 manual](https://doc.pg.center/polardb/v17/)
 Any client tool that supports the PostgreSQL wire protocol can connect to PolarDB clusters.
 
 Pigsty's PGSQL repository provides PolarDB PG open-source installation packages.

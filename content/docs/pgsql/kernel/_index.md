@@ -118,7 +118,7 @@ Supabase adds authentication, a data API, realtime subscriptions, and object sto
 
 ### Citus {#about-citus}
 
-Citus distributes tables across PostgreSQL workers by a distribution key. Co-locating a tenant’s data allows joins to run on one worker. PG17–19 use Citus 15.0.0, PG16 uses 14.4.1, and PG15 uses 13.6.0. Query `pg_extension` to find the installed Citus version. [Deployment guide](/docs/pgsql/kernel/citus/) · [Citus manual](https://doc.pg.center/citus/)
+Citus distributes tables across PostgreSQL workers by a distribution key. Co-locating a tenant’s data allows joins to run on one worker. PG17–19 use Citus 15.0.0, PG16 uses 14.4.1, and PG15 uses 13.6.0. Query `pg_extension` to find the installed Citus version. [Deployment guide](/docs/pgsql/kernel/citus/) · [Citus 15.0.0 manual](https://doc.pg.center/citus/v15/)
 
 ### Mimus {#about-mimus}
 
@@ -126,39 +126,39 @@ Mimus exposes several client protocols on one PG19 instance. The Pigsty template
 
 ### Babelfish {#about-babelfish}
 
-Babelfish accepts TDS connections and parses T-SQL. Applications can use SQL Server drivers on port 1433 or connect to the same instance over the PostgreSQL protocol. The `fork/mssql` template supports PG17 and PG18. The repository also carries the 7.0.0-alpha1 preview for PG19. [Deployment guide](/docs/pgsql/kernel/babelfish/) · [Babelfish manual](https://doc.pg.center/babelfish/)
+Babelfish accepts TDS connections and parses T-SQL. Applications can use SQL Server drivers on port 1433 or connect to the same instance over the PostgreSQL protocol. The `fork/mssql` template supports PG17 and PG18. The repository also carries the 7.0.0-alpha1 preview for PG19. [Deployment guide](/docs/pgsql/kernel/babelfish/) · [Babelfish 6.1.0 manual](https://doc.pg.center/babelfish/v6/)
 
 ### IvorySQL {#about-ivorysql}
 
-IvorySQL provides an Oracle parser, compatibility functions, and the PL/iSQL procedural language. The Pigsty template serves PostgreSQL syntax on 5432 and Oracle syntax on 1521, both over the PostgreSQL wire protocol. The `fork/ivory` template supports PG18 and PG19. [Deployment guide](/docs/pgsql/kernel/ivorysql/) · [IvorySQL manual](https://doc.pg.center/ivorysql/)
+IvorySQL provides an Oracle parser, compatibility functions, and the PL/iSQL procedural language. The Pigsty template serves PostgreSQL syntax on 5432 and Oracle syntax on 1521, both over the PostgreSQL wire protocol. The `fork/ivory` template supports PG18 and PG19. [Deployment guide](/docs/pgsql/kernel/ivorysql/) · [IvorySQL 6.0 manual](https://doc.pg.center/ivorysql/v6.0/)
 
 ### OpenHalo {#about-openhalo}
 
-OpenHalo accepts MySQL connections and parses MySQL syntax. The current template uses PG19 and preloads `aux_mysql` 2.0. The older `openhalodb-14` package is version 1.0 and the server identifies itself as `openHalo 14.18`. [Deployment guide](/docs/pgsql/kernel/openhalo/) · [OpenHalo 19 manual](https://doc.pg.center/openhalo/v19.0/)
+OpenHalo accepts MySQL connections and parses MySQL syntax. The current template uses PG19 and preloads `aux_mysql` 2.0. The older `openhalodb-14` package is version 1.0 and the server identifies itself as `openHalo 14.18`. [Deployment guide](/docs/pgsql/kernel/openhalo/) · [OpenHalo 19.0.0 manual](https://doc.pg.center/openhalo/v19.0/)
 
 ### Percona Server for PostgreSQL {#about-percona}
 
-Percona’s kernel patches let `pg_tde` transparently encrypt tables and WAL. Applications read and write through ordinary SQL. The PG19 template uses Percona Server 19.0.1 and `pg_tde` 2.3. [Deployment guide](/docs/pgsql/kernel/percona/) · [pg_tde 2.3 manual](https://doc.pg.center/pg_tde/v2.3/)
+Percona’s kernel patches let `pg_tde` transparently encrypt tables and WAL. Applications read and write through ordinary SQL. The PG19 template uses Percona Server 19.0.1 and `pg_tde` 2.3. [Deployment guide](/docs/pgsql/kernel/percona/) · [pg_tde 2.3.0 manual](https://doc.pg.center/pg_tde/v2.3/)
 
 ### DocumentDB {#about-documentdb}
 
-DocumentDB provides BSON document storage on PostgreSQL. FerretDB translates requests from MongoDB drivers. PostgreSQL handles transactions and persistence. The `fork/mongo` template supports PG16–19 and defaults to PG18. SQL `version()` reports the host PostgreSQL version. [Deployment guide](/docs/pgsql/kernel/documentdb/) · [DocumentDB 1.2 manual](https://doc.pg.center/documentdb/v1.2/)
+DocumentDB provides BSON document storage on PostgreSQL. FerretDB translates requests from MongoDB drivers. PostgreSQL handles transactions and persistence. The `fork/mongo` template supports PG16–19 and defaults to PG18. SQL `version()` reports the host PostgreSQL version. [Deployment guide](/docs/pgsql/kernel/documentdb/) · [DocumentDB 1.3.0 manual](https://doc.pg.center/documentdb/v1.3/)
 
 ### OrioleDB {#about-orioledb}
 
-OrioleDB uses index-organized tables and stores older row versions in an UNDO log for update-intensive OLTP workloads. It also supports S3 storage. All three packages for PG16, PG17, and PG18 include OrioleDB 1.10.3. [Deployment guide](/docs/pgsql/kernel/orioledb/) · [OrioleDB 1.10 manual](https://doc.pg.center/orioledb/v1.10/)
+OrioleDB uses index-organized tables and stores older row versions in an UNDO log for update-intensive OLTP workloads. It also supports S3 storage. All three packages for PG16, PG17, and PG18 include OrioleDB 1.10.3. [Deployment guide](/docs/pgsql/kernel/orioledb/) · [OrioleDB 1.10.3 manual](https://doc.pg.center/orioledb/v1.10/)
 
 ### PolarDB for PostgreSQL {#about-polardb}
 
-PolarDB lets multiple compute nodes access shared storage and uses standard PostgreSQL drivers. The `fork/polar` template selects PG17 and includes WAL archiving and backups for local storage. The tested package reports build `479fdbb0`. [Deployment guide](/docs/pgsql/kernel/polardb/) · [PolarDB PG17 manual](https://doc.pg.center/polardb/v17/)
+PolarDB lets multiple compute nodes access shared storage and uses standard PostgreSQL drivers. The `fork/polar` template selects PG17 and includes WAL archiving and backups for local storage. The tested package reports build `479fdbb0`. [Deployment guide](/docs/pgsql/kernel/polardb/) · [PolarDB 17.12.1.0 manual](https://doc.pg.center/polardb/v17/)
 
 ### Apache Cloudberry {#about-cloudberry}
 
-Cloudberry follows the Greenplum MPP architecture. A coordinator schedules queries and segments scan and aggregate data in parallel. Pigsty provides packages and node management. Upstream tools initialize and expand the cluster. The version above was queried on the coordinator in utility mode. [Management guide](/docs/pgsql/kernel/cloudberry/) · [Cloudberry 2.2 manual](https://doc.pg.center/cloudberry/v2.2/)
+Cloudberry follows the Greenplum MPP architecture. A coordinator schedules queries and segments scan and aggregate data in parallel. Pigsty provides packages and node management. Upstream tools initialize and expand the cluster. The version above was queried on the coordinator in utility mode. [Management guide](/docs/pgsql/kernel/cloudberry/) · [Cloudberry 2.2.0-incubating manual](https://doc.pg.center/cloudberry/v2.2/)
 
 ### AgensGraph {#about-agensgraph}
 
-AgensGraph adds vertices, edges, and property graphs to PostgreSQL. A query can traverse related accounts in openCypher and join the results to a business table in SQL. Applications can use PostgreSQL drivers and connection pools. [Deployment guide](/docs/pgsql/kernel/agensgraph/) · [AgensGraph manual](https://doc.pg.center/agensgraph/)
+AgensGraph adds vertices, edges, and property graphs to PostgreSQL. A query can traverse related accounts in openCypher and join the results to a business table in SQL. Applications can use PostgreSQL drivers and connection pools. [Deployment guide](/docs/pgsql/kernel/agensgraph/) · [AgensGraph 2.18.6.1 manual](https://doc.pg.center/agensgraph/v2.18/)
 
 ### pgEdge {#about-pgedge}
 

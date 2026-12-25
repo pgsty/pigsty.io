@@ -20,7 +20,7 @@ Deploy Babelfish in `mssql` mode to add these features to PostgreSQL:
 - T-SQL compatibility
 - Unified integration with Pigsty capabilities (HA, backup, monitoring, IaC)
 
-EL10 and Debian 13 offer Babelfish 5.7.0 (PostgreSQL 17.11), 6.2.0 (18.6), and the 7.0.0-alpha1 preview (19.0). The `fork/mssql` template supports PG17 and PG18. [Server versions](/docs/pgsql/kernel/#babelfish) · [Babelfish manual](https://doc.pg.center/babelfish/)
+EL10 and Debian 13 offer Babelfish 5.7.0 (PostgreSQL 17.11), 6.2.0 (18.6), and the 7.0.0-alpha1 preview (19.0). The `fork/mssql` template supports PG17 and PG18. [Server versions](/docs/pgsql/kernel/#babelfish) · [Babelfish 6.1.0 manual](https://doc.pg.center/babelfish/v6/)
 
 Use `./configure -c fork/mssql -v 17` to select PG17. Both `mssql` and `fork/mssql` default to PG18 and write the selected major into the cluster and global inventory settings.
 

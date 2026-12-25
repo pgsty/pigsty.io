@@ -21,7 +21,7 @@ Pigsty v4.7 ships Cloudberry packages. On supported platforms, `node_id` maps th
 - Mode identifier: `pg_mode: gpsql`
 - Role flag: `gp_role: master | segment`
 - Apache Cloudberry 2.2.0-incubating, based on PostgreSQL 14.10, build `13d3c58eaa0`.
-- Package revisions are `2.2.0-1PGSTY.el10` on EL10 and `2.2.0-1PGSTY~trixie` on Debian 13. [Server versions](/docs/pgsql/kernel/#cloudberry) · [Cloudberry 2.2 manual](https://doc.pg.center/cloudberry/v2.2/)
+- Package revisions are `2.2.0-1PGSTY.el10` on EL10 and `2.2.0-1PGSTY~trixie` on Debian 13. [Server versions](/docs/pgsql/kernel/#cloudberry) · [Cloudberry 2.2.0-incubating manual](https://doc.pg.center/cloudberry/v2.2/)
 - Default binary directory: `/usr/cloudberry`
 
 Pigsty delivers packages and manages hosts. Validate monitoring queries against the target version.

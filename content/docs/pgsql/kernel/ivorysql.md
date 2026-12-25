@@ -19,7 +19,7 @@ IvorySQL 6.0 is based on PostgreSQL 19.0. Pigsty's `pgsql` repository provides x
 
 ![IvorySQL](/img/pigsty/ivory.jpg)
 
-On EL, Debian, and Ubuntu, the `ivorysql` package alias follows `pg_version`. EL10 and Debian 13 also offer IvorySQL 2.3 (PG15), 3.4 (PG16), and 4.6 (PG17). [Server versions](/docs/pgsql/kernel/#ivorysql) · [IvorySQL manual](https://doc.pg.center/ivorysql/)
+On EL, Debian, and Ubuntu, the `ivorysql` package alias follows `pg_version`. EL10 and Debian 13 also offer IvorySQL 2.3 (PG15), 3.4 (PG16), and 4.6 (PG17). [Server versions](/docs/pgsql/kernel/#ivorysql) · [IvorySQL 6.0 manual](https://doc.pg.center/ivorysql/v6.0/)
 
 | `pg_version` | IvorySQL | Installed packages | Installation directory |
 |:--|:--|:--|:--|

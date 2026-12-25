@@ -20,7 +20,7 @@ Pigsty integrates AgensGraph through `pg_mode: agens` while preserving most of t
 - Kernel package alias: `agensgraph`, resolved to `agensgraph-18` by the PG18 template
 - Mode identifier: `pg_mode: agens`
 - Current package baseline: `AgensGraph 2.18.6.1`, based on `PostgreSQL 18.6` (`agensgraph-18`)
-- EL10 and Debian 13 also offer `agensgraph-17` (AgensGraph 2.17.0 on PostgreSQL 17.10). [Server versions](/docs/pgsql/kernel/#agensgraph) · [AgensGraph manual](https://doc.pg.center/agensgraph/)
+- EL10 and Debian 13 also offer `agensgraph-17` (AgensGraph 2.17.0 on PostgreSQL 17.10). [Server versions](/docs/pgsql/kernel/#agensgraph) · [AgensGraph 2.18.6.1 manual](https://doc.pg.center/agensgraph/v2.18/)
 - Template: [`fork/agens`](https://github.com/pgsty/pigsty/blob/main/conf/fork/agens.yml); `-c agens` and `-c fork/agens` are equivalent
 - Typical use cases: graph relationship analysis, path queries, knowledge graphs, and risk/association analysis layered onto relational data
 

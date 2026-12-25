@@ -10,7 +10,7 @@ categories: [Concept]
 [OrioleDB](https://orioledb.com/) is a PostgreSQL storage engine extension.
 It supports data storage in S3. Its MVCC uses UNDO logs to hold older row versions, reducing bloat in primary storage, and 64-bit transaction IDs avoid traditional XID wraparound. See the [upstream design](https://github.com/orioledb/orioledb) for implementation details.
 
-Pigsty supports OrioleDB for PostgreSQL 16, 17, and 18. The current PG18 package baseline is OrioleDB `1.10.3`, based on PostgreSQL `18.6`. [Server versions for PG16–18](/docs/pgsql/kernel/#orioledb) · [OrioleDB 1.10 manual](https://doc.pg.center/orioledb/v1.10/)
+Pigsty supports OrioleDB for PostgreSQL 16, 17, and 18. The current PG18 package baseline is OrioleDB `1.10.3`, based on PostgreSQL `18.6`. [Server versions for PG16–18](/docs/pgsql/kernel/#orioledb) · [OrioleDB 1.10.3 manual](https://doc.pg.center/orioledb/v1.10/)
 
 You can run OrioleDB as an RDS with Pigsty.
 Current packages support PostgreSQL 16, 17, and 18 on supported Linux platforms.

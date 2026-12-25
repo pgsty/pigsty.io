@@ -3,7 +3,7 @@ title: "Patroni Documentation"
 linkTitle: "Patroni"
 weight: 8050
 icon: fas fa-yin-yang
-manual_link: https://doc.pg.center/patroni/v4.1/
+manual_link: https://doc.pg.center/patroni/v5.0/
 build:
   list: local
   render: never

@@ -167,9 +167,9 @@ Ready-to-use cluster configuration templates, plus containerized software and ap
 
 [Config Templates](/docs/conf/) [App Templates](/docs/app/)
 {{< /card >}}
-{{< card title="Component Manuals" link="https://pig.pgsty.com/docs/" icon="fa-solid fa-toolbox" >}}
-Manuals for the companion tools Pigsty builds upon: packaging, HA, connection pooling, backup, and monitoring.
+{{< card title="Component Manuals" link="https://doc.pg.center/" icon="fa-solid fa-toolbox" >}}
+Browse versioned manuals for package management, high availability, connection pooling, backup, and monitoring.
 
-[PIG CLI manual](https://pig.pgsty.com/docs/) [piglet](/docs/piglet/) [patroni](https://doc.pg.center/patroni/v4.1/) [pgbouncer](https://doc.pg.center/pgbouncer/v1.26/) [pgbackrest](https://doc.pg.center/pgbackrest/v2.60/) [pg_exporter](https://exp.pgsty.com/docs/)
+[PIG CLI manual](https://pig.pgsty.com/docs/) [piglet](/docs/piglet/) [Patroni 5.0.0](https://doc.pg.center/patroni/v5.0/) [PgBouncer 1.26.2](https://doc.pg.center/pgbouncer/v1.26/) [pgBackRest 2.60.2](https://doc.pg.center/pgbackrest/v2.60/) [pg_exporter](https://exp.pgsty.com/docs/)
 {{< /card >}}
 {{< /cards >}}
