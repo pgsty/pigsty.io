@@ -5,11 +5,11 @@ description: Available packages in the Infra repository
 weight: 5441
 ---
 
-The Version column shows the x86_64 and ARM64 packages available from the China and global APT and YUM mirrors on December 16, 2026.
+The PIG entry reflects the December 26, 2026 release. The other entries show versions from the December 16 China and global APT and YUM indexes.
 
-The [installer](https://pig.pgsty.com/install/#script-installation) provides the standalone [PIG 1.14.1](https://pig.pgsty.com/release/pig-1.14.1/) release. For an existing RPM or DEB installation, run `sudo pig update -v 1.14.1` and verify with `pig version`.
+[PIG 1.15.0](https://pig.pgsty.com/release/pig-1.15.0/) is available through APT and YUM on both mirrors and via the [installer](https://pig.pgsty.com/install/#script-installation). For an existing RPM or DEB installation, run `sudo pig update -v 1.15.0` and verify with `pig version`. On a fresh host, `pig install` defaults to PG 19. EL 8 and Babelfish cap automatic selection at PG 18. Pass `-v 18` to install PG 18.
 
-Public repositories carry 31 of the 34 target versions in the [December 16 changelog](/docs/repo/infra/log/#2026-12-16). The other three packages are available as PIG 1.14.0, pgext 1.11.1 and etcd 3.7.4.
+At the [December 16 check](/docs/repo/infra/log/#2026-12-16), 31 of 34 target versions were available. See the [December 26 changelog](/docs/repo/infra/log/#2026-12-26) for the PIG update.
 
 The December 11 update is available in the public China and global APT and YUM repositories for x86_64 and ARM64. It includes 18 new packages. [December 11 changes](/docs/repo/infra/log/#2026-12-11)
 
@@ -150,7 +150,7 @@ Pig package manager, PostgreSQL tools, and other database related utilities
 
 | Name                                                                                    | Version         | License                                                                                 | Comment                                                                                                                                                             |
 |:----------------------------------------------------------------------------------------|:----------------|:----------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`pig`](https://github.com/pgsty/pig)                                                   | `1.14.0`        | [Apache-2.0](https://github.com/pgsty/pig/blob/main/LICENSE)                            | PostgreSQL package manager |
+| [`pig`](https://github.com/pgsty/pig)                                                   | `1.15.0`        | [Apache-2.0](https://github.com/pgsty/pig/blob/main/LICENSE)                            | PostgreSQL package manager |
 | [`sow`](https://github.com/pgsty/sow)                                                   | `0.10.0`        | [Apache-2.0](https://github.com/pgsty/sow/blob/main/LICENSE)                            | Software repository build and publication tool |
 | [`barn`](https://github.com/pgsty/barn)                                                 | `1.7.0`         | [Apache-2.0](https://github.com/pgsty/barn/blob/v1.7.0/LICENSE)                         | VM manager (stable) |
 | [`openbao`](https://github.com/openbao/openbao)                                         | `2.7.3`         | [MPL-2.0](https://github.com/openbao/openbao/blob/main/LICENSE)                         | Open-source secrets and encryption management                                                                                 |

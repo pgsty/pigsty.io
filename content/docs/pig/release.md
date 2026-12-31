@@ -2,6 +2,13 @@
 title: Release
 # Fragment IDs from the former single-page release history.
 bookmarks:
+  v1150: pig-1.15.0/
+  v1141: pig-1.14.1/
+  v1140: pig-1.14.0/
+  v1130: pig-1.13.0/
+  v1122: pig-1.12.2/
+  v1121: pig-1.12.1/
+  v1120: pig-1.12.0/
   v1110: pig-1.11.0/
   command-and-package-safeguards: pig-1.11.0/#command-and-package-safety
   pigsty-460-bootstrap-and-configuration: pig-1.11.0/#pigsty-bootstrap-and-configuration

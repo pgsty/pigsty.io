@@ -54,11 +54,10 @@ pg edit-config pg-meta --force -p shared_preload_libraries='timescaledb, pg_stat
 psql -d meta -c 'CREATE EXTENSION vector;'
 ```
 
-You can also install extension packages with the [pig](https://pig.pgsty.com/cmd/#pig-install) package manager.
-Then run `CREATE EXTENSION` in the database:
+You can also install the extension package with [`pig install`](https://pig.pgsty.com/cmd/#pig-install). The example targets PG 18. Set `-v` to match the cluster, then run `CREATE EXTENSION` in the database.
 
 ```bash
-pig install pgvector                         # Install extension package
+pig install pgvector -v 18                   # Install extension package
 psql -d meta -c 'CREATE EXTENSION vector;'   # Create extension in database
 ```
 

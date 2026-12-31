@@ -70,12 +70,14 @@ For an initialized cluster, use one of these methods to install extensions:
 
 ### Using pig Package Manager
 
+These examples target PG 18. [Select the major](https://pig.pgsty.com/ext/#select-a-postgresql-installation) that matches the cluster’s `pg_version`, especially on a new host or one with several PostgreSQL installations.
+
 ```bash
 # Install extension using pig
-pig install pg_duckdb
+pig install pg_duckdb -v 18
 
 # Batch install
-ansible pg-meta -b -a 'pig install pg_duckdb pgvector'
+ansible pg-meta -b -a 'pig install pg_duckdb pgvector -v 18'
 ```
 
 ### Using Package Manager Directly

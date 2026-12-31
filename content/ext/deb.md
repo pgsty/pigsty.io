@@ -5,14 +5,14 @@ weight: 140
 icon: fa-brands fa-debian
 ---
 
-Of the **637** packaged extensions, Debian/Ubuntu covers **630**. The **459** independent package families exclude contrib.
+Of the **638** packaged extensions, Debian/Ubuntu covers **631**. The **460** independent package families exclude contrib.
 
 **1** packages are Debian/Ubuntu exclusive, **7** RPM packages are missing corresponding DEB packages.
 
 | **Type** | **All** | **PGDG** | **PIGSTY** | **CONTRIB** | | **PG19** | **PG18** | **PG17** | **PG16** | **PG15** |
 |:--------:|:------:|:--------:|:----------:|:-----------:|:---:|:--------:|:--------:|:--------:|:--------:|:--------:|
-| [**EXT**](/ext/deb) | 630 | 115 | 442 | 73 | | 558 | 622 | 611 | 592 | 560 |
-| [**PKG**](/ext/repo) | 459 | 103 | 356 | 0 | | 431 | 455 | 447 | 430 | 411 |
+| [**EXT**](/ext/deb) | 631 | 115 | 443 | 73 | | 559 | 623 | 612 | 593 | 561 |
+| [**PKG**](/ext/repo) | 460 | 103 | 357 | 0 | | 432 | 456 | 448 | 431 | 412 |
 {.ext-table .wide .expand}
 
 
@@ -189,6 +189,7 @@ Of the **637** packaged extensions, Debian/Ubuntu covers **630**. The **459** in
 | [`pg_variables`](/ext/e/pg_variables) | `1.2.5` | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `postgresql-$v-pg-variables` | {{< pgvers "19,18,17,16,15" >}} | - |
 | [`imgsmlr`](/ext/e/imgsmlr) | `1.0.0` | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `postgresql-$v-imgsmlr` | {{< pgvers "19,18,17,16,15" >}} | - |
 | [`pg_ivm`](/ext/e/pg_ivm) | `1.17` | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `postgresql-$v-pg-ivm` | {{< pgvers "19,18,17,16,15" >}} | - |
+| [`kyber`](/ext/e/kyber) | `0.2.0` | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `postgresql-$v-kyber` | {{< pgvers "19,18,17,16,15" >}} | - |
 | [`pg_incremental`](/ext/e/pg_incremental) | `1.6.1` | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `postgresql-$v-pg-incremental` | {{< pgvers "19,18,17,16" >}} | - |
 | [`pg_trickle`](/ext/e/pg_trickle) | `0.108.3` | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `postgresql-$v-pg-trickle` | {{< pgvers "19,18" >}} | - |
 | [`pg_durable`](/ext/e/pg_durable) | `0.2.9` | <a class="ext-badge ext-badge--repo pigsty" href="/ext/repo#pigsty">PIGSTY</a> | `postgresql-$v-pg-durable` | {{< pgvers "19,18,17,16,15" >}} | - |

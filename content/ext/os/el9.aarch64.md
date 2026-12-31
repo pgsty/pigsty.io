@@ -5,7 +5,7 @@ weight: 731
 icon: fa-brands fa-redhat fa-flip-vertical
 ---
 
-There are **559** non-contrib extensions available in **461** packages on this system. For the complete [**package aliases**](/docs/pgsql/config/alias/), see [**`el9.aarch64.yml`**](https://github.com/pgsty/pigsty/blob/main/roles/node_id/vars/el9.aarch64.yml).
+There are **560** non-contrib extensions available in **462** packages on this system. For the complete [**package aliases**](/docs/pgsql/config/alias/), see [**`el9.aarch64.yml`**](https://github.com/pgsty/pigsty/blob/main/roles/node_id/vars/el9.aarch64.yml).
 
 {{< pgext_os_matrix >}}
 | **PKG / PG** | **PG19** | **PG18** | **PG17** | **PG16** | **PG15** |
@@ -134,6 +134,7 @@ There are **559** non-contrib extensions available in **461** packages on this s
 | [`pg_variables`](/ext/e/pg_variables) | AVAIL PIGSTY 1.2.5 1 | AVAIL PIGSTY 1.2.5 1 | AVAIL PIGSTY 1.2.5 1 | AVAIL PIGSTY 1.2.5 1 | AVAIL PIGSTY 1.2.5 1 |
 | [`imgsmlr`](/ext/e/imgsmlr) | AVAIL PIGSTY 1.0.0 1 | AVAIL PIGSTY 1.0.0 1 | AVAIL PIGSTY 1.0.0 1 | AVAIL PIGSTY 1.0.0 1 | AVAIL PIGSTY 1.0.0 1 |
 | [`pg_ivm`](/ext/e/pg_ivm) | AVAIL PGDG 1.17 3 | AVAIL PGDG 1.17 15 | AVAIL PGDG 1.17 17 | AVAIL PGDG 1.17 18 | AVAIL PGDG 1.17 23 |
+| [`kyber`](/ext/e/kyber) | AVAIL PIGSTY 0.3.0 1 | AVAIL PIGSTY 0.3.0 1 | AVAIL PIGSTY 0.3.0 1 | AVAIL PIGSTY 0.3.0 1 | AVAIL PIGSTY 0.3.0 1 |
 | [`pg_incremental`](/ext/e/pg_incremental) | AVAIL PGDG 1.6.1 3 | AVAIL PGDG 1.6.1 10 | AVAIL PGDG 1.6.1 10 | AVAIL PGDG 1.6.1 10 | N/A PGDG - 0 |
 | [`pg_trickle`](/ext/e/pg_trickle) | AVAIL PIGSTY 0.108.3 1 | AVAIL PIGSTY 0.108.3 1 | N/A PIGSTY - 0 | N/A PIGSTY - 0 | N/A PIGSTY - 0 |
 | [`pg_durable`](/ext/e/pg_durable) | AVAIL PIGSTY 0.2.9 1 | AVAIL PIGSTY 0.2.9 1 | AVAIL PIGSTY 0.2.9 1 | AVAIL PIGSTY 0.2.9 1 | AVAIL PIGSTY 0.2.9 1 |

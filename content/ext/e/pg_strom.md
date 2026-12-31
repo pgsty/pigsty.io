@@ -11,10 +11,10 @@ weight: 2530
     <div class="ext-card__title">heterodb/pg-strom</div>
     <div class="ext-card__desc">https://github.com/heterodb/pg-strom</div>
   </a>
-  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pg_strom-6.1.0.tar.gz">
+  <a class="ext-card ext-card--source" href="https://repo.pigsty.io/ext/src/pg_strom-6.2.0.tar.gz pg_strom-6.1.0.tar.gz">
     <div class="ext-card__kicker">Source</div>
-    <div class="ext-card__title">pg_strom-6.1.0.tar.gz</div>
-    <div class="ext-card__desc">pg_strom-6.1.0.tar.gz</div>
+    <div class="ext-card__title">pg_strom-6.2.0.tar.gz pg_strom-6.1.0.tar.gz</div>
+    <div class="ext-card__desc">pg_strom-6.2.0.tar.gz pg_strom-6.1.0.tar.gz</div>
   </a>
 </div>
 
@@ -25,12 +25,12 @@ weight: 2530
 
 | **Package** | **Version** | **Category** | **License** | **Language** |
 |:---------------------------------------------------:|:-------:|:--------------------------------------------------------------------------:|:----------------------------------------------------------------------------------------:|:--------------------------------------------------------------------:|
-| [**`pg_strom`**](/ext/e/pg_strom) | `6.1` | <a class="ext-badge ext-badge--cate olap" href="/ext/cate/olap">OLAP</a> | <a class="ext-badge ext-badge--license postgresql" href="/ext/license#postgresql">PostgreSQL</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
+| [**`pg_strom`**](/ext/e/pg_strom) | `6.2` | <a class="ext-badge ext-badge--cate olap" href="/ext/cate/olap">OLAP</a> | <a class="ext-badge ext-badge--license postgresql" href="/ext/license#postgresql">PostgreSQL</a> | <a class="ext-badge ext-badge--lang c" href="/ext/language#c">C</a> |
 {.ext-table .wide .expand}
 
 |  ID   | **Extension** | **Bin** | **Lib** | **Load** | **Create** | **Trust** | **Reloc** | **Schema** |
 |:-----:|:-------------------------------------------------------------------------|:--------------------------------------------:|:---------------------------------------------:|:--------------------------------------------:|:---------------------------------------------:|:--------------------------------------------:|:--------------------------------------------:|:----------|
-| 2530  | [**`pg_strom`**](/ext/e/pg_strom) | <span class="ext-flag ext-flag--yes">Yes</span> | <span class="ext-flag ext-flag--yes">Yes</span> | <span class="ext-flag ext-flag--yes">Yes</span> | <span class="ext-flag ext-flag--yes">Yes</span> | <span class="ext-flag ext-flag--no">No</span> | <span class="ext-flag ext-flag--no">No</span> | - |
+| 2530  | [**`pg_strom`**](/ext/e/pg_strom) | <span class="ext-flag ext-flag--yes">Yes</span> | <span class="ext-flag ext-flag--yes">Yes</span> | <span class="ext-flag ext-flag--yes">Yes</span> | <span class="ext-flag ext-flag--yes">Yes</span> | <span class="ext-flag ext-flag--no">No</span> | <span class="ext-flag ext-flag--no">No</span> | `pgstrom` |
 {.ext-table .wide .expand}
 
 | **Related** | [`pg_duckdb`](/ext/e/pg_duckdb) [`pg_mooncake`](/ext/e/pg_mooncake) [`pg_orca`](/ext/e/pg_orca) [`columnar`](/ext/e/columnar) [`citus`](/ext/e/citus) [`pg_clickhouse`](/ext/e/pg_clickhouse) [`storage_engine`](/ext/e/storage_engine) [`pg_hint_plan`](/ext/e/pg_hint_plan) [`hypopg`](/ext/e/hypopg) [`index_advisor`](/ext/e/index_advisor) |
@@ -38,15 +38,15 @@ weight: 2530
 {.ext-table .ext-table--rel}
 
 
-> RPM x86_64 only.
+> EL9/10 x86_64 only. PG15–16 use 6.1 (SQL 6.0), PG17–19 use 6.2.
 
 
 ## Version
 
 | Type | Repo | Version | PG Ver | Package | Deps |
 |:----:|:----:|:----:|:------:|:--------:|:----:|
-| [**EXT**](/ext/list#olap) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `6.1` | {{< pgvers "18,17,16,15" >}} | `pg_strom` | - |
-| [**RPM**](/ext/rpm#olap) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `6.1` | {{< pgvers "18,17,16,15" >}} | `pg_strom_$v` | - |
+| [**EXT**](/ext/list#olap) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `6.2` | {{< pgvers "19,18,17,16,15" >}} | `pg_strom` | - |
+| [**RPM**](/ext/rpm#olap) | <a class="ext-badge ext-badge--repo pgdg" href="/ext/repo#pgdg">PGDG</a> | `6.2` | {{< pgvers "19,18,17,16,15" >}} | `pg_strom_$v` | - |
 {.ext-table .wide .expand}
 
 {{< pgext_matrix >}}
@@ -54,9 +54,9 @@ weight: 2530
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | el8.x86_64 | N/A PGDG - 0 | AVAIL PGDG 6.1 1 | AVAIL PGDG 6.1 3 | AVAIL PGDG 6.1 9 | AVAIL PGDG 6.1 11 |
 | el8.aarch64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
-| el9.x86_64 | N/A PGDG - 0 | AVAIL PIGSTY 6.1 1 | AVAIL PIGSTY 6.1 1 | AVAIL PIGSTY 6.1 1 | AVAIL PIGSTY 6.1 1 |
+| el9.x86_64 | AVAIL PGDG 6.2 1 | AVAIL PGDG 6.2 2 | AVAIL PGDG 6.2 2 | AVAIL PIGSTY 6.1 1 | AVAIL PIGSTY 6.1 1 |
 | el9.aarch64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
-| el10.x86_64 | N/A PGDG - 0 | AVAIL PIGSTY 6.1 1 | AVAIL PIGSTY 6.1 1 | AVAIL PIGSTY 6.1 1 | AVAIL PIGSTY 6.1 1 |
+| el10.x86_64 | AVAIL PGDG 6.2 1 | AVAIL PGDG 6.2 2 | AVAIL PGDG 6.2 2 | AVAIL PIGSTY 6.1 1 | AVAIL PIGSTY 6.1 1 |
 | el10.aarch64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
 | d12.x86_64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
 | d12.aarch64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
@@ -68,13 +68,19 @@ weight: 2530
 | u24.aarch64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
 | u26.x86_64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
 | u26.aarch64 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 | N/A PGDG - 0 |
+@ el9.x86_64 19 pg_strom_19 pg_strom_19-6.2-1PGDG.rhel9.9.x86_64.rpm pgdg 6.2 683.1KiB https://download.postgresql.org/pub/repos/yum/non-free/19/redhat/rhel-9.9-x86_64/pg_strom_19-6.2-1PGDG.rhel9.9.x86_64.rpm
+@ el10.x86_64 19 pg_strom_19 pg_strom_19-6.2-1PGDG.rhel10.3.x86_64.rpm pgdg 6.2 708.3KiB https://download.postgresql.org/pub/repos/yum/non-free/19/redhat/rhel-10.3-x86_64/pg_strom_19-6.2-1PGDG.rhel10.3.x86_64.rpm
 @ el8.x86_64 18 pg_strom_18 pg_strom_18-6.1-2PGDG.rhel8.10.x86_64.rpm pgdg 6.1 725.8KiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-8-x86_64/pg_strom_18-6.1-2PGDG.rhel8.10.x86_64.rpm
+@ el9.x86_64 18 pg_strom_18 pg_strom_18-6.2-1PGDG.rhel9.9.x86_64.rpm pgdg 6.2 682.4KiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-9-x86_64/pg_strom_18-6.2-1PGDG.rhel9.9.x86_64.rpm
 @ el9.x86_64 18 pg_strom_18 pg_strom_18-6.1-2PGSTY.el9.x86_64.rpm pigsty 6.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_strom_18-6.1-2PGSTY.el9.x86_64.rpm
+@ el10.x86_64 18 pg_strom_18 pg_strom_18-6.2-1PGDG.rhel10.3.x86_64.rpm pgdg 6.2 707.8KiB https://download.postgresql.org/pub/repos/yum/non-free/18/redhat/rhel-10-x86_64/pg_strom_18-6.2-1PGDG.rhel10.3.x86_64.rpm
 @ el10.x86_64 18 pg_strom_18 pg_strom_18-6.1-2PGSTY.el10.x86_64.rpm pigsty 6.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_strom_18-6.1-2PGSTY.el10.x86_64.rpm
 @ el8.x86_64 17 pg_strom_17 pg_strom_17-6.1-2PGDG.rhel8.10.x86_64.rpm pgdg 6.1 725.4KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-8-x86_64/pg_strom_17-6.1-2PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 17 pg_strom_17 pg_strom_17-6.0-1PGDG.rhel8.x86_64.rpm pgdg 6.0 565.1KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-8-x86_64/pg_strom_17-6.0-1PGDG.rhel8.x86_64.rpm
 @ el8.x86_64 17 pg_strom_17 pg_strom_17-5.2.2-1PGDG.rhel8.x86_64.rpm pgdg 5.2.2 472.4KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-8-x86_64/pg_strom_17-5.2.2-1PGDG.rhel8.x86_64.rpm
+@ el9.x86_64 17 pg_strom_17 pg_strom_17-6.2-1PGDG.rhel9.9.x86_64.rpm pgdg 6.2 682.2KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-9-x86_64/pg_strom_17-6.2-1PGDG.rhel9.9.x86_64.rpm
 @ el9.x86_64 17 pg_strom_17 pg_strom_17-6.1-2PGSTY.el9.x86_64.rpm pigsty 6.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el9.x86_64/pg_strom_17-6.1-2PGSTY.el9.x86_64.rpm
+@ el10.x86_64 17 pg_strom_17 pg_strom_17-6.2-1PGDG.rhel10.3.x86_64.rpm pgdg 6.2 707.8KiB https://download.postgresql.org/pub/repos/yum/non-free/17/redhat/rhel-10-x86_64/pg_strom_17-6.2-1PGDG.rhel10.3.x86_64.rpm
 @ el10.x86_64 17 pg_strom_17 pg_strom_17-6.1-2PGSTY.el10.x86_64.rpm pigsty 6.1 1.5MiB https://repo.pigsty.io/yum/pgsql/el10.x86_64/pg_strom_17-6.1-2PGSTY.el10.x86_64.rpm
 @ el8.x86_64 16 pg_strom_16 pg_strom_16-6.1-2PGDG.rhel8.10.x86_64.rpm pgdg 6.1 725.7KiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/pg_strom_16-6.1-2PGDG.rhel8.10.x86_64.rpm
 @ el8.x86_64 16 pg_strom_16 pg_strom_16-6.0-1PGDG.rhel8.x86_64.rpm pgdg 6.0 565.4KiB https://download.postgresql.org/pub/repos/yum/non-free/16/redhat/rhel-8-x86_64/pg_strom_16-6.0-1PGDG.rhel8.x86_64.rpm
@@ -126,6 +132,7 @@ pig install pg_strom
 ```
 
 ```bash {tab="pig" value="pig"}
+pig ext install -y pg_strom -v 19  # PG 19
 pig ext install -y pg_strom -v 18  # PG 18
 pig ext install -y pg_strom -v 17  # PG 17
 pig ext install -y pg_strom -v 16  # PG 16
@@ -133,6 +140,7 @@ pig ext install -y pg_strom -v 15  # PG 15
 ```
 
 ```bash {tab="dnf" value="dnf"}
+dnf install -y pg_strom_19       # PG 19
 dnf install -y pg_strom_18       # PG 18
 dnf install -y pg_strom_17       # PG 17
 dnf install -y pg_strom_16       # PG 16
@@ -153,12 +161,13 @@ shared_preload_libraries = 'pg_strom'
 CREATE EXTENSION "pg_strom";
 ```
 
-
-
-
 ## Usage
 
-> [pg_strom: Big-data processing acceleration using GPU and NVME](https://github.com/heterodb/pg-strom)
+Sources:
+
+- [PG-Strom 6.2](https://github.com/heterodb/pg-strom/tree/v6.2)
+- [pg_strom.control](https://github.com/heterodb/pg-strom/blob/v6.2/src/pg_strom.control)
+- [pg_strom--6.0--6.2.sql](https://github.com/heterodb/pg-strom/blob/v6.2/src/sql/pg_strom--6.0--6.2.sql)
 
 PG-Strom is a PostgreSQL extension that offloads analytical SQL workloads to GPU processors.
 It automatically generates GPU code from SQL, accelerating scan, join, aggregation, and sort operations.
@@ -188,7 +197,7 @@ Full documentation is available at [https://heterodb.github.io/pg-strom/](https:
 
 ### Prerequisites
 
-PG-Strom requires an NVIDIA GPU (compute capability 7.5+ / Turing or later), CUDA Toolkit 12.2+, and PostgreSQL 15+.
+PG-Strom RPMs target EL9/10 on x86_64. PostgreSQL 17–19 use 6.2, while PostgreSQL 15–16 use 6.1 with SQL version 6.0. Check the NVIDIA driver and CUDA dependencies of the selected RPM.
 It must be loaded via `shared_preload_libraries`.
 
 ```ini
@@ -201,7 +210,7 @@ work_mem = 1GB
 
 ```sql
 CREATE EXTENSION pg_strom;
-SELECT pgstrom.device_info;  -- verify GPU detection
+SELECT * FROM pgstrom.gpu_device_info;
 ```
 
 
@@ -427,7 +436,7 @@ precision can be reduced to save memory and increase GPU throughput.
 
 ```sql
 -- GPU device properties
-SELECT * FROM pgstrom.device_info;
+SELECT * FROM pgstrom.gpu_device_info;
 
 -- GPU Cache status
 SELECT * FROM pgstrom.gpucache_info;

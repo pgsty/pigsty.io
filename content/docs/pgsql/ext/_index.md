@@ -7,12 +7,13 @@ module: [PGSQL]
 categories: [Reference]
 ---
 
-Pigsty provides [**{{< param pgext_count >}} packaged extensions**](/ext/list) that are ready to use.
-The extensions cover 16 major categories, including time-series, geospatial, vector, full-text search, analytics, and feature enhancements. PostgreSQL contrib supplies 73 extensions. The rest come from 466 independent package families. A single package can contain multiple extensions.
+Pigsty’s [**packaged extension catalog**](/ext/list/) covers {{< param pgext_count >}} extensions in 16 categories, including time series, geospatial data, vectors, full-text search and analytics. PostgreSQL contrib supplies 73 extensions. The rest come from 467 independent package families. A single package can contain multiple extensions.
 
-PGEXT 1.11.2 lists 629 extensions for PG18 and 563 for PG19. Check your [OS and architecture](/ext/os/) and the [package matrix](https://pgext.cloud/matrix) for your PostgreSQL major before installing.
+[PGEXT 1.12.0](https://github.com/pgsty/pgext/releases/tag/v1.12.0) lists 630 extensions for PG 18 and 565 for PG 19. Check your [OS and architecture](/ext/os/) and the [package matrix](https://pgext.cloud/matrix) for your PostgreSQL major. Run `pig ext avail` to see which packages are available on this platform.
 
-The standalone [PIG 1.14.1](https://pig.pgsty.com/release/pig-1.14.1/) release bundles the same 637 packaged entries. It adds `pg_pinecone` 0.15.0 for PG17–19, with `vector` as a dependency. Back up any local catalog edits before running `pig ext reload` to refresh a cached copy. Run `pig ext avail` to see the packages available on this platform.
+[PIG 1.15.0](https://pig.pgsty.com/release/pig-1.15.0/) bundles 638 catalog entries, including the new [`kyber` 0.3.0](https://doc.pgext.cloud/e/kyber/). Back up any local catalog edits before running `pig ext reload` to refresh a cached copy.
+
+`pig install` uses the PostgreSQL major you specify or detects an existing installation. On a fresh host it defaults to PG 19. EL 8 and Babelfish cap automatic selection at PG 18. For a PG 18 cluster, [select the major explicitly](https://pig.pgsty.com/ext/#select-a-postgresql-installation) with `pig install pgvector -v 18`.
 
 To use extensions in Pigsty, complete four steps: [**Download**](/docs/pgsql/ext/download), [**Install**](/docs/pgsql/ext/install), [**Config/Load**](/docs/pgsql/ext/config), and [**Create**](/docs/pgsql/ext/create).
 

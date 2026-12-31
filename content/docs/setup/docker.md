@@ -14,15 +14,13 @@ If you use macOS or Windows, use Docker to try a local single-node installation.
 
 ## Quick Start
 
-Clone Pigsty using the Git option in [manual installation](/docs/deploy/install/#source-v47), then enter `docker/`. The `make source` target runs `bin/release` to package tracked files from your working tree. On macOS it requires GNU tar (`gtar`).
+Clone Pigsty `v4.7.0` using the Git option in [manual installation](/docs/deploy/install/#source-v47), then enter `docker/`. The `make source` target runs `bin/release` to package tracked files from your working tree. On macOS it requires GNU tar (`gtar`).
 
-Both the [Makefile](https://github.com/pgsty/pigsty/blob/main/docker/Makefile) and [Dockerfile](https://github.com/pgsty/pigsty/blob/main/docker/Dockerfile) default `PIG_VERSION` to `1.13.0`. The build downloads the DEB release for the target architecture and `checksums.txt`, verifies the SHA-256 digest, then installs the local package.
-
-To build the image with [PIG 1.14.1](https://pig.pgsty.com/release/pig-1.14.1/), set `PIG_VERSION` as shown below.
+In Pigsty `v4.7.0`, both the [Makefile](https://github.com/pgsty/pigsty/blob/v4.7.0/docker/Makefile) and [Dockerfile](https://github.com/pgsty/pigsty/blob/v4.7.0/docker/Dockerfile) default `PIG_VERSION` to `1.13.0`. The build downloads the DEB release for the target architecture and `checksums.txt`, verifies the SHA-256 digest, then installs the local package.
 
 ```bash
 cd ~/pigsty/docker
-make build PIG_VERSION=1.14.1
+make build
 make launch
 ```
 
@@ -76,13 +74,13 @@ Download size varies by tag and architecture. To see the local image size in byt
 
 - Supports both **amd64** (x86_64) and **arm64** (Apple Silicon, AWS Graviton)
 - Local builds from the v4.7.0 sources default to the `v4.7.0` tag. When pulling, select a tag already published on Docker Hub.
-- The image includes a generated `docker` configuration; run `./deploy.yml` directly to deploy **PostgreSQL 18.7** by default
+- The image includes a generated `docker` configuration; run `./deploy.yml` directly to deploy **PostgreSQL 18** by default
 
 Images use **Debian 13.8 (Trixie)**, include [**`pig`**](https://pig.pgsty.com/docs/) at the selected `PIG_VERSION` and Ansible, and initialize the Pigsty source tree.
 
 ## Launch
 
-Use the commands in the [`docker/` directory](https://github.com/pgsty/pigsty/tree/main/docker).
+Use the commands in the [`docker/` directory](https://github.com/pgsty/pigsty/tree/v4.7.0/docker).
 For a fresh deployment, `make launch` starts the container, generates random passwords, and runs deployment. For an existing installation, keep the original inventory and restart with `make start` to preserve credentials.
 
 ```bash
@@ -104,13 +102,13 @@ To build the image locally, use these commands:
 
 ```bash
 cd ~/pigsty/docker
-make build PIG_VERSION=1.14.1  # Build image locally
+make build        # Build image locally
 make launch          # Start container + generate config + deploy
 ```
 
 ## Config
 
-Set the image version and port mappings in [`.env`](https://github.com/pgsty/pigsty/blob/main/docker/.env):
+Set the image version and port mappings in [`.env`](https://github.com/pgsty/pigsty/blob/v4.7.0/docker/.env):
 
 ```bash
 PIGSTY_VERSION=v4.7.0         # image tag; confirm remote availability before pulling
@@ -177,12 +175,23 @@ Use these commands to build images:
 
 ```bash
 make source       # archive the current Git checkout as pigsty.tgz
-make build PIG_VERSION=1.14.1  # build locally; depends on make source
-make buildnc PIG_VERSION=1.14.1  # build without cache; depends on make source
-make push PIG_VERSION=1.14.1   # build and push multi-architecture images; depends on make source
+make build        # build locally; depends on make source
+make buildnc      # build without cache; depends on make source
+make push         # build and push multi-architecture images; depends on make source
 ```
 
 Before invoking `docker build` directly, run `make source` to create the required `pigsty.tgz` source archive under `docker/`.
+
+### Build a development image with PIG 1.15.0
+
+The [development build files](https://github.com/pgsty/pigsty/tree/877a2a7c429bbea745e3f41194930d02fb657fd4/docker) default to [PIG 1.15.0](https://pig.pgsty.com/release/pig-1.15.0/). The `docker` template at that revision deploys PG 19 by default. To try this combination, run `make build TAG=dev PIG_VERSION=1.15.0` from that revision’s `docker/` directory. The `dev` tag keeps the development image separate from the stable image.
+
+Use the build files and template from the same revision. The updated Dockerfile writes the inventory to a new file, then replaces the sample inventory in the image so the build can proceed without an overwrite prompt.
+
+```dockerfile
+RUN pig sty conf -c docker --ip 127.0.0.1 -O pigsty.docker.yml \
+    && mv pigsty.docker.yml pigsty.yml
+```
 
 ### Image Management
 
@@ -244,9 +253,9 @@ The container has these properties:
 - SSH permits root access with the password `pigsty`.
 - The `--privileged` option supplies the access required by systemd.
 - The `/data` volume keeps data outside the container.
-- **Preinstalled software**: `pig` (version selected by `PIG_VERSION`) and Ansible, with initialized Pigsty `v4.7.0` sources and PostgreSQL 18.7 as the deployment default
+- **Preinstalled software**: `pig` (version selected by `PIG_VERSION`) and Ansible, with initialized Pigsty `v4.7.0` sources and PostgreSQL 18 as the deployment default
 
-The image build runs these initialization steps:
+These steps come from the [Pigsty v4.7.0 Dockerfile](https://github.com/pgsty/pigsty/blob/v4.7.0/docker/Dockerfile).
 
 ```dockerfile
 # Download the PIG release for the build architecture and verify SHA-256
@@ -320,7 +329,7 @@ For production, use [native Linux installation](/docs/setup/install/).
 ## More
 
 - [Docker Hub](https://hub.docker.com/r/pgsty/pigsty) supplies the image.
-- [Source Directory](https://github.com/pgsty/pigsty/tree/main/docker) contains the Docker configuration and Makefile.
+- [Source Directory](https://github.com/pgsty/pigsty/tree/v4.7.0/docker) contains the Docker configuration and Makefile.
 - [Native Linux Installation](/docs/setup/install/) describes single-node deployment.
 - [Offline Installation](/docs/setup/offline/) describes installation without Internet access.
 - [Deployment Guide](/docs/deploy/) describes production deployment.

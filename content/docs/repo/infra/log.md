@@ -6,6 +6,15 @@ icon: fa-solid fa-clipboard-list
 categories: [Reference]
 ---
 
+## 2026-12-26 {.update date="2026-12-26"}
+
+Both the China and global APT and YUM mirrors carry PIG 1.15.0 for x86_64 and ARM64.
+
+| Name | Old | New | Comment |
+| :--- | :---: | :---: | :--- |
+| [pig](https://github.com/pgsty/pig/releases/tag/v1.15.0) | 1.14.1 | 1.15.0 | [PIG 1.15.0](https://pig.pgsty.com/release/pig-1.15.0/) defaults to PG 19 on fresh hosts. EL 8 and Babelfish cap automatic selection at PG 18. Use `-v 18` for PG 18. |
+{.wide .expand}
+
 ## 2026-12-16 {.update date="2026-12-16"}
 
 The China and global APT and YUM [**package indexes**](/docs/repo/infra/list/) carried 31 of the 34 target versions below on both x86_64 and ARM64 on December 16. The three exceptions were `pig` 1.14.0, `pgext` 1.11.1 and `etcd` 3.7.4.

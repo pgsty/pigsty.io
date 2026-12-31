@@ -112,11 +112,13 @@ bin/pgsql-ext pg-meta pg_duckdb pg_mooncake   # Install specified extensions on 
 You can also use the [**pig**](https://pig.pgsty.com/cmd/#pig-install) package manager CLI to install extensions on one node.
 It resolves [**package aliases**](/docs/pgsql/config/alias) automatically.
 
-```bash
-pig install postgis timescaledb       # Install multiple extensions
-pig install pgvector -v 18            # Install for specific PG major version
+The commands below install extensions for PG 18. [Choose the major](https://pig.pgsty.com/ext/#select-a-postgresql-installation) that matches `pg_version` on each target cluster.
 
-ansible pg-test -b -a 'pig install pg_duckdb'   # Batch install on cluster with Ansible
+```bash
+pig install postgis timescaledb -v 18 # Install multiple extensions
+pig install pgvector -v 18            # Install the vector extension
+
+ansible pg-test -b -a 'pig install pg_duckdb -v 18'   # Batch install on cluster with Ansible
 ```
 
 You can also **use the operating system package manager directly** (`apt/dnf`).
